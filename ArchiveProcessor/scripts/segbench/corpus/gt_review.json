@@ -292,6 +292,7 @@
     "n252_arab_traders_letters.py": "ba3db569864e98e89002b4bb98405b1add0bcd3f8e3d98e6894294879321a9f7",
     "n253_aramaic_bowls_v2.py": "7b598e2b9025959c28bfb60c81a79b8247403960ce755dcaf8d0c063ae892802",
     "n257_genizah_pirqa.py": "53d579e5fe2be1340a7b773f9561e483c0c856b96c1f02b530aff99b49c4370d",
+    "n258_hu_kassak_a_tett.py": "9f8397c0b83a8d08fe47be2e4204343c721b28db6f7e1f7b9da64cc840cf478e",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n260_santali_wikisource.py": "44e18bab9de9eae45bc2d3dbc122fcd9519a31eefa993430990041a5305c9452",
     "n262_mizo_wikisource.py": "cedff35e99ae8e933752b6977f34fd8c90b03122c0a02aebb2faffc1380741e0",
@@ -316,6 +317,9 @@
     "n283_syc_vat_sir_135.py": "cb315c3135a94757600b67c5dfdb9fd36461d5c9219e9e62484144110ef52457",
     "n284_syc_serto_vat147.py": "c6fc542896fbaf649a554c6b67e879070778004befe00668af4c0cd9c8c90009",
     "n285_pl_szweda_gryps1.py": "14ffbfe226454e077782ee47a1b3ba561d7b5a9ca43a77d8b935cb846cc3a5d6",
+    "n286_ru_muscovite_skoropis.py": "4df0f833c0ca041eb2e709de770d6d28bfdc3afe118b1c3a2dfd4e771e5ea95f",
+    "n287_ps_acku_pashto.py": "a77b44f67d2b17e13d34cb8dc2440818b0b39b105d1b1c98013090ec80e1943b",
+    "n289_so_akhriski_fududa.py": "27b27294a51feee770fdb06e765043de9220c713ddeef93a28e1beca5dcb9f21",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -437,10 +441,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n258_hu_kassak_a_tett.py": "9f8397c0b83a8d08fe47be2e4204343c721b28db6f7e1f7b9da64cc840cf478e",
-    "n286_ru_muscovite_skoropis.py": "4df0f833c0ca041eb2e709de770d6d28bfdc3afe118b1c3a2dfd4e771e5ea95f",
-    "n287_ps_acku_pashto.py": "a77b44f67d2b17e13d34cb8dc2440818b0b39b105d1b1c98013090ec80e1943b"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -3313,6 +3314,15 @@
       "sha256": "6fe410d7d9f1b10da63072142c5b4cbaaf2e69674b1dfb1760cf765d19644ed5",
       "url_field": "reference_url"
     },
+    "N258": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "dhupla.hu",
+      "publisher": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) — A Tett (ed. Kassák Lajos)",
+      "publisher_work": "https://dhupla.hu/collection/kassak-lajos-a-tett",
+      "review_evidence": "Tier 2 (external-human-unreviewed) institutional human-encoded digital source edition (cleared 2026-12-24, owner walkthrough Decision 3, Option B): dHUpla names TEI encoder Salamon Teodóra and platform-level editors without a named issue editor or documented review statement. 23 clean printed periodical pages from A Tett issues 1–2 (1915 CE, Budapest; 778 lines, 38,986 chars; 1360x1760 RGB scans). Extracted deterministically by n258_hu_kassak_a_tett.py from <br class='pagebreak'> segments; stripped div.note, div.noteicon.sup, and anchor links; retained named-entity text inside div.noteicon.full. Excluded footnote pages (10, 15, 17, 22), two-article pages (21, 22), and foreign-name reordering pages (10, 15, 31, 35). Visually verified on atett-1.facs.3, atett-1.facs.11, and atett-2.facs.27: crisp 1915 Hungarian print matching TEI verbatim including original print typos (Bómai, LEHETŐSEGEK, csuf); running printed page numbers omitted by HTML edition. Byte-for-byte reproducible (stage1 == stage2 = 911756b95ee7f8cb305b4511c3d9e8de348c7ad98796eb5d92d8577e910f2f75). Pinned CHURRO-DS cbeaba69 audit (n258-hu-kassak-a-tett-churro-audit.json, 107 shards / 99,491 rows, peak RSS 53.58 MB): 0 metadata hits, 0/1,545 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches, 0 manifest duplicates, 0/53,820 held-out perceptual matches (1 borderline), 11 generic text hits on word-boundary regex.",
+      "sha256": "322815c7ed07214ac33fe588873d6fe7bf581f934ff382e46f966c304b2faa4b",
+      "url_field": "reference_url"
+    },
     "N259": {
       "gt_origin": "external-human-verified",
       "host": "dhupla.hu",
@@ -3563,6 +3573,36 @@
       "publisher_work": "https://tei.nplp.pl/documents/1751",
       "review_evidence": "Tier 1: scholarly human TEI-XML transcription of Fr. Konrad Szweda's Gryps nr 1 (March 1942, KL Auschwitz, v1813 SHA-256 7b02142328d868b833cd68e0300e083104b559c82975d1518c75b320c481d5603) aligned 1-to-1 with 13 archival JPEG scans in v1814 (SHA-256 1569d94622bdc75e0895621ef4cd51a98d9e7830e88db7adb0e4ae7272f252aa; div 6 empty, skipped). Extracted deterministically by n285_pl_szweda_gryps1.py stripping modern editorial <note>, <desc>, HTML comments, and <mod rendition='adding'> expansions so GT matches the handwritten ink. Visually verified on p01, p07, and p14: authentic faint 1942 graphite cursive on lined paper matching XML line-for-line; minor source typos noted (p07 '0 Boże' for 'O Boże', p14 'Krawczykom' for 'Krafczykom' and omitted 'vos' before 'omnipotens Deus').",
       "sha256": "33e5eb47ab09918178bf53e1f58e178b1de277c3c9a7957965113bc0bb039740",
+      "url_field": "reference_url"
+    },
+    "N286": {
+      "gt_origin": "external-human-verified",
+      "host": "www.research.unipd.it",
+      "publisher": "Università degli Studi di Padova — Padua Research Archive (Santa Rosa 2012/2013 PhD thesis, handle 11577/3423622, accesso aperto)",
+      "publisher_work": "https://www.research.unipd.it/handle/11577/3423622",
+      "review_evidence": "Scarce-material fallback specimen stratum (3 complete 17c Muscovite chancery diplomatic letters: II 1656-07-07, VII 1686-11-05, XIII 1695-03-18; 14,530 chars total; Archivio di Stato di Venezia, Collegio, Lettere Principi, filza 13) for Tier 1.a slot ru-hw-muscovite-skoropis (exhausted 3/3 tries). Human philological transcription by Santa Rosa (2012/2013) extracted deterministically by n286_ru_muscovite_skoropis.py from PDF content streams with visually verified KirillicaWincyr/BlackadderITC to Unicode mapping; editorial bars/page numbers/Italian footnotes stripped; accidental Latin homoglyphs normalized to Cyrillic; NFC single paragraph; zero LLM edits. Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 9aecd7e06e2d47fc3ed68e60424e625cb24bcbed0321ca9b18edd68afbde9aba). Pinned CHURRO-DS cbeaba69 audit (n286-ru-muscovite-skoropis-churro-audit.json, 107 shards / 99,491 rows, peak RSS 257.02 MB): 0 metadata hits, 0/591 passage hits, 0/99,491 image SHA-256 hits, 0/3 intra-draw matches, 0/7,020 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
+      "scarce_fallback": true,
+      "sha256": "9e681532b88ad6e6d5d7fdd242f3b18b7d6f48d4ab161091ec244df676d028ae",
+      "url_field": "reference_url"
+    },
+    "N287": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Han & Rychlik, Pashto-Dataset (Afghanistan Centre at Kabul University monographs; ITAL 40(1), 2021, doi:10.6017/ital.v40i1.12553)",
+      "publisher_work": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
+      "review_evidence": "Scarce-material fallback specimen stratum (5 complete printed Pashto pages: azu_acku_bp173_4_ray62_1381 pg001-004 [2002 CE] and azu_acku_bp189_5_bay29_pay23_1385 pg011 [2006 CE]; 102 lines, 5,639 chars total) for exhausted Tier 2 Top-40 #39 gap tier2:ps (3/3 engine tries and 3/3 live-session tries). Manual line-by-line Pashto transcription by Han & Rychlik (2021) extracted deterministically by n287_ps_acku_pashto.py from publisher XLSX worksheets in row order (header row and explicit NULL/Null noise-crop rows omitted; NFC-normalized LF-joined; printed page numbers preserved verbatim; zero LLM edits). All 5 full-page PNGs visually checked against all XLSX rows confirming complete whole-page coverage; all skipped NULL/Null crops checked as noise speckles or horizontal top rule. Lossless original PNG bytes copied verbatim from pinned GitHub ZIP (SHA-256 31d5d4f3ec5b5f88efdf547bba9599b0545ca61174873b88018d198115e84da9). Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 c96207b6cec45f3bdc539ca643734eee839b847485c60ff678bfbd637a2e015e). Pinned CHURRO-DS cbeaba69 audit (n287-ps-acku-pashto-churro-audit.json, 107 shards / 99,491 rows, peak RSS 424.61 MB): 0 Pashto records, 0 metadata hits, 0/203 passage hits, 0/99,491 image SHA-256 hits, 0/10 intra-draw matches, 0/11,700 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
+      "scarce_fallback": true,
+      "sha256": "eee8b096a6e5895d53ba47452d05becdfab1907293a19c43aae4466284291feb",
+      "url_field": "item_url"
+    },
+    "N289": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "wikisource.org",
+      "publisher": "Multilingual Wikisource (Index:Akhriski_Fududa.djvu; P. Olsson 1909, Evangeliska Fosterlandsstiftelsen, Stockholm)",
+      "publisher_work": "https://wikisource.org/wiki/Index:Akhriski_Fududa.djvu",
+      "review_evidence": "Scarce-material fallback specimen stratum (2 Proofread level-3 pages: p002 and p006; 2,534 chars total; public-domain 1909 Somali primer) for Tier 2 language Somali (tier2:so, exhausted 3/3 tries, page_floor=1). Pages 1, 3, 4, 5 are level 1 unproofread and excluded. Human Wikisource Proofread revisions by Eric Luth (WMSE) (p002, revid 1353926) and Najla Khairani Siregar (p006, revid 1119337). Extracted deterministically by n289_so_akhriski_fududa.py from DjVu (SHA-256 ab44c888fe9cde3e01c139f63c7696cec0dc5054801c74fe142c2aefc988324f) and API dump (SHA-256 c1a8681b07666bed6076a61903c21d387f313d50ca2f138dff3afc0938f49a76); wiki markup, running header ({{rh|||5}}), and category tag stripped; centered section number ({{c||10.}}) kept; NFC. Visual check against rendered p002.png and p006.png: base words and punctuation match print faithfully; known limitation is that Olsson's 1909 underbar diacritics are omitted on p002 (which also retains OCR artifact \"walıun\" for \"wahun\") and partially preserved on p006 (ẖ/ṵ/Ḫ). Zero LLM edits applied to human text. Byte-for-byte reproducible (stage1 == stage2, draw_digest fdf16e1a033800876596ecfe96a253f6bd44e0a3d0d7af17394a4c38ddef705d). Pinned CHURRO-DS cbeaba69 audit clean (n289-so-akhriski-fududa-churro-audit.json: 0 metadata/passage/SHA/intradraw/held-out hits, 0 Somali records, 101.75 MB peak RSS).",
+      "scarce_fallback": true,
+      "sha256": "fdf16e1a033800876596ecfe96a253f6bd44e0a3d0d7af17394a4c38ddef705d",
       "url_field": "reference_url"
     },
     "N29": {
@@ -4145,35 +4185,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N258": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "dhupla.hu",
-      "publisher": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) — A Tett (ed. Kassák Lajos)",
-      "publisher_work": "https://dhupla.hu/collection/kassak-lajos-a-tett",
-      "review_evidence": "Tier 2 (external-human-unreviewed) institutional human-encoded digital source edition (cleared 2026-12-24, owner walkthrough Decision 3, Option B): dHUpla names TEI encoder Salamon Teodóra and platform-level editors without a named issue editor or documented review statement. 23 clean printed periodical pages from A Tett issues 1–2 (1915 CE, Budapest; 778 lines, 38,986 chars; 1360x1760 RGB scans). Extracted deterministically by n258_hu_kassak_a_tett.py from <br class='pagebreak'> segments; stripped div.note, div.noteicon.sup, and anchor links; retained named-entity text inside div.noteicon.full. Excluded footnote pages (10, 15, 17, 22), two-article pages (21, 22), and foreign-name reordering pages (10, 15, 31, 35). Visually verified on atett-1.facs.3, atett-1.facs.11, and atett-2.facs.27: crisp 1915 Hungarian print matching TEI verbatim including original print typos (Bómai, LEHETŐSEGEK, csuf); running printed page numbers omitted by HTML edition. Byte-for-byte reproducible (stage1 == stage2 = 911756b95ee7f8cb305b4511c3d9e8de348c7ad98796eb5d92d8577e910f2f75). Pinned CHURRO-DS cbeaba69 audit (n258-hu-kassak-a-tett-churro-audit.json, 107 shards / 99,491 rows, peak RSS 53.58 MB): 0 metadata hits, 0/1,545 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches, 0 manifest duplicates, 0/53,820 held-out perceptual matches (1 borderline), 11 generic text hits on word-boundary regex.",
-      "sha256": "322815c7ed07214ac33fe588873d6fe7bf581f934ff382e46f966c304b2faa4b",
-      "url_field": "reference_url"
-    },
-    "N286": {
-      "gt_origin": "external-human-verified",
-      "host": "www.research.unipd.it",
-      "publisher": "Università degli Studi di Padova — Padua Research Archive (Santa Rosa 2012/2013 PhD thesis, handle 11577/3423622, accesso aperto)",
-      "publisher_work": "https://www.research.unipd.it/handle/11577/3423622",
-      "review_evidence": "Scarce-material fallback specimen stratum (3 complete 17c Muscovite chancery diplomatic letters: II 1656-07-07, VII 1686-11-05, XIII 1695-03-18; 14,530 chars total; Archivio di Stato di Venezia, Collegio, Lettere Principi, filza 13) for Tier 1.a slot ru-hw-muscovite-skoropis (exhausted 3/3 tries). Human philological transcription by Santa Rosa (2012/2013) extracted deterministically by n286_ru_muscovite_skoropis.py from PDF content streams with visually verified KirillicaWincyr/BlackadderITC to Unicode mapping; editorial bars/page numbers/Italian footnotes stripped; accidental Latin homoglyphs normalized to Cyrillic; NFC single paragraph; zero LLM edits. Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 9aecd7e06e2d47fc3ed68e60424e625cb24bcbed0321ca9b18edd68afbde9aba). Pinned CHURRO-DS cbeaba69 audit (n286-ru-muscovite-skoropis-churro-audit.json, 107 shards / 99,491 rows, peak RSS 257.02 MB): 0 metadata hits, 0/591 passage hits, 0/99,491 image SHA-256 hits, 0/3 intra-draw matches, 0/7,020 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
-      "sha256": "9e681532b88ad6e6d5d7fdd242f3b18b7d6f48d4ab161091ec244df676d028ae",
-      "url_field": "reference_url",
-      "scarce_fallback": true
-    },
-    "N287": {
-      "gt_origin": "external-human-verified",
-      "host": "github.com",
-      "publisher": "Han & Rychlik, Pashto-Dataset (Afghanistan Centre at Kabul University monographs; ITAL 40(1), 2021, doi:10.6017/ital.v40i1.12553)",
-      "publisher_work": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
-      "review_evidence": "Scarce-material fallback specimen stratum (5 complete printed Pashto pages: azu_acku_bp173_4_ray62_1381 pg001-004 [2002 CE] and azu_acku_bp189_5_bay29_pay23_1385 pg011 [2006 CE]; 102 lines, 5,639 chars total) for exhausted Tier 2 Top-40 #39 gap tier2:ps (3/3 engine tries and 3/3 live-session tries). Manual line-by-line Pashto transcription by Han & Rychlik (2021) extracted deterministically by n287_ps_acku_pashto.py from publisher XLSX worksheets in row order (header row and explicit NULL/Null noise-crop rows omitted; NFC-normalized LF-joined; printed page numbers preserved verbatim; zero LLM edits). All 5 full-page PNGs visually checked against all XLSX rows confirming complete whole-page coverage; all skipped NULL/Null crops checked as noise speckles or horizontal top rule. Lossless original PNG bytes copied verbatim from pinned GitHub ZIP (SHA-256 31d5d4f3ec5b5f88efdf547bba9599b0545ca61174873b88018d198115e84da9). Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 c96207b6cec45f3bdc539ca643734eee839b847485c60ff678bfbd637a2e015e). Pinned CHURRO-DS cbeaba69 audit (n287-ps-acku-pashto-churro-audit.json, 107 shards / 99,491 rows, peak RSS 424.61 MB): 0 Pashto records, 0 metadata hits, 0/203 passage hits, 0/99,491 image SHA-256 hits, 0/10 intra-draw matches, 0/11,700 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
-      "sha256": "eee8b096a6e5895d53ba47452d05becdfab1907293a19c43aae4466284291feb",
-      "url_field": "item_url",
-      "scarce_fallback": true
     }
   }
 }
