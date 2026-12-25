@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 453,
+    "strata_total": 454,
     "tier1_strata": 334,
-    "clusters_total": 1515,
-    "pages_total": 11483,
+    "clusters_total": 1516,
+    "pages_total": 11493,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -73,6 +73,7 @@
       "Madurese|Latn",
       "Maithili|Deva",
       "Makhuwa|Latn",
+      "Malay|Arab",
       "Malay|Latn",
       "Mandan|Latn",
       "Manipuri|Mtei",
@@ -145,19 +146,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 384,
+      "excluded_atlas_only": 385,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 384,
+      "excluded": 385,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1515
+      "pending_audit": 1516
     },
     "by_difficulty_rating": {
-      "pending": 1515
+      "pending": 1516
     }
   },
   "strata": {
@@ -4400,6 +4401,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N297:hi-wikisource-jayasi-1924"
+      ]
+    },
+    "N298": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N298:leiden-or3346-syair-kampung-gelam-1847"
       ]
     },
     "N30": {
@@ -41626,6 +41636,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Awadhi|Deva"
+      ]
+    },
+    "N298:leiden-or3346-syair-kampung-gelam-1847": {
+      "source_cluster_id": "N298:leiden-or3346-syair-kampung-gelam-1847",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N298",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Arab",
+      "lang_script_family": "malay_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Malay|Arab"
       ]
     },
     "N30:odia-wikisource": {

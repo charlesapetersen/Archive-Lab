@@ -6018,10 +6018,12 @@
             "format_note": "manuscript codex",
             "script": "Arab",
             "period": "1650–1895",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N298"
+            ],
+            "status_hint": "covered",
             "lead": "British Library Malay MSS / Leiden Digital Collections / DREAMSEA",
-            "notes": "Handwritten Jawi literary manuscript distinct from lithographed/calligraphed book N54.",
+            "notes": "Covered by N298 (Leiden Cod. Or. 3346, Syair Singapura Terbakar / Syair Kampung Gelam Terbakar, 1847, 10 pp. Q4/Q3 Malay Wikisource). Unscored; Hikayat Pelanduk Jenaka BnF Malayo-polynésien 70 (17c, 10 Q3 pp.) also noted as a future prose hikayat candidate.",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -14210,6 +14212,12 @@
       "region": "Latin America",
       "country": "Guyana",
       "modality": "print"
+    },
+    "N298": {
+      "tier": "1.b",
+      "language_id": "id-ms",
+      "language_name": "Indonesian / Malay (incl. Jawi)",
+      "slot_id": "id-ms-hw-jawi-ms"
     }
   },
   "updated_date": "2026-12-25",

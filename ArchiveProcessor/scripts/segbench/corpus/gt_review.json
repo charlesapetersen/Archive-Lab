@@ -131,6 +131,7 @@
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l180_yucatec_maya_chicxulub_1882.py": "4fd25c90429f78075ffac289e4190c1d13d0b980a1a4619307669014043f4289",
     "l181_malagasy_parker_1883.py": "d85b60fd7a581f3c7e3fbb179632efc151356b46bf7ca72c67b4439f46fd40ea",
+    "l182_arawack_brinton_1871.py": "97047f8283cf08e36c3bf269784abdc3078b979acfbb55c06d0d5fea69e48f13",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -336,6 +337,7 @@
     "n295_iban_howell_1900.py": "4baba3c607fbf6f3238d77fd8bfde41f36293a6c42104bd074fdf0febbf6d862",
     "n296_chinook_gibbs_1863.py": "4b260dcd9c56cb270039a8c83c4cc9cd1dc81fe48b867c43e739161a41d83a02",
     "n297_awa_jayasi_padmavat_1924.py": "339a104f76dfcb0237aba85f802598a13546aacca768f8446773a0c66eb921b0",
+    "n298_malay_jawi_or3346.py": "9671c2eb553a58b511767ce3ee93f6ae4e151082da0475d2b050bf1e95bb662f",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -457,8 +459,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l182_arawack_brinton_1871.py": "97047f8283cf08e36c3bf269784abdc3078b979acfbb55c06d0d5fea69e48f13"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -1433,6 +1434,22 @@
       "review_evidence": "22 consecutive clean late-19th-century printed Yucatec Maya historical chronicle pages (section V: The Chronicle of Chac Xulub Chen by Nakuk Pech, 1562; printed pp. 193–214, PDF pp. 201–222; 25,392 chars, 60 paragraph lines; 113 reversed-c ɔ/Ɔ and 80 barred-h ħ/Ħ). First printed Yucatec Maya stratum in ArchiveOCRBench (distinct medium and era from L157 1643–1788 handwritten Xiu papers and L81 1847–1857 handwritten Caste War letters). Public-domain 1882 scan (mayachronicles00briniala.pdf, SHA-256 666a1909cb974b7792a4152209832548f9705844065cb5f10eb9384a632ddc71, rendered at 200 DPI PNG) paired with human-proofread Project Gutenberg #20205 HTML (pg20205-images.html, SHA-256 b9b95314af306bcb5e93c11f0b472ab6bafc4e57a1a60e41a48104fe3646e424). Kept conservatively at Tier 2 (external-human-unreviewed). Visual inspection of PDF pp. 201, 202, 206, 210, 214, 218, 222 confirmed crisp 1882 letterpress with reversed-c (ɔ/Ɔ), barred-h (ħ/Ħ), italic glosses, superscript D^n/D^on, and exact diplomatic preservation (incl. p. 198 yahaubiI). l180_yucatec_maya_chicxulub_1882.py performs mechanical HTML layout stripping only (stage1 == stage2 byte-for-byte; gt_integrity.check_builder PASS). CHURRO-DS 107-shard audit (cbeaba69) clean (38.62 MB peak RSS): 0 metadata hits, 0 passage hits (966 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/51,480 heldout perceptual matches (0 borderline), 0 intradraw matches, 0 manifest duplicates, 2 unrelated bare-numeric text_identifier_hits (europeana/00008332, impact/00423132).",
       "sha256": "70289abe531a0cd9128646f1faf53472dedb42ff9a8d7799cf9b6e1fc4690e36",
       "source_url": "https://www.gutenberg.org/ebooks/20205",
+      "url_field": "reference_url"
+    },
+    "L181": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "Trübner & Co., London (1883, Wikimedia Commons DjVu) & English Wikisource (Index:A Concise Grammar of the Malagasy Language.djvu, Progress=V, quality level 3)",
+      "review_evidence": "15 clean, zero-table, zero-footnote, human-proofread (level 3) bilingual Malagasy–English grammar pages (DjVu pp. 48–54, 62–65, 67–70; printed pp. 44–50, 58–61, 63–66; 18,424 total chars, mean 1,228.3 chars/page) from G. W. Parker, A Concise Grammar of the Malagasy Language (London: Trübner & Co., 1883; SHA-1 ec9ac7b2cc583ced9ff4284f2d94a34c4b0a9bc5). Public-domain Wikimedia Commons DjVu renders (1280x2042 / 1280x1990 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l181_malagasy_parker_1883.py (SHA-256 d85b60fd7a58...). Visually spot-checked pp. 48, 52, 54, 63, 69, and 70 against the 1883 letterpress scans; applied verified Check 1 typo fix on p. 48 ('inbàlopòlo' -> 'imbàlopòlo'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 35,100 held-out perceptual pairs; 0 Malagasy/metadata/passage/SHA/held-out/intradraw matches; 365 unrelated European mentions; peak RSS 153.23 MB).",
+      "sha256": "7ad70202b827c098a46308e990341a53c2db95dea8dd9812668d88148ae0e7a8",
+      "url_field": "reference_url"
+    },
+    "L182": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "McCalla & Stavely (Philadelphia, 1871; Transactions of the American Philosophical Society; Internet Archive arawacklanguageo00brinrich) & Project Gutenberg #31273",
+      "review_evidence": "11 clean printed linguistic grammar, paradigm, and comparative vocabulary pages (printed pp. 1–8 and 12–14; PDF pp. 9–16 and 20–22; 35,473 chars, 672 lines) from Daniel G. Brinton, M.D., The Arawack Language of Guiana in its Linguistic and Ethnological Relations (Philadelphia, 1871). First Arawakan-family stratum (ISO 639-3 arw). Rendered at 150 DPI from public-domain PDF arawacklanguageo00brinrich.pdf; ground truth extracted deterministically by l182_arawack_brinton_1871.py (stage1 == stage2, source-pairs.jsonl SHA-256 bc5a71b62e11769d2c7921cbe14b952ded53eb9523324f708c30a33b1c80ac04) with footnotes reattached deterministically to their original printed pages and PG's [Greek: poiêtai] placeholder on p. 8 converted to visually verified ποιηται. Visually inspected all 11 pages against the 1871 letterpress scans. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 25,740 held-out perceptual pairs, 58.25 MB peak RSS; 0 Arawak/metadata/passage/SHA/held-out/intradraw matches; 1 unrelated bare-numeric text_identifier_hit europeana/00008332).",
+      "sha256": "05d135cd3102165e22a59eb589ee64af822970fbf01a84ce33c3d99b8e8fd242",
       "url_field": "reference_url"
     },
     "L19": {
@@ -3760,6 +3777,15 @@
       "sha256": "6051ec36bb4534d451c2031983ad9468ab18b50a7871c6a0335c791930215a10",
       "url_field": "reference_url"
     },
+    "N298": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ms.wikisource.org",
+      "publisher": "Leiden University Libraries Cod. Or. 3346 (CC BY 4.0) & Malay Wikisource ProofreadPage contributors (CC BY-SA 4.0)",
+      "review_evidence": "10 handwritten 19th-century Malay Jawi syair manuscript pages (Abdullah bin Abdul Kadir Munsyi, Syair Singapura Terbakar / Syair Kampung Gelam Terbakar, Leiden Cod. Or. 3346, H. N. van der Tuuk bequest, 1847; http://hdl.handle.net/1887.1/item:2058230, CC BY 4.0). PDF p. 3 (Q4 validated by Hadithfajri) and PDF pp. 5-13 (Q3 proofread by PeaceSeekers / Hakimi97 / Hadithfajri); PDF p. 4 skipped as blank verso of folio 1r. 14,927 chars, 281 lines of ruled two-column Jawi syair couplets plus section headings and prose colophon. Visually inspected PDF pp. 3, 4, 5, 6, 9, 13: crisp handwritten Jawi with folded crease, minor show-through, and authentic Jawi characters (ڤ/ڠ/ݢ/ڽ/چ). Kept conservatively at Tier 2 (external-human-unreviewed). n298_malay_jawi_or3346.py is deterministic (stage1 == stage2; gt_integrity.check_builder PASS; gt_integrity.draw_digest c592c1e163a25d73ddabf487105d60889d1a8a1365d5accd52f581d65aba5f60). CHURRO-DS 107-shard audit (cbeaba69) clean (153.92 MB peak RSS): 0 metadata hits, 0 passage hits (583 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/23,400 heldout perceptual matches (5 low-corr borderline, max 0.497), 0 intradraw matches, 0 manifest duplicates, 1 unrelated bare-numeric text_identifier_hit (impact/00530393).",
+      "sha256": "0d6b492f580fc412c076ffab9056143824394f97099faee3e6348556a577a96d",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Collective_volume_with_texts_in_Malay,_Or._3346.pdf",
+      "url_field": "reference_url"
+    },
     "N30": {
       "gt_origin": "external-human-verified",
       "host": "or.wikisource.org",
@@ -4331,22 +4357,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L181": {
-      "gt_origin": "external-human-verified",
-      "host": "en.wikisource.org",
-      "publisher": "Trübner & Co., London (1883, Wikimedia Commons DjVu) & English Wikisource (Index:A Concise Grammar of the Malagasy Language.djvu, Progress=V, quality level 3)",
-      "review_evidence": "15 clean, zero-table, zero-footnote, human-proofread (level 3) bilingual Malagasy–English grammar pages (DjVu pp. 48–54, 62–65, 67–70; printed pp. 44–50, 58–61, 63–66; 18,424 total chars, mean 1,228.3 chars/page) from G. W. Parker, A Concise Grammar of the Malagasy Language (London: Trübner & Co., 1883; SHA-1 ec9ac7b2cc583ced9ff4284f2d94a34c4b0a9bc5). Public-domain Wikimedia Commons DjVu renders (1280x2042 / 1280x1990 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l181_malagasy_parker_1883.py (SHA-256 d85b60fd7a58...). Visually spot-checked pp. 48, 52, 54, 63, 69, and 70 against the 1883 letterpress scans; applied verified Check 1 typo fix on p. 48 ('inbàlopòlo' -> 'imbàlopòlo'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 35,100 held-out perceptual pairs; 0 Malagasy/metadata/passage/SHA/held-out/intradraw matches; 365 unrelated European mentions; peak RSS 153.23 MB).",
-      "sha256": "7ad70202b827c098a46308e990341a53c2db95dea8dd9812668d88148ae0e7a8",
-      "url_field": "reference_url"
-    },
-    "L182": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "McCalla & Stavely (Philadelphia, 1871; Transactions of the American Philosophical Society; Internet Archive arawacklanguageo00brinrich) & Project Gutenberg #31273",
-      "review_evidence": "11 clean printed linguistic grammar, paradigm, and comparative vocabulary pages (printed pp. 1–8 and 12–14; PDF pp. 9–16 and 20–22; 35,473 chars, 672 lines) from Daniel G. Brinton, M.D., The Arawack Language of Guiana in its Linguistic and Ethnological Relations (Philadelphia, 1871). First Arawakan-family stratum (ISO 639-3 arw). Rendered at 150 DPI from public-domain PDF arawacklanguageo00brinrich.pdf; ground truth extracted deterministically by l182_arawack_brinton_1871.py (stage1 == stage2, source-pairs.jsonl SHA-256 bc5a71b62e11769d2c7921cbe14b952ded53eb9523324f708c30a33b1c80ac04) with footnotes reattached deterministically to their original printed pages and PG's [Greek: poiêtai] placeholder on p. 8 converted to visually verified ποιηται. Visually inspected all 11 pages against the 1871 letterpress scans. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 25,740 held-out perceptual pairs, 58.25 MB peak RSS; 0 Arawak/metadata/passage/SHA/held-out/intradraw matches; 1 unrelated bare-numeric text_identifier_hit europeana/00008332).",
-      "sha256": "05d135cd3102165e22a59eb589ee64af822970fbf01a84ce33c3d99b8e8fd242",
       "url_field": "reference_url"
     }
   }
