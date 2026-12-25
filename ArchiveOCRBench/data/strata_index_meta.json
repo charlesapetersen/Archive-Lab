@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 470,
+    "strata_total": 471,
     "tier1_strata": 336,
-    "clusters_total": 1532,
-    "pages_total": 11684,
+    "clusters_total": 1533,
+    "pages_total": 11696,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -36,6 +36,7 @@
       "Bikol|Latn",
       "Bodo|Deva",
       "Buginese|Bugi",
+      "Central Alaskan Yup'ik|Latn",
       "Chinese (Classical)|Hant",
       "Chinook Jargon|Latn",
       "Clallam|Latn",
@@ -157,19 +158,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 399,
+      "excluded_atlas_only": 400,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 399,
+      "excluded": 400,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1532
+      "pending_audit": 1533
     },
     "by_difficulty_rating": {
-      "pending": 1532
+      "pending": 1533
     }
   },
   "strata": {
@@ -4583,6 +4584,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N31:kannada-wikisource"
+      ]
+    },
+    "N310": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N310:ia-aleutianindianen00leec-pg10040"
       ]
     },
     "N32": {
@@ -42395,6 +42405,38 @@
         "kan_Knda"
       ],
       "fineweb2_below_100m": false
+    },
+    "N310:ia-aleutianindianen00leec-pg10040": {
+      "source_cluster_id": "N310:ia-aleutianindianen00leec-pg10040",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N310",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "central-alaskan-yup-ik_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Central Alaskan Yup'ik|Latn"
+      ]
     },
     "N32:telugu-wikisource": {
       "source_cluster_id": "N32:telugu-wikisource",
