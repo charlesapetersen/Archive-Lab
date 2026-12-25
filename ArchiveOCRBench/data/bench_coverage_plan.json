@@ -2321,41 +2321,17 @@
             "distinct_from": "Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls."
           },
           {
-            "slot_id": "he-hw-italian-renaissance",
-            "title": "14c–16c Italian Hebrew regional book & archival hand",
+            "slot_id": "he-hw-judean-desert-papyri",
+            "title": "Early Roman Judean Desert documentary papyri (Bar Kokhba / Nahal Hever / Wadi Murabba'at cursive)",
             "modality": "handwriting",
-            "format_note": "manuscript codex",
+            "format_note": "documentary papyrus letters & legal deeds",
             "script": "Hebr",
-            "period": "1350–1600",
+            "period": "50–135 CE",
             "strata": [],
-            "status_hint": "open",
-            "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
-            "notes": "Distinct regional Italian Hebrew paleographic tradition.",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "BiblIA's Italian-hand rabbinic pages are 11th century (outside 1350-1600) per the 2026-12-24 semi-cursive screen; web searches for corrected Italian-script HTR ground truth and for transcribed Italian Hebrew letters and responsa found only catalogues, image collections and machine readings (mssearch.midrash.eu).",
-                "reopen": "A human transcription of a non-canonical Italian-script manuscript of 1350-1600 (letters, community or court records, responsa) with page images, e.g. an edition of the 1552 Moses Provencal autograph fragment at the Library of Congress."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
-                "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "he-beit-arie-specimens-medieval-hebrew",
-                "reason": "Stanford SearchWorks holds Beit-Arié Specimens (216352) and Perani Italian Genizah (5815904, 359 pp., facsimiles); linked to multi-source lead he-beit-arie-specimens-medieval-hebrew.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              }
-            ]
+            "lead": "Leon Levy Dead Sea Scrolls Digital Library (deadseascrolls.org.il) + ETCBC/dss / CAL / DJD II / Yadin Cave of Letters",
+            "notes": "Autonomous substitute for he-hw-italian-renaissance (2026-12-25). Distinct from existing strata: N213 (100-75 BCE Qumran literary square bookhand parchment scroll), N130 (5c-4c BCE Idumean Aramaic ink ostraca), N164 (stone/ostraca inscriptions), N253/N254 (4c-7c CE Babylonian Aramaic incantation bowls), N51/N64/N115/N257 (medieval codices & Genizah), N55 (17c Frankfurt cursive Pinkas), N337 (Elephantine Aramaic papyri)",
+            "substituted_from": "he-hw-italian-renaissance",
+            "distinct_from": "N213 (100-75 BCE Qumran literary square bookhand parchment scroll), N130 (5c-4c BCE Idumean Aramaic ink ostraca), N164 (stone/ostraca inscriptions), N253/N254 (4c-7c CE Babylonian Aramaic incantation bowls), N51/N64/N115/N257 (medieval codices & Genizah), N55 (17c Frankfurt cursive Pinkas), N337 (Elephantine Aramaic papyri)"
           },
           {
             "slot_id": "he-hw-sephardic-solitreo",
@@ -15750,6 +15726,79 @@
         ]
       },
       "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
+      "format_note": "manuscript codex"
+    },
+    {
+      "id": "he-hw-italian-renaissance",
+      "language_id": "he",
+      "title": "14c–16c Italian Hebrew regional book & archival hand",
+      "modality": "handwriting",
+      "script": "Hebr",
+      "period": "1350–1600",
+      "date": "2026-12-25",
+      "reason": "Reached max_tries=3 for he-hw-italian-renaissance with no open page-aligned human transcription of >=10 pages of 1350-1600 Italian Hebrew regional hand; substituted 1-for-1 (handwriting, Hebr, non-saturated) with Early Roman Judean Desert cursive documentary papyri.",
+      "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images.",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "BiblIA's Italian-hand rabbinic pages are 11th century (outside 1350-1600) per the 2026-12-24 semi-cursive screen; web searches for corrected Italian-script HTR ground truth and for transcribed Italian Hebrew letters and responsa found only catalogues, image collections and machine readings (mssearch.midrash.eu).",
+          "reopen": "A human transcription of a non-canonical Italian-script manuscript of 1350-1600 (letters, community or court records, responsa) with page images, e.g. an edition of the 1552 Moses Provencal autograph fragment at the Library of Congress."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
+          "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 across Zenodo (5468572/5468573 both Italian_01.mlmodel weights only; 2025-2026 records 25465483 Genesis Genizah, 24602222 Fete model, 13739814 Bible collation paper, 7896747/25606016 Perani essays/bindings), Hugging Face (bsesic/HebrewManuscripts single-letter detection only), GitHub (TAU-CH clustering/classification only, atamnour/MTL-Hebrew-Paleography classification only), Archive.org (no Neubauer 1886 or Bernheimer 1924 scans; only 18c pinkasim ldpd_16076539_000/16637058_000 without transcriptions), Wikimedia Commons (no paired transcriptions), and Hebrew editions (Casale Monferrato / Venice pinkasim are print books without paired open page-image sets). Nakala API returned 503.",
+          "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
+        }
+      ],
+      "replaced_by": "he-hw-judean-desert-papyri",
+      "previous_slot": {
+        "slot_id": "he-hw-italian-renaissance",
+        "title": "14c–16c Italian Hebrew regional book & archival hand",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Hebr",
+        "period": "1350–1600",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
+        "notes": "Distinct regional Italian Hebrew paleographic tradition.",
+        "tries": [
+          {
+            "date": "2026-12-24",
+            "reason": "BiblIA's Italian-hand rabbinic pages are 11th century (outside 1350-1600) per the 2026-12-24 semi-cursive screen; web searches for corrected Italian-script HTR ground truth and for transcribed Italian Hebrew letters and responsa found only catalogues, image collections and machine readings (mssearch.midrash.eu).",
+            "reopen": "A human transcription of a non-canonical Italian-script manuscript of 1350-1600 (letters, community or court records, responsa) with page images, e.g. an edition of the 1552 Moses Provencal autograph fragment at the Library of Congress."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
+            "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 across Zenodo (5468572/5468573 both Italian_01.mlmodel weights only; 2025-2026 records 25465483 Genesis Genizah, 24602222 Fete model, 13739814 Bible collation paper, 7896747/25606016 Perani essays/bindings), Hugging Face (bsesic/HebrewManuscripts single-letter detection only), GitHub (TAU-CH clustering/classification only, atamnour/MTL-Hebrew-Paleography classification only), Archive.org (no Neubauer 1886 or Bernheimer 1924 scans; only 18c pinkasim ldpd_16076539_000/16637058_000 without transcriptions), Wikimedia Commons (no paired transcriptions), and Hebrew editions (Casale Monferrato / Venice pinkasim are print books without paired open page-image sets). Nakala API returned 503.",
+            "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "he-beit-arie-specimens-medieval-hebrew",
+            "reason": "Stanford SearchWorks holds Beit-Arié Specimens (216352) and Perani Italian Genizah (5815904, 359 pp., facsimiles); linked to multi-source lead he-beit-arie-specimens-medieval-hebrew.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
+      },
+      "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
       "format_note": "manuscript codex"
     }
   ],
