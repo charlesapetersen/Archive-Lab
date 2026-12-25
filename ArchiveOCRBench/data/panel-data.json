@@ -244060,8 +244060,8 @@
      "script": "Latn",
      "languages": "German",
      "kind": "19c printed book proofs with handwritten Kurrent/Latin editorial marginalia & corrections",
-     "medium": "ledger_form",
-     "medium_label": "Ledgers & Forms",
+     "medium": "print",
+     "medium_label": "Print",
      "pages": 12,
      "countries": [
       "CH",
@@ -249386,79 +249386,46 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
-          "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
-         },
-         {
-          "date": "2026-12-24",
-          "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
-          "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
-         }
-        ],
-        "fallback_candidates": [
-         {
-          "group": "B",
-          "pages": "8",
-          "tier": "Tier 1",
-          "source": "Princeton Geniza Project (pgp-text rev 43092628) \u2014 8 zero-bracket Aramaic canvases (7 docs)",
-          "url": "https://geniza.princeton.edu/"
-         }
-        ],
-        "slot_id": "he-hw-medieval-semicursive",
-        "title": "12c\u201316c Medieval Ashkenazi or Sephardi Semi-cursive (Rabbinic bookhand) MS",
+        "slot_id": "he-hw-yemenite-oriental-17c-19c",
+        "title": "17c\u201319c Yemenite or Oriental Hebrew manuscript (semi-cursive/square)",
         "modality": "handwriting",
-        "format_note": "manuscript codex",
+        "format_note": "letters, chronicles, diwan, or community records",
         "script": "Hebr",
-        "period": "1150\u20131580",
+        "period": "1600\u20131900",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
-        "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments.",
-        "attempts": 2,
+        "lead": "Ktiv (NLI) / BL Oriental / Bodleian / Ben-Zvi Institute / Zenodo / Internet Archive",
+        "notes": "Autonomous substitute for he-hw-medieval-semicursive (2026-12-25). Distinct from existing strata: Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls.",
+        "attempts": 0,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate_high",
+        "fill_likelihood_label": "Mod\u2013High (~60%)",
+        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "BiblIA's Italian-hand rabbinic pages are 11th century (outside 1350-1600) per the 2026-12-24 semi-cursive screen; web searches for corrected Italian-script HTR ground truth and for transcribed Italian Hebrew letters and responsa found only catalogues, image collections and machine readings (mssearch.midrash.eu).",
-          "reopen": "A human transcription of a non-canonical Italian-script manuscript of 1350-1600 (letters, community or court records, responsa) with page images, e.g. an edition of the 1552 Moses Provencal autograph fragment at the Library of Congress."
-         },
-         {
-          "date": "2026-12-24",
-          "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
-          "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
-         }
-        ],
-        "slot_id": "he-hw-italian-renaissance",
-        "title": "14c\u201316c Italian Hebrew regional book & archival hand",
+        "slot_id": "he-hw-judean-desert-papyri",
+        "title": "Early Roman Judean Desert documentary papyri (Bar Kokhba / Nahal Hever / Wadi Murabba'at cursive)",
         "modality": "handwriting",
-        "format_note": "manuscript codex",
+        "format_note": "documentary papyrus letters & legal deeds",
         "script": "Hebr",
-        "period": "1350\u20131600",
+        "period": "50\u2013135 CE",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
-        "notes": "Distinct regional Italian Hebrew paleographic tradition.",
-        "attempts": 2,
+        "lead": "Leon Levy Dead Sea Scrolls Digital Library (deadseascrolls.org.il) + ETCBC/dss / CAL / DJD II / Yadin Cave of Letters",
+        "notes": "Autonomous substitute for he-hw-italian-renaissance (2026-12-25). Distinct from existing strata: N213 (100-75 BCE Qumran literary square bookhand parchment scroll), N130 (5c-4c BCE Idumean Aramaic ink ostraca), N164 (stone/ostraca inscriptions), N253/N254 (4c-7c CE Babylonian Aramaic incantation bowls), N51/N64/N115/N257 (medieval codices & Genizah), N55 (17c Frankfurt cursive Pinkas), N337 (Elephantine Aramaic papyri)",
+        "attempts": 0,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate_high",
+        "fill_likelihood_label": "Mod\u2013High (~60%)",
+        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
        },
        {
         "tries": [
