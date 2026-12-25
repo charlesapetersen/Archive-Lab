@@ -115,6 +115,7 @@
     "l165_pt_pessoa_20c.py": "7e3e489a1595a544212aef6a9177d58afd8d8c313c68d7c5d64589596d25e402",
     "l166_nl_dietsche_catoen.py": "172ab640554428697e18392258eb4a07eb28eda1fd589e1ec8c4faf33eab70ae",
     "l167_minangkabau_oemboet_1896.py": "e8e4ce617bf00aef88a70bd026ab9718ad8a2b21c6bb250b88c171e6c2b85861",
+    "l168_kunza_schuller_1907.py": "2d1445563a2e5f3db1a19138c87c4b5b250f3342ef665cfde90362ada58dfae7",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -4031,6 +4032,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "L168": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "es.wikisource.org",
+      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Vocabularios y nuevos materiales para el estudio de la lengua de los indios Licán-Antai.djvu (Rodolfo R. Schuller, Santiago, 1907)",
+      "review_evidence": "15 clean two-column vocabulary pages (DjVu pp. 25, 26, 28-33, 35, 38-43; printed pp. 27, 28, 30-35, 37, 40-45) from section II (El Glosario de la lengua atacameña, 1896), all at Spanish Wikisource ProofreadPage quality 3 (Proofread, single reviewer) — therefore Tier 2 (external-human-unreviewed). Visually spot-checked against native 955x1500 DjVu renders of pp. 1, 25, 30, 35; zero footnotes, zero errata/sic/ilegible markers. l168_kunza_schuller_1907.py only removes table chrome/brace templates, joins cells per row preserving ejective apostrophes and ditto marks, and NFC-normalizes.",
+      "sha256": "9384e3dc6d493d48bb70c21ab30897e701ecafbe774c19251fbf5fbe06aa2f9f",
+      "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Vocabularios_y_nuevos_materiales_para_el_estudio_de_la_lengua_de_los_indios_Lic%C3%A1n-Antai.djvu",
       "url_field": "reference_url"
     }
   }
