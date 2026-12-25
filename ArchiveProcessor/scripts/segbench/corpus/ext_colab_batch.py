@@ -137,6 +137,10 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'sinhala-pali-lightonocr-1b',
     ): 'b203b pilot 0/3 collapsed into "lock" loop (6144 tokens, 24576 chars); Sinhala-script Pali model vs. modern Sinhala legal acts',
     (
+        'N266',
+        'sinhala-pali-lightonocr-1b',
+    ): '95dd8f (mc150-sinhala-pali-r200-20261224c) pilot 0/3 collapsed into "lock" loop (6144 tokens, 24576 chars, repetition_penalty=1.05) on Pali target domain; vLLM logs fix_mistral_regex=True warning',
+    (
         'N40',
         'qari-ocr-v03-2b',
     ): 'mc23/mc23b pilot 0/3 looped Arabic HTML to 8192 tokens even at repetition_penalty=1.05 (images already 1800x2292..2328, prompt_tokens ~5316-5380)',
