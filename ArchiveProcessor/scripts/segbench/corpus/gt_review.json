@@ -147,6 +147,7 @@
     "l195_jamaican_jekyll_1907.py": "0ce600ad6638ae1c470e32485932f149e28105db17e7167ed01bd61373484e94",
     "l196_wiradyuri_mathews_1904.py": "131f540811ceec1d0bcb47e538a37bc9e61ea92096b5a35fbf094dd4dc40cdc4",
     "l197_creole_gombo_hearn_1885.py": "09f2a8b90a4dd248fb358fddd1bb3ef76d347ac8c13a224cce617449d1f6d678",
+    "l198_wawenock_speck_1928.py": "e3fde8ca1a66af61bc7b966d6864be2d5811b28901de51220d8add891cec5a7c",
     "l199_bagobo_gisbert_1892.py": "5670e0f597986022a04b80966631af6ea49956b13c81ff2f36dc1eebe5cecc89",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1622,6 +1623,17 @@
       "publisher": "Will H. Coleman, New York (1885; Internet Archive gombozhbeslitt00hearuoft, University of Toronto) & Project Gutenberg #44866 (PGDP)",
       "review_evidence": "12 consecutive crisp single-column dictionary pages (printed pp. 27-38; PDF pp. 35-46; proverbs 219-341; 53 page-local footnotes) from Lafcadio Hearn, 'Gombo Zhèbes.' Little Dictionary of Creole Proverbs, Selected from Six Creole Dialects (New York: Will H. Coleman, 1885). Covers six French-lexifier Creole dialects, predominantly Caribbean/Latin America: Martinique (42), Trinidad (18), Hayti (7), Guyane/Guyana (5), plus Louisiana (20) and Mauritius (30). Sample pages visually inspected (pp. 27, 33, 34, 38): sharp 1885 letterpress, wide even margins, zero clipping, zero watermarks. Ground truth extracted deterministically from Project Gutenberg #44866 (PGDP) by l197_creole_gombo_hearn_1885.py with page-local footnote renumbering, stripped underscore italic markup, normalized em-dashes, and zero stray [NNN] markers.",
       "sha256": "aba60ff0717bb3efd1dc66795fc4f1a142e0b2f740cb646a7b4fe55ce0627fc1",
+      "url_field": "reference_url"
+    },
+    "L198": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "module": "l198_wawenock_speck_1928.py",
+      "notes": "12 crisp 100% secular Wawenock (Western Abenaki dialect, ISO 639-3: abe, Eastern Algonquian) pages (printed pp. 178, 180-185, 190-192, 195, 197; PDF pp. 204, 206-211, 216-218, 221, 223) from Frank G. Speck, Wawenock Myth Texts from Maine (BAE 43rd Annual Report, 1928). Kept conservatively at Tier 2.",
+      "publisher": "Project Gutenberg #49951 (visually checked against 1928 GPO scans)",
+      "review_evidence": "12 crisp secular Wawenock (abe, Eastern Algonquian) pages (28828 chars, 533 lines) from Frank G. Speck, Wawenock Myth Texts from Maine (Washington, DC: GPO, 1928; IA annualreportofbu43smit, PDF SHA-256 212d096f47ce78b6684e8f8496d80a1982764d8d1c29ed8fb17b68643f202704) paired with Project Gutenberg #49951 (TXT SHA-256 f28781cdfb158dea316cd177e29a9fcff25abb6cbce9f0c218e59383b2c066f5). Visual inspection of rendered 1928 GPO scans verified page breaks, phonetic diacritics, and stray-markup-free GT; running headers, page digits, printer signature, and footnotes excluded. HF specialist search: 0 models for wawenock/abenaki/penobscot/algonquian OCR.",
+      "sha256": "8bd4165021ec46255e2b04e730a5a26f67e04077e2ad8c9b85fdf752189a07ab",
+      "tier": 2,
       "url_field": "reference_url"
     },
     "L199": {
