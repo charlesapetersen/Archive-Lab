@@ -108,7 +108,9 @@ class StrataIndexMetaTests(unittest.TestCase):
         self.assertGreater(len(clusters), 0)
 
         for cid, rec in clusters.items():
-            self.assertEqual(cid, rec["source_cluster_id"])
+            self.assertEqual(rec["source_cluster_id"], cid)
+            self.assertIsInstance(rec.get("has_marginalia"), bool, f"{cid}.has_marginalia must be bool")
+            self.assertIsInstance(rec.get("has_mixed_print_hw"), bool, f"{cid}.has_mixed_print_hw must be bool")
             for field in REQUIRED_CLUSTER_FIELDS:
                 self.assertIn(field, rec, f"{cid} missing required field {field}")
             self.assertIn(rec["category"], VALID_CATEGORIES, f"Invalid category in {cid}")
@@ -206,6 +208,7 @@ class StrataIndexMetaTests(unittest.TestCase):
                 "1_historical_print_complex_layout",
                 "2_degraded_microfilm",
                 "4_historical_handwriting_cursive",
+                "7_marginalia_mixed_layout",
             ):
                 self.assertFalse(
                     below_100m,

@@ -34,6 +34,7 @@ CATEGORY_PRECEDENCE = [
     "5_pre_modern_paleography",
     "6_underrepresented_languages_scripts",
     "2_degraded_microfilm",
+    "7_marginalia_mixed_layout",
     "4_historical_handwriting_cursive",
     "1_historical_print_complex_layout",
 ]
@@ -268,6 +269,15 @@ CATEGORY_TARGETS: dict[str, dict[str, Any]] = {
         "pages_per_cluster": 10,
         "script_family_cap": 2,
         "conditional": False,
+    },
+    "7_marginalia_mixed_layout": {
+        "label": "Marginalia, Glosses & Mixed Print+Handwriting",
+        "target_clusters": 15,
+        "normal_minimum": 12,
+        "hard_floor": 10,
+        "pages_per_cluster": 10,
+        "script_family_cap": 2,
+        "conditional": True,
     },
 }
 
@@ -617,6 +627,37 @@ def resolve_fineweb2_pairs(
     return fw_keys, has_below_100m, unmapped
 
 
+def detect_marginalia_and_mixed_traits(
+    rows: list[dict[str, Any]],
+    conv_flags: dict[str, bool | None] | None = None,
+) -> tuple[bool, bool]:
+    """Detect separate observable sidecar flags: (has_marginalia, has_mixed_print_hw)."""
+    explicit_marg = any(r.get("has_marginalia") is True for r in rows)
+    explicit_mixed = any(r.get("has_mixed_print_hw") is True for r in rows)
+    flag_marg = bool((conv_flags or {}).get("include_marginalia") is True)
+    blob = " ".join(
+        f"{r.get('kind') or ''} {r.get('layout') or ''} {r.get('document_type') or ''}"
+        for r in rows[:5]
+    ).lower()
+    has_marginalia = explicit_marg or flag_marg or any(
+        w in blob for w in ("marginalia", "scholia", "interlinear", "gloss", "apparatus criticus", "commentary")
+    )
+    has_mixed_print_hw = explicit_mixed or any(
+        w in blob
+        for w in (
+            "mixed print",
+            "print+handwriting",
+            "print + handwriting",
+            "handwritten insertion",
+            "handwritten edit",
+            "annotated typescript",
+            "filled-in form",
+            "pre-printed form",
+        )
+    )
+    return has_marginalia, has_mixed_print_hw
+
+
 def classify_category_and_eligibility(
     stratum: str,
     gt_tier: str,
@@ -626,6 +667,8 @@ def classify_category_and_eligibility(
     fw_audited: dict[str, dict[str, Any]],
     *,
     cat5_before_cat6: bool = True,
+    has_marginalia: bool | None = None,
+    has_mixed_print_hw: bool | None = None,
 ) -> tuple[str, dict[str, str], list[str], bool, list[str]]:
     """Assign category strictly by plan §3.1 deterministic precedence (never raises on new pairs)."""
     raw_pairs = sorted({(r.get("language") or "", r.get("script") or "") for r in rows})
@@ -699,6 +742,20 @@ def classify_category_and_eligibility(
         return (
             "2_degraded_microfilm",
             {"status": "pending", "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."},
+            fw_keys,
+            False,
+            unmapped,
+        )
+
+    # 7. Marginalia, Glosses & Mixed Print+Handwriting (conditional)
+    det_marg, det_mixed = detect_marginalia_and_mixed_traits(rows)
+    eff_marg = det_marg if has_marginalia is None else has_marginalia
+    eff_mixed = det_mixed if has_mixed_print_hw is None else has_mixed_print_hw
+    if eff_marg or eff_mixed:
+        traits = [t for t, ok in (("marginalia/commentary", eff_marg), ("mixed print+handwriting", eff_mixed)) if ok]
+        return (
+            "7_marginalia_mixed_layout",
+            {"status": "eligible", "reason": f"Marginalia/mixed-modality layout ({', '.join(traits)}; {era_text or era_bucket})."},
             fw_keys,
             False,
             unmapped,
@@ -833,6 +890,13 @@ def _summarize_category_targets(clusters: dict[str, dict[str, Any]]) -> dict[str
             "shortfall_to_hard_floor": max(0, hard_floor - n_ready),
             "category_status": status,
         }
+        if cat == "7_marginalia_mixed_layout":
+            cat_stats[cat]["has_marginalia_clusters_10p"] = sum(
+                1 for c in eligible_10p if c.get("has_marginalia")
+            )
+            cat_stats[cat]["has_mixed_print_hw_clusters_10p"] = sum(
+                1 for c in eligible_10p if c.get("has_mixed_print_hw")
+            )
     return cat_stats
 
 
@@ -903,16 +967,32 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
 
         for cid in cluster_ids:
             c_rows = grouped[cid]
+            acq = resolve_acquisition_medium(cid, stratum, c_rows)
+            conv_flags, conv_status = resolve_convention_flags(cid, stratum)
+            has_marg, has_mixed = detect_marginalia_and_mixed_traits(c_rows, conv_flags)
             category, eligibility, fw_keys, below_100m, unmapped = classify_category_and_eligibility(
-                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited
+                stratum,
+                gt_tier,
+                medium,
+                era_bucket,
+                c_rows,
+                fw_audited,
+                has_marginalia=has_marg,
+                has_mixed_print_hw=has_mixed,
             )
             alt_cat, alt_elig, _, _, _ = classify_category_and_eligibility(
-                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=False
+                stratum,
+                gt_tier,
+                medium,
+                era_bucket,
+                c_rows,
+                fw_audited,
+                cat5_before_cat6=False,
+                has_marginalia=has_marg,
+                has_mixed_print_hw=has_mixed,
             )
             all_unmapped.update(unmapped)
 
-            acq = resolve_acquisition_medium(cid, stratum, c_rows)
-            conv_flags, conv_status = resolve_convention_flags(cid, stratum)
             diff_rating = resolve_difficulty_rating(cid, stratum)
             exposure = infer_exposure_status(stratum, c_rows, churro_by_stratum)
             script_fam = primary_script_family(fw_keys, c_rows)
@@ -926,6 +1006,8 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
                 "difficulty_rating": diff_rating,
                 "convention_flags": conv_flags,
                 "convention_flags_status": conv_status,
+                "has_marginalia": has_marg,
+                "has_mixed_print_hw": has_mixed,
                 "exposure_status": exposure,
                 "eligibility": eligibility,
                 "stratum": stratum,

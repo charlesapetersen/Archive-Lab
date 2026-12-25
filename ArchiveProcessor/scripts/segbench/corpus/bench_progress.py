@@ -95,10 +95,10 @@ DEFAULT_TIER4_TRACKS: list[dict[str, str]] = [
     },
     {
         "id": "forms-mixed-ephemera",
-        "title": "Structured Forms, Receipts, Carbon/Typewritten & Mixed Print+Handwriting",
+        "title": "Structured Forms, Receipts, Carbon/Typewritten & Mixed Print+Handwriting (Index Cat 7)",
         "lead": (
             "Acquire a >=10p corpus of pre-printed forms filled in by hand, certificates, receipts, dossiers, "
-            "telegrams, carbon copies, stencil mimeographs, or mixed print+handwriting archival ephemera."
+            "telegrams, carbon copies, stencil mimeographs, or mixed print+handwriting archival ephemera for ArchiveOCR-Index Cat 7."
         ),
     },
     {
@@ -111,10 +111,10 @@ DEFAULT_TIER4_TRACKS: list[dict[str, str]] = [
     },
     {
         "id": "complex-layout-marginalia",
-        "title": "Complex Layouts, Marginalia, Multi-Column & Vertical Scripts (Index Cat 1)",
+        "title": "Complex Layouts, Marginalia, Scholia, Multi-Column & Vertical Scripts (Index Cat 7 / Cat 1)",
         "lead": (
-            "Acquire a >=10p complex-layout corpus: dense multi-column newspapers/periodicals, marginalia/scholia/"
-            "commentaries, apparatus criticus, bilingual parallel columns, or vertical East Asian layouts."
+            "Acquire a >=10p marginalia/scholia/interlinear-gloss/commentary/apparatus criticus corpus for ArchiveOCR-Index Cat 7 "
+            "(or dense multi-column newspapers/periodicals, bilingual parallel columns, and vertical East Asian layouts)."
         ),
     },
     {
@@ -2352,6 +2352,7 @@ def load_ai_index_hints(
 
     marginalia_flagged = 0
     marginalia_pending = 0
+    mixed_print_hw_flagged = 0
     mixed_script_total = 0
     mixed_script_10p_eligible = 0
     bilingual_multi_pair_total = 0
@@ -2367,8 +2368,10 @@ def load_ai_index_hints(
                 if not isinstance(cl, dict):
                     continue
                 flags = cl.get("convention_flags") or {}
-                if flags.get("include_marginalia") is True:
+                if cl.get("has_marginalia") is True or flags.get("include_marginalia") is True:
                     marginalia_flagged += 1
+                if cl.get("has_mixed_print_hw") is True:
+                    mixed_print_hw_flagged += 1
                 if cl.get("convention_flags_status") == "pending_audit":
                     marginalia_pending += 1
                 pairs = cl.get("fineweb2_pairs") or []
@@ -2388,6 +2391,7 @@ def load_ai_index_hints(
 
     deg = by_id.get("2_degraded_microfilm")
     tbl = by_id.get("3_tables_ledgers")
+    m7 = by_id.get("7_marginalia_mixed_layout")
     priority_gaps = {
         "degraded_microfilm": {
             "status": deg["status"] if deg else "missing",
@@ -2407,19 +2411,28 @@ def load_ai_index_hints(
             "shortfall_to_target": tbl["shortfall_to_target"] if tbl else None,
             "pending_clusters_10plus_pages": tbl["pending_clusters_10plus_pages"] if tbl else 0,
         },
+        "marginalia_mixed_layout": {
+            "status": m7["status"] if m7 else "missing",
+            "capped_clusters": m7["capped_clusters"] if m7 else 0,
+            "target_clusters": m7["target_clusters"] if m7 else 0,
+            "shortfall_to_hard_floor": m7["shortfall_to_hard_floor"] if m7 else None,
+            "shortfall_to_normal_min": m7["shortfall_to_normal_min"] if m7 else None,
+            "shortfall_to_target": m7["shortfall_to_target"] if m7 else None,
+            "pending_clusters_10plus_pages": m7["pending_clusters_10plus_pages"] if m7 else 0,
+        },
         "marginalia_commentaries": {
             "status": (
                 "sidecar_missing"
                 if not meta_loaded
-                else ("pending_audit" if marginalia_pending > 0 and marginalia_flagged == 0 else "tracked")
+                else ("tracked" if marginalia_flagged > 0 else "pending_audit")
             ),
             "flagged_clusters": marginalia_flagged if meta_loaded else None,
             "pending_audit_clusters": marginalia_pending if meta_loaded else None,
         },
         "typed_with_handwritten_edits": {
-            "status": "untracked_in_sidecar",
-            "tagged_clusters": None,
-            "note": "No dedicated sidecar field yet in strata_index_meta.json.",
+            "status": "sidecar_missing" if not meta_loaded else "tracked",
+            "tagged_clusters": mixed_print_hw_flagged if meta_loaded else None,
+            "note": "Tracked via has_mixed_print_hw in strata_index_meta.json (Category 7 diagnostic).",
         },
         "mixed_script": {
             "status": "sidecar_missing" if not meta_loaded else "tracked",
@@ -2474,6 +2487,13 @@ def format_ai_index_hints(hints: dict[str, Any]) -> str:
         f"({tbl.get('capped_clusters', 0)}/{tbl.get('target_clusters', 0)} capped-10p, "
         f"shortfall floor={tbl.get('shortfall_to_hard_floor')})"
     )
+    m7 = pg.get("marginalia_mixed_layout", {})
+    if m7:
+        lines.append(
+            f"    - Marginalia & Mixed Print+HW (Cat 7): {m7.get('status')} "
+            f"({m7.get('capped_clusters', 0)}/{m7.get('target_clusters', 0)} capped-10p, "
+            f"shortfall floor={m7.get('shortfall_to_hard_floor')})"
+        )
     marg = pg.get("marginalia_commentaries", {})
     if marg.get("status") == "sidecar_missing":
         lines.append("    - marginalia/commentaries: sidecar_missing")
@@ -2484,7 +2504,8 @@ def format_ai_index_hints(hints: dict[str, Any]) -> str:
         )
     typed = pg.get("typed_with_handwritten_edits", {})
     lines.append(
-        f"    - typed-with-handwritten-edits: {typed.get('status')} ({typed.get('note', '')})"
+        f"    - typed-with-handwritten-edits / mixed print+hw: {typed.get('status')} "
+        f"(tagged={typed.get('tagged_clusters')}; {typed.get('note', '')})"
     )
     mx = pg.get("mixed_script", {})
     if mx.get("status") == "sidecar_missing":
