@@ -7527,6 +7527,13 @@
           "reason": "Zero unseen harvest candidates (zenodo, paradisec, huggingface, wikisource); web search across SADiLaR, Basel Mission, early Sotho/Tswana/Swahili/Malagasy press, and HF post-correction datasets found no new page-aligned human transcription paired with >=10 historical scans.",
           "reopen": "UCT Ibali returns online for isiXhosa Isigidimi, a new HF/Zenodo original-script page-level dataset appears, or Kichagga Mtui public scans/transcription method are confirmed."
         }
+      ],
+      "Southeast Asia": [
+        {
+          "date": "2026-12-24",
+          "reason": "Zero unseen source_harvest.py candidates for tier3:Southeast Asia. Web searches across Hugging Face, Zenodo, GitHub, Wikisource, and Internet Archive for Philippine (Ilocano, Waray, Pangasinan, Maranao, Tausug), mainland SE Asian (Mon, Shan, Karen, Hmong, Cham), and Indonesian/Borneo/Timor (Madurese, Makassarese, Banjar, Sasak, Tetum, Iban, Rejang, Lampung) scripts found no new open page-aligned human transcription paired with >=10 historical scans. Checked phucsd/Cham-OCR (no public HF dataset), Nguyen et al. Cham corpus HAL-05532337 (no public download), and haohaaorg/shan-ocr-training-data (synthetic lines). NusaAksara/NusaAksara (already used for N265 Bugis Lontara) still has unchecked subsets (Lampung/Rejang/Sundanese/Balinese/Incung/Pegon/Jawi).",
+          "reopen": "Inspect remaining NusaAksara/NusaAksara parquet subsets in a session with direct HF access or targeted fetch-job, or reopen when a new open original-script page-level SE Asian dataset (e.g. Cham, Mon, Shan, Rejang, Lampung, Makassarese, Ilocano) is released."
+        }
       ]
     }
   },
