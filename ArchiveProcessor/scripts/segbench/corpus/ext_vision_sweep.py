@@ -179,7 +179,7 @@ def bootstrap_ci(values: list[float], seed: int = 52, iters: int = 10000) -> lis
 def _score_stratum(S, s: str, entries: list[tuple[dict, Path, Path]], tsv_dir: Path) -> tuple[dict, list[dict]]:
     reader_fn = reading_vertical if s in VERTICAL_STRATA else reading_horizontal
     scored = []
-    truth_chars = sum(r['truth_chars'] for r, _, _ in entries)
+    truth_chars = sum(r.get('truth_chars') if 'truth_chars' in r else r['char_count'] for r, _, _ in entries)
     for r, img, txt in entries:
         tsv = tsv_dir / f'{img.stem}.tsv'
         if not tsv.exists():
@@ -393,7 +393,9 @@ def report_slice(name: str):
     review = json.loads((HERE / 'gt_review.json').read_text())['strata']
     rows, pages_out, paired, digests, tiers = [], {}, {}, {}, {}
     for sid, pairs in plan['inputs'].items():
-        manifest = by_stratum[sid]
+        manifest = by_stratum.get(sid)
+        if not manifest:
+            continue
         E.gt.verify_draws(manifest)
         entries = [(r, Path(i), Path(t)) for r, (i, t) in zip(manifest, pairs, strict=True)]
         for r, image, truth in entries:

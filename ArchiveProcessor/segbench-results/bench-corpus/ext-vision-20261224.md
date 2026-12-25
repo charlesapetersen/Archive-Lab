@@ -2,7 +2,7 @@
 
 December 24, 2026 · 2,021 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 1,840 of 2,021 pages. 73 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 29, Vision led on 16 and 28 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 1,840 of 2,021 pages. 89 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 36, Vision led on 21 and 32 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -73,7 +73,7 @@ Apple Vision returned text on 1,840 of 2,021 pages. 73 strata could be paired pa
 | L147 | 2 | 11 (11) | 46.62% | 58.71% | 64.11% | -17.49 (-39.29 to +7.95) |
 | N200 | 1 | 30 (26) | 1.27% | 0.95% | 14.21% | -12.93 (-16.20 to -9.52) |
 | N199 | 1 | 10 (10) | 89.77% | 71.43% | 62.39% | +27.39 (+14.34 to +42.30) |
-| L148 | 2 | 12 (12) | 83.19% | 89.13% | not paired |  |
+| L148 | 2 | 12 (12) | 83.19% | 89.13% | 87.65% | -4.46 (-6.59 to -2.29) |
 | N201 | 1 | 35 (35) | 54.10% | 6.78% | 42.34% | +11.76 (+7.99 to +16.25) |
 | N202 | 2 | 27 (27) | 27.98% | 12.16% | 31.65% | -3.67 (-12.57 to +5.40) |
 | N203 | 2 | 24 (24) | 36.64% | 15.24% | 29.84% | +6.80 (-0.83 to +14.26) |
@@ -82,22 +82,22 @@ Apple Vision returned text on 1,840 of 2,021 pages. 73 strata could be paired pa
 | N205 | 1 | 30 (30) | 95.52% | 88.06% | 85.92% | +9.60 (+6.58 to +15.04) |
 | L149 | 1 | 40 (40) | 91.36% | 57.71% | not paired |  |
 | N206 | 2 | 15 (15) | 48.42% | 30.82% | 21.24% | +27.18 (+21.64 to +32.95) |
-| L150 | 2 | 18 (18) | 61.58% | 77.02% | not paired |  |
-| N208 | 2 | 10 (10) | 12.81% | 23.82% | not paired |  |
-| N209 | 2 | 35 (35) | 36.68% | 2.66% | not paired |  |
-| N210 | 1 | 20 (20) | 21.52% | 13.78% | not paired |  |
-| N211 | 2 | 13 (13) | 67.27% | 43.49% | not paired |  |
-| N212 | 1 | 32 (7) | 0.02% | 0.00% | not paired |  |
-| L151 | 1 | 13 (13) | 85.18% | 57.61% | not paired |  |
-| N213 | 1 | 11 (11) | 4.03% | 0.00% | not paired |  |
-| N214 | 2 | 12 (12) | 10.29% | 4.15% | not paired |  |
-| L152 | 2 | 16 (16) | 52.36% | 95.21% | not paired |  |
-| L153 | 1 | 40 (40) | 39.69% | 17.85% | not paired |  |
-| N215 | 1 | 15 (9) | 0.27% | 0.00% | not paired |  |
-| N217 | 1 | 20 (20) | 93.70% | 74.31% | not paired |  |
-| N216 | 1 | 40 (39) | 3.10% | 0.00% | not paired |  |
+| L150 | 2 | 18 (18) | 61.58% | 77.02% | 66.21% | -4.63 (-12.96 to +3.20) |
+| N208 | 2 | 10 (10) | 12.81% | 23.82% | 25.08% | -12.27 (-19.65 to -3.88) |
+| N209 | 2 | 35 (35) | 36.68% | 2.66% | 8.44% | +28.24 (+22.38 to +33.88) |
+| N210 | 1 | 20 (20) | 21.52% | 13.78% | 40.44% | -18.92 (-24.83 to -12.36) |
+| N211 | 2 | 13 (13) | 67.27% | 43.49% | 24.76% | +42.50 (+31.80 to +52.30) |
+| N212 | 1 | 32 (7) | 0.02% | 0.00% | 89.60% | -89.58 (-90.41 to -88.68) |
+| L151 | 1 | 13 (13) | 85.18% | 57.61% | 85.93% | -0.75 (-2.74 to +1.23) |
+| N213 | 1 | 11 (11) | 4.03% | 0.00% | 2.29% | +1.74 (+0.24 to +3.21) |
+| N214 | 2 | 12 (12) | 10.29% | 4.15% | 27.33% | -17.04 (-20.18 to -14.00) |
+| L152 | 2 | 16 (16) | 52.36% | 95.21% | 30.67% | +21.69 (+14.97 to +30.15) |
+| L153 | 1 | 40 (40) | 39.69% | 17.85% | 56.65% | -16.96 (-22.78 to -10.27) |
+| N215 | 1 | 15 (9) | 0.27% | 0.00% | 1.72% | -1.45 (-3.53 to +0.27) |
+| N217 | 1 | 20 (20) | 93.70% | 74.31% | 90.30% | +3.40 (+2.73 to +4.16) |
+| N216 | 1 | 40 (39) | 3.10% | 0.00% | 54.66% | -51.56 (-63.46 to -39.22) |
 | N218 | 1 | 25 (21) | 1.74% | 0.00% | not paired |  |
-| N219 | 2 | 15 (15) | 25.25% | 7.75% | not paired |  |
+| N219 | 2 | 15 (15) | 25.25% | 7.75% | 35.79% | -10.54 (-20.33 to +0.17) |
 | N220 | 1 | 12 (12) | 15.38% | 0.00% | not paired |  |
 | N221 | 1 | 25 (25) | 14.49% | 0.00% | not paired |  |
 | N222 | 2 | 30 (30) | 28.50% | 9.17% | not paired |  |

@@ -35,7 +35,27 @@
   "iterations": 10000,
   "seed": 52
  },
- "paired_vision_minus_paddle": {},
+ "paired_vision_minus_paddle": {
+  "N236": {
+   "comparison": "ext-mc141-paddle-r100-auto-20261224.json",
+   "nes": {
+    "paddle": 0.7670400507635631,
+    "delta": -0.7559093906613313,
+    "ci95": [
+     -0.8094206612928456,
+     -0.6893603166748503
+    ]
+   },
+   "word_f1": {
+    "paddle": 0.8143625878947149,
+    "delta": -0.8114798830198187,
+    "ci95": [
+     -0.8572957374500667,
+     -0.7538353933340084
+    ]
+   }
+  }
+ },
  "rows": [
   {
    "stratum": "N237",
