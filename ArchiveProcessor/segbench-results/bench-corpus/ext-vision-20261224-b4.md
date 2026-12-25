@@ -1,15 +1,15 @@
 # Apple Vision on 4 frozen extension strata
 
-December 24, 2026 · 85 frozen pages · macOS 27.2.1 · $0
+December 25, 2026 · 85 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 79 of 85 pages. 0 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 0, Vision led on 0 and 0 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 79 of 85 pages. 3 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 1, Vision led on 2 and 0 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| N238 | 1 | 16 (16) | 46.37% | 13.70% | not paired |  |
-| N241 | 1 | 30 (30) | 7.55% | 0.22% | not paired |  |
-| N240 | 2 | 19 (13) | 0.91% | 0.41% | not paired |  |
-| N242 | 2 | 20 (20) | 73.61% | 44.01% | not paired |  |
+| N238 | 2 | 16 (16) | 46.37% | 13.70% | not paired |  |
+| N241 | 1 | 30 (30) | 7.55% | 0.22% | 2.26% | +5.30 (+3.60 to +7.08) |
+| N240 | 2 | 19 (13) | 0.91% | 0.41% | 28.33% | -27.42 (-34.68 to -20.42) |
+| N242 | 2 | 20 (20) | 73.61% | 44.01% | 49.01% | +24.59 (+13.79 to +34.62) |
 
 [Aggregate scores, settings and comparator files](ext-vision-20261224-b4.json). [Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).
 

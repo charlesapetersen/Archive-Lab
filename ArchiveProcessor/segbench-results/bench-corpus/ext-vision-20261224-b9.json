@@ -29,7 +29,27 @@
   "iterations": 10000,
   "seed": 52
  },
- "paired_vision_minus_paddle": {},
+ "paired_vision_minus_paddle": {
+  "N267": {
+   "comparison": "ext-mc151-paddle-r100-auto-20261224.json",
+   "nes": {
+    "paddle": 0.3243791244942216,
+    "delta": 0.202909661485436,
+    "ci95": [
+     0.13623635439598317,
+     0.2752898112825359
+    ]
+   },
+   "word_f1": {
+    "paddle": 0.026655638495975215,
+    "delta": 0.04776340937165374,
+    "ci95": [
+     0.03484578842805723,
+     0.061861696963450584
+    ]
+   }
+  }
+ },
  "rows": [
   {
    "stratum": "N267",
