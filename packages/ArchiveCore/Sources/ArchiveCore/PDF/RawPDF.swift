@@ -15,8 +15,9 @@ import zlib
 final class RawPDF {
     indirect enum Value {
         case null
-        case other                       // a boolean, real or string: never needed here
+        case other                       // a boolean, a string, or a number held by neither case below
         case int(Int)
+        case real(String)                // a plain decimal with a point, as written
         case name(String)
         case array([Value])
         case dict([String: Value])
@@ -26,18 +27,19 @@ final class RawPDF {
 
     private enum Entry { case free, offset(Int, generation: Int), compressed(stream: Int, index: Int) }
 
-    private let bytes: [UInt8]
+    /// The file, never copied: a mapped one stays out of memory. Indexed from 0.
+    private let bytes: Data
     private var entries: [Int: Entry] = [:]
     private(set) var trailer: [String: Value] = [:]
     private var objects: [Int: (generation: Int, value: Value)] = [:]
     private var streamRanges: [Int: Range<Int>] = [:]
-    private var objectStreams: [Int: (decoded: [UInt8], numbers: [Int], offsets: [Int])] = [:]
+    private var objectStreams: [Int: (decoded: Data, numbers: [Int], offsets: [Int])] = [:]
     private var resolving = Set<Int>()
     /// What decoding cross-reference and object streams may hold in all, so a hostile file cannot exhaust memory.
     private var decodeBudget = 256 << 20
 
     init?(_ data: Data) {
-        bytes = [UInt8](data)
+        bytes = data.startIndex == 0 ? data : Data(data)
         guard let start = Self.startXref(bytes) else { return nil }
         var pending: Int? = start
         var visited = Set<Int>()
@@ -80,7 +82,7 @@ final class RawPDF {
     }
 
     /// The stored bytes of stream object `number`, or nil.
-    func streamBytes(_ number: Int) -> ArraySlice<UInt8>? {
+    func streamBytes(_ number: Int) -> Data? {
         guard let range = streamRanges[number] else { return nil }
         return bytes[range]
     }
@@ -148,7 +150,7 @@ final class RawPDF {
             guard case .stream(_, let dict)? = object(stream, generation: 0),
                   case .name("ObjStm")? = dict["Type"], case .int(let count)? = dict["N"].flatMap(resolve),
                   case .int(let first)? = dict["First"].flatMap(resolve), count >= 0, count < 1_000_000,
-                  let stored = streamBytes(stream), let decoded = decode(Array(stored), dict),
+                  let stored = streamBytes(stream), let decoded = decode(Array(stored), dict).map({ Data($0) }),
                   first >= 0, first <= decoded.count else { return nil }
             var header = Parser(decoded, at: 0)
             var numbers: [Int] = [], offsets: [Int] = []
@@ -257,7 +259,7 @@ final class RawPDF {
         return Section(entries: out, trailer: dict)
     }
 
-    private static func startXref(_ b: [UInt8]) -> Int? {
+    private static func startXref(_ b: Data) -> Int? {
         let needle = Array("startxref".utf8)
         var i = b.count - needle.count
         let floor = max(0, b.count - 4096)
@@ -366,11 +368,11 @@ final class RawPDF {
     // MARK: Syntax
 
     struct Parser {
-        let b: [UInt8]
+        let b: Data
         var index: Int
 
         /// A negative start reads as the end, where every read fails.
-        init(_ b: [UInt8], at index: Int) { self.b = b; self.index = index >= 0 ? index : b.count }
+        init(_ b: Data, at index: Int) { self.b = b; self.index = index >= 0 ? index : b.count }
 
         private static func isSpace(_ c: UInt8) -> Bool { c == 0 || c == 9 || c == 10 || c == 12 || c == 13 || c == 32 }
         private static func isDelimiter(_ c: UInt8) -> Bool { "()<>[]{}/%".utf8.contains(c) }
@@ -395,7 +397,8 @@ final class RawPDF {
             return true
         }
 
-        /// The next number as `.int` (or `.other` for a real); nil and no move otherwise.
+        /// The next number as `.int`, `.real` when written as a plain decimal with a point, or `.other` in any
+        /// other form (an exponent, an integer too large for `Int`); nil and no move otherwise.
         mutating func token() -> Value? {
             skipSpace()
             let start = index
@@ -403,8 +406,22 @@ final class RawPDF {
             while end < b.count, Self.isRegular(b[end]) { end += 1 }
             guard end > start, let text = String(bytes: b[start..<end], encoding: .ascii) else { return nil }
             if let i = Int(text) { index = end; return .int(i) }
-            if Double(text) != nil { index = end; return .other }
+            if Double(text) != nil { index = end; return Self.isPlainDecimal(text) ? .real(text) : .other }
             return nil
+        }
+
+        /// An optional sign, digits and one point (ISO 32000 7.3.3).
+        private static func isPlainDecimal(_ text: String) -> Bool {
+            var points = 0, digits = 0
+            for (i, c) in text.utf8.enumerated() {
+                switch c {
+                case UInt8(ascii: "0")...UInt8(ascii: "9"): digits += 1
+                case UInt8(ascii: "."): points += 1
+                case UInt8(ascii: "+") where i == 0, UInt8(ascii: "-") where i == 0: break
+                default: return false
+                }
+            }
+            return points == 1 && digits > 0
         }
 
         mutating func value(depth: Int = 0) -> Value? {

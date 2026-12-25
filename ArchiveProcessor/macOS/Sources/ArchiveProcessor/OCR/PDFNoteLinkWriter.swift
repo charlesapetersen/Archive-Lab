@@ -202,11 +202,15 @@ enum PDFNoteLinkWriter {
         try budget.check()
         guard let made = CGPDFDocument(out as CFURL) else { throw Failure.unreadable }
         let additions = verification.expected.mapValues(\.count)
-        if let diff = ReOCRPreservationCheck.appendedNoteLinkProblems(original: original, candidate: made,
-                                                                     additions: additions,
-                                                                     addsOutline: !verification.bookmarks.isEmpty) {
-            throw Failure.verification(diff)
+        // The check maps both files to read them as stored; release those before the output is read again.
+        let diff = try autoreleasepool {
+            ReOCRPreservationCheck.appendedNoteLinkProblems(
+                original: original, candidate: made,
+                originalData: try Data(contentsOf: base, options: .mappedIfSafe),
+                candidateData: try Data(contentsOf: out, options: .mappedIfSafe),
+                additions: additions, addsOutline: !verification.bookmarks.isEmpty)
         }
+        if let diff { throw Failure.verification(diff) }
         try autoreleasepool {
             let after = try read(qpdf, out, budget)
             try verify(verification.expected, before: verification.before, after: after)

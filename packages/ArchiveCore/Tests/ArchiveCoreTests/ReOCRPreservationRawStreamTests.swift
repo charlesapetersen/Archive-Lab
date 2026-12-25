@@ -374,4 +374,96 @@ final class ReOCRPreservationRawStreamTests: XCTestCase {
         let problems = rewritten(original, Self.file(objects(Self.deflate(changed, level: 9))).0)
         XCTAssertFalse(problems.isEmpty)
     }
+
+    // MARK: Numbers written in the other form (S-445)
+
+    /// The three-page file with page 1's `/MediaBox` upper-right corner and an `/ASNumber` entry written as given.
+    private static func numbered(_ side: String = "200", _ value: String = "1", packed: Bool = false) -> Data {
+        var o = objects()
+        o[3] = Data(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 \(side) \(side)] /ASNumber \(value) "
+                     + "/Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>").utf8)
+        return packed ? packedFile(o) : file(o).0
+    }
+
+    func testAWholeNumberRealRewrittenAsAnIntegerIsTheSameNumber() {
+        // qpdf's JSON update writes 612.0 as 612.
+        for packed in [false, true] {
+            XCTAssertEqual(rewritten(Self.numbered("612.0"), Self.numbered("612", packed: packed)), [])
+            XCTAssertEqual(rewritten(Self.numbered("612"), Self.numbered("612.0", packed: packed)), [])
+        }
+        for same in ["7.", "+7.0", "007.000"] {
+            XCTAssertEqual(rewritten(Self.numbered("200", same), Self.numbered("200", "7")), [], same)
+        }
+        XCTAssertEqual(rewritten(Self.numbered("200", "-0.0"), Self.numbered("200", "0")), [])
+        XCTAssertEqual(rewritten(Self.numbered("200", "-7.0"), Self.numbered("200", "-7")), [])
+    }
+
+    func testADifferentNumberInTheOtherFormIsRefused() {
+        for (old, new) in [("612.0", "613"), ("612.5", "612"), ("612", "612.0000000001"), ("7.0", "-7"), (".7", "7"),
+                           // Each pair is one double: comparing the values, or either side after rounding, accepts it.
+                           ("9007199254740993", "9007199254740992.0"), ("9007199254740992.0", "9007199254740993"),
+                           ("9007199254740993.0", "9007199254740992"), ("9007199254740992", "9007199254740993.0")] {
+            let problems = rewritten(Self.numbered("200", old), Self.numbered("200", new))
+            XCTAssertTrue(problems.contains { $0.contains("ASNumber: ") }, "\(old) → \(new): \(problems)")
+        }
+    }
+
+    // MARK: The same, for a file that gained links (S-445)
+
+    /// `numbered`'s file with an original annotation on page 1 whose `/Rect` starts at `annotation`, and with `added`
+    /// a second one after it.
+    private static func annotated(_ side: String, annotation: String = "20", value: String = "1", added: Bool = false,
+                                  image: Data = deflate(gray, level: 9)) -> Data {
+        var o = objects(flate: image)
+        o[3] = Data(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 \(side) \(side)] /ASNumber \(value) "
+                     + "/Annots [12 0 R\(added ? " 13 0 R" : "")] "
+                     + "/Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>").utf8)
+        func link(_ x: String) -> Data {
+            Data("<< /Type /Annot /Subtype /Link /Rect [\(x) 20 40 40] /Border [0 0 0] /P 3 0 R /Dest [6 0 R /XYZ 0 90 null] >>".utf8)
+        }
+        o[12] = link(annotation)
+        if added { o[13] = link("60") }
+        return file(o).0
+    }
+
+    private func linkProblem(_ original: Data, _ candidate: Data, originalData: Data? = nil,
+                             candidateData: Data? = nil) throws -> String? {
+        ReOCRPreservationCheck.appendedNoteLinkProblems(
+            original: try XCTUnwrap(ReOCRPreservationCheck.document(original)),
+            candidate: try XCTUnwrap(ReOCRPreservationCheck.document(candidate)),
+            originalData: originalData ?? original, candidateData: candidateData ?? candidate, additions: [0: 1])
+    }
+
+    func testAddedLinksAcceptTheSameNumberInTheOtherForm() throws {
+        let original = Self.annotated("612.0", annotation: "20.0")
+        XCTAssertNil(try linkProblem(original, Self.annotated("612.0", annotation: "20.0", added: true)))
+        XCTAssertNil(try linkProblem(original, Self.annotated("612", annotation: "20", added: true)))
+    }
+
+    func testAddedLinksRefuseAChangedNumber() throws {
+        let original = Self.annotated("612.0", annotation: "20.0")
+        XCTAssertEqual(try linkProblem(original, Self.annotated("613", annotation: "20.0", added: true)),
+                       "catalog/Pages/Kids[0]/MediaBox[2]: its type changed")
+        XCTAssertEqual(try linkProblem(original, Self.annotated("612", annotation: "21", added: true)),
+                       "page 1/Annots[0]/Rect[0]: its type changed")
+        for (old, new) in [("9007199254740993", "9007199254740992.0"), ("9007199254740993.0", "9007199254740992")] {
+            XCTAssertEqual(try linkProblem(Self.annotated("612", value: old), Self.annotated("612", value: new, added: true)),
+                           "catalog/Pages/Kids[0]/ASNumber: its type changed")
+        }
+    }
+
+    func testAddedLinksRefuseANumberWhoseTokenCannotBeRead() throws {
+        // Neither file's bytes hold the number to compare, so the two forms cannot be shown to agree.
+        let original = Self.annotated("612.0"), candidate = Self.annotated("612", added: true)
+        for (a, b) in [(Data(), candidate), (original, Data()), (Self.annotated("613.0"), candidate)] {
+            XCTAssertEqual(try linkProblem(original, candidate, originalData: a, candidateData: b),
+                           "catalog/Pages/Kids[0]/MediaBox[2]: its type changed")
+        }
+    }
+
+    func testAddedLinksRefuseARecompressedImage() throws {
+        let candidate = Self.annotated("612", added: true, image: Self.deflate(Self.gray, level: 1))
+        let problem = try linkProblem(Self.annotated("612"), candidate)
+        XCTAssertTrue(problem?.hasSuffix("its stream bytes changed") == true, problem ?? "accepted")
+    }
 }

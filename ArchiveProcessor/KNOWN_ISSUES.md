@@ -17,6 +17,12 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 - CHURRO-3B and MiniCPM keep their progress row while waiting for reading to finish. CHURRO-3B
   also shows its preparation phase. (accepted: S-433, fixed by W49.proc-s432-verify)
 
+## FIXED (2026-12-25) — Scanned PDFs lost their printed note links
+
+- Pages with whole-number sizes such as US Letter were saved without note links, with the warning "the new links
+  could not be saved and verified". The save check now accepts the same number written as `612.0` or `612`.
+  (accepted: S-445, fixed by W50.beta4-h-fix-s445-notelink-numeric-type-check)
+
 ## FIXED (2026-12-25) — Clearing inherited document kinds erased writing answers
 
 - A Project that clears the inherited document kinds keeps its languages and handwriting settings.

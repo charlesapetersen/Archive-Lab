@@ -9,7 +9,8 @@ import Foundation
 /// 1. an incremental candidate holds the entire original byte for byte as its prefix;
 /// 2. both open, neither is encrypted, and they have the same number of pages;
 /// 3. every page not being replaced has the same **active** object graph as before, read through Quartz with every
-///    indirect reference resolved: the same dictionaries, arrays, names, numbers and strings, and every stream's
+///    indirect reference resolved: the same dictionaries, arrays, names, numbers (`612.0` rewritten as `612` is
+///    the same number, compared digit by digit as each file writes it) and strings, and every stream's
 ///    stored bytes and dictionary, with the page-tree link `/Parent` the only key left out. A later revision that
 ///    overrides an original object therefore fails even though the prefix is intact. Stream bytes are read from
 ///    each file as stored (`RawPDF`), so a recompressed image fails and nothing is decoded; a stream that cannot
@@ -153,8 +154,10 @@ public enum ReOCRPreservationCheck {
     }
 
     /// Compare the full graph and the original annotation prefixes. The caller verifies new annotations
-    /// and, when requested, the first outline added to a document without one.
+    /// and, when requested, the first outline added to a document without one. `originalData` and `candidateData`
+    /// are the two documents' files, read for each number and stream as stored.
     public static func appendedNoteLinkProblems(original: CGPDFDocument, candidate: CGPDFDocument,
+                                         originalData: Data, candidateData: Data,
                                          additions: [Int: Int], addsOutline: Bool = false) -> String? {
         let count = original.numberOfPages
         guard count == candidate.numberOfPages, let before = original.catalog, let after = candidate.catalog else {
@@ -168,19 +171,41 @@ public enum ReOCRPreservationCheck {
             correspondence[old] = new
             if additions[index] != nil { edited.insert([unsafeBitCast(old, to: Int.self), unsafeBitCast(new, to: Int.self)]) }
         }
-        var graph = GraphCompare(compareParentLinks: true, annotationPages: edited, correspondingPages: correspondence)
+        // An encrypted file's stored strings and streams are not the ones Quartz reads.
+        let raw = original.isEncrypted || candidate.isEncrypted ? nil
+            : RawPDF(originalData).flatMap { a in RawPDF(candidateData).map { (a: a, b: $0) } }
+        func rawPair(_ key: String) -> GraphCompare.RawPair? {
+            guard let a = raw?.a.trailer[key], let b = raw?.b.trailer[key] else { return nil }
+            return (a, b)
+        }
+        var graph = GraphCompare(compareParentLinks: true, annotationPages: edited, correspondingPages: correspondence,
+                                 raw: raw)
         if addsOutline && (CGPDFDictionaryGetObject(before, "Outlines", nil)
             || !CGPDFDictionaryGetDictionary(after, "Outlines", nil)) {
             return "the new outline did not read back"
         }
-        if let problem = graph.dictionaries(before, after, path: "catalog", skip: addsOutline ? ["Outlines"] : []) {
+        if let problem = graph.dictionaries(before, after, path: "catalog", skip: addsOutline ? ["Outlines"] : [],
+                                            raw: rawPair("Root")) {
             return problem
         }
         switch (original.info, candidate.info) {
         case (nil, nil): break
         case let (old?, new?):
-            if let problem = graph.dictionaries(old, new, path: "document information") { return problem }
+            if let problem = graph.dictionaries(old, new, path: "document information", raw: rawPair("Info")) {
+                return problem
+            }
         default: return "document information was added or removed"
+        }
+        let rawPages = raw.flatMap { r -> (a: [RawPDF.Value], b: [RawPDF.Value])? in
+            guard let a = r.a.pages(limit: count), let b = r.b.pages(limit: count),
+                  a.count == count, b.count == count else { return nil }
+            return (a, b)
+        }
+        /// A page's annotations as stored, when there are as many as Quartz reads.
+        func rawAnnotations(_ side: RawPDF?, _ page: RawPDF.Value?, count: Int) -> [RawPDF.Value]? {
+            guard let side, case .dict(let d)? = page, let stored = d["Annots"],
+                  case .array(let items)? = side.resolve(stored), items.count == count else { return nil }
+            return items
         }
         for (index, addition) in additions {
             guard let old = original.page(at: index + 1)?.dictionary, let new = correspondence[old] else {
@@ -194,12 +219,17 @@ public enum ReOCRPreservationCheck {
                 return "the annotation count did not read back"
             }
             if let oldArray {
+                let rawOld = rawAnnotations(raw?.a, rawPages?.a[index], count: CGPDFArrayGetCount(oldArray))
+                let rawNew = rawAnnotations(raw?.b, rawPages?.b[index], count: CGPDFArrayGetCount(newArray))
                 for i in 0..<CGPDFArrayGetCount(oldArray) {
                     var a: CGPDFObjectRef?, b: CGPDFObjectRef?
                     guard CGPDFArrayGetObject(oldArray, i, &a), CGPDFArrayGetObject(newArray, i, &b), let a, let b else {
                         return "an original annotation could not be checked"
                     }
-                    if let problem = graph.objects(a, b, path: "page \(index + 1)/Annots[\(i)]", depth: 0) { return problem }
+                    let pair = rawOld.flatMap { x in rawNew.map { (a: x[i], b: $0[i]) } }
+                    if let problem = graph.objects(a, b, path: "page \(index + 1)/Annots[\(i)]", depth: 0, raw: pair) {
+                        return problem
+                    }
                 }
             }
         }
@@ -359,7 +389,7 @@ public enum ReOCRPreservationCheck {
                     return CGPDFDictionaryGetObject(x, key, &e) && e.map { agrees(item, $0, in: side, depth: depth + 1) } == true
                 }
             case (.stream, .stream): return true
-            case (.null, .null), (.real, .other), (.string, .other), (.boolean, .other): return true
+            case (.null, .null), (.real, .real), (.real, .other), (.string, .other), (.boolean, .other): return true
             default: return false
             }
         }
@@ -367,7 +397,7 @@ public enum ReOCRPreservationCheck {
         /// Whether Quartz hands back this stream's stored bytes undecoded, and they are `stored`. Only called for a
         /// stream with no filter or a JPEG or JPEG 2000 filter, which Quartz returns without decoding.
         private static func quartzBytesAgree(_ x: CGPDFStreamRef, _ dict: [String: RawPDF.Value],
-                                             _ stored: ArraySlice<UInt8>, in side: RawPDF) -> Bool {
+                                             _ stored: Data, in side: RawPDF) -> Bool {
             let filter = dict["Filter"].flatMap { side.resolve($0) }
             switch filter {
             case nil: break
@@ -381,7 +411,7 @@ public enum ReOCRPreservationCheck {
             var format = CGPDFDataFormat.raw
             guard let data = CGPDFStreamCopyData(x, &format) as Data? else { return false }
             return data.count == stored.count && data.withUnsafeBytes { q in
-                stored.withUnsafeBufferPointer { s in s.isEmpty || memcmp(q.baseAddress!, s.baseAddress!, s.count) == 0 }
+                stored.withUnsafeBytes { s in s.isEmpty || memcmp(q.baseAddress!, s.baseAddress!, s.count) == 0 }
             }
         }
 
@@ -394,7 +424,7 @@ public enum ReOCRPreservationCheck {
         /// The stored bytes of both streams, when both raw sides are streams that agree with Quartz's: the same keys
         /// and the same `/Length`.
         private func storedBytes(_ pair: RawPair?, _ x: CGPDFStreamRef, _ y: CGPDFStreamRef)
-            -> (a: ArraySlice<UInt8>, b: ArraySlice<UInt8>)? {
+            -> (a: Data, b: Data)? {
             guard let raw, let r = resolved(pair), case .stream(let na, let da) = r.a, case .stream(let nb, let db) = r.b,
                   let sa = CGPDFStreamGetDictionary(x), let sb = CGPDFStreamGetDictionary(y),
                   Set(da.keys) == keys(sa), Set(db.keys) == keys(sb),
@@ -407,9 +437,9 @@ public enum ReOCRPreservationCheck {
             return (ba, bb)
         }
 
-        private static func same(_ a: ArraySlice<UInt8>, _ b: ArraySlice<UInt8>) -> Bool {
-            a.count == b.count && a.withUnsafeBufferPointer { pa in
-                b.withUnsafeBufferPointer { pb in pa.count == 0 || memcmp(pa.baseAddress!, pb.baseAddress!, pa.count) == 0 }
+        private static func same(_ a: Data, _ b: Data) -> Bool {
+            a.count == b.count && a.withUnsafeBytes { pa in
+                b.withUnsafeBytes { pb in pa.count == 0 || memcmp(pa.baseAddress!, pb.baseAddress!, pa.count) == 0 }
             }
         }
 
@@ -442,10 +472,38 @@ public enum ReOCRPreservationCheck {
             return nil
         }
 
+        /// Whether an integer and a real are the same written number, read from each file's own token: `612.0` and
+        /// `612`, which qpdf's JSON update writes for it. Quartz's doubles cannot settle it, since above 2^53 two
+        /// different numbers read as one. False when either token is unread or disagrees with Quartz's value.
+        private func sameWrittenNumber(_ a: CGPDFObjectRef, _ b: CGPDFObjectRef, raw pair: RawPair?) -> Bool {
+            guard let r = resolved(pair), let x = Self.wholeNumber(a, r.a), let y = Self.wholeNumber(b, r.b) else {
+                return false
+            }
+            return x == y
+        }
+
+        /// The whole number `value` writes, as a sign and digits without leading zeros; nil when it has a fraction,
+        /// is not a number, or is not the number Quartz reads.
+        private static func wholeNumber(_ q: CGPDFObjectRef, _ value: RawPDF.Value) -> String? {
+            switch (CGPDFObjectGetType(q), value) {
+            case (.integer, .int(let i)):
+                var x: CGPDFInteger = 0
+                return CGPDFObjectGetValue(q, .integer, &x) && x == i ? String(i) : nil
+            case (.real, .real(let text)):
+                var x: CGPDFReal = 0
+                guard CGPDFObjectGetValue(q, .real, &x), let read = Double(text),
+                      ReOCRPreservationCheck.sameReal(x, CGFloat(read)), let point = text.firstIndex(of: "."),
+                      text[text.index(after: point)...].allSatisfy({ $0 == "0" }) else { return nil }
+                let digits = text[..<point].drop { "+-0".contains($0) }
+                return digits.isEmpty ? "0" : (text.hasPrefix("-") ? "-" : "") + digits
+            default: return nil
+            }
+        }
+
         mutating func objects(_ a: CGPDFObjectRef, _ b: CGPDFObjectRef, path: String, depth: Int,
                               raw pair: RawPair? = nil) -> String? {
             let ta = CGPDFObjectGetType(a), tb = CGPDFObjectGetType(b)
-            guard ta == tb else { return "\(path): its type changed" }
+            guard ta == tb else { return sameWrittenNumber(a, b, raw: pair) ? nil : "\(path): its type changed" }
             switch ta {
             case .null: return nil
             case .boolean:

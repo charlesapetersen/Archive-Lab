@@ -79,6 +79,7 @@ enum TextLayerTestDriver {
             }
             if catalogueMode == "notelinks" {
                 noteLinkChecks(in: dir, source: legacy)
+                await scannedPDFNoteLinkChecks(in: dir)
                 return
             }
             if catalogueMode == "1" {
@@ -215,6 +216,7 @@ enum TextLayerTestDriver {
         let layered = dir.appendingPathComponent("jpeg.pdf")
         archivalChecks("layered output", layered)
         noteLinkChecks(in: dir, source: layered)
+        await scannedPDFNoteLinkChecks(in: dir)
         printedNavigationChecks(in: dir)
         let merged = dir.appendingPathComponent("merged.pdf")
         do {
