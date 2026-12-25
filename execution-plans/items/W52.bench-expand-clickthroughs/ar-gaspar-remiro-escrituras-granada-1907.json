@@ -1,0 +1,21 @@
+{
+  "id": "ar-gaspar-remiro-escrituras-granada-1907",
+  "stratum": "ar-hw-andalusi-iberian",
+  "language_script": "Arabic (Arab — 15c Nasrid/Mudejar Granada legal & archival deeds)",
+  "title": "Mariano Gaspar Remiro (1907), Escrituras árabes de Granada (Granada: Litografía e Imprenta de José Gómez; 30 pp. + 10 photographic facsimiles)",
+  "url": "https://hdl.handle.net/2027/harvard.32044019842427",
+  "access": "waf-clickthrough",
+  "blocker": "HathiTrust returns HTTP 403 Forbidden to automated fetch-job requests (catalog Record/100586940 and babel.hathitrust.org viewer/PDF endpoint); requires a human browser click/download.",
+  "what_to_download": "Open https://hdl.handle.net/2027/harvard.32044019842427 (or catalog record https://catalog.hathitrust.org/Record/100586940), download the full-view 1907 PDF (30 pp. + 10 facsimiles of Arabic deeds from the Archivo Municipal de Granada) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ar-gaspar-remiro-escrituras-granada-1907/. Also optionally grab Gaspar Remiro (1911) Documentos árabes de la corte nazarí de Granada (https://www.bibliotecadigitaldeandalucia.es/catalogo/es/catalogo_imagenes/grupo.do?path=1055581 — 57 pp. + 6 plates, supplemental) and (1916) Correspondencia diplomática entre Granada y Fez (https://www.bibliotecadigitaldeandalucia.es/catalogo/es/catalogo_imagenes/grupo.do?path=10737982 — 444 pp., BDA timed out on automated fetch).",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": null,
+    "text_layer_type": null,
+    "ill_page_range": null,
+    "provider": "HathiTrust Digital Library (Harvard University copy, 1907 public domain)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-2",
+  "added_date": "2026-12-25",
+  "notes": "Hand-off for Tier 1.a gap ar-hw-andalusi-iberian (which already has 2/3 failed tries). Bibliographic record in Revista de Archivos, Bibliotecas y Museos confirms '8o m., 30 pages and 10 facsimiles' of Arabic notarial/municipal deeds from Granada (Nasrid/Mudejar transition). Could not inspect the PDF directly because HathiTrust returned HTTP 403 to fetch-job. On download, verify: (1) all 10 facsimiles are legible photographic plates (not line drawings), (2) the edition prints full original-script Arabic transcriptions (not Spanish summaries only), and (3) pre-1500 vs post-1500 document dates (supplement with Gaspar Remiro 1911's 6 Nasrid plates if fewer than 10 plates are pre-1500)."
+}
