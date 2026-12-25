@@ -343,8 +343,9 @@ class SwiftStreamWorker:
             self.close()
             raise RuntimeError(f"Swift worker unexpected handshake: {parsed!r}")
 
-    def send(self, payload: dict) -> dict:
+    def send(self, payload: dict, *, timeout_s: float | None = None) -> dict:
         expected_op = str(uuid.UUID(payload["operationID"])).lower()
+        deadline = timeout_s if timeout_s is not None else self.timeout_s
         with self.lock:
             if self.proc is None or self.proc.poll() is not None:
                 self._start()
@@ -352,7 +353,7 @@ class SwiftStreamWorker:
             line = json.dumps(payload, separators=(",", ":")) + "\n"
             self.proc.stdin.write(line)
             self.proc.stdin.flush()
-            reply = self._readline_timeout(self.timeout_s)
+            reply = self._readline_timeout(deadline)
             if not reply:
                 self.close()
                 raise RuntimeError(f"Swift worker exited unexpectedly (see {self.stderr_log})")
@@ -710,7 +711,12 @@ def _process_convert_item(
         "record": base64.b64encode(json.dumps(record, separators=(",", ":")).encode("utf-8")).decode("ascii"),
         "pages": pages_payload,
     }
-    receipt = worker.send(filing)
+    item_timeout = max(90.0, 45.0 * max(1, int(entry["pageCount"])))
+    try:
+        receipt = worker.send(filing, timeout_s=item_timeout)
+    except TimeoutError:
+        # Transient Apple Vision/ANE stalls clear immediately on a fresh worker process.
+        receipt = worker.send(filing, timeout_s=item_timeout)
     dst_pdf = output / rel
     dst_comp = dst_pdf.with_name(dst_pdf.name + ".archivesuite.json")
     if get_xattr(dst_pdf, FINDER_TAGS) is not None or ((get_xattr(dst_pdf, FINDER_INFO) or bytes(32))[9] & 14):
