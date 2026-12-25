@@ -208,6 +208,59 @@ final class PrintedNoteLinkEndnoteLayoutsTests: XCTestCase {
                        [[0, 1], [0, 1], [2, 3], [2, 3], [4, 5], [4, 5]])
     }
 
+    func testEssayNotesStartingMidPageTreatNextPageRunningHeaderAsContinuation() {
+        // Each essay's NOTES heading sits part-way down a page and the next page repeats "NOTES" as its header.
+        var pages: [NoteLinks.Page] = []
+        for essay in 0..<3 {
+            let base = essay * 4
+            pages.append(bodyPage(base, ["1", "2"]))
+            pages.append(bodyPage(base + 1, ["3", "4"]))
+            pages.append(page(base + 2, bodyLines(from: 0.12, to: 0.40) + [
+                line("NOTES", y: 0.50, x: 0.42, width: 0.12),
+                line("1. First note of this essay.", y: 0.58),
+                line("2. Second note of this essay.", y: 0.64),
+            ]))
+            pages.append(page(base + 3, [
+                line("NOTES", y: 0.06, x: 0.42, width: 0.12),
+                line("3. Third note of this essay.", y: 0.14),
+                line("4. Fourth note of this essay.", y: 0.20),
+            ]))
+        }
+        let links = NoteLinks.find(in: pages)
+        XCTAssertEqual(links.count, 12)
+        for (i, link) in links.enumerated() {
+            let base = i / 4 * 4
+            XCTAssertEqual(link.source, base + (i % 4) / 2)
+            XCTAssertEqual(link.target, base + 2 + (i % 4) / 2)
+        }
+    }
+
+    func testShortTableWithCloseCellsLeavesPageSingleColumn() {
+        func rows(_ count: Int) -> [NoteLinks.Line] {
+            (0..<count).flatMap { n -> [NoteLinks.Line] in
+                let y = 0.60 + CGFloat(n) * 0.03
+                return [line("Left cell or column text", y: y, x: 0.10, width: 0.36),
+                        line("Right cell or column text", y: y, x: 0.48, width: 0.36)]
+            }
+        }
+        let prose = bodyLines(from: 0.12, to: 0.55)
+        XCTAssertTrue(page(0, prose + rows(4)).isSingleColumn)
+        XCTAssertFalse(page(0, prose + rows(5)).isSingleColumn)
+    }
+
+    func testDenseFacingPageBookSplitsWithoutRepeatedHeadingScans() {
+        // The heading test once ran at every candidate gutter: minutes on a real 377-page facing-page book.
+        let lines = stride(from: 0.05, to: 0.95, by: 0.012).flatMap { y in
+            [line("Left page prose with some words in it", y: y, x: 0.06, width: 0.30, height: 0.010),
+             line("a short run of text", y: y, x: 0.37, width: 0.09, height: 0.010),
+             line("Right page prose with some words in it", y: y, x: 0.54, width: 0.30, height: 0.010)]
+        }
+        let dense = page(0, lines)
+        let start = Date()
+        for _ in 0..<20 { XCTAssertEqual(NoteLinks.splitColumns(in: dense).count, 2) }
+        XCTAssertLessThan(Date().timeIntervalSince(start), 20)
+    }
+
     func testPerEssayCenteredTwoColumnNotesScansLeftAndRightColumnsInOrder() {
         func twoColNotes(_ index: Int) -> NoteLinks.Page {
             page(index, [

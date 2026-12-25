@@ -63,23 +63,29 @@ public enum PrintedNoteLinks {
 
         public var isSingleColumn: Bool {
             // Two independently numbered columns cannot safely share a reading order.
-            // Academic 2-column layouts and 2-column Notes sections often have narrow gutters (0.012-0.025).
             var splitRows = 0
+            for (i, line) in lines.enumerated() where line.box.width >= 0.18 {
+                for next in lines.dropFirst(i + 1) {
+                    if next.box.minY > line.box.midY { break }
+                    let gap = max(line.box.minX - next.box.maxX, next.box.minX - line.box.maxX)
+                    if next.box.width >= 0.18, gap >= 0.035 {
+                        splitRows += 1
+                        if splitRows == 3 { return false }
+                        break
+                    }
+                }
+            }
+            // Academic 2-column layouts and 2-column Notes sections often have narrow gutters (0.012-0.035).
+            // A table's cells can sit as close, so these need more rows.
             var narrowSplitRows = 0
             for (i, line) in lines.enumerated() where line.box.width >= 0.16 {
                 for next in lines.dropFirst(i + 1) {
                     if next.box.minY >= line.box.maxY { break }
                     let gap = max(line.box.minX - next.box.maxX, next.box.minX - line.box.maxX)
-                    if next.box.width >= 0.16 {
-                        if gap >= 0.035 {
-                            splitRows += 1
-                            if splitRows == 3 { return false }
-                            break
-                        } else if gap >= 0.012 {
-                            narrowSplitRows += 1
-                            if narrowSplitRows == 5 { return false }
-                            break
-                        }
+                    if next.box.width >= 0.16, (0.012..<0.035).contains(gap) {
+                        narrowSplitRows += 1
+                        if narrowSplitRows == 5 { return false }
+                        break
                     }
                 }
             }
@@ -287,6 +293,12 @@ public enum PrintedNoteLinks {
         let body = page.lines.filter { $0.box.width >= 0.10 }
         guard body.count >= 6 else { return nil }
         let tol: CGFloat = 0.008
+        // Short headings may straddle the gutter. The heading test runs regexes, so test each line once,
+        // not once per candidate position (that took minutes on a facing-page book).
+        let mayCross = body.map { line in
+            line.box.width < 0.35 && line.box.minX < 0.64 && line.box.maxX > 0.36
+                && (isOpenerHeading(line.text) || isStopSectionHeading(line.text) || sectionHeading(line.text) != nil)
+        }
         var bestX: CGFloat?
         var bestCrossing = Int.max
         var bestGap: CGFloat = -1
@@ -296,14 +308,14 @@ public enum PrintedNoteLinks {
             var left = 0, right = 0, crossing = 0
             var leftEdges: [CGFloat] = []
             var rightEdges: [CGFloat] = []
-            for line in body {
+            for (i, line) in body.enumerated() {
                 if line.box.maxX <= x + tol {
                     left += 1
                     leftEdges.append(line.box.maxX)
                 } else if line.box.minX >= x - tol {
                     right += 1
                     rightEdges.append(line.box.minX)
-                } else if line.box.width >= 0.35 || !(isOpenerHeading(line.text) || isStopSectionHeading(line.text) || sectionHeading(line.text) != nil) {
+                } else if !mayCross[i] {
                     crossing += 1
                 }
             }
@@ -894,15 +906,17 @@ public enum PrintedNoteLinks {
             }.map { (page, $0) }
         }
         var headerCounts: [String: Int] = [:]
-        var topOpenerPagePositions: Set<Int> = []
+        // Pages carrying a Notes heading anywhere, the real one included: a repeated "NOTES" line at the head of
+        // the page after one of these continues that section.
+        var openerPagePositions: Set<Int> = []
         for c in columns {
             let topLines = c.col.lines.filter { $0.box.minY < 0.12 }
             for key in Set(topLines.map { stripFolioFromHeading($0.text) }) where !key.isEmpty {
                 headerCounts[key, default: 0] += 1
             }
-            if topLines.contains(where: { isArticleNotesOpener($0.text) && !hasTrailingFolio($0.text) }),
+            if c.col.lines.contains(where: { isArticleNotesOpener($0.text) }),
                let pos = pagePosition[c.page.index] {
-                topOpenerPagePositions.insert(pos)
+                openerPagePositions.insert(pos)
             }
         }
         var openers: [(column: Int, line: Int)] = []
@@ -915,7 +929,7 @@ public enum PrintedNoteLinks {
                 let headingIsolated = c.col.lines.count == 1 || isolated(j, in: c.col.lines)
                 let isContinuationRH = line.box.minY < 0.12
                     && headerCounts[key, default: 0] >= 3
-                    && topOpenerPagePositions.contains(pos - 1)
+                    && openerPagePositions.contains(pos - 1)
                 guard (0.05...0.92).contains(line.box.minY), isArticleNotesOpener(line.text),
                       !hasTrailingFolio(line.text), headingIsolated, !isContinuationRH
                 else { continue }
@@ -1072,10 +1086,12 @@ public enum PrintedNoteLinks {
     private static func isArticleNotesOpener(_ text: String) -> Bool {
         if isOpenerHeading(text) { return true }
         let key = titleKey(text)
-        if key.wholeMatch(of: #/notes\s+(?:to|for|on)\s+(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)/#) != nil {
+        if key.hasPrefix("notes "),
+           key.wholeMatch(of: #/notes\s+(?:to|for|on)\s+(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)/#) != nil {
             return true
         }
-        if key.wholeMatch(of: #/(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)\s+notes/#) != nil {
+        if key.hasSuffix(" notes"),
+           key.wholeMatch(of: #/(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)\s+notes/#) != nil {
             return true
         }
         return false
@@ -1165,15 +1181,22 @@ public enum PrintedNoteLinks {
             let isRunningHeader: Bool
             let hasFollowingAnchors: Bool
         }
+        // Only a page with a Notes heading asks about the pages after it, so scan those on demand and once.
+        var pageHasAnchor: [Int: Bool] = [:]
+        func nextPagesHaveAnchor(after idx: Int) -> Bool {
+            (idx + 1..<max(idx + 1, min(logical.count, idx + 3))).contains { ni in
+                if let known = pageHasAnchor[ni] { return known }
+                let np = logical[ni].page
+                let found = (isTwoUp ? [np] : splitColumnsSafe(in: np)).contains { hasAnchor(in: $0) }
+                pageHasAnchor[ni] = found
+                return found
+            }
+        }
         var candidates: [Candidate] = []
         for idx in startScan..<logical.count {
             let page = logical[idx].page
+            guard page.lines.contains(where: { isOpenerHeading($0.text) }) else { continue }
             let cols = isTwoUp ? [] : splitColumns(in: page)
-            let nextPagesHaveAnchor = (idx + 1..<min(logical.count, idx + 3)).contains { ni in
-                let np = logical[ni].page
-                let npCols = isTwoUp ? [np] : splitColumnsSafe(in: np)
-                return npCols.contains { hasAnchor(in: $0) }
-            }
 
             if cols.count == 2, let splitX = gutterSplitX(in: page) {
                 // First check for a spanning/centered opener across both columns.
@@ -1193,7 +1216,7 @@ public enum PrintedNoteLinks {
                         openerY: line.box.minY,
                         openerColumn: nil,
                         isRunningHeader: isRH,
-                        hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor
+                        hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor(after: idx)
                     ))
                     continue
                 }
@@ -1216,7 +1239,7 @@ public enum PrintedNoteLinks {
                         openerY: line.box.minY,
                         openerColumn: ci,
                         isRunningHeader: isRH,
-                        hasFollowingAnchors: sameColAnchor || nextColAnchor || nextPagesHaveAnchor
+                        hasFollowingAnchors: sameColAnchor || nextColAnchor || nextPagesHaveAnchor(after: idx)
                     ))
                     foundInColumn = true
                     break
@@ -1240,7 +1263,7 @@ public enum PrintedNoteLinks {
                 openerY: line.box.minY,
                 openerColumn: nil,
                 isRunningHeader: isRH,
-                hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor
+                hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor(after: idx)
             ))
         }
         guard !candidates.isEmpty else { return nil }
@@ -1268,10 +1291,14 @@ public enum PrintedNoteLinks {
     }
 
     private static func stripFolioFromHeading(_ text: String) -> String {
-        var key = titleKey(text)
-        key = key.replacing(#/^[0-9]{1,4}\s+/#, with: "")
-        key = key.replacing(#/\s+[0-9]{1,4}$/#, with: "")
-        return key.trimmingCharacters(in: .whitespaces)
+        // Runs on every line of a book, so plain word checks instead of regexes.
+        var words = titleKey(text).split(separator: " ")
+        func isFolio(_ word: Substring) -> Bool {
+            word.utf8.count <= 4 && word.utf8.allSatisfy { (48...57).contains($0) }
+        }
+        if words.count > 1, isFolio(words[0]) { words.removeFirst() }
+        if words.count > 1, isFolio(words[words.count - 1]) { words.removeLast() }
+        return words.joined(separator: " ")
     }
 
     private static func isOpenerHeading(_ text: String) -> Bool {
@@ -2077,7 +2104,8 @@ public enum PrintedNoteLinks {
     private static func sectionHeading(_ text: String) -> (SectionKey, String)? {
         let key = titleKey(text)
         // Numbered chapters: Chapter / Ch. / Chap. / Chapitre / Kapitel
-        if let match = key.wholeMatch(of: #/(?:chapter|chap|ch|chapitre|kapitel)\s+([a-z]+|[1-9][0-9]?)(?:\s+(.+))?/#),
+        if key.hasPrefix("ch") || key.hasPrefix("kapitel"),
+           let match = key.wholeMatch(of: #/(?:chapter|chap|ch|chapitre|kapitel)\s+([a-z]+|[1-9][0-9]?)(?:\s+(.+))?/#),
            let number = chapterNumber(String(match.1)) {
             return (.numbered(number), match.2.map(String.init) ?? "")
         }
@@ -2090,7 +2118,8 @@ public enum PrintedNoteLinks {
             }
         }
         // Appendix [A-Z / 1-9]
-        if let match = key.wholeMatch(of: #/appendix(?:\s+([a-z]|[1-9][0-9]?))?(?:\s+(.+))?/#) {
+        if key.hasPrefix("appendix"),
+           let match = key.wholeMatch(of: #/appendix(?:\s+([a-z]|[1-9][0-9]?))?(?:\s+(.+))?/#) {
             let id = match.1.map(String.init) ?? ""
             return (.appendix(id), match.2.map(String.init) ?? "")
         }
