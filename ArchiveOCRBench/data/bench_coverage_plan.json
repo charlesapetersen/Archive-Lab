@@ -10561,6 +10561,11 @@
           "date": "2026-12-25",
           "reason": "source_harvest --gap tier3:Africa returned 0 unseen candidates. Additional sweep of fr/de/af/pt.wikisource.org (Baissac 1888 already L20; Hery 1883 still dead-end q=1; Ferrand/Renel/Basset/Riviere French; af/pt Indeks/Galeria empty for African-lang originals), Zenodo/HF/GitHub/Nakala (IWAC fmadore/islam-west-africa-collection is AI-OCR output, not human GT; Nigeria-Health-data-OCR-pipeline/African-Medical-Records is modern clinical notes; Nakala 10.34847/nkl.f87asw9i Eth 1 is only 3 folios of Mark 16; Ajami/OpenITI/Beta Masaheft/Coptic SCRIPTORIUM already mined or dead-ended), and classic 19c collections (Koelle, Chatelain, Callaway, Schon, Bleek & Lloyd) all already in dead-ends.jsonl.",
           "reopen": "New open page-aligned African manuscript/print HTR dataset (>=10 pages, human GT), Hery Fables creoles (1883) reaching Wikisource quality>=3 on >=10 creole pages, or UCT Ibali returning online for isiXhosa Isigidimi."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "source_harvest --gap tier3:Africa returned 0 unseen candidates. Screened Zenodo type=dataset (10321990 is 3D .glb scan without text), HF (14 queries: Sobanane/Ajami_Hausa_OCR is line crops with Latin translit; TutlaytAI/Wolof_Ajami_OCR is line crops with no license; Tifinagh-OCR-39K is synthetic), GitHub (SakeenaB/ajami-htr is code on Yousuf 2026/Muharaf; jack32q/sorabe-malagasy is web app; nulib-ds/maktaba is Canopy IIIF site), Wikisource (mg inactive; en Luganda Index stubs have 0-2 Page: entries; it/es/nl/sv European-lang only), Harvard Dataverse (403), and Nakala (503).",
+          "reopen": "New open page-aligned African manuscript/print HTR dataset (>=10 full pages, human GT in original-script Unicode), Nakala/Harvard Dataverse access recovery, en.wikisource Luganda/Malagasy Index reaching >=10 proofread pages (q>=3), or UCT Ibali returning online for isiXhosa Isigidimi."
         }
       ],
       "Southeast Asia": [
