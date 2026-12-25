@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 482,
-    "tier1_strata": 341,
-    "clusters_total": 1582,
-    "pages_total": 11840,
+    "strata_total": 483,
+    "tier1_strata": 342,
+    "clusters_total": 1583,
+    "pages_total": 11852,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -36,6 +36,7 @@
       "Bikol|Latn",
       "Bodo|Deva",
       "Brahui|Latn",
+      "Braj Bhasha|Deva",
       "Buginese|Bugi",
       "Central Alaskan Yup'ik|Latn",
       "Chinese (Classical)|Hant",
@@ -164,18 +165,18 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 406,
-      "unmapped_pending_audit": 213
+      "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 946,
       "excluded": 406,
-      "pending": 230
+      "pending": 231
     },
     "by_convention_flags_status": {
-      "pending_audit": 1582
+      "pending_audit": 1583
     },
     "by_difficulty_rating": {
-      "pending": 1582
+      "pending": 1583
     }
   },
   "strata": {
@@ -4735,6 +4736,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N318:lagoos-hase-1841-greek-diary"
+      ]
+    },
+    "N319": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N319:rahim-kavitavali-1926"
       ]
     },
     "N32": {
@@ -44102,6 +44112,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Greek (19c archaising/Ancient Greek diary with printed French date headers)|Grek"
+      ]
+    },
+    "N319:rahim-kavitavali-1926": {
+      "source_cluster_id": "N319:rahim-kavitavali-1926",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Braj Bhasha|Deva."
+      },
+      "stratum": "N319",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Deva",
+      "lang_script_family": "braj-bhasha_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Braj Bhasha|Deva"
       ]
     },
     "N32:telugu-wikisource": {

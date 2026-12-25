@@ -368,6 +368,7 @@
     "n316_berlpap_greek_wooden_mummy_labels.py": "027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce",
     "n317_ru_edasi_cursive_1934_1937.py": "e4ce1d32aa642166dd205f8c2feb3e9d6105a761dac3864ab8affe0038dfe6fa",
     "n318_lagoos_hase_1841_greek_diary.py": "906e7b9ae9078eb0e5d71eecb082ff74ff0bfa24456cf49040145ca686ee7bf2",
+    "n319_braj_rahim_1926.py": "1d7d7962563abd47c5fd2f47528e77545c583cdffeea0b943a8575795b27f7c8",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4077,6 +4078,16 @@
       "publisher_work": "https://ores.klassik-stiftung.de/ords/f?p=401:2:::::P2_QUELLE,P2_ID:1,432006",
       "review_evidence": "12 non-consecutive diary pages (pp. 18, 30, 46, 51, 57, 69, 79, 96, 103, 114, 141, 154; Jan–Sep 1841) of Karl Benedikt Hase's 'secret' Greek diary (GSA 108/2925, Klassik Stiftung Weimar). Scans: Weimar IIIF manifest 432006 (Public Domain, 1025–1066x1600 RGB). Transcriptions: LAGOOS TEI/XML (Zenodo 21623964, published 2026-07-27, CC-BY-4.0, FWF Grant 10.55776/Y1519). 299 lines, 17,762 chars (Grek=13,617, Latn=460, 96.7% Greek vs Latin; Latn is printed French pocket-diary calendar headers physically present on the page). Modern editorial English regesta (<hi font-style: italic>) deterministically excluded; zero <unclear>/<gap>/<blackening>/<del>/<note>; zero PUA. Register note: 19c Paris diary written in archaising/Ancient Greek cursive handwriting with scholarly abbreviations expanded by LAGOOS editors. Visual 3x4 contact sheet QC passed (all 12 upright, crisp, legible). Dual-mirrored & SHA-256 verified (25 files, 5,912,989 bytes) on ~/Models and /Volumes/Archive Test/Models. Clean pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 0/700 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
       "sha256": "ee85cbe527bdfc7777109278d9dec540e9752e210fb2db2b74434b825f71078e",
+      "url_field": "reference_url"
+    },
+    "N319": {
+      "gt_origin": "external-human-verified",
+      "host": "hi.wikisource.org",
+      "notes": "Public domain 1926 Lucknow letterpress print; Wikimedia Commons DjVu scans (publish_image=false, licence_permits_images=true); Hindi Wikisource ProofreadPage q=4 double-validated transcription (CC BY-SA 4.0).",
+      "publisher": "Naval Kishore Press, Lucknow (1926) — Abdul Rahim Khan-i-Khana (Rahim), Rahim-Kavitavali, ed. Surendranath Tiwari; digitized on Wikimedia Commons & double-validated (q=4) on Hindi Wikisource",
+      "review_evidence": "12 spread-out, crisp Braj Bhasha doha couplet letterpress pages (DjVu pp. 55, 56, 57, 60, 62, 65, 67, 74, 76, 78, 80, 81; printed pp. 4-30; 10,272 chars) paired with 960px-wide grayscale JPEGs from Wikimedia Commons File:रहीम-कवितावली.djvu. Extracted deterministically by n319_braj_rahim_1926.py from Hindi Wikisource q=4 double-validated pages (running headers stripped, main verse couplets followed by printed bottom footnotes in order of appearance, NFC-normalized). All 12 pages visually inspected via contact sheet; p69 (single-line page) excluded in favor of p56. Full-resolution check on p56 confirmed clean letterpress and exact alignment (minor Wikisource variants noted: देह/देइ, ढाक/ढाकै). Earlier candidate Bihari-Ratnakar (q=3) rejected after full-res inspection found ~10 OCR/proofreading typos per page. First Braj Bhasha (ISO 639-3: bra) stratum in ArchiveOCRBench; non-scriptural secular ethical/courtly poetry (Check 1 pass). HF specialist search found no Braj Bhasha historical OCR models (only generic PaddlePaddle devanagari_PP-OCRv5_mobile_rec). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 70.28 MB peak RSS): 0 Braj records, 0 metadata hits, 0 text identifier hits, 0 passage hits (225 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs, 0 borderline), 0 held-out perceptual matches (28,080 pairs; 1 borderline), 0 manifest duplicates.",
+      "script_sha256": "1d7d7962563abd47c5fd2f47528e77545c583cdffeea0b943a8575795b27f7c8",
+      "sha256": "d7046ff4ee61330ad6e802cf19e2ebf752720fe4877aee96f1e64b94a7649659",
       "url_field": "reference_url"
     },
     "N32": {
