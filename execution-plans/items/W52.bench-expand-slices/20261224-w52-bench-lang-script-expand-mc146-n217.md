@@ -1,0 +1,11 @@
+# 2026-12-24 — Score completed `mc146` QARI-OCR v0.3 2B stratum (`N217`)
+
+| Pack | Stratum | OCR replies | Strict NES (95% CI) | Word F1 (95% CI) | Non-cap NES | Output caps | GT tier |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `mc146` QARI-OCR v0.3 2B | `N217` | 20/20 | **54.95%** (43.64%–64.87%) | **46.55%** (37.37%–54.49%) | 65.84% | 4 | Tier 1 |
+
+- **Collection & verification:** While `mc146` (`dc2573`) remained running on Colab T4 high-mem (`96/162`, 99 files saved locally), its mid-run snapshot reached complete terminal replies (`ok: 16`, `cap: 4`) for `N217` (`ar-wikisource-egypt-monetary-1915`). Scored offline via `ext_colab_score.py` against frozen `manifest-ext-v1.jsonl` (`input_manifest_sha256: ee7245b777551a4ea2e7950f14bc1786b3a0d41b6d048ab62847adaae1b03b58`), verifying all 20 image, truth, manifest, and result SHA-256 hashes. [QARI N217 measurement card](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n217.md).
+- **Live Colab status snapshot:** 2 running (`dc2573` `mc146` qari at `96/162`, `551eb9` `mc151` paddle retrying T4 allocation), 11 queued (`8415ec`/`e35a19`/`1ceb90` r100 paddle; `326a8b`, `330f96`, `5f4b41`, `95dd8f`, `c1d1d0`, `8c8169`, `a6cbf3`/`mc155`, `bfddcc`/`mc157` r200 specialists). `ext_colab_batch.py consolidate` found no eligible merges.
+- **Queue & metadata checks:** `ext_colab_batch.py plan --json` emitted `0` unqueued `rank 200` specialist offers. All newly frozen strata (`L149`, `L165`, `L166`, `N271`, `N279`, `N280`, `N281`) are hash-verified (`scan` ready) and present in `strata_index_meta.json` (`L167` also indexed). `ext_colab_batch.py autoqueue` dry-run reports `r100 T4-std paddle-vl16 118p 50.7 MB (L165,L166,N279,N281,N280,L167,N271)` and `r300 T4-std paddle-vl16 40p 40.8 MB (L149)` waiting for more pages or age.
+- **Remaining in `mc146`:** 5 strata (`L155` at 20/40 in progress, plus `N234`, `N250`, `N252`, `N256`). `N154`/`N159` were scored in `c74d9767a` and `N161`/`N171` in `74c7bc60c`.
+- **Validation:** `ArchiveOCRBench/build.py --validate` passed for 439 strata. Temporary scoring dir removed. No ground truth, app code, or Colab queue modified. Real API spend `$0`.
