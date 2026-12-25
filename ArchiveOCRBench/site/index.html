@@ -241029,6 +241029,11 @@ true,
 "date":"2026-12-24",
 "reason":"Harvest list (no candidates); web searches in English and Georgian for handwritten-letter datasets and digital or facsimile editions; Hugging Face and Zenodo APIs; Georgian Wikisource index files; Wikisource and Commons search; Wardrops' Collection and Schuchardt Archive pages",
 "reopen":"A named set of at least 10 scanned 19th-20th century Georgian handwritten pages with independent human transcription: check the Schuchardt Archive letter search filtered to Georgian, the Wardrop Georgian correspondence, and facsimile autograph editions held by the National Parliamentary Library"
+},
+{
+"date":"2026-12-25",
+"reason":"Try 2/3 empty pass: checked Hugo Schuchardt Archive (schuchardt.uni-graz.at \u2014 no downloadable Georgian-script letter scan+TEI pairs surfaced; correspondence mostly German/French/Georgian in Graz & National Centre of Manuscripts), Wardrops' Collection Online (manuscript.iliauni.edu.ge \u2014 TEI P5 editions/facsimiles focus on medieval/historical codices; Marjory/Oliver Wardrop 19c-20c correspondence is physically cataloged at Bodleian Archives & Manuscripts), NPLG Iverieli (dspace.nplg.gov.ge \u2014 holds real 20c handwritten diaries such as Lado Asatiani 1938 handle/1234/462439, Nikoloz Bukia handle/1234/100920, Iason Lortkipanidze handle/1234/260173, Georgian legionary notebook 1944, Eliso Amirejibi album handle/1234/141133, and 1913 Ilia Chavchavadze letter facsimile handle/1234/160427, but no paired machine-readable human transcription found online), open ML/HTR repos (Hugging Face: irskhirtladze/georgian-synthetic-ocr & IrakliJani/ka-ocr-v1-line; Kaggle: Georgian-words-OCR & char-level letters; Zenodo: PP-OCRv6 & kraken-party-base; Figshare/OSF/Dataverse/Mendeley \u2014 no standalone public page-aligned 19c-20c Georgian cursive dataset), ka.wikisource.org (medieval manuscript descriptions only), Wikimedia Commons, and adh.ge (palimpsest focus).",
+"reopen":"Locate a paired open transcription for >=10 pages of the NPLG Iverieli 20c handwritten diaries (Asatiani 1938 1234/462439, Lortkipanidze 1234/260173, Bukia 1234/100920), or an open page-aligned dataset/edition of 19c-20c Mkhedruli letters or notebooks (e.g., Schuchardt or Wardrop correspondence)."
 }
 ],
 "slot_id":"ka-hw-19c-20c-cursive",
@@ -241043,13 +241048,13 @@ true,
 "strata":[],
 "lead":"National Parliamentary Library of Georgia / Zenodo",
 "notes":"Modern everyday Georgian cursive.",
-"attempts":1,
+"attempts":2,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate",
-"fill_likelihood_label":"Moderate (~30\u201340%)",
-"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+"fill_likelihood":"low",
+"fill_likelihood_label":"Low (~10\u201320%)",
+"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
 },
 {
 "tries":[
