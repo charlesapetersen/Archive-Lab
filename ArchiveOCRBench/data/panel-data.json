@@ -236491,37 +236491,25 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-23",
-          "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
-          "reopen": "A non-scriptural 1500\u20131790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
-         },
-         {
-          "date": "2026-12-24",
-          "reason": "Try 2 (2026-12-24): Pogretra (Zenodo 4774200) is 19c classical commentaries; GRPOLY-DB/Polyton-DB cover 1838-1977 plus synthetic lines; CLLG-ACDC (HAL 2026) is distantly supervised line crops and CLLG/CLLG-synth-* is synthetic (old-ancient-greek-print-dataset Zenodo 22098097/24186361 remains restricted); open-greek/byzantine-early-modern-corpus and CLARIN:EL Early Modern Greek (1520-1646) are text-only; AthDGC (Anemi) is a PROIEL treebank workflow without a released Venetian print page-GT benchmark; no open-licensed >=10-page diplomatic page-aligned 1500-1790 Venetian/Aldine imprint found. Side note for el-hw-postbyz-16c-18c: HeptaTAX (github.com/StergiosCha/HeptaTAX) covers 16c Heptanesian notarial acts (handwritten).",
-          "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint has >=10 distinct scanned pages and independently published, edition-specific, page-aligned Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset opens, or Anagnosis II / AthDGC / a Venetian print HTR project releases page-level GT XML)."
-         }
-        ],
-        "slot_id": "el-type-early-modern-venice",
-        "title": "16c\u201318c Early Modern Greek printed book (Venetian/Aldine ligatures)",
+        "slot_id": "el-type-19c-commentary-apparatus",
+        "title": "19c-early 20c polytonic Greek classical commentary, apparatus criticus, or multilingual lexicon",
         "modality": "type",
-        "format_note": "printed book",
+        "format_note": "Dense multi-tier commentary, apparatus criticus, scholia, or Greek-Latin bilingual reference typography",
         "script": "Grek",
-        "period": "1500\u20131790",
+        "period": "1820-1925",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Anemi / BSB / First1KGreek / Internet Archive",
-        "notes": "Ligature-rich early modern Greek typography, far harder than 19c\u201320c polytonic book type (E8).",
-        "attempts": 2,
+        "lead": "Pogretra (Zenodo 4774200 / OGLP) / AjaxMultiCommentary GT-commentaries-OCR / Internet Archive",
+        "notes": "Autonomous substitute for el-type-early-modern-venice (2026-12-25). Distinct from existing strata: Distinct from el-type-polytonic (E8, 1850-1930 single-column narrative polytonic book, G=0.9741 saturated) and el-type-modern-news (N214, 1920-1985 Modern Greek newspaper): dense multi-tier classical commentary, apparatus criticus, scholia, or mixed Greek-Latin lexicon layout.",
+        "attempts": 0,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~15\u201325%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "high",
+        "fill_likelihood_label": "High (~80%)",
+        "fill_likelihood_note": "Untried print/type gap; most untried print slots fill on the first search."
        },
        {
         "tries": [
@@ -246355,6 +246343,16 @@
           "date": "2026-12-24",
           "reason": "Searched Zenodo, Hugging Face, GitHub, Kaggle, Mendeley Data, Figshare, Dataverse, OSF, Transkribus/READ-COOP Model Hub, Internet Archive, British Library EAP, National Archives of Thailand (archives.nat.go.th), Fine Arts Department (finearts.go.th), National Library of Thailand (d-library.nlt.go.th), Vajirayana, and Thai Wikisource (th.wikisource.org). No open-licensed, downloadable, page-aligned 1920-1975 modern pen-written Thai cursive letters or administrative drafts dataset found. Chamchong et al. (ICDAR 2019) collected Thai National Library manuscripts without public raw release (HF mirror already logged as HTTP 401 gated); Burapha-TH and KVIS Thai OCR (Mendeley 10.17632/8nr3pbdk5c.1) are isolated modern characters/digits/syllables; iapp/thai_handwriting_dataset (BEST2019 + Wang) is modern crowdsourced sentences; typhoon-ai/ThaiOCRBench is a modern general VLM benchmark; Transkribus has no public Thai HTR model indexed. On th.wikisource.org, '\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07\u0e1e\u0e08\u0e19\u0e4c \u0e40\u0e20\u0e01\u0e30\u0e19\u0e31\u0e19\u0e17\u0e4c (\u0e51\u0e59\u0e57\u0e50).pdf' (postmarked 2 June 1970) is a single ProofreadPage letter (too short for a 10+ page stratum), while other '\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38'/'\u0e2a\u0e32\u0e2a\u0e4c\u0e19\u0e2a\u0e21\u0e40\u0e14\u0e47\u0e08'/'\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e1e\u0e23\u0e30\u0e22\u0e32\u0e17\u0e23\u0e07\u0e2a\u0e38\u0e23\u0e40\u0e14\u0e0a\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e27\u0e31\u0e19\u0e1b\u0e0f\u0e34\u0e27\u0e31\u0e15\u0e34' items are printed editions.",
           "reopen": "An open-licensed set of >=10 scanned 1920-1975 modern pen-written Thai handwritten letters or administrative drafts with page-aligned human transcriptions: e.g., a multi-page handwritten ProofreadPage Index on th.wikisource.org, a public release from the National Archives of Thailand (archives.nat.go.th) or university archives (Chulalongkorn/Thammasat/Silpakorn) with paired diplomatic transcriptions, or a newly opened historical Thai HTR dataset on Hugging Face/Zenodo."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 (web screening across Thai university digital archives, Wikimedia Commons, NLT/Fine Arts, CrossAsia, GitHub, HF, and Thai Wikisource). Found no immediately verified open-licensed >=10p modern pen-written Thai cursive letter/draft HTR pair: TU Digital Collections (digital.library.tu.ac.th) '\u0e2a\u0e32\u0e2a\u0e4c\u0e19\u0e2a\u0e21\u0e40\u0e14\u0e47\u0e08' and royal correspondence PDFs are printed/cremation editions; CrossAsia Harald Hundius Handwritten Collection (181 MSS, 21k+ images, early 1970s notebooks) is Northern Thai/Pali in traditional Lan Na/Tham script rather than modern central Thai cursive; GitHub repos (wcr2000/thai-handwriting-ocr, Kzis/thai-handwritten-recognition-model, kittinan/thai-handwriting-number), SEACrowd/kvis_th_ocr, and Centific Thai Handwritten Note OCR are modern handwriting/numerals; openthaigpt/thai-trocr is a model card. Identified two concrete unverified leads and one 6p fallback: (1) NLT online exhibition '\u0e25\u0e32\u0e22\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e4c \u0e1e\u0e23\u0e30\u0e09\u0e31\u0e10\u0e23\u0e32\u0e0a' (nlt.go.th/service/1008--\u0e25\u0e32\u0e22\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e4c-\u0e1e\u0e23\u0e30\u0e09\u0e31\u0e10\u0e23\u0e32\u0e0a) hosts 78 e-Books of King Rama VI's handwritten autograph manuscripts (1910-1925, incl. 1923 '\u0e21\u0e31\u0e17\u0e19\u0e30\u0e1e\u0e32\u0e18\u0e32' whose text is on th.wikisource.org '\u0e23\u0e27\u0e21\u0e07\u0e32\u0e19 - \u0e27\u0e0a\u0e34\u0e23\u0e32\u0e27\u0e38\u0e18 - \u0e52\u0e55\u0e50\u0e51.pdf/207') \u2014 needs e-Book PDF extraction, date/license check, and page-alignment check; (2) Wikimedia Commons Category:Manuscripts_of_1932_Constitution_of_Siam (CC0, photographed 2017-01-26, >=17 JPEGs, full text on th.wikisource.org) is a traditional samut thai folding book (better fit for th-hw-ms than pen cursive); (3) King Rama VII abdication letter ('\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e40\u0e25\u0e02\u0e32\u0e2a\u0e25\u0e30\u0e23\u0e32\u0e0a\u0e2a\u0e21\u0e1a\u0e31\u0e15\u0e34', 2 Mar 1935, 6 handwritten pages with \u0e1b\u0e1b\u0e23 monogram, full text on th.wikisource.org) is below the 10p floor (logged in fallback_candidates).",
+          "reopen": "Inspect NLT '\u0e25\u0e32\u0e22\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e4c \u0e1e\u0e23\u0e30\u0e09\u0e31\u0e10\u0e23\u0e32\u0e0a' e-Books (nlt.go.th/service/1008) for a 1920-1925 autograph draft >=10 pages with open redistribution and page-alignable text (e.g. '\u0e21\u0e31\u0e17\u0e19\u0e30\u0e1e\u0e32\u0e18\u0e32'), check Commons 'Category:Priceless_Documents_of_Siam' / 'Category:Manuscripts_of_1932_Constitution_of_Siam' (note samut thai vs pen cursive), or wait for a newly released open >=10p 1920-1975 Thai cursive letters/drafts dataset."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: checked both leads from try 2/3 plus Chulalongkorn CDC (digital.car.chula.ac.th), Silpakorn SURE (sure.su.ac.th), KPI Library, and Pridi Banomyong Institute (pridi.or.th). (1) NLT '\u0e25\u0e32\u0e22\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e4c \u0e1e\u0e23\u0e30\u0e09\u0e31\u0e10\u0e23\u0e32\u0e0a' (nlt.go.th/service/1008) links to http://exhibition.nlt.go.th/, which is HTTP-only (refused by fetch-job https_only) and returns SSL CERTIFICATE_VERIFY_FAILED (expired certificate) on HTTPS; (2) Wikimedia Commons Category:Manuscripts_of_1932_Constitution_of_Siam (20 JPEGs, CC0) visually inspected on 3 samples: (006).jpg is a closed samut thai book in a glass museum case, (012).jpg is an acrylic placard, and (017).jpg is a moir\u00e9-heavy touchscreen kiosk photo with UI buttons (not usable full-page scans); Commons hit HTTP 429 on sample 1; (3) Chulalongkorn CDC rare books and Silpakorn SURE theses are printed editions or secondary scholarship; (4) pridi.or.th (CC BY-NC 4.0) hosts scattered article-embedded scans of 1932-1983 handwritten Thai letters (Phibunsongkhram to Pridi, Pridi to Leng Srisomwong / Poonsuk / Pal Banomyong) with printed transcripts, worth inspecting manually to see whether >=10 clean readable pages can be assembled.",
+          "reopen": "Manual browser fetch of NLT '\u0e25\u0e32\u0e22\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e4c \u0e1e\u0e23\u0e30\u0e09\u0e31\u0e10\u0e23\u0e32\u0e0a' (http://exhibition.nlt.go.th/ once cert is renewed or bypassed in a browser) for a >=10p 1920-1925 Rama VI autograph draft + page-aligned text; manual harvest/check of pridi.or.th (CC BY-NC 4.0) handwritten Thai letter articles (1932-1983) to verify whether >=10 clean readable pages with transcriptions exist; or a newly released open >=10p 1920-1975 Thai cursive letters/drafts dataset."
          }
         ],
         "fallback_candidates": [
@@ -246364,6 +246362,13 @@
           "tier": "Tier 2",
           "source": "th.wikisource \u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07\u0e1e\u0e08\u0e19\u0e4c \u0e40\u0e20\u0e01\u0e30\u0e19\u0e31\u0e19\u0e17\u0e4c (\u0e51\u0e59\u0e57\u0e50).pdf (1 ProofreadPage handwritten letter)",
           "url": "https://th.wikisource.org/"
+         },
+         {
+          "group": "C",
+          "pages": "6",
+          "tier": "Tier 2",
+          "source": "King Rama VII abdication letter ('\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e40\u0e25\u0e02\u0e32\u0e2a\u0e25\u0e30\u0e23\u0e32\u0e0a\u0e2a\u0e21\u0e1a\u0e31\u0e15\u0e34', 2 March 1935, 6 handwritten pages with \u0e1b\u0e1b\u0e23 monogram); full transcription on th.wikisource.org ('\u0e1e\u0e23\u0e30\u0e23\u0e32\u0e0a\u0e2b\u0e31\u0e15\u0e16\u0e40\u0e25\u0e02\u0e32\u0e43\u0e19\u0e1e\u0e23\u0e30\u0e1a\u0e32\u0e17\u0e2a\u0e21\u0e40\u0e14\u0e47\u0e08\u0e1e\u0e23\u0e30\u0e1b\u0e01\u0e40\u0e01\u0e25\u0e49\u0e32\u0e40\u0e08\u0e49\u0e32\u0e2d\u0e22\u0e39\u0e48\u0e2b\u0e31\u0e27 2 \u0e21\u0e35\u0e19\u0e32\u0e04\u0e21 \u0e1e.\u0e28. 2477')",
+          "url": "https://th.wikisource.org/wiki/%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%AB%E0%B8%B1%E0%B8%95%E0%B8%96%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B8%B2%E0%B9%83%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%AA%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%88%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%AB%E0%B8%B1%E0%B8%A7_2_%E0%B8%A1%E0%B8%B5%E0%B8%99%E0%B8%B2%E0%B8%84%E0%B8%A1_%E0%B8%9E.%E0%B8%A8._2477"
          }
         ],
         "slot_id": "th-hw-20c-cursive",
@@ -246378,13 +246383,13 @@
         "strata": [],
         "lead": "National Archives of Thailand / Thai digital collections",
         "notes": "Modern pen-written Thai cursive distinct from calligraphic samut thai.",
-        "attempts": 1,
+        "attempts": 3,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "very_low",
+        "fill_likelihood_label": "Very low (<10%)",
+        "fill_likelihood_note": "Exhausted 3/3 search attempts without a qualifying source."
        }
       ],
       "strata_count": 1,
