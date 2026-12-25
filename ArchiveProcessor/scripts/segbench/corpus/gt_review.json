@@ -263,7 +263,6 @@
     "n232_ka_typikon_nuskhuri.py": "c9cfed8d9837c02a4ebbd490a6244072fd8cf3f7a97d1e68cb6adf7c94c5e7b4",
     "n233_sv_folke_cursive.py": "34cf01461b302fb923b8f8dc063c9cd7e80c800ab8d357cbc54cf768735a7db4",
     "n234_mamluk_chancery_documents.py": "065f2bb9ca90c35e6ffee42e87e2be9296747cd42c81d0076c19a48e4140090a",
-    "n235_ar_ottoman_sijill.py": "b8d39a08ef6c6ad4bb31871565ee3561f9e4d4c550a741bbc209e7709bcd34d5",
     "n236_ja_shoso_zatsuwa.py": "fec16f2cf91f2c96bed5285629cfd719814f0734124ed6678a30ab9d615799f6",
     "n238_hu_dhupla_letters.py": "6cb789c03f1cb5698e208a62e3d4c9d57fdcc1ed3821128cad7cafc609610861",
     "n241_hy_dulaurier_microfilm.py": "bfe6ff17c4c942e6b627dfcebe5c78c3622d90e3d9f0494782ea7a433d542a17",
@@ -398,7 +397,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "01ecf91ee04ab7928189497252e19cf06bd92a8941b3d23618c45dc43c353daa",
+  "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2923,14 +2922,6 @@
       "publisher": "The Arabic Papyrology Database (APD, LMU München, www.naher-osten.lmu.de/apd; published scholarly editions by Diem, Thung, and al-ʿAsalī [P.Haram II]) + ONB Vienna IIIF v3 & Internet Archive",
       "review_evidence": "Thirteen single-side, visually verified Mamluk documentary Arabic paper leaves (1276–1470 CE, 1000_1500): 187 lines, 9,004 chars; 6 ONB Vienna (P.Vind.inv. A.Ch.*, IIIF v3 /full/max/0/default.jpg, full-color) Mamluk chancery decrees (marsūms of Ǧamāladdīn Yūsuf al-ʾAzkā with ʿalāma, tawqīʿ), petition, court protocol, and legal receipt (1276–1470 CE), strictly disjoint from N95; plus 7 single-sheet Haram al-Sharif Jerusalem court documents (P.Haram II, al-ʿAsalī Vol. 2, Amman 1985; Internet Archive item 2_20220514_20220514_1047, rendered at 300 DPI, 1382–1395 CE). Transcriptions from published scholarly editions in APD (papyrustext.jsp) in original-script Arabic Unicode (NFC-normalized, bidi stripped, Arabic-only td cells extracted, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Contact-sheet visual inspection confirmed every recto/verso canvas and plate match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n234-mamluk-chancery-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 30,420 held-out dev/test perceptual pairs, peak RSS 617.88 MB): 0 metadata hits, 0/330 passage hits, 0/99,491 exact image SHA-256 hits, 0/78 intra-draw matches (0 borderline), 0 manifest duplicates, 0/30,420 held-out perceptual matches (0 borderline). Exclude models trained on ONB or P.Haram II APD pairs.",
       "sha256": "503b5e80929a72316b65537c195924e9eba21510d3b38bff4a0d628b61d93cf9",
-      "url_field": "reference_url"
-    },
-    "N235": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "archive.org",
-      "publisher": "Dr. Salwa Ali Milad, al-Watha'iq al-'Uthmaniyya (Dar al-Thaqafa al-'Ilmiyya, Alexandria; archive.org/details/wathayiq-uthmania)",
-      "review_evidence": "Tier 2 reference: published scholarly line-by-line verbatim Arabic transcriptions from Appendix 1 (book pp. 386-410) of Salwa Ali Milad, al-Watha'iq al-'Uthmaniyya: Dirasa Arshifiyya Watha'iqiyya li-Sijillat Mahkamat al-Bab al-'Ali. Keyed manually from 200 DPI scans of the printed Appendix 1 pages (never Archive.org djvu.txt OCR), stripping editorial line numbers and subject headings, preserving printed Arabic orthography (NFC-normalized). Marked Tier 2 pending independent second-human verification against the printed book and manuscript plates.",
-      "sha256": "39e65cecaada27f1839bb6ff4531a25845aa3ed9e28d2ab7b42daab806776f70",
       "url_field": "reference_url"
     },
     "N236": {

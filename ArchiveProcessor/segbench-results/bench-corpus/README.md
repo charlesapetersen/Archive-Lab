@@ -5067,3 +5067,13 @@ matches. Both private copies include the pinned facsimile and edition
 files. The draw covers late-20th-century printed prose and dialogue.
 OCR scoring is pending.
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-americas-oceania-l146-sranan-anansi.md).
+
+### `N235` — Ottoman Cairo sharia court deeds *(WITHDRAWN 2026-12-24)*
+
+Withdrawn under the zero-tolerance ground-truth rule. The reference text for all 10 deeds was typed into the builder
+script by an agent (commit `e9c1cb842`, Gemini) reading the page images of the book's printed appendix. It is not a
+deterministic extraction of an external edition. The builder `n235_ar_ottoman_sijill.py` is removed from the tree
+because it carried that text, which is also from a non-CC book; Git history still holds it. The one recorded Apple
+Vision row is marked recall-diagnostic. Page files stay in `~/Models/archive-suite/bench-corpus/extension-v1/kept/N235/`
+(copy on `/Volumes/Archive Test/`). Draw digest and overlap audit: `N235-churro-audit.json`. Do not restore it; the
+source qualifies only with a transcription made by a person or published as extractable text.

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 388,
+    "strata_total": 387,
     "tier1_strata": 295,
-    "clusters_total": 1382,
-    "pages_total": 10405,
+    "clusters_total": 1381,
+    "pages_total": 10395,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -101,19 +101,19 @@
       "4_historical_handwriting_cursive": 175,
       "5_pre_modern_paleography": 415,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 300,
+      "excluded_atlas_only": 299,
       "unmapped_pending_audit": 185
     },
     "by_eligibility_clusters": {
       "eligible": 885,
-      "excluded": 300,
+      "excluded": 299,
       "pending": 197
     },
     "by_convention_flags_status": {
-      "pending_audit": 1382
+      "pending_audit": 1381
     },
     "by_difficulty_rating": {
-      "pending": 1382
+      "pending": 1381
     }
   },
   "strata": {
@@ -3443,15 +3443,6 @@
         "N234:1009eccd",
         "N234:100b076e",
         "N234:2-20220514-20220514-1047"
-      ]
-    },
-    "N235": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 10,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N235:ar-ottoman-sijill-milad"
       ]
     },
     "N236": {
@@ -34609,37 +34600,6 @@
       "stratum": "N234",
       "gt_tier": "Tier 1",
       "page_count": 7,
-      "script_family": "Arab",
-      "lang_script_family": "arb_Arab",
-      "fineweb2_pairs": [
-        "arb_Arab"
-      ],
-      "fineweb2_below_100m": false
-    },
-    "N235:ar-ottoman-sijill-milad": {
-      "source_cluster_id": "N235:ar-ottoman-sijill-milad",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "N235",
-      "gt_tier": "Tier 2",
-      "page_count": 10,
       "script_family": "Arab",
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [

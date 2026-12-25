@@ -164,6 +164,9 @@ def main(argv: list[str] | None = None) -> int:
         for r in (json.loads(l) for l in REPO_MANIFEST.read_bytes().splitlines() if l.strip())
     }
     manifest_rows = [json.loads(l) for l in batch_manifest_path.read_bytes().splitlines() if l.strip()]
+    plan = json.loads((REPO / "ArchiveOCRBench/data/bench_coverage_plan.json").read_text(encoding="utf-8"))
+    withdrawn = set(plan["policy"]["exclusions"]["withdrawn_strata"])
+    manifest_rows = [r for r in manifest_rows if r["stratum"] not in withdrawn]
     for r in manifest_rows:
         sl = B.slug(r)
         if sl not in repo_rows or repo_rows[sl] != r:
