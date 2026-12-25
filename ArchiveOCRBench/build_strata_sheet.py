@@ -851,6 +851,8 @@ function renderPills(hostId, items, stateKey) {
   });
 }
 
+const isShortCovered = r => r.status === "covered" && r.pages_total > 0 && r.pages_total < 10;
+
 function filteredRows() {
   const q = state.query.trim().toLowerCase();
   return DATA.rows.filter(r => {
@@ -859,6 +861,7 @@ function filteredRows() {
     if (state.status === "open" && r.status !== "open") return false;
     if (state.status === "held" && r.status !== "held") return false;
     if (state.status === "exhausted" && r.status !== "exhausted") return false;
+    if (state.status === "short_covered" && !isShortCovered(r)) return false;
     if (state.status === "covered" && r.status !== "covered") return false;
     if (state.status === "retired" && r.status !== "retired") return false;
     if (state.modality !== "all" && r.modality.toLowerCase() !== state.modality) return false;
@@ -1032,6 +1035,7 @@ function renderAll() {
     ["open", `Open (${all.filter(r => r.status === "open").length})`],
     ["held", `Held · Manual Follow-up (${all.filter(r => r.status === "held").length})`],
     ["exhausted", `Exhausted 3/3 (${all.filter(r => r.status === "exhausted").length})`],
+    ["short_covered", `Short (<10p) (${all.filter(isShortCovered).length})`],
     ["covered", `Covered (${all.filter(r => r.status === "covered").length})`],
   ], "status");
 
@@ -1055,9 +1059,10 @@ function renderAll() {
   const openN = rows.filter(r => r.status === "open").length;
   const heldN = rows.filter(r => r.status === "held").length;
   const exhN = rows.filter(r => r.status === "exhausted").length;
+  const shortN = rows.filter(isShortCovered).length;
   const covN = rows.filter(r => r.status === "covered").length;
   const sumEl = document.getElementById("summary-line");
-  sumEl.innerHTML = `Showing <strong>${rows.length}</strong> of ${all.length} rows — <strong>${openN}</strong> open, <strong>${heldN}</strong> held for manual follow-up, <strong>${exhN}</strong> exhausted (3/3), <strong>${covN}</strong> covered. Click any column header to sort.`;
+  sumEl.innerHTML = `Showing <strong>${rows.length}</strong> of ${all.length} rows — <strong>${openN}</strong> open, <strong>${heldN}</strong> held for manual follow-up, <strong>${exhN}</strong> exhausted (3/3), <strong>${covN}</strong> covered${shortN ? ` (<strong>${shortN}</strong> &lt;10p)` : ""}. Click any column header to sort.`;
 
   const tb = document.getElementById("table-body");
   tb.replaceChildren();
@@ -1091,6 +1096,7 @@ function renderAll() {
     const stCls = r.status === "covered" ? "is-covered" : r.status === "held" ? "is-held" : (r.status === "exhausted" || r.status === "retired") ? "is-stop" : "is-open";
     const shortStatus = r.status === "held" ? "Held" : r.status === "exhausted" ? "Exhausted" : r.status_label;
     tdSt.append(badge(shortStatus, stCls));
+    if (isShortCovered(r)) tdSt.append(document.createTextNode(" "), badge("<10p", "is-held"));
     if (r.saturated) tdSt.append(document.createTextNode(" "), badge("Sat", "is-held"));
     if (r.hard_flag) tdSt.append(document.createTextNode(" "), badge("Hard", "is-stop"));
 
