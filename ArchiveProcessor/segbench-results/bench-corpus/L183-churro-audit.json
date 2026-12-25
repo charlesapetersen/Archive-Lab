@@ -1,0 +1,179 @@
+{
+  "stratum": "L183",
+  "draw_sha256": "a0cb29202e477f3e50b7288003e84beb791184df6a9306f8cda7f3445a49212d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 554,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 143,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "laliberte",
+      "laliberte/train_1718"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_alterthuemer_1835_page_3"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_302"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_304"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_311"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_544"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_537"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_vorwort_1858_page_5"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_zustand_1826_page_10"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/liszt_voelkerrecht_1898_page_139"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_msgermqu2124_1827_page_9"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0532"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0039"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1875_1_0013"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1883_3_0036"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_234"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_239"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_57"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_16"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_205"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 78,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 10,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 30420,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      678,
+      "p022",
+      "borderline",
+      6,
+      79,
+      0.3121
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      678,
+      "p023",
+      "borderline",
+      4,
+      91,
+      0.2777
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      964,
+      "p024",
+      "borderline",
+      6,
+      104,
+      0.1289
+    ]
+  ],
+  "peak_rss_mb": 75.16,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "mangue_language_records": 0
+}
