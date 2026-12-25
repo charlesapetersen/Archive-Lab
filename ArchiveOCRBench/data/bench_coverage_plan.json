@@ -321,8 +321,10 @@
             "format_note": "newsbook/broadside",
             "script": "Latn",
             "period": "1640–1700",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N358"
+            ],
+            "status_hint": "covered",
             "lead": "EEBO-TCP / Burney Collection",
             "notes": "",
             "live_tries": [
@@ -338,7 +340,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N358"
           },
           {
             "slot_id": "en-type-18c-colonial-americas",
@@ -21422,6 +21425,13 @@
       "region": "North America",
       "country": "United States",
       "modality": "mixed"
+    },
+    "N358": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-17c-pamphlet-newsbook",
+      "note": "12 clean quarto pages (21,601 chars) from Mercurius Publicus No. 36 (30 Aug - 6 Sept 1660; Boston Public Library mercuriuspublicu00lond + EEBO-TCP A71356 CC0)."
     }
   },
   "updated_date": "2026-12-25",

@@ -1,0 +1,161 @@
+{
+  "stratum": "N358",
+  "draw_sha256": "2e833c2479cc7ec185ea4387c5ecd18318a44dabfce1fd73b7541db623803e6a",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 849,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 183,
+  "text_identifier_samples": [
+    [
+      "test-00002-of-00003",
+      "impact",
+      "impact/00422433"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/523683_page_10"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_476"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/becher_psychosophia_1683_page_4"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_195"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gessner_buchdruckerkunst03_1741_page_305"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/glueck_pandecten02_1791_page_147"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/gressel_grabgedichte_1716_page_222"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hartmann_posten_1868_page_3"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moser_beleuchtung_1731_page_29"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_weltgeschichte0217_1744_page_7"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/sandrart_academie0202_1679_page_3"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/schwenter_deliciae_1636_page_6"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/ulrich_paridis_1662_page_9"
+    ],
+    [
+      "train-00024-of-00101",
+      "ocrd",
+      "ocrd/glauber_opera01_1658_0007"
+    ],
+    [
+      "train-00024-of-00101",
+      "ocrd",
+      "ocrd/weigel_gnothi02_1618_0016"
+    ],
+    [
+      "train-00025-of-00101",
+      "ahisto",
+      "ahisto/350_270"
+    ],
+    [
+      "train-00025-of-00101",
+      "boccace",
+      "boccace/Inc59_002"
+    ],
+    [
+      "train-00025-of-00101",
+      "dta",
+      "dta/moser_beleuchtung_1731_page_27"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/4136515"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      964,
+      "p571_f0017",
+      "borderline",
+      6,
+      105,
+      -0.0499
+    ]
+  ],
+  "peak_rss_mb": 89.97,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}
