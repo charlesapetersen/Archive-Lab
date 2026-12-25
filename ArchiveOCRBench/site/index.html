@@ -24976,6 +24976,118 @@ true,
 79
 ],
 "reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"glm-ocr",
+"group":"L13",
+"arm":"pp-doclayoutv3",
+"metric":"Unicode word F1",
+"n":35,
+"whole":0.9343879542644173,
+"regions":0.9502701481987968,
+"delta":{
+"n":35,
+"delta":0.015882193934379594,
+"p":0.7576242375762424,
+"lo":-0.029419400004927716,
+"hi":0.08063674098479716
+},
+"strict":{
+"n":35,
+"delta":0.02314586259606073,
+"p":0.5258474152584741,
+"lo":-0.02688990567344609,
+"hi":0.08885666277132585
+},
+"answered":[
+34,
+35
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L13",
+"arm":"pp-doclayoutv3",
+"metric":"Unicode word F1",
+"n":35,
+"whole":0.8769802020873544,
+"regions":0.9363954854620709,
+"delta":{
+"n":35,
+"delta":0.059415283374716514,
+"p":0.12738726127387262,
+"lo":-0.006026806660363006,
+"hi":0.14438093834496274
+},
+"strict":{
+"n":35,
+"delta":0.04139442985396117,
+"p":0.0704929507049295,
+"lo":0.0076124051263334195,
+"hi":0.08400601346181864
+},
+"answered":[
+35,
+35
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"glm-ocr",
+"group":"E27",
+"arm":"pp-doclayoutv3",
+"metric":"Unicode word F1",
+"n":20,
+"whole":0.9812022975622445,
+"regions":0.9841383650223067,
+"delta":{
+"n":20,
+"delta":0.002936067460062164,
+"p":0.38616138386161386,
+"lo":-0.002551416876335355,
+"hi":0.00947805095115552
+},
+"strict":{
+"n":20,
+"delta":-0.003341337930404703,
+"p":0.019998000199980003,
+"lo":-0.007394062013567871,
+"hi":-0.0005612567842986415
+},
+"answered":[
+20,
+20
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"E27",
+"arm":"pp-doclayoutv3",
+"metric":"Unicode word F1",
+"n":20,
+"whole":0.9839029366720489,
+"regions":0.9619138735636377,
+"delta":{
+"n":20,
+"delta":-0.021989063108411235,
+"p":9.999000099990002e-05,
+"lo":-0.0279813394154181,
+"hi":-0.016386427667368825
+},
+"strict":{
+"n":20,
+"delta":-0.00787064430690873,
+"p":9.999000099990002e-05,
+"lo":-0.010349753196144257,
+"hi":-0.005599886502317736
+},
+"answered":[
+20,
+20
+],
+"reader":"LightOnOCR-3 4B"
 }
 ],
 "paid":{
@@ -25016,7 +25128,38 @@ true,
 }
 }
 },
-"periodical_runs":{}
+"periodical_runs":{
+"glm-ocr":{
+"runtime_seconds":200.0,
+"requests":463,
+"capped":1,
+"errors":0,
+"model":"zai-org/GLM-OCR",
+"revision":"2e85a62840ccac27daa451df36c736c4636b8628",
+"max_new_tokens":8192,
+"versions":{
+"torch":"2.13.0",
+"transformers":"5.17.0",
+"vllm":"0.31.0",
+"docling-core":null
+}
+},
+"lightonocr3-4b":{
+"runtime_seconds":531.3,
+"requests":463,
+"capped":0,
+"errors":0,
+"model":"lightonai/LightOnOCR-3-4B",
+"revision":"b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+"max_new_tokens":8192,
+"versions":{
+"torch":"2.13.0",
+"transformers":"5.17.0",
+"vllm":"0.31.0",
+"docling-core":null
+}
+}
+}
 },
 "public_segmentation":[
 {
@@ -44669,12 +44812,68 @@ true,
 "pages":10
 },
 {
+"stratum":"L159",
+"language":"Nheengatu",
+"script":"Latn",
+"era":"19th century (1876)",
+"kind":"Interlinear bilingual printed book (Nheengatu with Portuguese word-for-word gloss)",
+"pages":12
+},
+{
 "stratum":"L16",
 "language":"Classical Nahuatl",
 "script":"Latn",
 "era":"Colonial Mexico (16th\u201318th century)",
 "kind":"Handwritten census and land records",
 "pages":40
+},
+{
+"stratum":"L160",
+"language":"English",
+"script":"Latn",
+"era":"1756 (18th-century maritime narrative on Gale ECCO microfilm)",
+"kind":"Degraded 18th-century bitonal microfilm print (roman & italic with long s)",
+"pages":13
+},
+{
+"stratum":"L161",
+"language":"English",
+"script":"Latn",
+"era":"1720 (18th-century British financial print on microfilm)",
+"kind":"Printed 18th-century financial treatise with long-s and figures (degraded microfilm)",
+"pages":30
+},
+{
+"stratum":"L162",
+"language":"Italian",
+"script":"Latn",
+"era":"1597 (16th-century Renaissance Italian print on microfilm)",
+"kind":"Printed 16th-century Italian military ordinances with long-s (degraded microfilm)",
+"pages":15
+},
+{
+"stratum":"L163",
+"language":"Spanish",
+"script":"Latn",
+"era":"1586 (Spanish Golden Age / Early Modern microfilm print)",
+"kind":"Single-column 16c Spanish dialogue printed book, 1-bit microfilm scan with long s and macrons",
+"pages":20
+},
+{
+"stratum":"L164",
+"language":"Kapingamarangi (Pikiram) / English",
+"script":"Latn",
+"era":"1915",
+"kind":"printed comparative vocabularies and grammatical notes",
+"pages":9
+},
+{
+"stratum":"L164",
+"language":"West Uvean (Fagauvea) / English",
+"script":"Latn",
+"era":"1922",
+"kind":"printed comparative vocabularies and grammatical notes",
+"pages":7
 },
 {
 "stratum":"L17",
@@ -48101,12 +48300,76 @@ true,
 "pages":30
 },
 {
+"stratum":"N267",
+"language":"Eastern Turki (Chagatai)",
+"script":"Arab",
+"era":"early 20th c. (ca. 1912\u20131913)",
+"kind":"Handwritten practical medical handbook on coarse Khotan paper (Eastern Turki / late Chagatai)",
+"pages":19
+},
+{
+"stratum":"N268",
+"language":"Manipuri",
+"script":"Mtei",
+"era":"20th-21st-century printed books and Imphal newspapers",
+"kind":"Printed Manipuri (Meitei Mayek script) book pages and newspaper column blocks",
+"pages":30
+},
+{
+"stratum":"N269",
+"language":"Welsh",
+"script":"Latn",
+"era":"1658 (Early Modern Welsh print)",
+"kind":"17th-century printed book (degraded Bodleian microfilm, roman + italic + long-s)",
+"pages":28
+},
+{
 "stratum":"N27",
 "language":"Colonial Valley Zapotec (with Spanish notarial lines)",
 "script":"Latn",
 "era":"17th\u201318th century (1642\u20131744)",
 "kind":"Handwritten manuscript",
 "pages":23
+},
+{
+"stratum":"N270",
+"language":"Kashmiri",
+"script":"Arab",
+"era":"20th-21st-century scanned printed books, poetry, essays, and calligraphic/handwritten prose",
+"kind":"Scanned Kashmiri (Perso-Arabic Nastaliq) book pages, literary criticism, poetry, and prose blocks",
+"pages":30
+},
+{
+"stratum":"N271",
+"language":"Dogri",
+"script":"Deva",
+"era":"20th-21st-century scanned printed books, fiction, drama, essays, and poetry",
+"kind":"Scanned Dogri (Devanagari) book pages, fiction, drama, essays, and verse couplets",
+"pages":30
+},
+{
+"stratum":"N272",
+"language":"Haida",
+"script":"Latn",
+"era":"1905 (early 20th-century ethnographic print, Boasian phonetic Latin)",
+"kind":"Early 20th-century printed book (letterpress, pure Haida facing pages)",
+"pages":14
+},
+{
+"stratum":"N273",
+"language":"Sundanese",
+"script":"Sund",
+"era":"modern printing (1990s-2010s Aksara Sunda Baku and one Old Sundanese excerpt)",
+"kind":"Printed Sundanese literary prose in Aksara Sunda script",
+"pages":18
+},
+{
+"stratum":"N274",
+"language":"Bodo",
+"script":"Deva",
+"era":"20th-21st-century scanned printed books, novels, and short fiction",
+"kind":"Scanned Bodo (Devanagari) printed book pages, prose fiction and dialogue",
+"pages":30
 },
 {
 "stratum":"N29",
@@ -61195,6 +61458,34 @@ true,
 ]
 },
 {
+"stratum":"L156",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":27,
+"with_text":27,
+"nes":0.9463286854352689,
+"word_f1":0.8153366624406252,
+"chars_read":21543,
+"truth_chars":21204,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9431753129698764,
+0.949672126126604
+],
+"word_f1_ci95":[
+0.8028086523303246,
+0.8280678450658533
+],
+"median_nes":0.9447092469018112,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9463286854352689,
+"non_cap_word_f1":0.8153366624406252,
+"wall_seconds":114.03,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"L157",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -61214,6 +61505,34 @@ true,
 0.07858021591734606,
 0.21628669328616187
 ]
+},
+{
+"stratum":"L157",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":10,
+"with_text":10,
+"nes":0.46634254284618837,
+"word_f1":0.19275253438931336,
+"chars_read":38803,
+"truth_chars":7444,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.304786234938682,
+0.6083077861088936
+],
+"word_f1_ci95":[
+0.10619846434345426,
+0.2775508435085717
+],
+"median_nes":0.5701960784313725,
+"cap_pages":2,
+"error_pages":0,
+"non_cap_nes":0.5749320311310417,
+"non_cap_word_f1":0.24071300627773787,
+"wall_seconds":43.13,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"L16",
@@ -81606,6 +81925,34 @@ true,
 ]
 },
 {
+"stratum":"N218",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":25,
+"with_text":25,
+"nes":0.32883289772561597,
+"word_f1":0.011766866982056857,
+"chars_read":66946,
+"truth_chars":19060,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.22770040403699526,
+0.4374619823006107
+],
+"word_f1_ci95":[
+0.0010126582278481013,
+0.0283123215275114
+],
+"median_nes":0.2854077253218884,
+"cap_pages":10,
+"error_pages":0,
+"non_cap_nes":0.5122991335933945,
+"non_cap_word_f1":0.01961144497009476,
+"wall_seconds":297.92,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N219",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -81982,6 +82329,34 @@ true,
 ]
 },
 {
+"stratum":"N220",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":12,
+"with_text":12,
+"nes":0.09256481447334436,
+"word_f1":0.002226600108525149,
+"chars_read":47358,
+"truth_chars":9199,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.054209485765693705,
+0.13094656465924168
+],
+"word_f1_ci95":[
+0.0002762103093162049,
+0.004602572177754886
+],
+"median_nes":0.1287262872628726,
+"cap_pages":5,
+"error_pages":0,
+"non_cap_nes":0.14777801938487273,
+"non_cap_word_f1":0.00358027706377208,
+"wall_seconds":129.46,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N221",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82003,6 +82378,34 @@ true,
 ]
 },
 {
+"stratum":"N221",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":25,
+"with_text":25,
+"nes":0.12531178871218343,
+"word_f1":0.0,
+"chars_read":34621,
+"truth_chars":13888,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.10675312004986867,
+0.14057116160064725
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.13988657844990549,
+"cap_pages":3,
+"error_pages":0,
+"non_cap_nes":0.1409412658484915,
+"non_cap_word_f1":0.0,
+"wall_seconds":154.88,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N222",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82022,6 +82425,34 @@ true,
 0.08299172974944381,
 0.10015617309618725
 ]
+},
+{
+"stratum":"N222",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":30,
+"with_text":30,
+"nes":0.2685806512668281,
+"word_f1":0.2476441783274041,
+"chars_read":72790,
+"truth_chars":24718,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.2139270721076602,
+0.3196598396950875
+],
+"word_f1_ci95":[
+0.1939959316318135,
+0.29751639074240527
+],
+"median_nes":0.3297619047619048,
+"cap_pages":8,
+"error_pages":0,
+"non_cap_nes":0.35365893730319364,
+"non_cap_word_f1":0.33290351535706164,
+"wall_seconds":226.14,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N223",
@@ -82073,6 +82504,34 @@ true,
 "report":"bench-corpus/ext-n223-n224-indic-ocr-09b-r200-20261224.md"
 },
 {
+"stratum":"N223",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":12,
+"with_text":12,
+"nes":0.9246090194934845,
+"word_f1":0.7123751241634523,
+"chars_read":22325,
+"truth_chars":22410,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9162330144109528,
+0.9327490697886952
+],
+"word_f1_ci95":[
+0.6882536552470597,
+0.7345317644320796
+],
+"median_nes":0.9277486910994764,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9246090194934845,
+"non_cap_word_f1":0.7123751241634523,
+"wall_seconds":94.17,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N224",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82122,6 +82581,34 @@ true,
 "report":"bench-corpus/ext-n223-n224-indic-ocr-09b-r200-20261224.md"
 },
 {
+"stratum":"N224",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":16,
+"with_text":16,
+"nes":0.5162319511477899,
+"word_f1":0.3230862999499499,
+"chars_read":73085,
+"truth_chars":55855,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.35623540407737236,
+0.6684861967785773
+],
+"word_f1_ci95":[
+0.20768940956990756,
+0.43281029379234726
+],
+"median_nes":0.7316680096696213,
+"cap_pages":6,
+"error_pages":0,
+"non_cap_nes":0.7627813737550748,
+"non_cap_word_f1":0.5006765729510894,
+"wall_seconds":123.92,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N225",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82143,6 +82630,34 @@ true,
 ]
 },
 {
+"stratum":"N225",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":30,
+"with_text":30,
+"nes":0.45813772258559254,
+"word_f1":0.641274621298147,
+"chars_read":5851,
+"truth_chars":5832,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.36145048796394086,
+0.5504073224224569
+],
+"word_f1_ci95":[
+0.6271964441306497,
+0.6554179637065783
+],
+"median_nes":0.6216216216216216,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.45813772258559254,
+"non_cap_word_f1":0.641274621298147,
+"wall_seconds":171.34,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N227",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82162,6 +82677,34 @@ true,
 0.061957392442937284,
 0.10914025266460273
 ]
+},
+{
+"stratum":"N227",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":10,
+"with_text":10,
+"nes":0.47571503272416715,
+"word_f1":0.17242019711477707,
+"chars_read":34610,
+"truth_chars":18235,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.327838013267664,
+0.5936787647659655
+],
+"word_f1_ci95":[
+0.11070744248277378,
+0.2293789918481716
+],
+"median_nes":0.5920550038197097,
+"cap_pages":2,
+"error_pages":0,
+"non_cap_nes":0.5784480431333575,
+"non_cap_word_f1":0.21184283407746368,
+"wall_seconds":45.34,
+"report":"bench-corpus/ext-mc134-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N228",
@@ -82789,6 +83332,34 @@ true,
 ]
 },
 {
+"stratum":"N237",
+"reader":"Indic-OCR 0.9B (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":30,
+"with_text":30,
+"nes":0.7896886601518679,
+"word_f1":0.48616808995019956,
+"chars_read":16822,
+"truth_chars":17782,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.7751728645047358,
+0.8040761355560447
+],
+"word_f1_ci95":[
+0.4639609461541588,
+0.5098235466728749
+],
+"median_nes":0.7980049875311721,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.7896886601518679,
+"non_cap_word_f1":0.48616808995019956,
+"wall_seconds":102.16,
+"report":"bench-corpus/ext-n237-n251-indic-r200-20261224.md"
+},
+{
 "stratum":"N238",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -82808,6 +83379,34 @@ true,
 0.10425682792652242,
 0.1741690122620815
 ]
+},
+{
+"stratum":"N238",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":16,
+"with_text":16,
+"nes":0.6088116291695098,
+"word_f1":0.19962403642849255,
+"chars_read":6946,
+"truth_chars":6978,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.5613762890076642,
+0.6526679953734128
+],
+"word_f1_ci95":[
+0.15241792811562155,
+0.2514869511923342
+],
+"median_nes":0.6365853658536585,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.6088116291695098,
+"non_cap_word_f1":0.19962403642849255,
+"wall_seconds":21.22,
+"report":"bench-corpus/ext-mc143-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N24",
@@ -83083,6 +83682,34 @@ true,
 ]
 },
 {
+"stratum":"N244",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":25,
+"with_text":25,
+"nes":0.9775716038365145,
+"word_f1":0.9206833402572123,
+"chars_read":22775,
+"truth_chars":22566,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9739351492048136,
+0.9809556222912839
+],
+"word_f1_ci95":[
+0.9073554094021792,
+0.9333929962871637
+],
+"median_nes":0.9786150712830958,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9775716038365145,
+"non_cap_word_f1":0.9206833402572123,
+"wall_seconds":123.4,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N245",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -83102,6 +83729,34 @@ true,
 0.0,
 0.0
 ]
+},
+{
+"stratum":"N245",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":11,
+"with_text":11,
+"nes":0.017331275884936378,
+"word_f1":0.0,
+"chars_read":153253,
+"truth_chars":18847,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.013590582104161551,
+0.020769032297534764
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.02010710316257447,
+"cap_pages":11,
+"error_pages":0,
+"non_cap_nes":0.0,
+"non_cap_word_f1":0.0,
+"wall_seconds":87.61,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N246",
@@ -83524,6 +84179,62 @@ true,
 ]
 },
 {
+"stratum":"N251",
+"reader":"Indic-OCR 0.9B (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":15,
+"with_text":15,
+"nes":0.4618645255056932,
+"word_f1":0.40030114230058955,
+"chars_read":71196,
+"truth_chars":53348,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.3695216981414668,
+0.5574726306623617
+],
+"word_f1_ci95":[
+0.3283153872975484,
+0.4684886712259626
+],
+"median_nes":0.45238095238095233,
+"cap_pages":4,
+"error_pages":0,
+"non_cap_nes":0.5465708588052819,
+"non_cap_word_f1":0.47246174900216703,
+"wall_seconds":149.47,
+"report":"bench-corpus/ext-n237-n251-indic-r200-20261224.md"
+},
+{
+"stratum":"N251",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":15,
+"with_text":15,
+"nes":0.5924418521352453,
+"word_f1":0.2987253048127947,
+"chars_read":51587,
+"truth_chars":53348,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.49186416854199483,
+0.670105078815915
+],
+"word_f1_ci95":[
+0.24846013719854276,
+0.33201414279739794
+],
+"median_nes":0.6759192501802451,
+"cap_pages":1,
+"error_pages":0,
+"non_cap_nes":0.6278677561988609,
+"non_cap_word_f1":0.3200628265851372,
+"wall_seconds":145.42,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N252",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -83643,6 +84354,34 @@ true,
 ]
 },
 {
+"stratum":"N254",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":25,
+"with_text":19,
+"nes":0.002291540782368213,
+"word_f1":0.0,
+"chars_read":51188,
+"truth_chars":17988,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.0,
+0.005753493493921829
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.0,
+"cap_pages":6,
+"error_pages":0,
+"non_cap_nes":0.0,
+"non_cap_word_f1":0.0,
+"wall_seconds":208.28,
+"report":"bench-corpus/ext-mc143-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N255",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -83662,6 +84401,34 @@ true,
 0.5985186102597805,
 0.6520585775421168
 ]
+},
+{
+"stratum":"N255",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":23,
+"with_text":23,
+"nes":0.935260388457577,
+"word_f1":0.7469041642062123,
+"chars_read":19113,
+"truth_chars":18906,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9270989933565115,
+0.9419809269218657
+],
+"word_f1_ci95":[
+0.7212166300793433,
+0.769930951898371
+],
+"median_nes":0.9407665505226481,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.935260388457577,
+"non_cap_word_f1":0.7469041642062123,
+"wall_seconds":116.68,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N256",
@@ -83685,6 +84452,34 @@ true,
 ]
 },
 {
+"stratum":"N256",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"paddle-vl16",
+"pages":11,
+"with_text":11,
+"nes":0.34758412962365853,
+"word_f1":0.07454409792931299,
+"chars_read":47247,
+"truth_chars":15982,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.23905022331227607,
+0.44682890326568425
+],
+"word_f1_ci95":[
+0.044397415787020604,
+0.10279615109587495
+],
+"median_nes":0.4491048593350384,
+"cap_pages":3,
+"error_pages":0,
+"non_cap_nes":0.45164708502399237,
+"non_cap_word_f1":0.10167305214455452,
+"wall_seconds":73.5,
+"report":"bench-corpus/ext-mc143-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N257",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -83706,6 +84501,34 @@ true,
 ]
 },
 {
+"stratum":"N257",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":14,
+"with_text":14,
+"nes":0.014179556579077142,
+"word_f1":0.0,
+"chars_read":97958,
+"truth_chars":13045,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.00445158983115755,
+0.025971653596544225
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.0050837748818559625,
+"cap_pages":11,
+"error_pages":0,
+"non_cap_nes":0.0006643281396891595,
+"non_cap_word_f1":0.0,
+"wall_seconds":148.65,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
+},
+{
 "stratum":"N259",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -83725,6 +84548,34 @@ true,
 0.08255979156762516,
 0.12127203114000051
 ]
+},
+{
+"stratum":"N259",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+"pages":19,
+"with_text":19,
+"nes":0.373408148902254,
+"word_f1":0.09337799217999057,
+"chars_read":24754,
+"truth_chars":6694,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.30330802969602627,
+0.43441716190761465
+],
+"word_f1_ci95":[
+0.06644406776225291,
+0.1234069508428164
+],
+"median_nes":0.4157303370786517,
+"cap_pages":2,
+"error_pages":0,
+"non_cap_nes":0.4151336713166077,
+"non_cap_word_f1":0.10402531670266202,
+"wall_seconds":205.22,
+"report":"bench-corpus/ext-mc147-paddle-r100-auto-20261224.md"
 },
 {
 "stratum":"N26",
@@ -84017,6 +84868,90 @@ true,
 "word_f1_ci95":[
 0.4231341035480247,
 0.5399112460264172
+]
+},
+{
+"stratum":"N265",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":13,
+"with_text":13,
+"nes":0.19597742028080434,
+"word_f1":0.0833916313824408,
+"chars_read":4049,
+"truth_chars":8525,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.16864104308335695,
+0.22207783959779442
+],
+"word_f1_ci95":[
+0.06177465368877328,
+0.1071148015157862
+]
+},
+{
+"stratum":"N266",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":30,
+"with_text":30,
+"nes":0.08471985381803572,
+"word_f1":0.03568612650367057,
+"chars_read":7455,
+"truth_chars":41321,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.06995767628771368,
+0.09902006293081043
+],
+"word_f1_ci95":[
+0.02443593378382649,
+0.04837912784335421
+]
+},
+{
+"stratum":"N267",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":19,
+"with_text":19,
+"nes":0.5272887859796576,
+"word_f1":0.07441904786762894,
+"chars_read":8253,
+"truth_chars":10781,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.5074498921671549,
+0.5461994428692926
+],
+"word_f1_ci95":[
+0.06004253534047357,
+0.08945927113694815
+]
+},
+{
+"stratum":"N268",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":30,
+"with_text":25,
+"nes":0.0947742130889619,
+"word_f1":0.0,
+"chars_read":3254,
+"truth_chars":11513,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.06865806700628409,
+0.12252601845994486
+],
+"word_f1_ci95":[
+0.0,
+0.0
 ]
 },
 {
@@ -184490,7 +185425,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"himalayas_tibetan_plateau",
 "region_label":"Himalayas & Tibetan Plateau",
 "era":"1750_1900",
@@ -184514,12 +185449,35 @@ true,
 "x":708.28,
 "y":158.23,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":32.88,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.88,
+"answered_pages":25,
+"refused_pages":0,
+"pages_scored":25,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":32.88,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.88,
+"answered_pages":25,
+"refused_pages":0,
+"pages_scored":25,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":1.74,
 "reader":"Apple Vision",
@@ -184536,7 +185494,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Twenty-five clean Tibetan Ume/Gyuyig (Khyugyig) cursive manuscript leaves (189 lines, 19,692 chars) from BDRC/tibetan-ocr-benchmark (CC0-1.0, transcriptions by Dharmaduta). Original-script Tibetan Unicode (U+0F00\u2013U+0FFF) only, NFC-normalized. Clean of CHURRO-DS cbeaba69 (0 metadata, 0 text, 0/421 passage, 0/99,491 SHA-256, 0/58,500 held-out perceptual matches). Exclude BDRC/tibetan-ocr / Yigdzin checkpoints.",
 "source_links":[
 {
@@ -185167,6 +186125,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":9.26,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":9.26,
+"answered_pages":12,
+"refused_pages":0,
+"pages_scored":12,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":15.38,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -185302,6 +186272,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":12.53,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":12.53,
+"answered_pages":25,
+"refused_pages":0,
+"pages_scored":25,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":14.49,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -185392,6 +186374,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":26.86,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":26.86,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":28.5,
 "reader":"Apple Vision",
@@ -185600,6 +186594,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":92.46,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":92.46,
+"answered_pages":12,
+"refused_pages":0,
+"pages_scored":12,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":94.36,
 "reader":"Indic-OCR 0.9B (Colab T4)",
 "scope":"stratum",
@@ -185719,11 +186725,11 @@ true,
 "y":209.18,
 "best_cloud":null,
 "best_local":{
-"nes":38.26,
-"reader":"Indic-OCR 0.9B (Colab T4)",
+"nes":51.62,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":38.26,
+"nes_strict":51.62,
 "answered_pages":16,
 "refused_pages":0,
 "pages_scored":16,
@@ -185746,6 +186752,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":51.62,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":51.62,
+"answered_pages":16,
+"refused_pages":0,
+"pages_scored":16,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":38.26,
 "reader":"Indic-OCR 0.9B (Colab T4)",
@@ -185870,7 +186888,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"se_asia_other",
 "region_label":"Southeast Asia & Other",
 "era":"1750_1900",
@@ -185893,12 +186911,35 @@ true,
 "x":750.95,
 "y":184.33,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":45.81,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":45.81,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":45.81,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":45.81,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":0.0,
 "reader":"Apple Vision",
@@ -185915,7 +186956,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (single annotator correcting OCR drafts, no documented second review). Private-use glyphs in the reference cap scores below 100%.",
 "source_links":[
 {
@@ -185963,11 +187004,11 @@ true,
 "y":87.23,
 "best_cloud":null,
 "best_local":{
-"nes":24.98,
-"reader":"Apple Vision",
+"nes":47.57,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":24.98,
+"nes_strict":47.57,
 "answered_pages":10,
 "refused_pages":0,
 "pages_scored":10,
@@ -185990,6 +187031,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":47.57,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":47.57,
+"answered_pages":10,
+"refused_pages":0,
+"pages_scored":10,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":24.98,
 "reader":"Apple Vision",
@@ -188127,11 +189180,11 @@ true,
 "y":208.93,
 "best_cloud":null,
 "best_local":{
-"nes":11.97,
-"reader":"Apple Vision",
+"nes":78.97,
+"reader":"Indic-OCR 0.9B (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":11.97,
+"nes_strict":78.97,
 "answered_pages":30,
 "refused_pages":0,
 "pages_scored":30,
@@ -188155,6 +189208,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":78.97,
+"reader":"Indic-OCR 0.9B (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":78.97,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":11.97,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -188170,7 +189235,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"both_struggle",
+"verdict":"awaiting_cloud",
 "note":"30 body pages (PDF pp. 5-34, 1772x2388 RGB) from Sahasr\u0101rdha tu\u1e37u g\u0101de\u1e37u (500 Tulu Proverbs), Mangalore 1874. Public domain; tcy.wikisource.org ProofreadPage level 4 (Validated). Tier 3 South Asia global breadth.",
 "source_links":[
 {
@@ -188334,11 +189399,11 @@ true,
 "y":104.75,
 "best_cloud":null,
 "best_local":{
-"nes":46.37,
-"reader":"Apple Vision",
+"nes":60.88,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":46.37,
+"nes_strict":60.88,
 "answered_pages":16,
 "refused_pages":0,
 "pages_scored":16,
@@ -188361,6 +189426,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":60.88,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":60.88,
+"answered_pages":16,
+"refused_pages":0,
+"pages_scored":16,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":46.37,
 "reader":"Apple Vision",
@@ -189547,11 +190624,11 @@ true,
 "y":203.82,
 "best_cloud":null,
 "best_local":{
-"nes":97.24,
-"reader":"Apple Vision",
+"nes":97.76,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":97.24,
+"nes_strict":97.76,
 "answered_pages":25,
 "refused_pages":0,
 "pages_scored":25,
@@ -189574,6 +190651,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":97.76,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":97.76,
+"answered_pages":25,
+"refused_pages":0,
+"pages_scored":25,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":97.24,
 "reader":"Apple Vision",
@@ -189761,6 +190850,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":1.73,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":1.73,
+"answered_pages":11,
+"refused_pages":0,
+"pages_scored":11,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":6.28,
 "reader":"Apple Vision",
@@ -190750,6 +191851,30 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":59.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":59.24,
+"answered_pages":15,
+"refused_pages":0,
+"pages_scored":15,
+"completion":1.0,
+"metric":"strict"
+},
+{
+"nes":46.19,
+"reader":"Indic-OCR 0.9B (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":46.19,
+"answered_pages":15,
+"refused_pages":0,
+"pages_scored":15,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":93.55,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -191088,6 +192213,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":0.23,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":0.23,
+"answered_pages":19,
+"refused_pages":0,
+"pages_scored":25,
+"completion":0.76,
+"metric":"strict"
+},
 {
 "nes":0.16,
 "reader":"Apple Vision",
@@ -214085,6 +215222,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":34.76,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":34.76,
+"answered_pages":11,
+"refused_pages":0,
+"pages_scored":11,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":54.85,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -214144,11 +215293,11 @@ true,
 "y":92.9,
 "best_cloud":null,
 "best_local":{
-"nes":82.95,
-"reader":"Apple Vision",
+"nes":93.53,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":82.95,
+"nes_strict":93.53,
 "answered_pages":23,
 "refused_pages":0,
 "pages_scored":23,
@@ -214172,6 +215321,18 @@ true,
 "cloud":[],
 "local":[
 {
+"nes":93.53,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":93.53,
+"answered_pages":23,
+"refused_pages":0,
+"pages_scored":23,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":82.95,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -214187,7 +215348,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"awaiting_cloud",
+"verdict":"open_ready",
 "note":"Tier 3 Celtic / Welsh breadth (cy-type-16c-print). 23 pages (23,128 truth chars) of 1593 London Welsh print (roman + italic + decorated drop caps + long-s), ~350 years earlier than N34 (late 19th c. Drych yr Amseroedd). ProQuest EEBO 400 ppi microfilm scans + CC0 EEBO-TCP TEI XML (A07530.xml); publish_image: false.",
 "source_links":[
 {
@@ -214211,7 +215372,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"mena",
 "region_label":"Middle East & North Africa",
 "era":"1000_1500",
@@ -214234,12 +215395,35 @@ true,
 "x":558.14,
 "y":157.14,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":1.42,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":1.42,
+"answered_pages":14,
+"refused_pages":0,
+"pages_scored":14,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":1.42,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":1.42,
+"answered_pages":14,
+"refused_pages":0,
+"pages_scored":14,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":0.78,
 "reader":"Apple Vision",
@@ -214256,7 +215440,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Medieval Genizah leaves of the midrash Pirqa de-Rabbenu ha-Qadosh.",
 "source_links":[
 {
@@ -214300,11 +215484,11 @@ true,
 "y":104.75,
 "best_cloud":null,
 "best_local":{
-"nes":33.22,
-"reader":"Apple Vision",
+"nes":37.34,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":33.22,
+"nes_strict":37.34,
 "answered_pages":19,
 "refused_pages":0,
 "pages_scored":19,
@@ -214327,6 +215511,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":37.34,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":37.34,
+"answered_pages":19,
+"refused_pages":0,
+"pages_scored":19,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":33.22,
 "reader":"Apple Vision",
@@ -214387,11 +215583,11 @@ true,
 "y":79.81,
 "best_cloud":null,
 "best_local":{
-"nes":92.27,
-"reader":"Apple Vision",
+"nes":94.63,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":92.27,
+"nes_strict":94.63,
 "answered_pages":27,
 "refused_pages":0,
 "pages_scored":27,
@@ -214414,6 +215610,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":94.63,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":94.63,
+"answered_pages":27,
+"refused_pages":0,
+"pages_scored":27,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":92.27,
 "reader":"Apple Vision",
@@ -214478,11 +215686,11 @@ true,
 "y":186.54,
 "best_cloud":null,
 "best_local":{
-"nes":37.87,
-"reader":"Apple Vision",
+"nes":46.63,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":37.87,
+"nes_strict":46.63,
 "answered_pages":10,
 "refused_pages":0,
 "pages_scored":10,
@@ -214505,6 +215713,18 @@ true,
 "score_details":{
 "cloud":[],
 "local":[
+{
+"nes":46.63,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":46.63,
+"answered_pages":10,
+"refused_pages":0,
+"pages_scored":10,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":37.87,
 "reader":"Apple Vision",
@@ -215113,7 +216333,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"se_asia_other",
 "region_label":"Southeast Asia & Other",
 "era":"1900_present",
@@ -215136,16 +216356,51 @@ true,
 "x":791.73,
 "y":263.54,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":19.6,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":19.6,
+"answered_pages":13,
+"refused_pages":0,
+"pages_scored":13,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":19.6,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":19.6,
+"answered_pages":13,
+"refused_pages":0,
+"pages_scored":13,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":19.6,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":19.6,
+"answered_pages":13,
+"refused_pages":0,
+"pages_scored":13,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"",
 "source_links":[
 {
@@ -215169,7 +216424,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"south_asia",
 "region_label":"South Asia",
 "era":"1900_present",
@@ -215192,16 +216447,51 @@ true,
 "x":688.25,
 "y":227.03,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":8.47,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":8.47,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":8.47,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":8.47,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":8.47,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":8.47,
+"answered_pages":30,
+"refused_pages":0,
+"pages_scored":30,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Thirty full-page scans from held-out BJT test volumes 12 (Digha Nikaya), 29 (Sutta Nipata), and 47 (Vibhangappakarana) paired with human-entered tipitaka.lk Pali transcriptions (pathnirvana/sinhala-pali-ocr, CC BY 4.0). Tier 2 reference (corrected tipitaka.lk editions aligned to printed lines; dataset card notes ~1-2% character differences vs physical print, independent proofreading undocumented).",
 "source_links":[
 {
@@ -215335,18 +216625,1518 @@ true,
 "has_sample":false,
 "sample_url":null,
 "sample_image_url":null
+},
+{
+"id":"N267",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"scored",
+"region":"east_asia",
+"region_label":"East Asia",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"early 20th c. (ca. 1912\u20131913)",
+"script":"Arabic (Perso-Arabic)",
+"languages":"Eastern Turki (Chagatai)",
+"kind":"Handwritten practical medical handbook on coarse Khotan paper",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":19,
+"countries":[
+"CN"
+],
+"place":"Kashgar (Kashghar), Xinjiang, China",
+"place_precision":"regional_anchor",
+"place_basis":"Lund University Library MS Jarring Prov. 351 (Handbook of Medicine, receipt dated 1331/1912-13) was acquired in Kashghar in 1929 by Gunnar Jarring.",
+"lon":75.98976,
+"lat":39.4704,
+"x":663.71,
+"y":128.66,
+"best_cloud":null,
+"best_local":{
+"nes":52.73,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.73,
+"answered_pages":19,
+"refused_pages":0,
+"pages_scored":19,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":52.73,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.73,
+"answered_pages":19,
+"refused_pages":0,
+"pages_scored":19,
+"completion":1.0,
+"metric":"strict"
+},
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[
+{
+"nes":52.73,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.73,
+"answered_pages":19,
+"refused_pages":0,
+"pages_scored":19,
+"completion":1.0,
+"metric":"strict"
+}
+]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"both_struggle",
+"note":"Nineteen strictly clean medical-section folio sides (ff. 3a-18b) from Jarring Prov. 351 (Lund University Library, acquired in Kashghar 1929) paired with ATMO's CC BY-SA 4.0 diplomatic TEI P5 edition retrieved from Archive-It snapshot 20260916124811id_. Distinct manuscript/genre from N118 (Prov. 9), N122 (Prov. 24), and N176 (Prov. 328). Exclude any Chagatai/Turki HTR specialist trained on ATMO/Jarring Prov. 351.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_003_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/index.xhtml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_003_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_004_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_004_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_005_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_006_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_007_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_007_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_008_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_009_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_010_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_012_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_013_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_014_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_015_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_016_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_016_v.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_017_r.Lanczos.800.65.jpg"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/2015/images/Jarring_Prov_351_New/Jarring_Prov_351_fol_018_v.Lanczos.800.65.jpg"
+}
+],
+"licences":[
+"CC BY-SA 4.0 (ATMO project text & web edition; credit ATMO and Lund University Library Jarring Collection)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N268",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_asia",
+"region_label":"South Asia",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"20th\u201321st-century",
+"script":"Meitei Mayek",
+"languages":"Manipuri",
+"kind":"Printed Manipuri (Meitei Mayek) book pages and newspaper column blocks",
+"medium":"print",
+"medium_label":"Print",
+"pages":30,
+"countries":[
+"IN"
+],
+"place":"Imphal, Manipur, India",
+"place_precision":"regional_anchor",
+"place_basis":"Printed Manipuri (Meitei Mayek) books and Imphal newspaper columns curated in sarvamai/indic-ocr-bench (Apache 2.0); anchored at Imphal, capital of Manipur.",
+"lon":93.9368,
+"lat":24.817,
+"x":718.42,
+"y":172.85,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[
+{
+"nes":9.48,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":9.48,
+"answered_pages":25,
+"refused_pages":0,
+"pages_scored":30,
+"completion":0.8333,
+"metric":"strict"
+}
+]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"30 longest semantic text-block PNG crops from sarvamai/indic-ocr-bench official test split (Apache 2.0; 11,513 chars, double-reviewed by human experts). First Meitei Mayek (Mtei) and Manipuri stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_7"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_11"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_22"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_25"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_36"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_49"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_50"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_58"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_61"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_67"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_78"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_79"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_80"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_86"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_87"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_94"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_95"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_103"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_124"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_125"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_145"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_179"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_180"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_184"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_189"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_191"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_198"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_200"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_204"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet#indic_ocr_bench_test_mni_205"
+}
+],
+"licences":[
+"Apache 2.0 (sarvamai/indic-ocr-bench dataset card)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L160",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1750_1900",
+"era_label":"1750\u20131900 (18th\u201319th c.)",
+"period_detail":"1756",
+"script":"Latin",
+"languages":"English",
+"kind":"Degraded 18th-century bitonal microfilm print (long s)",
+"medium":"print",
+"medium_label":"Print",
+"pages":13,
+"countries":[
+"GB"
+],
+"place":"London (1756 maritime narrative on microfilm)",
+"place_precision":"provenance",
+"place_basis":"London imprint dated 1756; publication city attested on the title page.",
+"lon":-0.1276,
+"lat":51.5074,
+"x":479.71,
+"y":92.9,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"13 pages of an 18th-century English maritime narrative reproduced on degraded bitonal microfilm with heavy bleed-through, speckling, and broken type; independently keyed reference preserves literal long s.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://go.gale.com/ps/retrieve.do?docId=GALE%7CCW0124634151&prodId=ECCO"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/textcreationpartnership/K032959.000/master/K032959.000.xml"
+}
+],
+"licences":[
+"Transcription: ECCO-TCP Phase 1 (K032959.000), CC0 1.0. Images: Gale Eighteenth Century Collections Online (ECCO) microfilm via Stanford Libraries, private benchmark storage only; publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N269",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1658 (17th-century Early Modern Welsh print)",
+"script":"Latin",
+"languages":"Welsh",
+"kind":"17th-century printed book (Welsh catechism, degraded microfilm)",
+"medium":"print",
+"medium_label":"Print",
+"pages":28,
+"countries":[
+"GB"
+],
+"place":"London, England (Welsh-language catechism)",
+"place_precision":"provenance",
+"place_basis":"Imprint: London, 1658 (Wing U190 / ESTC R21633 / EEBO-TCP A64662, James Ussher trans. Rowland Vaughan, Y llwybraidd-fodd byrr o gristianogawl grefydd).",
+"lon":-0.1276,
+"lat":51.5072,
+"x":479.71,
+"y":92.9,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Tier 3 Celtic / Welsh breadth (cy-type-17c-print). 28 clean pages (18,866 truth chars) of degraded 1658 Bodleian 1-bit CCITT microfilm (roman + italic + long-s + heavy speckle/show-through + marginalia), 65 years after N255 (1593 poetic treatise, Huntington copy) and ~220+ years before N34 (late 19th c. Drych yr Amseroedd). ProQuest EEBO scans + CC0 EEBO-TCP TEI XML (A64662.xml); publish_image: false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.proquest.com/eebo/docview/2240952623"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://github.com/textcreationpartnership/A64662/blob/master/A64662.xml"
+}
+],
+"licences":[
+"Transcriptions: EEBO-TCP Phase 1 (A64662), CC0 1.0 Public Domain Dedication (textcreationpartnership/A64662). Digital images: ProQuest EEBO (microfilm 901:63, Bodleian Library copy) via Stanford institutional subscription; publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L159",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"south_america",
+"region_label":"South America",
+"era":"1750_1900",
+"era_label":"1750\u20131900 (18th\u201319th c.)",
+"period_detail":"1876",
+"script":"Latin",
+"languages":"Nheengatu (yrl), Portuguese",
+"kind":"Interlinear bilingual printed Amazonian legends (Nheengatu with Portuguese gloss)",
+"medium":"print",
+"medium_label":"Print",
+"pages":12,
+"countries":[
+"BR"
+],
+"place":"Rio de Janeiro (printed); Amazon Basin / Manaus (language anchor)",
+"place_precision":"regional_anchor",
+"place_basis":"Printed in Rio de Janeiro, 1876 (Typographia da Reforma); Nheengatu (L\u00edngua Geral Amaz\u00f4nica) legends collected in the Brazilian Amazon.",
+"lon":-60.0217,
+"lat":-3.119,
+"x":323.19,
+"y":257.43,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Tier 2 reference (1 level-4 validated page + 11 level-3 single-proofread human pages on pt.wikisource.org, CC BY-SA 4.0; deterministic extraction with minor noted wiki typos). Latin script with 19th-c. combining underdot/comma/tilde diacritics.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://pt.wikisource.org/wiki/Galeria:O_Selvagem_(Senado_Federal).pdf"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/530551"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529598"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529617"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529620"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529622"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529654"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529684"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/529682"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/536505"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/538815"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/538836"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/530354"
+}
+],
+"licences":[
+"Scan: public domain (1876 Brazil print, Biblioteca Digital do Senado Federal via Wikimedia Commons). Transcription: Portuguese Wikisource contributors (CC BY-SA 4.0)."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L161",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1720",
+"script":"Latin",
+"languages":"English",
+"kind":"Printed 18th-century financial treatise with long-s and figures (degraded microfilm)",
+"medium":"print",
+"medium_label":"Print",
+"pages":30,
+"countries":[
+"GB"
+],
+"place":"London, United Kingdom",
+"place_precision":"provenance",
+"place_basis":"Printed for T. Warner at the Black-Boy in Pater-Noster-Row, London, 1720 (title page and ESTC T56874).",
+"lon":-0.1278,
+"lat":51.5074,
+"x":479.71,
+"y":92.9,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"30 clean body pages (25 with numeric figures, 711 long-s chars) of Daniel Defoe's The Chimera (London: T. Warner, 1720; ESTC T56874 / Gale ECCO CW0103788455 microfilm PDF) paired 1-to-1 with ECCO-TCP Phase I K050274.000 (CC0). Fills degraded-microfilm coverage gap (ArchiveOCR-Index v1.0). Sealed holdout; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://go.gale.com/ps/retrieve.do?docId=GALE%7CCW0103788455&prodId=ECCO"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/TextCreationPartnership/K050274.000/master/K050274.000.xml"
+}
+],
+"licences":[
+"Transcription: ECCO-TCP Phase I (K050274.000), CC0 1.0 Universal. Images: Gale Eighteenth Century Collections Online (CW0103788455, microfilm scan), private benchmark storage only; publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L163",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1586 (Spanish Golden Age / Early Modern microfilm print)",
+"script":"Latin",
+"languages":"Spanish",
+"kind":"Single-column 16c Spanish dialogue printed book (1-bit microfilm scan, long s & macrons)",
+"medium":"print",
+"medium_label":"Print",
+"pages":20,
+"countries":[
+"GB",
+"ES"
+],
+"place":"Oxford, United Kingdom",
+"place_precision":"provenance",
+"place_basis":"Printed in Oxford by Joseph Barnes in 1586 (false imprint 'Paris'), per STC 24568 / ESTC S112536.",
+"lon":-1.25773,
+"lat":51.75202,
+"x":477.15,
+"y":92.18,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"20 clean body pages from Alfonso de Vald\u00e9s, Dialogo en que particularmente se tratan las cosas acaecidas en Roma el a\u00f1o de M.D.XXVII (Oxford [imprint: Paris]: Joseph Barnes, 1586; STC 24568; Bodleian Library microfilm reel 1612:14), paired with CC0 EEBO-TCP Phase 2 A14252.xml. Non-scriptural political/historical dialogue on degraded 1-bit microfilm; complements L101 (1573 Valencia two-column commercial law, high-res scan; NES 0.831 on Gemini Helium). Private evaluation (publish_image=false).",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.proquest.com/eebo/docview/2240944216"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/TextCreationPartnership/A14252/master/A14252.xml"
+}
+],
+"licences":[
+"Transcription: EEBO-TCP Phase 2 (A14252), CC0 1.0. Images: Bodleian Library microfilm via ProQuest EEBO, private benchmark storage only; publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L162",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1597",
+"script":"Latin",
+"languages":"Italian",
+"kind":"Printed 16th-century Italian military ordinances with long-s (degraded microfilm)",
+"medium":"print",
+"medium_label":"Print",
+"pages":15,
+"countries":[
+"GB"
+],
+"place":"London, United Kingdom",
+"place_precision":"provenance",
+"place_basis":"Place of publication and printer assigned from STC 24482 ([London: R. Field], 1597; EEBO-TCP A14165).",
+"lon":-0.1278,
+"lat":51.5074,
+"x":479.71,
+"y":92.9,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"15 clean interior body pages (19,729 truth chars, 930 diplomatic long-s chars) of Petruccio Ubaldini's Militia del gran duca di Thoscana (London: R. Field, 1597; STC 24482 / ESTC S119613 / ProQuest EEBO microfilm 1533:03, Cambridge University Library copy) paired 1-to-1 with EEBO-TCP Phase 2 XML (A14165, CC0 1.0). Degraded 1-bit CCITT microfilm with speckle, ink breakup, italic subheadings, drop-cap initials, and two-column town list on p. 57. publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.proquest.com/eebo/docview/2240938420"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/TextCreationPartnership/A14165/master/A14165.xml"
+}
+],
+"licences":[
+"Transcription: EEBO-TCP Phase 2 (A14165), CC0 1.0 Universal. Images: ProQuest Early English Books Online (microfilm 1533:03, Cambridge University Library copy), private benchmark storage only; publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N270",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_asia",
+"region_label":"South Asia",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"20th\u201321st-century",
+"script":"Arabic (Nastaliq)",
+"languages":"Kashmiri",
+"kind":"Scanned Kashmiri (Perso-Arabic Nastaliq) book pages, poetry, literary criticism, and prose blocks",
+"medium":"print",
+"medium_label":"Print",
+"pages":30,
+"countries":[
+"IN"
+],
+"place":"Srinagar, Jammu and Kashmir, India",
+"place_precision":"regional_anchor",
+"place_basis":"Scanned Kashmiri (Perso-Arabic Nastaliq) books, poetry, and essays curated in sarvamai/indic-ocr-bench (Apache 2.0); anchored at Srinagar, capital of Jammu and Kashmir.",
+"lon":74.7973,
+"lat":34.0837,
+"x":664.67,
+"y":144.84,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"30 longest genuine scanned Kashmiri (Perso-Arabic Nastaliq) semantic text-block PNG crops from sarvamai/indic-ocr-bench official test split (Apache 2.0; 7,547 chars, 0% pure-white synthetic background, double-reviewed by human experts). Includes printed Nastaliq books and calligraphic/handwritten prose blocks (e.g., kas_160, kas_165). First Kashmiri stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_9"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench?language=Kashmiri"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_13"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_14"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_27"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_28"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_29"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_30"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_33"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_34"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_35"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_37"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_38"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_39"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_41"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_42"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_44"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_45"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_48"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_52"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_53"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_57"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_60"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_61"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_62"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_65"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_66"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_157"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_160"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_165"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Kashmiri#indic_ocr_bench_test_kas_168"
+}
+],
+"licences":[
+"Apache 2.0 (sarvamai/indic-ocr-bench dataset card)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N271",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_asia",
+"region_label":"South Asia",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"20th\u201321st-century",
+"script":"Devanagari",
+"languages":"Dogri",
+"kind":"Scanned Dogri (Devanagari) book pages, fiction, drama, essays, and verse couplets",
+"medium":"print",
+"medium_label":"Print",
+"pages":30,
+"countries":[
+"IN"
+],
+"place":"Jammu, Jammu and Kashmir, India",
+"place_precision":"regional_anchor",
+"place_basis":"Scanned Dogri (Devanagari) books, fiction, drama, essays, and verse couplets curated in sarvamai/indic-ocr-bench (Apache 2.0); anchored at Jammu, center of Dogri publishing (e.g., Dogri Sanstha Jammu).",
+"lon":74.857,
+"lat":32.7266,
+"x":665.68,
+"y":148.94,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"30 longest genuine scanned Dogri (Devanagari) semantic text-block PNG crops from sarvamai/indic-ocr-bench official test split (Apache 2.0; 4,763 chars, 0% pure-white synthetic background, synthetic renders and Gita commentary excluded, double-reviewed by human experts). First Dogri stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_119"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench?language=Dogri"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_122"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_133"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_134"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_144"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_147"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_149"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_162"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_163"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_164"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_165"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_166"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_170"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_181"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_196"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_197"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_198"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_200"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_201"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_202"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_203"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_204"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_205"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_218"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_220"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_223"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_225"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_299"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_304"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00001-of-00002.parquet?language=Dogri#indic_ocr_bench_test_doi_305"
+}
+],
+"licences":[
+"Apache 2.0 (sarvamai/indic-ocr-bench dataset card)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N273",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"se_asia_other",
+"region_label":"Southeast Asia & Other",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"1990s-2010s (modern printing; date unrecorded)",
+"script":"Sundanese (Aksara Sunda)",
+"languages":"Sundanese",
+"kind":"Printed Sundanese literary prose in Aksara Sunda script",
+"medium":"print",
+"medium_label":"Print",
+"pages":18,
+"countries":[
+"ID"
+],
+"place":"West Java (Bandung regional anchor)",
+"place_precision":"regional_anchor",
+"place_basis":"Regional anchor for Sundanese literary books in Aksara Sunda script scanned by NusaAksara (ACL 2025); publication place/year not recorded by the dataset.",
+"lon":107.6191,
+"lat":-6.9175,
+"x":760.67,
+"y":268.92,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"NusaAksara (ACL 2025), 18 printed prose pages in Unicode Aksara Sunda (Sund); Tier 1 external-human-verified, publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=0"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara/tree/f3a7dd7607032593537cf7b8f0af819ade20f40b"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=1"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=2"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=11"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=29"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=30"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=31"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=32"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=34"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=35"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=36"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=37"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=38"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=39"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=40"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=41"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=42"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/NusaAksara/NusaAksara?subset=Sunda&page=47"
+}
+],
+"licences":[
+"The paper states a non-commercial licence; the dataset card names none. The books were bought and scanned by the dataset authors (up to 10% of each) and may be in copyright. Private benchmark storage, publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N272",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"1905 (early 20th-century ethnographic print, Boasian phonetic Latin)",
+"script":"Latin",
+"languages":"Haida",
+"kind":"Early 20th-century printed book (pure Haida narrative prose, Boasian phonetic Latin)",
+"medium":"print",
+"medium_label":"Print",
+"pages":14,
+"countries":[
+"CA",
+"US"
+],
+"place":"Skidegate, Haida Gwaii, British Columbia (printed Washington, D.C.)",
+"place_precision":"provenance",
+"place_basis":"John R. Swanton, Haida Texts and Myths, Skidegate Dialect (Smithsonian Institution, BAE Bulletin 29, Washington, D.C.: Government Printing Office, 1905; Library of Congress copy haidatextsmythss00swan).",
+"lon":-131.9997,
+"lat":53.2557,
+"x":183.56,
+"y":87.75,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Tier 3 North America Indigenous breadth (haida, hax, Boasian phonetic Latin). Reopened per 2026-12-23 review. 14 pure-Haida odd facing pages (39,091 truth chars, mean 2,792.2 chars/page), zero footnotes, zero song glosses; printed p. 73 excluded (Tesseract manual example). Public-domain 1905 LoC scan + human-proofread PGDP #74172 HTML (publish_image: false). Exclude Tesseract Haida model trained from Hubert's Updated Tesseract Manual.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://archive.org/details/haidatextsmythss00swan"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://www.gutenberg.org/cache/epub/74172/pg74172-images.html"
+}
+],
+"licences":[
+"Public domain (1905 U.S. Government Printing Office, NOT_IN_COPYRIGHT on Internet Archive); publish_image=false per ArchiveOCRBench image policy. Ground truth: Project Gutenberg eBook #74172 (Jeroen Hellingman & PGDP, released 2024-08-01), public domain / Project Gutenberg License."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N274",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_asia",
+"region_label":"South Asia",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"20th\u201321st-century",
+"script":"Devanagari",
+"languages":"Bodo",
+"kind":"Scanned Bodo (Devanagari) printed book pages, prose fiction and dialogue",
+"medium":"print",
+"medium_label":"Print",
+"pages":30,
+"countries":[
+"IN"
+],
+"place":"Kokrajhar, Assam, India",
+"place_precision":"regional_anchor",
+"place_basis":"Scanned Bodo (Devanagari) printed books, novels, and short fiction curated in sarvamai/indic-ocr-bench (Apache 2.0); anchored at Kokrajhar, center of Bodo publishing and the Bodoland Territorial Region.",
+"lon":90.2667,
+"lat":26.4014,
+"x":708.19,
+"y":168.06,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"30 longest genuine scanned Bodo (Devanagari) semantic text-block PNG crops in brx_164..219 from sarvamai/indic-ocr-bench official test split (test-00000-of-00002.parquet; Apache 2.0; 9,396 chars, visually verified, synthetic renders/brochures/notices excluded, double-reviewed by human experts). First Bodo stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_165"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench?language=Bodo"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_166"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_169"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_170"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_171"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_174"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_176"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_177"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_178"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_179"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_182"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_183"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_184"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_187"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_190"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_192"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_196"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_198"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_200"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_201"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_203"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_204"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_207"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_208"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_209"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_210"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_211"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_213"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_216"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://huggingface.co/datasets/sarvamai/indic-ocr-bench/blob/main/test/test-00000-of-00002.parquet?language=Bodo#indic_ocr_bench_test_brx_217"
+}
+],
+"licences":[
+"Apache 2.0 (sarvamai/indic-ocr-bench dataset card)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L164",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"oceania",
+"region_label":"Oceania",
+"era":"1900_present",
+"era_label":"1900\u2013Present (20th\u201321st c.)",
+"period_detail":"1915-1922",
+"script":"Latin",
+"languages":"Kapingamarangi (Pikiram), West Uvean (Fagauvea) / English",
+"kind":"printed comparative vocabularies and grammatical notes of Polynesian outlier languages in a learned journal",
+"medium":"print",
+"medium_label":"Print",
+"pages":16,
+"countries":[
+"FM",
+"NC"
+],
+"place":"Kapingamarangi (Greenwich Atoll), Pohnpei, FSM; Ouv\u00e9a, Loyalty Islands, New Caledonia",
+"place_precision":"regional_anchor",
+"place_basis":"Pikiram (Kapingamarangi) grammar and vocabulary by S. H. Ray (JPS 24, 1915) and West Uvean (Fagauvea) grammar and vocabulary by A. Leverd (JPS 31, 1922).",
+"lon":154.76,
+"lat":1.07,
+"x":884.49,
+"y":244.76,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.jps.auckland.ac.nz/document/?wid=992"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://web.archive.org/web/20180207211649id_/http://www.jps.auckland.ac.nz/document/?wid=992"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.jps.auckland.ac.nz/document/?wid=1002"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://web.archive.org/web/20180212201233id_/http://www.jps.auckland.ac.nz/document/?wid=1002"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://www.jps.auckland.ac.nz/document/?wid=1172"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://web.archive.org/web/20180214184307id_/http://www.jps.auckland.ac.nz/document/?wid=1172"
+}
+],
+"licences":[
+"Printed 1915, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished",
+"Printed 1922, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
 }
 ],
 "summary":{
-"captured_strata":415,
-"captured_pages":11483,
+"captured_strata":429,
+"captured_pages":11788,
 "frozen_pages":895,
-"extension_pages":10593,
-"total_pages":11488,
+"extension_pages":10898,
+"total_pages":11793,
 "local_ready":138,
-"open_ready":18,
+"open_ready":19,
 "cloud_leads":71,
-"both_struggle":161,
+"both_struggle":166,
 "awaiting_local":0,
 "awaiting_cloud":14
 }
@@ -215415,20 +218205,20 @@ true,
 }
 },
 "totals":{
-"live_strata":412,
+"live_strata":426,
 "base_strata":15,
-"ext_strata":397,
+"ext_strata":411,
 "gemini_scored":209,
 "codex_sol_scored":61,
 "claude_scored":1,
-"local_any_scored":384
+"local_any_scored":390
 },
 "tier1":{
 "summary":{
 "1.a":{
 "total":18,
 "complete":6,
-"covered_slots":149,
+"covered_slots":150,
 "total_slots":194
 },
 "1.b":{
@@ -219236,7 +222026,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":0.5485,
@@ -219577,7 +222367,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":null,
@@ -219649,12 +222439,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.0142,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Busa, The Art of Compilation (Brill 2026)",
@@ -220664,8 +223454,8 @@ true,
 ],
 "headroom_note":"Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!",
 "material_strategy":"Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** \u2014 both movable-type print (M\u00fcteferrika/19c\u20131928) and handwritten rika/divani/defter documents.",
-"covered_slots":3,
-"open_slots":6,
+"covered_slots":4,
+"open_slots":5,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -220728,25 +223518,33 @@ true,
 "notes":"Top Tier 1.a gap for Turkish studies. Covered 2026-12-24 by N250 (12 pre-1928 printed pages from OpenITI/arabic_print_data: Giridi H\u00fcl\u00e2sat\u00fc\u2019l-\u0130\u2019tib\u00e2r prose + Hayriye-i Nabi two-column verse)."
 },
 {
-"tries":[
-{
-"date":"2026-12-24",
-"reason":"MAKHZAN has one riqa page and no rika set of 10; Akis (verimsu, DAS 2024) line text is Latin transliteration; CHURRO Osman Agha text is OCR of a 1980 Latin-script edition; no other original-script source found.",
-"reopen":"A rika page set with human-verified Arabic-script transcription and 10+ page identities is released (e.g. Akis in original script)."
-}
-],
 "slot_id":"tr-hw-ottoman-rika",
 "title":"Ottoman Turkish handwritten rika/divani manuscript",
 "modality":"handwriting",
 "format_note":"archival letters / MSS",
 "script":"Arab",
 "period":"1800\u20131928",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
+"strata":[
+{
+"stratum":"N248",
+"origin":"ext",
+"pages":13,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":2,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":0.6246,
+"best_local_reader":"Apple Vision",
+"verdict":"both_struggle"
+}
+],
 "lead":"Open: Ottoman HTR datasets (Zenodo/HF) / Austrian National Library / clickthrough",
-"notes":"Essential distinct hand from modern Arabic."
+"notes":"Essential distinct hand from modern Arabic. Covered 2026-12-24 by N248 (13 archival Ottoman bureaucratic Rik'a documents, 314 lines, 32,139 chars, from osmanlica.com/media/RiqaTestset.zip; commit 80d412fd9)."
 },
 {
 "tries":[
@@ -220835,6 +223633,11 @@ true,
 "date":"2026-12-24",
 "reason":"MAKHZAN has 5 Ottoman divani pages, below the 10-page floor; a web search found no other released divani images with Arabic-script transcription.",
 "reopen":"10+ divani document pages with human-verified Arabic-script transcription are released."
+},
+{
+"date":"2026-12-24",
+"reason":"Try 2 (2026-12-24): Screened all 26 HF ottoman + 9 osmanli datasets (no Divani Arabic-script page GT; osmanlica-bench-v1/XyperAI text-only, Akis/Nufus/ott-ledger Latin), MBZUAI/DuwatBench (~230 Diwani samples are Arabic calligraphy panels ~7.5 words/sample from LoC/NYPL/Pinterest, not Ottoman decrees), CahidArda/ferman-1851 (1 document < 10p floor), scriptott (IYTE crowdsourcing platform, no released GT export found), Zenodo (MAKHZAN 5 divani pages, LOTUC Latin poetry), T.C. Devlet Arsivleri Muhimme Defterleri (Latin transliteration/summaries), and source_harvest.py --gap (0 unseen candidates).",
+"reopen":"An open-license dataset or facsimile edition releases >=10 distinct 16c-19c Ottoman imperial or provincial Divani chancery document pages (fermans, berats, buyuruldus, muhimme registers) paired with human-verified original Arabic-script Ottoman Turkish transcription."
 }
 ],
 "slot_id":"tr-hw-ottoman-divani",
@@ -220856,6 +223659,11 @@ true,
 "date":"2026-12-24",
 "reason":"MAKHZAN has 5 taliq and 3 nastaliq Ottoman pages, below the 10-page floor; Istanbul kadi register releases give published transcriptions without paired original-script pages; the HTR-SICIL data is not released.",
 "reopen":"HTR-SICIL or another court-register page set with Arabic-script text is released."
+},
+{
+"date":"2026-12-24",
+"reason":"Verified MAKHZAN metadata directly: 5 Ottoman taliq pages (4 Behcet el-fetava Leipzig Cod. Turc. 104, 1 Kitab-i Tava'if-i asere Leiden Or. 1076) + 3 nastaliq (2 Baleybelen mixed, 1 Serh-i Hafiz Ottoman/Persian), below 10-page floor (2 A'jab al-'ujab pages are naskh with ta'liq tilt). Transkribus models (Ottoman Fatwa Manuscript by makifberber, MultiHTR OttomanTurkish_generic) and IYTE Etykette/Scriptott publish no open GT dataset; Osmanlica-com/OttomanPages is layout-only; Akis-Ottoman-Dataset is predominantly Nesih; Archive.org Osmanli Arsivinde Seyhulislam Fetvalari (2015) has Latin transliteration rather than Arabic-script Unicode.",
+"reopen":"Open release of GT pages from Ottoman Fatwa Manuscript / MultiHTR / HTR-Sicil / IYTE Scriptott, or 5+ additional Ottoman taliq pages with original-script Arabic Unicode transcriptions."
 }
 ],
 "slot_id":"tr-hw-ottoman-talik",
@@ -220877,6 +223685,11 @@ true,
 "date":"2026-12-24",
 "reason":"tr.wikisource's validated 21-page Ataturk letter to Biyiklioglu is real Latin-script handwriting, but its text modernises the wording (page 5: 'takarrup ederken' transcribed as 'yakinina gelindigi zaman'); no other 10-page set found.",
 "reopen":"A diplomatic, human-verified transcription of 10+ Republican-era Turkish handwritten pages is released."
+},
+{
+"date":"2026-12-24",
+"reason":"Checked all 1,024 tr.wikisource Index pages (only Ataturk-Biyiklioglu 21p is multi-page post-1928 HW, confirmed modernized on p.5 and incomplete gaps on p.1/p.5; Cemal Gursel letter is 3p), IA (m.-k.-ataturk-medeni-bilgiler is a 2008/2010 modernized commercial print; medenbilgilervem0000unse has no files), HF/GitHub (moganai/TurkishOCR-Bench el_yazisi is modern unlicensed lecture notes with no URLs; emredeveloper/treoa are synthetic; MFHD/thedataset are char crops), and Devlet Arsivleri BCA (e-Devlet BETSIS login). SALT Research and Koc Digital Collections returned HTTP 403 to scripted probes.",
+"reopen":"A diplomatic, human-verified transcription of 10+ Republican-era (post-1928) Turkish Latin-script handwritten pages is released openly, or a browser click-through inspects SALT Research / Koc University Digital Collections."
 }
 ],
 "slot_id":"tr-hw-republican-latn",
@@ -220893,13 +223706,13 @@ true,
 "notes":"Post-1928 Latin-script Turkish cursive."
 }
 ],
-"strata_count":3,
-"pages_total":47,
+"strata_count":4,
+"pages_total":60,
 "gemini_scored":1,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":1,
-"local_scored":3,
+"local_scored":4,
 "best_gemini_nes":0.9818,
 "best_cloud_nes":0.9927,
 "best_local_nes":0.9846
@@ -222106,7 +224919,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":0.1538,
@@ -222156,7 +224969,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":0.1449,
@@ -222295,12 +225108,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.3288,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"BDRC / British Library EAP / Tibetan Archives (Bonn)",
@@ -222519,7 +225332,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":0.285,
@@ -222650,7 +225463,7 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
 "best_local_nes":0.9436,
@@ -222700,11 +225513,11 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.3826,
-"best_local_reader":"Indic-OCR 0.9B (Colab T4)",
+"best_local_nes":0.5162,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "verdict":"both_struggle"
 }
 ],
@@ -222901,11 +225714,11 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.2498,
-"best_local_reader":"Apple Vision",
+"best_local_nes":0.4757,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "verdict":"both_struggle"
 }
 ],
@@ -223087,12 +225900,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.4581,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Nom Foundation / National Library of Vietnam / Gallica",
@@ -224532,11 +227345,11 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.4637,
-"best_local_reader":"Apple Vision",
+"best_local_nes":0.6088,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "verdict":"both_struggle"
 }
 ],
@@ -226034,17 +228847,18 @@ true,
 "live_strata":[
 "L36",
 "N146",
+"N248",
 "N250"
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":3,
-"pages_total":47,
+"strata_count":4,
+"pages_total":60,
 "gemini_scored":1,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":1,
-"local_scored":3,
+"local_scored":4,
 "best_cloud_nes":0.9927,
 "best_local_nes":0.9846
 },
@@ -228076,6 +230890,11 @@ true,
 "date":"2026-12-24",
 "reason":"Zero unseen harvest candidates (zenodo, paradisec, huggingface, wikisource); web search across SADiLaR, Basel Mission, early Sotho/Tswana/Swahili/Malagasy press, and HF post-correction datasets found no new page-aligned human transcription paired with >=10 historical scans.",
 "reopen":"UCT Ibali returns online for isiXhosa Isigidimi, a new HF/Zenodo original-script page-level dataset appears, or Kichagga Mtui public scans/transcription method are confirmed."
+},
+{
+"date":"2026-12-24",
+"reason":"source_harvest --gap tier3:Africa returned 0 unseen candidates across all 9 portals. Fresh web sweeps of indigenous scripts (Bamum, Vai, Mende, Bassa, Osmanya, N'Ko, Mandombe), Indian Ocean/West African Creoles (Reunion, Krio, Comorian/Shimaore), Kabyle (no kab.wikisource.org; kabocr is a toolkit), OpenEdition/LangSci/OSF/Harvard Dataverse/GitHub, and 2025-2026 ACL/arXiv OCR papers surfaced no new open page-aligned human transcription paired with >=10 historical scans (only already-mined Wolof/Hausa/Fulfulde Ajami and 2026.lrec-1.253).",
+"reopen":"New open page-aligned African manuscript/print HTR dataset on Zenodo/HF/ACL/Nakala, UCT Ibali recovery for isiXhosa Isigidimi, or open BNCR scans for Kikongo Vocabularium."
 }
 ],
 "Southeast Asia":[
@@ -228084,10 +230903,43 @@ true,
 "reason":"Zero unseen source_harvest.py candidates for tier3:Southeast Asia. Web searches across Hugging Face, Zenodo, GitHub, Wikisource, and Internet Archive for Philippine (Ilocano, Waray, Pangasinan, Maranao, Tausug), mainland SE Asian (Mon, Shan, Karen, Hmong, Cham), and Indonesian/Borneo/Timor (Madurese, Makassarese, Banjar, Sasak, Tetum, Iban, Rejang, Lampung) scripts found no new open page-aligned human transcription paired with >=10 historical scans. Checked phucsd/Cham-OCR (no public HF dataset), Nguyen et al. Cham corpus HAL-05532337 (no public download), and haohaaorg/shan-ocr-training-data (synthetic lines). NusaAksara/NusaAksara (already used for N265 Bugis Lontara) still has unchecked subsets (Lampung/Rejang/Sundanese/Balinese/Incung/Pegon/Jawi).",
 "reopen":"Inspect remaining NusaAksara/NusaAksara parquet subsets in a session with direct HF access or targeted fetch-job, or reopen when a new open original-script page-level SE Asian dataset (e.g. Cham, Mon, Shan, Rejang, Lampung, Makassarese, Ilocano) is released."
 }
+],
+"Oceania":[
+{
+"date":"2026-12-24",
+"reason":"source_harvest returned 0 unseen candidates; web sweep across Tok Pisin (UCSD Wantok Niuspepa), Tuvaluan (BL EAP005/EAP110), Samoan (eVols O le Sulu Samoa), Marquesan/Tuamotuan archival papers, Wikisource, Zenodo, and Hugging Face found only embedded-OCR PDFs, image-only scans, or catalog-only manuscripts.",
+"reopen":"Reopen with a known Nyingarn item ID or a >=10-page open Pacific/Oceanic scan set paired with independent human-proofread original-script transcriptions."
+}
+],
+"Latin America":[
+{
+"date":"2026-12-24",
+"reason":"Searched Zenodo API (indigenous HTR/OCR, Emlen/Coler/Schomaker, Bertonio, Suriname creoles), GitHub API (colonial/indigenous HTR/OCR), small Wikisources (qu/gn/ay/nah), iapucp/OCR-Peru, IAI Berlin, and Ticha printed grammars (cordova-arte 1578 failed visual diacritic/fidelity audit; levanto-arte 1776 has OCR errors; Monk Aymara 7120597/7120483 restricted & religious; Puquina 24310586 liturgical).",
+"reopen":"An open, secular Latin American indigenous or creole historical deposit with >=10 page-aligned scans and character-faithful human transcription (not already covered by L24/L35/L53/L60/L63/L74/L76/L81/L87/L91/L97/L105/L108/L136/L140/L146/L151/L157/N27)."
+}
+],
+"Central Asia":[
+{
+"date":"2026-12-24",
+"reason":"Screened HF (20 Central Asian queries), Zenodo (21 queries), GitHub OCR repos (incl. Shamighoul/Old-tatar-OCR: 2 proofread + 3 partial), 12 Wikisource subdomains + multilingual Index, mongoliancorpus Todo sources, and CHURRO inventory (0 untapped). Nothing new >=10p scan+human-GT found outside already-frozen Eastern Turki/Chagatai.",
+"reopen":"Release of ManjugisunTranscript 242-page Manchu GT (Zenodo 22771643 weights only), >=10 proofread Old Tatar pages in Shamighoul/Old-tatar-OCR, or a folio-aligned original-script Unicode scholarly edition for Old Turkic/Sogdian/Khotanese/Tocharian/Oirat/minority Turkic."
+},
+{
+"date":"2026-12-24",
+"reason":"Checked source_harvest (0 unseen), Figshare (17 queries, 0 relevant), OSF (10 queries, 0 relevant), tr/ru/zh Wikisource ns=106 (0 target-language Index works), and multilingual Wikisource extra queries (2 Crimean Tatar PDFs with 1 Not proofread page each; 429 on kalmyk). Harvard Dataverse 403, Nakala 503, heiDATA non-JSON. Web-screened CEToM Tocharian (no bulk GT), Science Data Bank Manchu (word crops), Karakalpak/Bashkir Tesseract repos (synthetic/weights), Bactrian/Khotanese editions (Latin transliteration).",
+"reopen":"Release of ManjugisunTranscript 242p Manchu GT, >=10 proofread pages on Crimean Tatar (Tohtar\u011faz\u0131 1910 / Baharevi\u010d-Odaba\u0161 1926) or Old Tatar Wikisource Index works, or a folio-aligned original-script Unicode scholarly edition for Tocharian/Sogdian/Khotanese/Old Turkic/Oirat/Tangut."
+}
+],
+"North America":[
+{
+"date":"2026-12-24",
+"reason":"Zero unseen source_harvest.py candidates for tier3:North America. Web searches across Hugging Face, Zenodo, GitHub, arXiv, and digital archives for Wright et al. (2026) Lakota OCR (arXiv:2610.25440, no public dataset release indexed yet), DEKoMix-P Mixtec grammars (FU Berlin, no public raw XML+scan release indexed), Yale Indian Papers Project / NNRC (predominantly English colonial petitions), Inuktitut/Plains Cree UCAS syllabics (tools/FSTs/text-only Hansard, no >=10p scan+GT set), Atuagagdliutit/Kalaallisut (scans without public GT dataset), and Beinecke Mi'kmaq hieroglyphic liturgy (Check 1 caution, no plain-text pair) found no new open >=10-page original-script scan+human-transcription set. Confirmed Codice de Huichapan, George Sword Lakota ledger, Rijhwani Kwak'wala, and Boas Tsimshian are already queued or logged.",
+"reopen":"Reopen if Wright et al. (arXiv:2610.25440) release their gold Lakota archival page transcriptions, if DEKoMix-P publishes Mixtec TEI-XML paired with scans, or when a new open >=10-page North American Indigenous scan+human-transcription set appears."
+}
 ]
 },
-"strata_count":66,
-"unique_languages":55,
+"strata_count":70,
+"unique_languages":59,
 "unique_language_names":[
 "Assamese",
 "Balinese",
@@ -228101,6 +230953,7 @@ true,
 "Cook Islands M\u0101ori (Rarotongan)",
 "Dakota",
 "Dharug",
+"Dogri",
 "Eastern Turki (late Chagatai)",
 "Elymian",
 "Faroese",
@@ -228111,9 +230964,12 @@ true,
 "K'iche'",
 "Kanak languages",
 "Kapampangan",
+"Kapingamarangi (Pikiram) / West Uvean (Fagauvea)",
 "Kariri (Kipe\u00e1)",
+"Kashmiri",
 "Lenni Lenape (Delaware)",
 "Lower Sorbian",
+"Manipuri",
 "Mapudungun",
 "Mauritian Creole",
 "Menominee",
@@ -228156,7 +231012,7 @@ true,
 "South Asia",
 "Southeast Asia"
 ],
-"distinct_countries":32,
+"distinct_countries":33,
 "country_names":[
 "Australia",
 "Brazil",
@@ -228167,6 +231023,7 @@ true,
 "Cook Islands",
 "Cura\u00e7ao",
 "Faroe Islands",
+"Federated States of Micronesia / New Caledonia",
 "Finland / Russia",
 "France",
 "French Guiana",
@@ -228191,24 +231048,27 @@ true,
 "United States (Hawaii)",
 "Vanuatu"
 ],
-"distinct_scripts":10,
+"distinct_scripts":12,
 "script_codes":[
 "Arab",
 "Bali",
 "Beng",
 "Cher",
+"Deva",
 "Grek",
 "Knda",
 "Latn",
 "Latn+Cyrl",
+"Mtei",
 "Newa",
 "Olck"
 ],
-"distinct_scripts_outside_t1_t2":5,
+"distinct_scripts_outside_t1_t2":6,
 "scripts_outside_t1_t2":[
 "Bali",
 "Cher",
 "Latn+Cyrl",
+"Mtei",
 "Newa",
 "Olck"
 ],
@@ -229322,12 +232182,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.1197,
-"best_local_reader":"Apple Vision",
-"verdict":"both_struggle"
+"best_local_nes":0.7897,
+"best_local_reader":"Indic-OCR 0.9B (Colab T4)",
+"verdict":"awaiting_cloud"
 },
 {
 "stratum":"N244",
@@ -229340,11 +232200,11 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.9724,
-"best_local_reader":"Apple Vision",
+"best_local_nes":0.9776,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "verdict":"local_ready"
 },
 {
@@ -229358,12 +232218,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":0.8295,
-"best_local_reader":"Apple Vision",
-"verdict":"awaiting_cloud"
+"best_local_nes":0.9353,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"open_ready"
 },
 {
 "stratum":"N260",
@@ -229400,17 +232260,90 @@ true,
 "best_local_nes":0.9746,
 "best_local_reader":"Apple Vision",
 "verdict":"local_ready"
+},
+{
+"stratum":"N268",
+"language":"Manipuri",
+"script":"Mtei",
+"region":"South Asia",
+"country":"India",
+"origin":"ext",
+"pages":30,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":1,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+},
+{
+"stratum":"N270",
+"language":"Kashmiri",
+"script":"Arab",
+"region":"South Asia",
+"country":"India",
+"origin":"ext",
+"pages":30,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+},
+{
+"stratum":"N271",
+"language":"Dogri",
+"script":"Deva",
+"region":"South Asia",
+"country":"India",
+"origin":"ext",
+"pages":30,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+},
+{
+"stratum":"L164",
+"language":"Kapingamarangi (Pikiram) / West Uvean (Fagauvea)",
+"script":"Latn",
+"region":"Oceania",
+"country":"Federated States of Micronesia / New Caledonia",
+"origin":"ext",
+"pages":16,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
 }
 ],
 "by_region":[
 {
 "region":"Oceania",
-"strata_count":18,
+"strata_count":19,
 "languages":[
 "Cook Islands M\u0101ori (Rarotongan)",
 "Dharug",
 "Hawaiian",
 "Kanak languages",
+"Kapingamarangi (Pikiram) / West Uvean (Fagauvea)",
 "Moriori",
 "Mota",
 "M\u0101ori",
@@ -229424,6 +232357,7 @@ true,
 "countries":[
 "Australia",
 "Cook Islands",
+"Federated States of Micronesia / New Caledonia",
 "French Polynesia",
 "New Caledonia",
 "New Zealand",
@@ -229516,6 +232450,34 @@ true,
 ]
 },
 {
+"region":"South Asia",
+"strata_count":8,
+"languages":[
+"Assamese",
+"Dogri",
+"Kashmiri",
+"Manipuri",
+"Mizo",
+"Newar (Nepal Bhasa)",
+"Santali",
+"Tulu"
+],
+"countries":[
+"India",
+"Nepal"
+],
+"scripts":[
+"Arab",
+"Beng",
+"Deva",
+"Knda",
+"Latn",
+"Mtei",
+"Newa",
+"Olck"
+]
+},
+{
 "region":"Africa",
 "strata_count":6,
 "languages":[
@@ -229551,28 +232513,6 @@ true,
 "scripts":[
 "Bali",
 "Latn"
-]
-},
-{
-"region":"South Asia",
-"strata_count":5,
-"languages":[
-"Assamese",
-"Mizo",
-"Newar (Nepal Bhasa)",
-"Santali",
-"Tulu"
-],
-"countries":[
-"India",
-"Nepal"
-],
-"scripts":[
-"Beng",
-"Knda",
-"Latn",
-"Newa",
-"Olck"
 ]
 },
 {
@@ -229624,6 +232564,17 @@ true,
 ]
 },
 {
+"script":"Mtei",
+"outside_t1_t2":true,
+"strata_count":1,
+"languages":[
+"Manipuri"
+],
+"regions":[
+"South Asia"
+]
+},
+{
 "script":"Newa",
 "outside_t1_t2":true,
 "strata_count":1,
@@ -229648,7 +232599,7 @@ true,
 {
 "script":"Latn",
 "outside_t1_t2":false,
-"strata_count":49,
+"strata_count":50,
 "languages":[
 "Bikol",
 "Breton",
@@ -229666,6 +232617,7 @@ true,
 "K'iche'",
 "Kanak languages",
 "Kapampangan",
+"Kapingamarangi (Pikiram) / West Uvean (Fagauvea)",
 "Kariri (Kipe\u00e1)",
 "Lenni Lenape (Delaware)",
 "Lower Sorbian",
@@ -229707,17 +232659,19 @@ true,
 {
 "script":"Arab",
 "outside_t1_t2":false,
-"strata_count":8,
+"strata_count":9,
 "languages":[
 "Eastern Turki (late Chagatai)",
 "Fulfulde (Ajami)",
+"Kashmiri",
 "Old Spanish",
 "Wolof (Ajami)"
 ],
 "regions":[
 "Africa",
 "Central Asia",
-"Europe"
+"Europe",
+"South Asia"
 ]
 },
 {
@@ -229726,6 +232680,17 @@ true,
 "strata_count":1,
 "languages":[
 "Assamese"
+],
+"regions":[
+"South Asia"
+]
+},
+{
+"script":"Deva",
+"outside_t1_t2":false,
+"strata_count":1,
+"languages":[
+"Dogri"
 ],
 "regions":[
 "South Asia"
@@ -232856,6 +235821,142 @@ true,
 "region":"South Asia",
 "country":"Sri Lanka",
 "modality":"print"
+},
+"N267":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"eastern-turki",
+"language_name":"Eastern Turki (late Chagatai)",
+"script":"Arab",
+"region":"Central Asia",
+"country":"China",
+"modality":"handwriting"
+},
+"N268":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"mni",
+"language_name":"Manipuri",
+"script":"Mtei",
+"region":"South Asia",
+"country":"India",
+"modality":"print"
+},
+"L160":{
+"tier":"1.a",
+"language_id":"en",
+"language_name":"English",
+"slot_id":"en-type-18c-maritime-journal-microfilm"
+},
+"N269":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"cy",
+"language_name":"Welsh",
+"script":"Latn",
+"region":"Europe",
+"country":"United Kingdom (Wales)",
+"modality":"type"
+},
+"L159":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"yrl",
+"language_name":"Nheengatu",
+"script":"Latn",
+"region":"Latin America",
+"country":"Brazil",
+"modality":"print"
+},
+"L161":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"en",
+"language_name":"English",
+"script":"Latn",
+"region":"Europe",
+"country":"United Kingdom",
+"modality":"print"
+},
+"L163":{
+"tier":"1.a",
+"language_id":"es",
+"language_name":"Spanish",
+"primary_slot":"es-type-em-golden",
+"secondary_slots":[],
+"modality":"type",
+"script":"Latn",
+"notes":"1586 Oxford-printed Spanish Golden Age political dialogue on 1-bit Bodleian microfilm (EEBO-TCP A14252). Twenty clean zero-gap body pages with literal long s and macrons; distinct from L101 (1573 Valencia two-column commercial-law high-res scan) and targets the degraded/microfilm ArchiveOCR-Index v1.0 shortfall."
+},
+"L162":{
+"tier":"1.a",
+"language_id":"it",
+"language_name":"Italian",
+"slot_id":"it-type-16c-military-ordinances",
+"modality":"type",
+"script":"Latn",
+"region":"Europe",
+"country":"United Kingdom",
+"notes":"15 clean body pages of Petruccio Ubaldini, Militia del gran duca di Thoscana (London: R. Field, 1597; STC 24482 / EEBO-TCP A14165), 400 ppi 1-bit CCITT degraded microfilm (Cambridge copy, 1533:03) paired 1-to-1 with CC0 XML. Distinct from Venetian 1600 dance treatise L117."
+},
+"N270":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"ks",
+"language_name":"Kashmiri",
+"script":"Arab",
+"region":"South Asia",
+"country":"India",
+"modality":"print"
+},
+"N271":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"doi",
+"language_name":"Dogri",
+"script":"Deva",
+"region":"South Asia",
+"country":"India",
+"modality":"print"
+},
+"N273":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"sundanese",
+"language_name":"Sundanese",
+"script":"Sund",
+"region":"Southeast Asia",
+"country":"Indonesia",
+"modality":"print"
+},
+"N272":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"haida",
+"language_name":"Haida",
+"script":"Latn",
+"region":"North America",
+"country":"Canada",
+"modality":"type"
+},
+"N274":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"brx",
+"language_name":"Bodo",
+"script":"Deva",
+"region":"South Asia",
+"country":"India",
+"modality":"print"
+},
+"L164":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"kpg",
+"language_name":"Kapingamarangi (Pikiram) / West Uvean (Fagauvea)",
+"script":"Latn",
+"region":"Oceania",
+"country":"Federated States of Micronesia / New Caledonia"
 }
 }
 }
