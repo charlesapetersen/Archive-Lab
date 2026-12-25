@@ -524,31 +524,31 @@ header.masthead {
   background: var(--masthead);
   color: #f6f2eb;
   border-bottom: 3px solid var(--orange);
-  padding: 1.5rem 2rem 1.35rem;
+  padding: 1.15rem 1.25rem 1rem;
 }
-.masthead-inner { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; justify-content: space-between; }
-.kicker { font: 700 .74rem/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--orange); margin: 0 0 .35rem; }
-h1 { font: 800 1.75rem/1.15 var(--sans); margin: 0 0 .35rem; color: #fff; }
-.subtitle { font: italic 400 .98rem/1.45 var(--serif); color: #d9d3c7; margin: 0; max-width: 78ch; }
-.nav-links { display: flex; gap: 1.25rem; font: 700 .76rem/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.masthead-inner { width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; justify-content: space-between; }
+.kicker { font: 700 .72rem/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--orange); margin: 0 0 .25rem; }
+h1 { font: 800 1.55rem/1.15 var(--sans); margin: 0 0 .25rem; color: #fff; }
+.subtitle { font: italic 400 .93rem/1.4 var(--serif); color: #d9d3c7; margin: 0; max-width: 96ch; }
+.nav-links { display: flex; gap: 1.25rem; font: 700 .74rem/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
 .nav-links a { color: #f6f2eb; text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 3px; }
 .nav-links a:hover { border-color: var(--orange); color: #fff; }
 
-main { max-width: 1680px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
-.section-bar { width: 40px; height: 8px; background: #333; margin-bottom: .5rem; }
+main { width: 100%; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
+.section-bar { width: 40px; height: 8px; background: #333; margin-bottom: .45rem; }
 .note-box {
   background: var(--surface);
   border: 1px solid var(--light-tan);
   border-left: 4px solid var(--orange);
-  padding: .75rem 1rem;
-  margin-bottom: 1.15rem;
-  font-size: .92rem;
+  padding: .6rem .9rem;
+  margin-bottom: .85rem;
+  font-size: .88rem;
 }
 .card {
   background: var(--surface);
   border: 1px solid var(--light-tan);
   border-radius: 0;
-  padding: 1.15rem 1.25rem;
+  padding: .85rem 1rem;
 }
 .controls { display: grid; gap: .75rem; margin-bottom: .9rem; }
 .filter-row { display: flex; flex-wrap: wrap; gap: .4rem .45rem; align-items: center; }
@@ -594,16 +594,16 @@ main { max-width: 1680px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
 .summary-line strong { color: var(--ink); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--light-tan); background: #fff; }
-table { width: 100%; border-collapse: collapse; font: 400 .86rem/1.4 var(--sans); }
+table { width: 100%; border-collapse: collapse; font: 400 .81rem/1.38 var(--sans); table-layout: auto; }
 thead th {
   position: sticky;
   top: 0;
   background: #2e2e2e;
   color: #f6f2eb;
   text-align: left;
-  padding: .55rem .6rem;
-  font: 700 .72rem/1.25 var(--sans);
-  letter-spacing: .05em;
+  padding: .46rem .42rem;
+  font: 700 .69rem/1.2 var(--sans);
+  letter-spacing: .04em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
@@ -612,27 +612,33 @@ thead th {
 }
 thead th:hover { background: #3d3d3d; }
 thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
-thead th .sort-ind { margin-left: .3rem; opacity: .55; font-size: .7rem; }
+thead th.col-narrow, tbody td.col-narrow { width: 1%; white-space: nowrap; }
+thead th.col-tries, tbody td.col-tries { width: 48px; text-align: center; white-space: nowrap; padding-left: .28rem; padding-right: .28rem; }
+tbody td.col-lang { max-width: 118px; }
+tbody td.col-slot { min-width: 155px; max-width: 245px; }
+tbody td.col-sp { max-width: 115px; }
+tbody td.col-strata { width: 1%; max-width: 125px; }
+thead th .sort-ind { margin-left: .22rem; opacity: .55; font-size: .68rem; }
 thead th.is-sorted .sort-ind { opacity: 1; color: var(--orange); }
-tbody td { padding: .55rem .6rem; border-bottom: 1px solid var(--light-tan); vertical-align: top; }
+tbody td { padding: .42rem .42rem; border-bottom: 1px solid var(--light-tan); vertical-align: top; }
 tbody tr:nth-child(even) { background: #faf7f1; }
 tbody tr:hover { background: #f6e2c2; }
 
 .slot-title { font-weight: 700; color: var(--ink); }
-.slot-sub { font-size: .78rem; color: var(--dim); margin-top: 2px; }
-.slot-id { font: 400 .72rem/1.2 var(--mono); color: var(--dim); }
+.slot-sub { font-size: .75rem; color: var(--dim); margin-top: 1px; }
+.slot-id { font: 400 .7rem/1.2 var(--mono); color: var(--dim); word-break: break-all; }
 .badge {
   display: inline-block;
-  padding: .12rem .42rem;
+  padding: .1rem .34rem;
   border: 1px solid var(--dark-tan);
   background: var(--surface);
   color: var(--ink);
-  font: 700 .68rem/1.25 var(--sans);
-  letter-spacing: .04em;
+  font: 700 .65rem/1.2 var(--sans);
+  letter-spacing: .03em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.badge + .badge { margin-left: .25rem; }
+.badge + .badge { margin-left: .2rem; }
 .badge.is-covered { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-ink); }
 .badge.is-open { border-color: var(--dark-tan); background: #fff; color: var(--dim); }
 .badge.is-held { border-color: var(--ochre); background: var(--ochre-soft); color: var(--ochre); }
@@ -640,15 +646,15 @@ tbody tr:hover { background: #f6e2c2; }
 .badge.is-t1 { border-color: #333; background: var(--tan); color: var(--ink); }
 .chip {
   display: inline-block;
-  margin: 0 .25rem .2rem 0;
-  padding: .08rem .35rem;
+  margin: 0 .2rem .18rem 0;
+  padding: .06rem .3rem;
   border: 1px solid var(--dark-tan);
   background: var(--surface);
-  font: 600 .73rem/1.25 var(--mono);
+  font: 600 .7rem/1.2 var(--mono);
   white-space: nowrap;
 }
 
-.detail-cell { min-width: 310px; max-width: 520px; font-size: .82rem; }
+.detail-cell { min-width: 240px; font-size: .78rem; overflow-wrap: anywhere; word-break: break-word; }
 .detail-block { margin-bottom: .35rem; }
 .detail-block:last-child { margin-bottom: 0; }
 .detail-k { font-weight: 700; color: var(--ink); }
@@ -687,7 +693,7 @@ footer {
   padding: 1.25rem 2rem;
   font-size: .85rem;
 }
-.footer-inner { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+.footer-inner { width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
 </style>
 </head>
 <body>
@@ -761,17 +767,17 @@ const state = {
 };
 
 const COLUMNS = [
-  { key: "tier_sort", label: "Tier" },
+  { key: "tier_sort", label: "Tier", cls: "col-narrow" },
   { key: "language", label: "Language" },
   { key: "title", label: "Slot / Stratum" },
-  { key: "modality", label: "Modality" },
+  { key: "modality", label: "Modality", cls: "col-narrow" },
   { key: "script", label: "Script & Period" },
-  { key: "status_sort", label: "Status" },
-  { key: "attempts", label: "Attempts", num: true },
-  { key: "fill_likelihood_pct", label: "Est. Likelihood" },
-  { key: "pages_total", label: "Strata / Pages", num: true },
-  { key: "best_cloud_nes", label: "Cloud / Local", num: true },
+  { key: "status_sort", label: "Status", cls: "col-narrow" },
+  { key: "attempts", label: "Tries", cls: "col-tries", title: "Recorded search attempts / max attempts" },
+  { key: "fill_likelihood_pct", label: "Likelihood", cls: "col-narrow", title: "Rough heuristic likelihood of finding a qualifying source with more attempts" },
   { key: "detail_count", label: "Leads, Manual Follow-Ups & Attempt Log" },
+  { key: "pages_total", label: "Strata / Pages", num: true, cls: "col-narrow" },
+  { key: "best_cloud_nes", label: "Cloud / Local", num: true, cls: "col-narrow" },
 ];
 
 const URL_RE = /(https?:\/\/[^\s<>"')]+)/g;
@@ -887,7 +893,9 @@ function renderHeader() {
   const tr = document.getElementById("table-head-row");
   tr.replaceChildren();
   COLUMNS.forEach(col => {
-    const th = el("th", null, (col.num ? "num " : "") + (state.sortKey === col.key ? "is-sorted" : ""));
+    const classes = [col.num ? "num" : "", col.cls || "", state.sortKey === col.key ? "is-sorted" : ""].filter(Boolean).join(" ");
+    const th = el("th", null, classes);
+    if (col.title) th.title = col.title;
     th.append(document.createTextNode(col.label));
     const ind = el("span", state.sortKey === col.key ? (state.sortDir === 1 ? "▲" : "▼") : "⇅", "sort-ind");
     th.append(ind);
@@ -1036,35 +1044,46 @@ function renderAll() {
     const tr = tb.insertRow();
 
     const tdTier = tr.insertCell();
+    tdTier.className = "col-narrow";
     tdTier.append(badge(r.tier, r.tier_group === "1.a" || r.tier_group === "1.b" ? "is-t1" : (r.tier_group === "retired" ? "is-stop" : "is-open")));
 
-    tr.insertCell().textContent = r.language;
+    const tdLang = tr.insertCell();
+    tdLang.className = "col-lang";
+    tdLang.textContent = r.language;
 
     const tdTitle = tr.insertCell();
+    tdTitle.className = "col-slot";
     tdTitle.append(el("div", r.title, "slot-title"));
     if (r.subtitle) tdTitle.append(el("div", r.subtitle, "slot-sub"));
     if (r.slot_id) tdTitle.append(el("div", r.slot_id, "slot-id"));
 
-    tr.insertCell().textContent = r.modality;
+    const tdMod = tr.insertCell();
+    tdMod.className = "col-narrow";
+    tdMod.textContent = r.modality === "Handwriting" ? "Handwriting" : r.modality;
 
     const tdSP = tr.insertCell();
+    tdSP.className = "col-sp";
     tdSP.textContent = [r.script, r.period && r.period !== "—" ? r.period : ""].filter(Boolean).join(" · ") || "—";
 
     const tdSt = tr.insertCell();
+    tdSt.className = "col-narrow";
     const stCls = r.status === "covered" ? "is-covered" : r.status === "held" ? "is-held" : (r.status === "exhausted" || r.status === "retired") ? "is-stop" : "is-open";
-    tdSt.append(badge(r.status_label, stCls));
-    if (r.saturated) tdSt.append(document.createTextNode(" "), badge("Saturated", "is-held"));
+    const shortStatus = r.status === "held" ? "Held" : r.status === "exhausted" ? "Exhausted" : r.status_label;
+    tdSt.append(badge(shortStatus, stCls));
+    if (r.saturated) tdSt.append(document.createTextNode(" "), badge("Sat", "is-held"));
     if (r.hard_flag) tdSt.append(document.createTextNode(" "), badge("Hard", "is-stop"));
 
     const tdAtt = tr.insertCell();
-    tdAtt.className = "num";
+    tdAtt.className = "col-tries";
     if (r.status === "covered") {
-      tdAtt.textContent = r.attempts > 0 ? `${r.attempts} prior` : "—";
+      tdAtt.textContent = r.attempts > 0 ? `${r.attempts}p` : "—";
+      if (r.attempts > 0) tdAtt.title = `${r.attempts} failed attempt(s) before covering`;
     } else {
       tdAtt.textContent = `${r.attempts}/${r.max_attempts}`;
     }
 
     const tdLik = tr.insertCell();
+    tdLik.className = "col-narrow";
     if (r.fill_likelihood_label) {
       const lCls = (r.fill_likelihood === "high" || r.fill_likelihood === "moderate_high") ? "is-covered"
         : r.fill_likelihood === "moderate" ? "is-held"
@@ -1076,8 +1095,10 @@ function renderAll() {
       tdLik.textContent = "—";
     }
 
+    tr.append(renderDetailCell(r));
+
     const tdStrata = tr.insertCell();
-    tdStrata.className = "num";
+    tdStrata.className = "num col-strata";
     if (r.strata && r.strata.length) {
       const wrap = el("div");
       r.strata.forEach(s => wrap.append(el("span", `${s.id} (${s.pages}p)`, "chip")));
@@ -1087,14 +1108,12 @@ function renderAll() {
     }
 
     const tdScores = tr.insertCell();
-    tdScores.className = "num";
+    tdScores.className = "num col-narrow";
     if (r.best_cloud_nes != null || r.best_local_nes != null) {
       tdScores.textContent = `${pct(r.best_cloud_nes)} / ${pct(r.best_local_nes)}`;
     } else {
       tdScores.textContent = "—";
     }
-
-    tr.append(renderDetailCell(r));
   });
 }
 
