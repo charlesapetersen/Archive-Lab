@@ -43644,6 +43644,14 @@
     "pages": 27
    },
    {
+    "stratum": "L157",
+    "language": "Yucatec Maya",
+    "script": "Latn",
+    "era": "1643-1788",
+    "kind": "Handwritten Maya legal records and petitions",
+    "pages": 10
+   },
+   {
     "stratum": "L16",
     "language": "Classical Nahuatl",
     "script": "Latn",
@@ -47026,6 +47034,46 @@
     "era": "1919",
     "kind": "Book print",
     "pages": 40
+   },
+   {
+    "stratum": "N260",
+    "language": "Santali",
+    "script": "Olck",
+    "era": "2019 (third edition; first edition 2008)",
+    "kind": "Printed Santali school essays and letters in Ol Chiki script",
+    "pages": 30
+   },
+   {
+    "stratum": "N262",
+    "language": "Mizo",
+    "script": "Latn",
+    "era": "2002 printing of a history first printed 1938 and 1947",
+    "kind": "Printed Mizo history with prefaces, in Latin script",
+    "pages": 13
+   },
+   {
+    "stratum": "N263",
+    "language": "Makhuwa",
+    "script": "Latn",
+    "era": "2000 printing",
+    "kind": "Printed Emakhuwa tales and lesson texts, single-column crops",
+    "pages": 30
+   },
+   {
+    "stratum": "N264",
+    "language": "Sindhi",
+    "script": "Arab",
+    "era": "late 20th to early 21st century Sindhi print (incl. post-2014 literary criticism monograph)",
+    "kind": "Printed Sindhi books, editorial prose, biography, and historical journal pages in Arabic script",
+    "pages": 12
+   },
+   {
+    "stratum": "N265",
+    "language": "Buginese",
+    "script": "Bugi",
+    "era": "modern printing, date not recorded by the dataset",
+    "kind": "Printed Bugis religious narrative in Lontara script with inline Arabic",
+    "pages": 13
    },
    {
     "stratum": "N27",
@@ -212757,14 +212805,554 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L157",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mesoamerica",
+     "region_label": "Mesoamerica",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1643-1788",
+     "script": "Latin",
+     "languages": "Yucatec Maya",
+     "kind": "Maya legal records and petitions",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 10,
+     "countries": [
+      "MX"
+     ],
+     "place": "Oxkutzcab, Yucatan",
+     "place_precision": "provenance",
+     "place_basis": "The documents were drawn up by the Xiu family of Oxkutzcab and neighbouring towns.",
+     "lon": -89.42,
+     "lat": 20.3,
+     "x": 250.78,
+     "y": 186.54,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (self-published scholarly transcription without documented review). Xiu family papers, 1643-1788.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://davidsbooks.org/www/Xiu%20Chronicles.pdf"
+      }
+     ],
+     "licences": [
+      "Manuscript held by the Peabody Museum, Harvard; facsimile and transcription from David Bolles's self-published PDF, copyrighted. Private evaluation, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N260",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "2019",
+     "script": "Ol Chiki",
+     "languages": "Santali",
+     "kind": "Printed Santali essays and letters in Ol Chiki",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "IN"
+     ],
+     "place": "Baripada, India",
+     "place_precision": "provenance",
+     "place_basis": "The colophon names Hans Hansli Publication, Baripada, Odisha.",
+     "lon": 86.73,
+     "lat": 21.93,
+     "x": 701.59,
+     "y": 181.6,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "30 body pages of Hajam Baskey's Santali essay and letter book (third edition, 2019) with Validated Wikisource text. Sealed holdout; publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://wikisource.org/wiki/Index:\u1c5c\u1c5f\u1c71\u1c5f\u1c5d_\u1c5f\u1c68_\u1c6a\u1c64\u1c74\u1c77\u1c64_\u1c65\u1c5f\u1c60\u1c5f\u1c62.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244203"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244205"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244207"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244209"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244211"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244213"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244216"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244218"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244220"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244222"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244224"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244226"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244229"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244231"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244233"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244235"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244237"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244239"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244242"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244244"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244246"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244248"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244250"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244252"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244255"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244257"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244259"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244261"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244263"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1244265"
+      }
+     ],
+     "licences": [
+      "CC BY-SA 4.0 (permission ticket recorded on the Wikisource file page); private benchmark storage, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N262",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1938-1947 (2002 printing)",
+     "script": "Latin",
+     "languages": "Mizo",
+     "kind": "Printed Mizo history",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 13,
+     "countries": [
+      "IN"
+     ],
+     "place": "Aizawl, India",
+     "place_precision": "provenance",
+     "place_basis": "The front matter gives an Aizawl typesetter and publisher.",
+     "lon": 92.72,
+     "lat": 23.73,
+     "x": 715.94,
+     "y": 176.15,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (single-proofreader Wikisource pages). Sealed holdout; publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://wikisource.org/wiki/Index:Mizo_Chanchin_-_Liangkhaia.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098488"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098489"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098492"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098493"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098494"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098495"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098496"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098504"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098580"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098609"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098654"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098676"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1098678"
+      }
+     ],
+     "licences": [
+      "Wikisource Index lists CC BY-SA; the rights status of the 2002 printing is unconfirmed. Private benchmark storage, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N263",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "east_africa",
+     "region_label": "East Africa",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "2000 printing",
+     "script": "Latin",
+     "languages": "Makhuwa",
+     "kind": "Printed Emakhuwa tales and lessons",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "MZ"
+     ],
+     "place": "Nampula, Mozambique",
+     "place_precision": "regional_anchor",
+     "place_basis": "Emakhuwa is spoken in northern Mozambique; anchored at Nampula.",
+     "lon": 39.27,
+     "lat": -15.12,
+     "x": 581.55,
+     "y": 293.76,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (volunteer-corrected dataset text). Sealed holdout; publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/LIACC/Emakhuwa-Portuguese-OCR-post-correction"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/LIACC/Emakhuwa-Portuguese-OCR-post-correction/tree/fc1f155da4dd0ec1f9750dc306d0f43fb58d2d52"
+      }
+     ],
+     "licences": [
+      "Dataset card states CC BY 4.0; the rights status of the underlying book is unconfirmed. Private benchmark storage, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N264",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "late 20th to early 21st century (incl. post-2014 monograph)",
+     "script": "Arabic",
+     "languages": "Sindhi",
+     "kind": "Printed Sindhi books, biography, editorial prose, and historical journal pages",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "PK"
+     ],
+     "place": "Hyderabad, Sindh, Pakistan",
+     "place_precision": "regional_anchor",
+     "place_basis": "Sindh Salamat and Sindh.org printed Sindhi books; Qambar/Sukkur/Hyderabad region of Sindh, Pakistan.",
+     "lon": 68.3578,
+     "lat": 25.396,
+     "x": 653.25,
+     "y": 171.1,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (hellosindh/Sindhi-OCR-Benchmark full_page subset, 12 pages). Sealed holdout; publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs1.jpg"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/metadata.csv"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs2.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs11.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs18.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs19.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs20.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs21.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs22.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs23.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs24.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs25.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark/blob/main/images/pages/hs27.jpg"
+      }
+     ],
+     "licences": [
+      "Hugging Face dataset card declares no explicit licence; books credited to Sindh Salamat and Sindh.org. Private benchmark storage, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N265",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "se_asia_other",
+     "region_label": "Southeast Asia & Other",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "modern printing, date not recorded",
+     "script": "Buginese (Lontara)",
+     "languages": "Buginese",
+     "kind": "Printed Bugis religious narrative",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 13,
+     "countries": [
+      "ID"
+     ],
+     "place": "South Sulawesi, Indonesia",
+     "place_precision": "regional_anchor",
+     "place_basis": "Regional anchor for the Bugis language; the dataset records no place of publication.",
+     "lon": 119.41,
+     "lat": -5.14,
+     "x": 791.73,
+     "y": 263.54,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/NusaAksara/NusaAksara"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/NusaAksara/NusaAksara/tree/f3a7dd7607032593537cf7b8f0af819ade20f40b"
+      }
+     ],
+     "licences": [
+      "The paper states a non-commercial licence; the dataset card names none. The book was bought and scanned by the dataset authors (up to 10% of it) and may be in copyright. Private benchmark storage, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 408,
-    "captured_pages": 11345,
+    "captured_strata": 414,
+    "captured_pages": 11453,
     "frozen_pages": 895,
-    "extension_pages": 10455,
-    "total_pages": 11350,
+    "extension_pages": 10563,
+    "total_pages": 11458,
     "local_ready": 134,
     "open_ready": 18,
     "cloud_leads": 71,
@@ -212837,9 +213425,9 @@
     }
    },
    "totals": {
-    "live_strata": 405,
+    "live_strata": 411,
     "base_strata": 15,
-    "ext_strata": 390,
+    "ext_strata": 396,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -225492,8 +226080,17 @@
      "North America",
      "Oceania"
     ],
-    "strata_count": 64,
-    "unique_languages": 53,
+    "region_tries": {
+     "Africa": [
+      {
+       "date": "2026-12-24",
+       "reason": "Zero unseen harvest candidates (zenodo, paradisec, huggingface, wikisource); web search across SADiLaR, Basel Mission, early Sotho/Tswana/Swahili/Malagasy press, and HF post-correction datasets found no new page-aligned human transcription paired with >=10 historical scans.",
+       "reopen": "UCT Ibali returns online for isiXhosa Isigidimi, a new HF/Zenodo original-script page-level dataset appears, or Kichagga Mtui public scans/transcription method are confirmed."
+      }
+     ]
+    },
+    "strata_count": 66,
+    "unique_languages": 55,
     "unique_language_names": [
      "Assamese",
      "Balinese",
@@ -225523,6 +226120,7 @@
      "Mapudungun",
      "Mauritian Creole",
      "Menominee",
+     "Mizo",
      "Moriori",
      "Mota",
      "Muisca",
@@ -225535,6 +226133,7 @@
      "Old Tupi (Tupinamb\u00e1)",
      "Papiamentu",
      "Quechua (Quichua)",
+     "Santali",
      "South Australian Aboriginal languages",
      "St. Lawrence Island Yupik",
      "Sundanese",
@@ -225595,7 +226194,7 @@
      "United States (Hawaii)",
      "Vanuatu"
     ],
-    "distinct_scripts": 9,
+    "distinct_scripts": 10,
     "script_codes": [
      "Arab",
      "Bali",
@@ -225605,14 +226204,16 @@
      "Knda",
      "Latn",
      "Latn+Cyrl",
-     "Newa"
+     "Newa",
+     "Olck"
     ],
-    "distinct_scripts_outside_t1_t2": 4,
+    "distinct_scripts_outside_t1_t2": 5,
     "scripts_outside_t1_t2": [
      "Bali",
      "Cher",
      "Latn+Cyrl",
-     "Newa"
+     "Newa",
+     "Olck"
     ],
     "strata": [
      {
@@ -226766,6 +227367,42 @@
       "best_local_nes": null,
       "best_local_reader": null,
       "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N260",
+      "language": "Santali",
+      "script": "Olck",
+      "region": "South Asia",
+      "country": "India",
+      "origin": "ext",
+      "pages": 30,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N262",
+      "language": "Mizo",
+      "script": "Latn",
+      "region": "South Asia",
+      "country": "India",
+      "origin": "ext",
+      "pages": 13,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
@@ -226921,10 +227558,12 @@
      },
      {
       "region": "South Asia",
-      "strata_count": 3,
+      "strata_count": 5,
       "languages": [
        "Assamese",
+       "Mizo",
        "Newar (Nepal Bhasa)",
+       "Santali",
        "Tulu"
       ],
       "countries": [
@@ -226934,7 +227573,9 @@
       "scripts": [
        "Beng",
        "Knda",
-       "Newa"
+       "Latn",
+       "Newa",
+       "Olck"
       ]
      },
      {
@@ -226997,9 +227638,20 @@
       ]
      },
      {
+      "script": "Olck",
+      "outside_t1_t2": true,
+      "strata_count": 1,
+      "languages": [
+       "Santali"
+      ],
+      "regions": [
+       "South Asia"
+      ]
+     },
+     {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 48,
+      "strata_count": 49,
       "languages": [
        "Bikol",
        "Breton",
@@ -227023,6 +227675,7 @@
        "Mapudungun",
        "Mauritian Creole",
        "Menominee",
+       "Mizo",
        "Moriori",
        "Mota",
        "Muisca",
@@ -227050,6 +227703,7 @@
        "Latin America",
        "North America",
        "Oceania",
+       "South Asia",
        "Southeast Asia"
       ]
      },
@@ -230134,6 +230788,66 @@
      "script": "Latn",
      "region": "Europe",
      "country": "United Kingdom",
+     "modality": "print"
+    },
+    "L157": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "yua",
+     "language_name": "Yucatec Maya",
+     "script": "Latn",
+     "region": "North America",
+     "country": "Mexico",
+     "modality": "handwriting"
+    },
+    "N260": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "sat",
+     "language_name": "Santali",
+     "script": "Olck",
+     "region": "South Asia",
+     "country": "India",
+     "modality": "print"
+    },
+    "N262": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "lus",
+     "language_name": "Mizo",
+     "script": "Latn",
+     "region": "South Asia",
+     "country": "India",
+     "modality": "print"
+    },
+    "N263": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "vmw",
+     "language_name": "Makhuwa",
+     "script": "Latn",
+     "region": "Africa",
+     "country": "Mozambique",
+     "modality": "print"
+    },
+    "N264": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "sd",
+     "language_name": "Sindhi",
+     "script": "Arab",
+     "region": "South Asia",
+     "country": "Pakistan",
+     "modality": "print"
+    },
+    "N265": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "bug",
+     "language_name": "Buginese",
+     "script": "Bugi",
+     "region": "Southeast Asia",
+     "country": "Indonesia",
      "modality": "print"
     }
    }
@@ -267210,6 +267924,78 @@
    "43",
    "0",
    "496"
+  ]
+ ],
+ "note_link_endnote_layouts": [
+  [
+   "Per-essay journal (fresh-bm-2)",
+   "30",
+   "9",
+   "15",
+   "16",
+   "22",
+   "14",
+   "22"
+  ],
+  [
+   "Backmatter book (fresh-bm-1)",
+   "43",
+   "18",
+   "19",
+   "33",
+   "34",
+   "33",
+   "34"
+  ],
+  [
+   "Backmatter book (fresh-bm-3)",
+   "54",
+   "43",
+   "43",
+   "54",
+   "54",
+   "54",
+   "54"
+  ],
+  [
+   "Facing-page book (fresh-2up-1)",
+   "54",
+   "6",
+   "6",
+   "12",
+   "12",
+   "10",
+   "10"
+  ],
+  [
+   "Symbol notes, three books",
+   "126",
+   "3",
+   "3",
+   "11",
+   "11",
+   "7",
+   "7"
+  ],
+  [
+   "No-notes control",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  [
+   "All books",
+   "307",
+   "79",
+   "86",
+   "126",
+   "133",
+   "118",
+   "127"
   ]
  ],
  "vision_gap_placement": [
