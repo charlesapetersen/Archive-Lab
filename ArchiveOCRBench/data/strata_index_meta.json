@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 449,
+    "strata_total": 450,
     "tier1_strata": 332,
-    "clusters_total": 1511,
-    "pages_total": 11433,
+    "clusters_total": 1512,
+    "pages_total": 11445,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -33,6 +33,7 @@
       "Bodo|Deva",
       "Buginese|Bugi",
       "Chinese (Classical)|Hant",
+      "Chinook Jargon|Latn",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
       "Classical Syriac|Syrc",
@@ -142,19 +143,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 382,
+      "excluded_atlas_only": 383,
       "unmapped_pending_audit": 208
     },
     "by_eligibility_clusters": {
       "eligible": 903,
-      "excluded": 382,
+      "excluded": 383,
       "pending": 226
     },
     "by_convention_flags_status": {
-      "pending_audit": 1511
+      "pending_audit": 1512
     },
     "by_difficulty_rating": {
-      "pending": 1511
+      "pending": 1512
     }
   },
   "strata": {
@@ -4361,6 +4362,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N295:ia-iban-howell-1900"
+      ]
+    },
+    "N296": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N296:gibbs-1863-chinook-jargon"
       ]
     },
     "N30": {
@@ -41460,6 +41470,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Iban (Sea Dayak) and English|Latn"
+      ]
+    },
+    "N296:gibbs-1863-chinook-jargon": {
+      "source_cluster_id": "N296:gibbs-1863-chinook-jargon",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N296",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "chinook-jargon_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinook Jargon|Latn"
       ]
     },
     "N30:odia-wikisource": {

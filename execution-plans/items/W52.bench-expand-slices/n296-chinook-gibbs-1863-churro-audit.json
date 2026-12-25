@@ -1,0 +1,170 @@
+{
+  "stratum": "N296",
+  "draw_sha256": "1d5bfdfeea310b22902de673f18f7a092854c21b55aa5a869041b57845d4b09f",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 821,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 126,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "laliberte",
+      "laliberte/train_5198"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/avelallemant_gaunerthum04_1862_page_7"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_poggenpuhls_1897_page_9"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_arbeitgeber1051_1877_page_4"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3529"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_308"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_375"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_423"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_450"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_129"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_25"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_333"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_53"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/train_1003"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/train_1069"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1121"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1146"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1178"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1247"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1300"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 23,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      204,
+      "p02",
+      "borderline",
+      6,
+      81,
+      0.3451
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      713,
+      "p02",
+      "borderline",
+      6,
+      106,
+      0.2923
+    ]
+  ],
+  "peak_rss_mb": 86.45,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "chinook_language_records": 0
+}
