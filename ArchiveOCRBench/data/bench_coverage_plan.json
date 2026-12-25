@@ -2655,7 +2655,14 @@
             "notes": "Autonomous substitute for zh-hw-kaishu-ms (2026-12-25). Distinct from existing strata: zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
             "substituted_from": "zh-hw-kaishu-ms",
             "distinct_from": "zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
-            "source_find": "F-133efbc1"
+            "source_find": "F-133efbc1",
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3: verified Stanford seed in00000111419 (Chu tu Song dai mai di quan ji shi, Phoenix Press 2022, 2 vols., 268 Song funerary maidiquan with 280+ rubbings; Traditional Chinese per book61.co.jp, physical check pending) and logged clickthrough zh-song-maidiquan-2022.json; also noted print-only Xin chu Song dai mu zhi bei ke ji lu Di quan juan (2021). Screened open sources: Academia Sinica IHP 墓券資料庫 (has Song entries #76/#77 with Traditional transcriptions; direct image check pending), Harvard CURIOSity (JS-gated), NPM Taipei Open Data (Song rubbings of earlier calligraphy steles), DMCT (Buddhist/Chan MSS), Wikimedia Commons, zh.wikisource, HF (OBIMD/AncientDoc/AncientVision-3T), Zenodo, and IA — no open downloadable >=10p Song deed/maidiquan pair found yet.",
+                "reopen": "Direct check of Academia Sinica IHP 墓券資料庫 rubbing images + Traditional Chinese transcriptions, early-Song (960-1000s) Dunhuang paper contracts via IDP/Gallica/BL, or physical Stanford East Asia Library inspection of in00000111419."
+              }
+            ]
           },
           {
             "slot_id": "zh-hw-caoshu-cursive",
