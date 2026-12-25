@@ -3246,6 +3246,11 @@
                 "date": "2026-12-24",
                 "reason": "Checked hi.wikisource.org Index:नागरी प्रचारिणी पत्रिका.djvu (1946, vol. 51 no. 4, Vikram Samvat 2003, DLI 2015.427493, 42 pp.): 13 pages flagged शोधित/प्रमाणित (1 cover crop + 12 body pp.). Downloaded DjVu (SHA1 cf3f860ceb75a87ce749ba365a4b29713cfe146a) and inspected images vs. wikitext; rejected because editathon 'शोधित' pages (e.g., p03, p17, p38, p39) carry unproofread raw OCR errors (e.g., ष्टि for दृष्टि, एम. ९० for एम. ए., धमणं for प्रमाण, मवाव for नवाब, हुमा for हुआ). Sampled सरस्वती १६.djvu (1916, 50/500+ pages): all अशोधित. Web searches on HF/Zenodo/GitHub found only small/modern sets (apjanco/hindi-ocr, damerajee/Hindi-OCR-small, Shreeshrii/imageshin).",
                 "reopen": "10+ independently validated (प्रमाणित / multi-reader checked) pages of an early-mid 20c Hindi periodical or newspaper, or a clean ALTA/PAGE-XML historical Hindi press dataset."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Swept hi.wikisource Index namespace (570 pages, 92 keyword matches): found कविवचनसुधा.djvu (1906, Bharat Jeevan Press, Kashi; Type=book, Author रामकृष्ण वर्मा; 85/85 sampled pages flagged शोधित q=3, not yet visually audited) before hitting HTTP 429 on hi.wikisource.org (stopped Wikimedia per 429 rule). Pivoted to HF, Zenodo, GitHub, and OpenAlex (429): no early-mid 20c Hindi newspaper/periodical ground-truth dataset found. Visually inspected all 228 Hindi blocks in sarvamai/indic-ocr-bench test-00000-of-00002.parquet (contact sheets hi_00..09): modern digital textbooks plus aged scanned bilingual dictionaries/lexicons/proverbs (hin_52..152), not periodicals/newspapers; recorded those scanned reference blocks as an off-list find. hari31416/hindi-english-line-ocr v4 is 30 books (1882-1950) with VLM-seeded lines.",
+                "reopen": "Visually audit hi.wikisource कविवचनसुधा.djvu (1906, 85p q=3) and स्वदेश.pdf once Wikimedia 429 clears, or locate 10+ independently human-verified pages of an early-mid 20c Hindi newspaper/periodical (e.g., British Library EAP, Rekhta, or scholarly facsimile)."
               }
             ]
           },
