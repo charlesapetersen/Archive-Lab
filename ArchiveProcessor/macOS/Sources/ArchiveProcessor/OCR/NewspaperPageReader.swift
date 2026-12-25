@@ -387,6 +387,7 @@ final class NewspaperReadingSpend: @unchecked Sendable {
 
     func add(_ dollars: Double, id: UUID, source: URL, baseAllowance: Bool = true) {
         guard dollars.isFinite, dollars >= 0 else { return }
+        let source = OCRProcessor.ReadingPage.original ?? source
         lock.withLock {
             if readings[id] == nil {
                 readings[id] = Reading(source: source, first: baseAllowance ? dollars : nil, sequence: readings.count, total: 0)

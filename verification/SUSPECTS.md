@@ -5157,9 +5157,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Capture/LiveCaptureProcessor.swift:1133, 1278-1289, 2408-2446` (`retryFailed(groupIds:rotation:)`, `photoIngested(_:)`, `ocrTask(...)`). Missed by S-418 in `d8a4579cc`.
 - **Would confirm it:** a Live Capture test calling `retryFailed(groupIds: [gid], rotation: 270)` on a 90°-rotated printed fixture under Indra Tiny with `rotationMode == .off`, observing Indra Tiny still fails/misreads the sideways image instead of receiving an upright copy.
 - **Would clear it:** thread `groupRotationOverride[photo.groupId]` as `preparedRotation` into `LiveCaptureProcessor.ocrTask(...)` and both `OCRProcessor.performOCRCall` invocations inside it (Tier-2 review required for `Capture/`).
-- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **Status:** Fixed (`W49.proc-s434-verify`, 2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s434-verify · claude-opus-5-6 — reproduced on unpatched `8979d40c4` by a failing `RotationRuleTestDriver` check: with rotation off, Indra Tiny read a 90° page as "50 / n" both before and after a re-run at 270°; after the fix it reads the three printed lines. Fix: `LiveCaptureProcessor.ocrTask` now takes the user's turn as `preparedRotation` and hands it to both reads.
 
 
 ### S-435 · Process Files Rotate & re-run (`retryOne(..., rotation:)`) ignores the user's explicit turn for Apple Vision (reusing stale `rotation: 0` cache) and other non-local readers
@@ -5169,9 +5170,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+Pipeline.swift:4679-4725` (`retryOne`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2545-2568` (`performOCRCallUntracked`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/PageReaders.swift:75-85` (`reader`, `visionReader`). Incomplete S-418 fix in `d8a4579cc`.
 - **Would confirm it:** a `RotationRuleTestDriver` test running `retryOne(index: 0, outputDirectory:, rotation: 270)` on a 90°-rotated fixture under Apple Vision after an initial pass, observing `PageVisionCache.shared.statistics` reuses the `rotation: 0` entry and never computes a `rotation: 270` pass.
 - **Would clear it:** pass the forced rotation turn to `VisionClient(rotationDegrees:)` (and supply an upright copy when an explicit Rotate & re-run turn is requested for non-local / on-device readers).
-- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **Status:** Fixed (`W49.proc-s434-verify`, 2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s434-verify · claude-opus-5-6 — reproduced on unpatched `8979d40c4` by a failing `RotationRuleTestDriver` check: the Apple Vision re-run computed nothing new (computed 13 -> 13, reused 13 -> 14), and a remote gateway was sent the unturned 600x900 image; after the fix Vision computes a new reading and the gateway gets 900x600. Fix: `performOCRCall` turns a user-chosen page once, in a temporary copy, and every reader and the correction pass read that copy; spending, the breaker and the page plan still count the original.
 
 
 ### S-436 · Subscription-CLI and remote-gateway routed-pick fallback overwrites the primary error when the fallback also returns no text
@@ -5181,9 +5183,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2586-2606` (`performOCRCallUntracked`). Drift from S-425 in `d8a4579cc`.
 - **Would confirm it:** a `performOCRCall` test using a remote gateway + routed local MLX override where both return `text: nil` with distinct error messages, asserting `result.errorMessage` contains the primary local error (currently dropped).
 - **Would clear it:** when `reading.text == nil`, preserve the primary `errorCode` and combine both readers' error messages just like lines 2622–2644.
-- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **Status:** Fixed (`W49.proc-s434-verify`, 2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s434-verify · claude-opus-5-6 — reproduced on unpatched `8979d40c4` by a failing `RotationRuleTestDriver` check: a local pick failing with 400 and a remote route failing with 403 gave code 403 and "remote reader refused" only. Fix: both fallback branches share `afterFallback`: the first failure and its code stand and the message names both readers; a second reader that was only busy or timed out leaves its code so the page is still retried.
 
 
 ### S-437 · `ScannedPDFReaderRoute.pageHasInk(_:)` flags solid-black blank frames as inked non-Latin pages, and `.extractText` notes mention a text layer
@@ -5193,9 +5196,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFReaderRoute.swift:378-409` (`pageHasInk(_:)`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFEngine.swift:793-798, 847` (`readPages`, `writeText`). Introduced by `d8a4579cc`.
 - **Would confirm it:** a unit test passing a uniform black `CGImage` (`pixels = [UInt8](repeating: 0, ...)`) to `ScannedPDFReaderRoute.pageHasInk(_:)` (returns `true`), and an `.extractText` Indra Tiny run on a non-Latin page checking `outcome.notes`.
 - **Would clear it:** guard `guard bg >= 18 else { return false }` in `pageHasInk(_:)` and adjust the note wording when `outputMode == .extractText`.
-- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **Status:** Fixed (`W49.proc-s434-verify`, 2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s434-verify · claude-opus-5-6 — reproduced on unpatched `8979d40c4` by a failing `RotationRuleTestDriver` check: the solid black frame counted as ink, and the Extract text note said "left without a text layer". Fix: `pageHasInk` counts writing darker than a light page or lighter than a black one, so a plain black frame has none and white writing on black has; an Extract text note ends "left without text".
 
 
 ### S-438 · `PrintedNoteLinks.splitLogicalPages` misclassifies every 4+ page 2-column book or article as a 2-up facing-page spread (`isTwoUp = true`), causing silent zero-link drops

@@ -402,9 +402,9 @@ struct ScannedPDFReaderRoute: Sendable {
             acc += hist[level]
             if acc >= target { bg = level; break }
         }
-        let cutoff = max(0, bg - 18)
-        var ink = 0
-        for level in 0...cutoff { ink += hist[level] }
-        return ink * 1000 >= total
+        // No level is darker than a black frame's background by that much, so there any ink is lighter: the white
+        // writing of a negative photostat (S-437).
+        let inked = bg >= 18 ? hist[...(bg - 18)] : hist[(bg + 18)...]
+        return inked.reduce(0, +) * 1000 >= total
     }
 }

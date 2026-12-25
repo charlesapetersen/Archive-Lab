@@ -4676,13 +4676,8 @@ extension OCRProcessor {
             let newspaperSpend = activeRunHistory?.newspaperSpend
             let postCorrection = newspaperSpend == nil || usesExplicitBackend ? nil : activePostCorrection
             let prompt = effectiveRunConfig.customOCRPrompt
-            // S-418: hand Rotate & re-run's explicit turn into performOCRCall as the prepared verdict so
-            // Indra Tiny and managed local readers read the upright copy instead of re-reading the original.
-            let forcedRotation: PreparedRotation? = rotation.flatMap { turn in
-                PageVisionCache.FileIdentity(ocrURL).map {
-                    PreparedRotation(file: $0, verdict: RotationVerdict(correction: ((turn % 360) + 360) % 360))
-                }
-            }
+            // S-418, S-435: every reader gets the page at Rotate & re-run's explicit turn.
+            let forcedRotation = PreparedRotation.chosen(rotation, for: ocrURL)
             var result = await Self.performOCRCall(
                 imageURL: ocrURL, provider: effectiveRunConfig.provider, model: effectiveRunConfig.model,
                 thinkingLevel: effectiveRunConfig.thinkingLevel, apiKey: effectiveRunConfig.apiKey,

@@ -571,7 +571,7 @@ enum ScannedPDFEngine {
         let readShare = reader == nil ? 0.0 : 0.7
         if let reader, let pdf {
             let readResult = try await readPages(input, pdf: pdf, pageCount: pageCount, rebuild: rebuild,
-                                                 placeLines: true, checkpoint: checkpoint, control: control,
+                                                 placeLines: true, writesTextLayer: true, checkpoint: checkpoint, control: control,
                                                  reader: reader, visionReader: request.visionReader,
                                                  progress: { progress($0 * readShare) })
             pdf.release()
@@ -707,7 +707,7 @@ enum ScannedPDFEngine {
     /// A page already in `checkpoint` is taken from it rather than drawn and read again; every page read is journalled
     /// there before the next is started.
     private static func readPages(_ input: Input, pdf: SendablePDF, pageCount: Int, rebuild: Bool,
-                                  placeLines: Bool, checkpoint: ScannedPDFCheckpoint?, control: RunControl,
+                                  placeLines: Bool, writesTextLayer: Bool, checkpoint: ScannedPDFCheckpoint?, control: RunControl,
                                   reader: PageReader, visionReader: @escaping VisionReader,
                                   progress: @escaping @Sendable (Double) -> Void) async throws
         -> (pages: [ReadPage], passThroughCount: Int, noPrintedLatinCount: Int, notes: [String]) {
@@ -795,7 +795,7 @@ enum ScannedPDFEngine {
             notes.append(pageList(noPrintedLatinPages)
                          + " had no printed Latin text for Indra Tiny and "
                          + (noPrintedLatinPages.count == 1 ? "was" : "were")
-                         + " left without a text layer.")
+                         + (writesTextLayer ? " left without a text layer." : " left without text."))
         }
         if !resumed.isEmpty {
             notes.append(pageList(resumed) + (resumed.count == 1 ? " was" : " were")
@@ -846,7 +846,7 @@ enum ScannedPDFEngine {
         // never `.mediaBox`, and skips Vision line placement for plain `.text` where boxes are unused.
         let needBoxes = s.textFormat != .text
         let readResult = try await readPages(input, pdf: pdf, pageCount: pageCount, rebuild: false,
-                                             placeLines: needBoxes, checkpoint: checkpoint, control: control,
+                                             placeLines: needBoxes, writesTextLayer: false, checkpoint: checkpoint, control: control,
                                              reader: reader, visionReader: request.visionReader,
                                              progress: { progress($0 * 0.85) })
         let byNumber = Dictionary(uniqueKeysWithValues: readResult.pages.map { ($0.number, $0) })

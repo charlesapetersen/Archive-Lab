@@ -1739,6 +1739,20 @@ extension OCRProcessor {
     struct PreparedRotation: Sendable {
         let file: PageVisionCache.FileIdentity
         let verdict: RotationVerdict
+        /// The user's own turn (Rotate & re-run): every reader gets the page turned, not only those on this Mac.
+        var isUserChoice = false
+
+        static func chosen(_ turn: Int?, for url: URL) -> PreparedRotation? {
+            guard let turn, let file = PageVisionCache.FileIdentity(url) else { return nil }
+            return PreparedRotation(file: file, verdict: RotationVerdict(correction: ((turn % 360) + 360) % 360),
+                                    isUserChoice: true)
+        }
+    }
+
+    /// The page being read, while its readers are given a turned temporary copy. Spending and the escalation breaker
+    /// count pages by their URL, so they use this one in place of the copy's.
+    enum ReadingPage {
+        @TaskLocal static var original: URL?
     }
 
     func prepareLocalRotations(_ files: [URL], mode: RotationMode, provider: LLMProvider,
@@ -2408,29 +2422,41 @@ extension OCRProcessor {
         postCorrection: OCRPostCorrection? = nil,
         checksReading: Bool = true
     ) async -> OCRResult {
-        await ReadQualityDisagreement.$enabled.withValue(checksReading) {
-            await PaidRequests.$imageScale.withValue(imageScale) {
-                await NewspaperPageReader.$spend.withValue(newspaperSpend) {
-                    await NewspaperPageReader.$scanDetector.withValue(scanDetector) {
-                        var reading = await performOCRCallUntracked(
-                            imageURL: imageURL, provider: provider, model: model, thinkingLevel: thinkingLevel, apiKey: apiKey,
-                            previousText: previousText, previousImageURL: previousImageURL, customPrompt: customPrompt,
-                            imageScale: imageScale, gatewayConfig: gatewayConfig, localAgent: localAgent,
-                            rotationMode: fixedOrientation ? .off : rotationMode,
-                            preparedRotation: fixedOrientation ? nil : preparedRotation,
-                            standardImageMB: standardImageMB, visionSettings: visionSettings,
-                            cascade: cascade, refusalFallback: refusalFallback, refusalRoutes: refusalRoutes,
-                            readers: readers, imported: imported)
-                        if fixedOrientation {
-                            reading = reading.with(classification: reading.classification, rotationDegrees: 0)
-                            reading.rotationUnsure = nil
+        // S-435: a turn the user chose is made here, once, for every reader and the correction pass. The copy is a new
+        // file, so no Vision reading cached for the page as photographed can answer for it.
+        var uprightCopy: URL?
+        if !fixedOrientation, let preparedRotation, preparedRotation.isUserChoice,
+           preparedRotation.file == PageVisionCache.FileIdentity(imageURL),
+           let turn = preparedRotation.verdict.correction, turn != 0 {
+            uprightCopy = writeUprightCopy(of: imageURL, degrees: turn)
+        }
+        defer { if let uprightCopy { try? FileManager.default.removeItem(at: uprightCopy) } }
+        return await ReadingPage.$original.withValue(uprightCopy == nil ? nil : imageURL) { [uprightCopy] in
+            await ReadQualityDisagreement.$enabled.withValue(checksReading) {
+                await PaidRequests.$imageScale.withValue(imageScale) {
+                    await NewspaperPageReader.$spend.withValue(newspaperSpend) {
+                        await NewspaperPageReader.$scanDetector.withValue(scanDetector) {
+                            var reading = await performOCRCallUntracked(
+                                imageURL: imageURL, provider: provider, model: model, thinkingLevel: thinkingLevel, apiKey: apiKey,
+                                previousText: previousText, previousImageURL: previousImageURL, customPrompt: customPrompt,
+                                imageScale: imageScale, gatewayConfig: gatewayConfig, localAgent: localAgent,
+                                rotationMode: fixedOrientation ? .off : rotationMode,
+                                preparedRotation: fixedOrientation ? nil : preparedRotation, uprightCopy: uprightCopy,
+                                standardImageMB: standardImageMB, visionSettings: visionSettings,
+                                cascade: cascade, refusalFallback: refusalFallback, refusalRoutes: refusalRoutes,
+                                readers: readers, imported: imported)
+                            if fixedOrientation {
+                                reading = reading.with(classification: reading.classification, rotationDegrees: 0)
+                                reading.rotationUnsure = nil
+                            }
+                            // The run decides whether the user's own prompt permits correction before it adds the
+                            // language hint. A nonempty reader prompt here may contain only that hint.
+                            guard let postCorrection, gatewayConfig == nil, localAgent == nil else { return reading }
+                            let scale = targetDimensionScale(forFileAt: imageURL, sizeFraction: imageScale,
+                                                             standardImageMB: standardImageMB)
+                            return await postCorrection.apply(to: reading, imageURL: uprightCopy ?? imageURL, scale: scale,
+                                                              spend: newspaperSpend)
                         }
-                        // The run decides whether the user's own prompt permits correction before it adds the
-                        // language hint. A nonempty reader prompt here may contain only that hint.
-                        guard let postCorrection, gatewayConfig == nil, localAgent == nil else { return reading }
-                        let scale = targetDimensionScale(forFileAt: imageURL, sizeFraction: imageScale,
-                                                         standardImageMB: standardImageMB)
-                        return await postCorrection.apply(to: reading, imageURL: imageURL, scale: scale, spend: newspaperSpend)
                     }
                 }
             }
@@ -2451,6 +2477,7 @@ extension OCRProcessor {
         localAgent: LocalAgentConfig? = nil,
         rotationMode: RotationMode,
         preparedRotation: PreparedRotation?,
+        uprightCopy: URL?,
         standardImageMB: Double,
         visionSettings: VisionOCRSettings = .default,
         cascade: OCRCascade,
@@ -2542,19 +2569,23 @@ extension OCRProcessor {
         // W50.beta2-proc-r5-local-pipeline-parity: a reader on this Mac gets the page upright. The correction is known
         // before the read (the run's pre-pass, else detected now), so a sideways or upside-down page is not handed over
         // as photographed. The record of the correction for the PDF is unchanged and still comes from the original.
+        // `uprightCopy` is the caller's copy at the turn the user chose, which every reader gets (S-435).
         let readsWithIndraTiny = readAgent == nil && pageGateway == nil && localGatewayRoute == nil
             && provider == .appleVision && model.id == IndraTinyClient.modelID
         let needsUprightCopy = localGatewayRoute != nil || gatewayConfig?.isLocalModel == true || readsWithIndraTiny
         var earlyVerdict: RotationVerdict?
         var readURL = imageURL
-        if needsUprightCopy, rotationMode != .off || preparedRotation != nil {
+        if let uprightCopy {
+            earlyVerdict = await rotationCorrection
+            readURL = uprightCopy
+        } else if needsUprightCopy, rotationMode != .off || preparedRotation != nil {
             let verdict = await rotationCorrection
             earlyVerdict = verdict
             if let turn = verdict.correction, turn % 360 != 0, let upright = writeUprightCopy(of: imageURL, degrees: turn) {
                 readURL = upright
             }
         }
-        defer { if readURL != imageURL { try? FileManager.default.removeItem(at: readURL) } }
+        defer { if readURL != imageURL, readURL != uprightCopy { try? FileManager.default.removeItem(at: readURL) } }
 
         var networkResult: OCRResult
         do {
@@ -2597,9 +2628,12 @@ extension OCRProcessor {
             if let again, let reading = try? await again.read(PageReaderInput(
                 imageURL: readURL, previousText: previousText, previousImageURL: previousImageURL,
                 customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
-                networkResult = reading
                 let own = localAgent.map { ($0.provenanceDisplayName, $0.provenanceModelName) }
                     ?? (gatewayConfig?.displayName ?? "", gatewayConfig?.modelID ?? "")
+                // Two models of one subscription share its name, so an agent's readers are named by their models.
+                networkResult = Self.afterFallback(
+                    networkResult, from: agentRouted?.localAgent?.provenanceModelName ?? localGatewayRoute?.displayName ?? first.model,
+                    fallback: reading, by: localAgent == nil ? own.0 : own.1)
                 routedRecord = PageReaderRecord(kind: first.kind, confidence: first.confidence, reason: .pickFailed,
                                                 provider: own.0, model: own.1, readingKind: first.readingKind)
             }
@@ -2610,7 +2644,7 @@ extension OCRProcessor {
         // model leaves the failed page for the run's batched fallback pass instead, which tries the other downloads
         // first and reads each model once.
         if adoptsRoute, localGatewayRoute != nil, networkResult.text == nil, !Task.isCancelled, let first = routedRecord {
-            let fallbackURL = runModel.id == IndraTinyClient.modelID ? readURL : imageURL
+            let fallbackURL = uprightCopy != nil || runModel.id == IndraTinyClient.modelID ? readURL : imageURL
             let primaryError = networkResult.errorMessage ?? "returned no text"
             let primaryName = localGatewayRoute?.displayName ?? first.model
             NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(primaryError)); \(runModel.displayName) reads it")
@@ -2619,29 +2653,7 @@ extension OCRProcessor {
                let reading = try? await vision.read(PageReaderInput(
                    imageURL: fallbackURL, previousText: previousText, previousImageURL: previousImageURL,
                    customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
-                if reading.text != nil {
-                    networkResult = reading
-                } else {
-                    // S-425: keep the first error and name both readers when the fallback also returns no text.
-                    let fallbackError = reading.errorMessage ?? "returned no text"
-                    let combined = "\(primaryName) failed (\(primaryError)); \(runModel.displayName) fallback also returned no text (\(fallbackError))"
-                    networkResult = OCRResult(
-                        text: nil, classification: networkResult.classification,
-                        rotationDegrees: networkResult.rotationDegrees,
-                        errorMessage: combined, errorCode: networkResult.errorCode,
-                        enclosure: networkResult.enclosure,
-                        ocrClassification: .some(networkResult.ocrClassification),
-                        ocrEnclosure: .some(networkResult.ocrEnclosure),
-                        secondReader: networkResult.secondReader,
-                        pageReader: networkResult.pageReader,
-                        imported: networkResult.imported,
-                        readingCodes: networkResult.readingCodes,
-                        newspaperLayout: networkResult.newspaperLayout,
-                        readPoorly: networkResult.readPoorly,
-                        imageCorrectionApplied: networkResult.imageCorrectionApplied,
-                        providerRequestCount: networkResult.providerRequestCount
-                    )
-                }
+                networkResult = Self.afterFallback(networkResult, from: primaryName, fallback: reading, by: runModel.displayName)
                 routedRecord = PageReaderRecord(kind: first.kind, confidence: first.confidence, reason: .localFailed,
                                                 provider: runProvider.rawValue, model: runModel.displayName,
                                                 readingKind: first.readingKind)
@@ -2658,14 +2670,14 @@ extension OCRProcessor {
         if localAgent == nil, gatewayConfig == nil {
             resolved = await OCRCascade.resolve(
                 networkResult, cascade: cascade, provider: provider, model: model, refusalFallback: refusalFallback,
-                imageURL: imageURL, previousText: previousText, previousImageURL: previousImageURL,
+                imageURL: uprightCopy ?? imageURL, previousText: previousText, previousImageURL: previousImageURL,
                 customPrompt: customPrompt, imageScale: scale, costScale: imageScale,
                 visionSettings: visionSettings, refusalRoutes: refusalRoutes)
         } else if localAgent == nil, let localGateway {
             let local = localGateway.asLLMModel()
             resolved = await OCRCascade.resolve(
                 networkResult, cascade: cascade, provider: local.provider, model: local, refusalFallback: false,
-                imageURL: imageURL, previousText: previousText, previousImageURL: previousImageURL,
+                imageURL: uprightCopy ?? imageURL, previousText: previousText, previousImageURL: previousImageURL,
                 customPrompt: customPrompt, imageScale: scale, costScale: imageScale,
                 visionSettings: visionSettings,
                 firstReaderLabel: localGateway.displayName)
@@ -2716,6 +2728,24 @@ extension OCRProcessor {
             : nil
         return await ReadQualityDisagreement.addingFlag(to: merged, route: route, imageURL: imageURL)
     }
+    /// The page after a second reader tried what the first one failed. When neither returned text, the first failure and
+    /// its code stand and the message names both readers (S-425, S-436). A second reader that was only busy or timed out
+    /// leaves its code, so the page is still tried again.
+    nonisolated private static func afterFallback(_ first: OCRResult, from firstName: String,
+                                                  fallback: OCRResult, by fallbackName: String) -> OCRResult {
+        guard fallback.text == nil else { return fallback }
+        let message = "\(firstName) failed (\(first.errorMessage ?? "returned no text")); "
+            + "\(fallbackName) fallback also returned no text (\(fallback.errorMessage ?? "returned no text"))"
+        let code = OCRRetryBackend.isTransient(fallback) ? fallback.errorCode ?? first.errorCode : first.errorCode
+        return OCRResult(
+            text: nil, classification: first.classification, rotationDegrees: first.rotationDegrees,
+            errorMessage: message, errorCode: code, enclosure: first.enclosure,
+            ocrClassification: .some(first.ocrClassification), ocrEnclosure: .some(first.ocrEnclosure),
+            secondReader: first.secondReader, pageReader: first.pageReader, imported: first.imported,
+            readingCodes: first.readingCodes, newspaperLayout: first.newspaperLayout, readPoorly: first.readPoorly,
+            imageCorrectionApplied: first.imageCorrectionApplied, providerRequestCount: first.providerRequestCount)
+    }
+
     /// The model a gateway run is read with, named as the page plan's run default: a download or local server by its measured
     /// pick, any other gateway by its own name. Provider Apple Vision, priced at nothing, so a page may go on to a reader on
     /// this Mac (`PageKindRouting.reader`).

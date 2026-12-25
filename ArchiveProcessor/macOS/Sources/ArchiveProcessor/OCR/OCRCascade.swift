@@ -189,7 +189,7 @@ struct OCRCascade: Codable, Equatable, Sendable {
             }
             return result
         }
-        cascade.breaker.notePage(imageURL)
+        cascade.breaker.notePage(OCRProcessor.ReadingPage.original ?? imageURL)
         let trigger: SecondReader.Trigger
         let firstCode: String
         if isEscalatable(first, provider: family) {

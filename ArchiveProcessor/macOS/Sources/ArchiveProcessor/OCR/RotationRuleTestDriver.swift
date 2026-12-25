@@ -270,6 +270,7 @@ enum RotationRuleTestDriver {
 
         do {
             try await checkIndraTiny(in: root, check: check)
+            try await checkExplicitTurn(in: root, check: check)
         } catch {
             check("S-406/S-407 Indra Tiny integration: \(error.localizedDescription)", false)
         }
@@ -585,6 +586,213 @@ enum RotationRuleTestDriver {
               tablePace.map { abs($0 - IndraTinyClient.secondsPerPage) < 1e-6 } == true
                   && abs(est1000 - footer1000) < 1e-6
                   && est1000 > 1000 * IndraTinyClient.secondsPerPage * 10)
+    }
+
+    /// The host and image size of every request the injected transport answered.
+    private actor ImageWire {
+        struct Sent { let host: String; let size: CGSize? }
+        var sent: [Sent] = []
+        func note(_ request: URLRequest) {
+            sent.append(Sent(host: request.url?.host ?? "", size: Self.imageSize(request.httpBody)))
+        }
+        func take() -> [Sent] { defer { sent = [] }; return sent }
+
+        /// The first base64 image in a chat or Gemini request.
+        static func imageSize(_ body: Data?) -> CGSize? {
+            guard let body, let root = try? JSONSerialization.jsonObject(with: body) else { return nil }
+            func find(_ value: Any) -> Data? {
+                if let text = value as? String, text.count > 1000 {
+                    let encoded = text.hasPrefix("data:") ? String(text.drop { $0 != "," }.dropFirst()) : text
+                    return Data(base64Encoded: encoded)
+                }
+                let children: [Any] = (value as? [Any]) ?? (value as? [String: Any]).map { Array($0.values) } ?? []
+                return children.lazy.compactMap { find($0) }.first
+            }
+            guard let data = find(root), let source = CGImageSourceCreateWithData(data as CFData, nil),
+                  let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
+            return CGSize(width: image.width, height: image.height)
+        }
+    }
+
+    /// Rotate & re-run's explicit turn on every reader and in Live Capture, both errors on a page two readers fail,
+    /// and a black frame in Scanned PDFs (W49.proc-s434-verify: S-434 to S-437).
+    private static func checkExplicitTurn(in scratch: URL, check: (String, Bool) -> Void) async throws {
+        let fm = FileManager.default
+        let photo = scratch.appendingPathComponent("explicit-upright.png")
+        guard let png = NSBitmapImageRep(cgImage: try printedPage()).representation(using: .png, properties: [:]),
+              let indraTiny = LLMProvider.appleVision.models.first(where: { $0.id == IndraTinyClient.modelID }) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        try png.write(to: photo)
+        // 600 x 900 as photographed; 900 x 600 once turned 270 degrees clockwise.
+        guard let sideways = OCRProcessor.writeUprightCopy(of: photo, degrees: 90) else { throw CocoaError(.fileWriteUnknown) }
+        defer { try? fm.removeItem(at: sideways) }
+        func summary(_ result: OCRResult?) -> String {
+            (result?.text ?? result?.errorMessage ?? "no reading").replacingOccurrences(of: "\n", with: " / ")
+        }
+        func config(_ model: LLMModel, gateway: GatewayConfig? = nil, output: URL) -> SessionProcessingConfig {
+            SessionProcessingConfig(
+                provider: .appleVision, model: model, thinkingLevel: .low, apiKey: "",
+                taggingMode: .human, rotationMode: .off, mergeDocuments: false, outputDirectory: output,
+                customOCRPrompt: "", imageScale: 1, tagVocabulary: [], gateway: gateway,
+                outputImageFile: false, pdfImageMB: 1, exportedImageMB: 1, textColumns: 1, localAgent: nil)
+        }
+        let savedTransport = NetworkSession.testTransport
+        let savedKey = GatewayConfig.testKeyOverride
+        let savedManaged = PageKindRouting.managedGatewayOverride
+        let savedExternal = PageKindRouting.externalLocalGatewayOverride
+        let savedStub = LiveCaptureProcessor._recoveryTestOCRStub
+        defer {
+            NetworkSession.testTransport = savedTransport
+            GatewayConfig.testKeyOverride = savedKey
+            PageKindRouting.managedGatewayOverride = savedManaged
+            PageKindRouting.externalLocalGatewayOverride = savedExternal
+            LiveCaptureProcessor._recoveryTestOCRStub = savedStub
+        }
+        GatewayConfig.testKeyOverride = "scratch-rotation"
+
+        // S-434: Live Capture's Rotate & re-run hands the turn to the reader.
+        LiveCaptureProcessor._recoveryTestOCRStub = nil
+        let staging = scratch.appendingPathComponent("s434-staging", isDirectory: true)
+        try fm.createDirectory(at: staging, withIntermediateDirectories: true)
+        let session = CaptureSession()
+        session._recoveryTestBeginLive(
+            config: config(indraTiny, output: scratch.appendingPathComponent("s434-out", isDirectory: true)),
+            stagingDir: staging)
+        let live = session.liveProcessor
+        func settle(_ group: String) async {
+            for _ in 0..<1200 {
+                if let phase = live.statuses.first(where: { $0.id == group })?.phase, phase != .ocr, phase != .tagging { return }
+                try? await Task.sleep(nanoseconds: 25_000_000)
+            }
+        }
+        _ = session.ingest(jpeg: try Data(contentsOf: sideways), groupId: "R1", seq: 1, type: .document,
+                           quality: nil, year: nil, month: nil, deviceName: "TestPhone")
+        live.segmentResolved(groupId: "R1")
+        await settle("R1")
+        let before = live.retainedText(for: "R1") ?? ""
+        live.retryFailed(groupIds: ["R1"], rotation: 270)
+        await settle("R1")
+        let after = live.retainedText(for: "R1") ?? ""
+        check("S-434 Live Capture Rotate & re-run turns the page for Indra Tiny with rotation off: "
+                + "\(before.replacingOccurrences(of: "\n", with: " / ")) -> \(after.replacingOccurrences(of: "\n", with: " / "))",
+              !before.contains("UNIVERSITY ARCHIVES") && after.contains("UNIVERSITY ARCHIVES"))
+
+        // S-435: Process Files' Rotate & re-run reads at the chosen turn on Apple Vision and on a remote gateway.
+        let retryOut = scratch.appendingPathComponent("s435-out", isDirectory: true)
+        try fm.createDirectory(at: retryOut, withIntermediateDirectories: true)
+        let vision = LLMProvider.appleVision.models[0]
+        let first = await OCRProcessor.performOCRCall(
+            imageURL: sideways, provider: .appleVision, model: vision, thinkingLevel: nil, apiKey: "",
+            previousText: nil, previousImageURL: nil, rotationMode: .off, standardImageMB: 4, cascade: .off,
+            refusalFallback: false, checksReading: false)
+        let visionRun = OCRProcessor()
+        visionRun.jobs = [OCRJob(sourceURL: sideways)]
+        visionRun.activeRunConfig = config(vision, output: retryOut)
+        let computed = PageVisionCache.shared.statistics
+        _ = await visionRun.retryOne(index: 0, outputDirectory: retryOut, rotation: 270)
+        let recomputed = PageVisionCache.shared.statistics
+        let turned = visionRun.jobs.first?.result
+        check("S-435 Rotate & re-run on Apple Vision reads the turned page, not the cached reading "
+                + "(\(computed) -> \(recomputed)): \(summary(first)) -> \(summary(turned))",
+              recomputed.computed > computed.computed && turned?.rotationDegrees == 270
+                && turned?.text?.contains("UNIVERSITY ARCHIVES") == true)
+
+        let wire = ImageWire()
+        NetworkSession.testTransport = { request in
+            await wire.note(request)
+            let body = #"{"choices":[{"finish_reason":"stop","message":{"content":"[ROTATION: 0]\nSTANFORD UNIVERSITY ARCHIVES"}}]}"#
+            return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil)!)
+        }
+        let remote = GatewayConfig(baseURL: "http://s435-remote.invalid/v1", modelID: "remote-reader", displayName: "Remote reader",
+                                   inputCostPer1M: nil, outputCostPer1M: nil)
+        let gatewayRun = OCRProcessor()
+        gatewayRun.jobs = [OCRJob(sourceURL: sideways)]
+        gatewayRun.activeRunConfig = config(vision, gateway: remote, output: retryOut)
+        _ = await gatewayRun.retryOne(index: 0, outputDirectory: retryOut, rotation: 270)
+        let sizes = await wire.take().map(\.size)
+        check("S-435 Rotate & re-run sends a remote gateway the turned page: \(sizes)",
+              sizes.count == 1 && sizes.first == CGSize(width: 900, height: 600)
+                && gatewayRun.jobs.first?.result?.rotationDegrees == 270)
+
+        // S-436: a remote gateway run whose local pick and own route both fail keeps the first failure.
+        let localGW = GatewayConfig(baseURL: "http://s436-local.invalid/v1", modelID: ManagedOCRModel.qwen3VL8B.rawValue,
+                                    displayName: ManagedOCRModel.qwen3VL8B.pick.displayName,
+                                    inputCostPer1M: nil, outputCostPer1M: nil, localModel: true)
+        PageKindRouting.managedGatewayOverride = { $0 == .qwen3VL8B ? localGW : nil }
+        PageKindRouting.externalLocalGatewayOverride = { nil }
+        NetworkSession.testTransport = { request in
+            let isLocal = request.url?.host == "s436-local.invalid"
+            let body = #"{"error":{"message":"\#(isLocal ? "local MLX worker crashed" : "remote reader refused")"}}"#
+            return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: isLocal ? 400 : 403,
+                                                     httpVersion: "HTTP/1.1", headerFields: nil)!)
+        }
+        var plan = PageReaderPlan()
+        plan.pages[PageReaderPlan.key(photo)] = .init(
+            kind: PageKind(kind: .handwritten, confidence: 0.95),
+            choice: .init(provider: .appleVision, modelID: localGW.modelID, reason: .kind))
+        let failed = await OCRProcessor.performOCRCall(
+            imageURL: photo, provider: .appleVision, model: vision, thinkingLevel: nil, apiKey: "",
+            previousText: nil, previousImageURL: nil, gatewayConfig: remote, rotationMode: .off,
+            standardImageMB: 4, cascade: .off, refusalFallback: false, readers: plan, checksReading: false)
+        let message = failed.errorMessage ?? "nil"
+        check("S-436 a page both readers of a gateway run fail keeps the first failure (\(failed.errorCode ?? "nil")): \(message)",
+              failed.text == nil && failed.errorCode == "400" && failed.pageReader?.reason == .pickFailed
+                && message.contains("local MLX worker crashed") && message.contains("remote reader refused")
+                && message.contains(localGW.displayName) && message.contains("Remote reader"))
+        NetworkSession.testTransport = { request in
+            let isLocal = request.url?.host == "s436-local.invalid"
+            let body = #"{"error":{"message":"\#(isLocal ? "local MLX worker crashed" : "slow down")"}}"#
+            return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: isLocal ? 400 : 408,
+                                                     httpVersion: "HTTP/1.1", headerFields: nil)!)
+        }
+        let busy = await OCRProcessor.performOCRCall(
+            imageURL: photo, provider: .appleVision, model: vision, thinkingLevel: nil, apiKey: "",
+            previousText: nil, previousImageURL: nil, gatewayConfig: remote, rotationMode: .off,
+            standardImageMB: 4, cascade: .off, refusalFallback: false, readers: plan, checksReading: false)
+        check("S-436 a second reader that only timed out leaves the page to be tried again (\(busy.errorCode ?? "nil")): \(busy.errorMessage ?? "nil")",
+              busy.text == nil && OCRRetryBackend.isTransient(busy)
+                && busy.errorMessage?.contains("local MLX worker crashed") == true)
+
+        // S-437: a black frame has no ink, white writing on black has; Extract text writes no text layer to speak of.
+        let blackFrame = try blackPage(writing: false)
+        let whiteOnBlack = try blackPage(writing: true)
+        check("S-437 a solid black frame has no ink and white writing on black has",
+              !ScannedPDFReaderRoute.pageHasInk(blackFrame) && ScannedPDFReaderRoute.pageHasInk(whiteOnBlack))
+        let source = scratch.appendingPathComponent("s437.pdf")
+        var box = CGRect(x: 0, y: 0, width: 432, height: 288)
+        guard let context = CGContext(source as CFURL, mediaBox: &box, nil) else { throw CocoaError(.fileWriteUnknown) }
+        context.beginPDFPage(nil)
+        context.draw(try nonLatinInkedPage(), in: box)
+        context.endPDFPage()
+        context.closePDF()
+        let scratchDefaults = ThrowawayDefaults.make("indra-tiny-extract")
+        defer { ThrowawayDefaults.discard(scratchDefaults.name) }
+        let tag = ReaderChoice.indraTiny.tag
+        let route = try ScannedPDFReaderRoute.resolve(tag, defaults: scratchDefaults.defaults, pagesStayOnMac: true)
+        var settings = ScannedPDFSettings(readerTag: tag)
+        settings.outputMode = .extractText
+        let outcome = await ScannedPDFEngine.run(
+            .init(source: source, destination: scratch.appendingPathComponent("s437.txt"), password: nil, settings: settings),
+            control: RunControl(), reader: route.pageReader)
+        check("S-437 Extract text does not mention a text layer: \(outcome.message) | \(outcome.notes)",
+              outcome.status == .succeeded && outcome.notes.contains { $0.contains("no printed Latin text") }
+                && !outcome.notes.contains { $0.contains("text layer") })
+    }
+
+    /// A black scanner frame, or a negative photostat's white strokes on black.
+    private static func blackPage(writing: Bool) throws -> CGImage {
+        guard let context = CGContext(data: nil, width: 900, height: 600, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceGray(),
+                                      bitmapInfo: CGImageAlphaInfo.none.rawValue) else { throw CocoaError(.fileWriteUnknown) }
+        context.setFillColor(gray: 0, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 900, height: 600))
+        if writing {
+            context.setFillColor(gray: 0.9, alpha: 1)
+            for row in 0..<5 { context.fill(CGRect(x: 90, y: 100 + row * 85, width: 700, height: 4)) }
+        }
+        guard let image = context.makeImage() else { throw CocoaError(.fileWriteUnknown) }
+        return image
     }
 
     private static func nonLatinInkedPage() throws -> CGImage {

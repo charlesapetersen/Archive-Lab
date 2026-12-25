@@ -1282,7 +1282,9 @@ final class LiveCaptureProcessor: ObservableObject {
                 customPrompt: config.customOCRPrompt.isEmpty ? nil : config.customOCRPrompt,
                 imageScale: config.imageScale, gateway: config.gateway,
                 localAgent: config.localAgent,
-                rotationMode: config.rotationMode, standardImageMB: config.standardImageMB,
+                rotationMode: config.rotationMode,
+                preparedRotation: .chosen(groupRotationOverride[photo.groupId] ?? nil, for: photo.url),
+                standardImageMB: config.standardImageMB,
                 visionSettings: config.visionSettings, cascade: config.cascade,
                 refusalRoutes: approvedRefusalRoutes, visionTextLLM: config.visionTextLLM,
                 scanDetector: NewspaperDetector.scans(liveSettings(config)), denyDataCollection: noTraining,
@@ -1443,7 +1445,7 @@ final class LiveCaptureProcessor: ObservableObject {
         setPhase(groupId, .tagging)
 
         // Await the OCR results for this segment's pages (started on arrival). A per-item "rotate & re-run"
-        // override forces this group's output rotation (the re-OCR itself doesn't re-detect it).
+        // override forces this group's output rotation, the turn `photoIngested` gave the readers.
         var results: [OCRResult] = []
         var texts: [String] = []
         let rotationOverride = groupRotationOverride[groupId] ?? nil
@@ -2408,7 +2410,8 @@ final class LiveCaptureProcessor: ObservableObject {
     nonisolated static func ocrTask(
         imageURL: URL, provider: LLMProvider, model: LLMModel, thinkingLevel: ThinkingLevel?,
         apiKey: String, customPrompt: String?, imageScale: Double, gateway: GatewayConfig?,
-        localAgent: LocalAgentConfig?, rotationMode: RotationMode, standardImageMB: Double,
+        localAgent: LocalAgentConfig?, rotationMode: RotationMode,
+        preparedRotation: OCRProcessor.PreparedRotation? = nil, standardImageMB: Double,
         visionSettings: VisionOCRSettings, cascade: OCRCascade, refusalRoutes: [OCRRefusalFallback.Route]?,
         visionTextLLM: LLMTextConfiguration?,
         scanDetector: NewspaperDetector, denyDataCollection: Bool, paidRequests: PaidRequests,
@@ -2421,8 +2424,8 @@ final class LiveCaptureProcessor: ObservableObject {
                         imageURL: imageURL, provider: provider, model: model, thinkingLevel: thinkingLevel,
                         apiKey: apiKey, previousText: nil, previousImageURL: nil,
                         customPrompt: customPrompt, imageScale: imageScale, gatewayConfig: gateway,
-                        localAgent: localAgent, rotationMode: rotationMode, standardImageMB: standardImageMB,
-                        visionSettings: visionSettings, cascade: cascade, refusalRoutes: refusalRoutes, scanDetector: scanDetector,
+                        localAgent: localAgent, rotationMode: rotationMode, preparedRotation: preparedRotation,
+                        standardImageMB: standardImageMB, visionSettings: visionSettings, cascade: cascade, refusalRoutes: refusalRoutes, scanDetector: scanDetector,
                         // Nothing in Live Capture shows the read-poorly flag (W49.proc-s248-verify).
                         checksReading: false)
                     // W49.proc-s304-verify (S-304): when a managed local reader misses a page, try the other
@@ -2440,7 +2443,8 @@ final class LiveCaptureProcessor: ObservableObject {
                             imageURL: imageURL, provider: fallback.provider, model: fallback.model,
                             thinkingLevel: .low, apiKey: fallback.apiKey, previousText: nil, previousImageURL: nil,
                             customPrompt: customPrompt, imageScale: imageScale, gatewayConfig: fallback.gateway,
-                            localAgent: nil, rotationMode: rotationMode, standardImageMB: standardImageMB,
+                            localAgent: nil, rotationMode: rotationMode, preparedRotation: preparedRotation,
+                            standardImageMB: standardImageMB,
                             visionSettings: visionSettings, cascade: .off, refusalFallback: false,
                             refusalRoutes: nil, scanDetector: scanDetector, checksReading: false)
                     }
