@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 407,
-    "tier1_strata": 309,
-    "clusters_total": 1401,
-    "pages_total": 10820,
+    "strata_total": 408,
+    "tier1_strata": 310,
+    "clusters_total": 1402,
+    "pages_total": 10838,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -90,6 +90,7 @@
       "Sikaiana / English|Latn",
       "Sindhi|Arab",
       "Sranan Tongo|Latn",
+      "Sundanese|Sund",
       "Tahitian|Latn",
       "Tamil|Taml",
       "Tikopia / English|Latn",
@@ -113,18 +114,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 132,
       "excluded_atlas_only": 305,
-      "unmapped_pending_audit": 191
+      "unmapped_pending_audit": 192
     },
     "by_eligibility_clusters": {
       "eligible": 888,
       "excluded": 305,
-      "pending": 208
+      "pending": 209
     },
     "by_convention_flags_status": {
-      "pending_audit": 1401
+      "pending_audit": 1402
     },
     "by_difficulty_rating": {
-      "pending": 1401
+      "pending": 1402
     }
   },
   "strata": {
@@ -3876,6 +3877,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N271:sarvam-indic-ocr-bench-doi"
+      ]
+    },
+    "N273": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 18,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N273:nusaaksara-sun-sunda"
       ]
     },
     "N29": {
@@ -37511,6 +37521,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Dogri|Deva"
+      ]
+    },
+    "N273:nusaaksara-sun-sunda": {
+      "source_cluster_id": "N273:nusaaksara-sun-sunda",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Sundanese|Sund."
+      },
+      "stratum": "N273",
+      "gt_tier": "Tier 1",
+      "page_count": 18,
+      "script_family": "Sund",
+      "lang_script_family": "sundanese_Sund",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Sundanese|Sund"
       ]
     },
     "N29:malayalam-wikisource": {

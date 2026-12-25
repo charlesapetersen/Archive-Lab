@@ -292,6 +292,7 @@
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n270_kashmiri_sarvam.py": "545f206c3f244cfa512c3aac16e12d812e796097a4797b98512f3738bb08947a",
     "n271_dogri_sarvam.py": "54ed66309d2b1f285892c25b86f73d142452e5ef4262a1670b1f9c20ab39b813",
+    "n273_sundanese_aksara_nusaaksara.py": "191ba3c94709d841465af49d43ea6d28124cca142e6e61aa556fd0ac15b76cc1",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
@@ -3308,6 +3309,15 @@
       "sha256": "7d72c8d52e3bcd024f0ec734aba19826f32a3ef78e9f45304c084e1a84b1c424",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Dogri (Devanagari) book pages, prose fiction, dramatic dialogue, essays, and verse couplet text-block crops from sarvamai/indic-ocr-bench official test split.",
       "url_field": "item_url"
+    },
+    "N273": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "note": "Tier 1 (external-human-verified, peer-reviewed ACL 2025 dataset paper). 18 full prose pages in Unicode Aksara Sunda (Sund) across Béntang Hariring, Budak Teuneung, Catetan Poéan Réré, Kaparigelan, and Panduan Baca Tulis Aksara Sunda. Exact 1:1 polygon-to-line match; script charts and word-drill pages excluded. publish_image=false (private benchmark storage).",
+      "publisher": "NusaAksara (Adilazuarda et al., ACL 2025)",
+      "script_sha256": "191ba3c94709d841465af49d43ea6d28124cca142e6e61aa556fd0ac15b76cc1",
+      "sha256": "94cc20881e899685ba837218663bbc4bfa3e20478b7c34969ccc0b27d06e4ce2",
+      "url_field": "reference_url"
     },
     "N29": {
       "gt_origin": "external-human-verified",
