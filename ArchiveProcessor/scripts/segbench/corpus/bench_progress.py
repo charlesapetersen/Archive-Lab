@@ -36,8 +36,12 @@ A gap may carry `known_source: {date, url, evidence}`: it is then offered as if 
 gaps of the same subtier. It never moves a 1.b slot ahead of an untried 1.a slot.
 `retired_gaps` records gaps replaced by others: {id, title, date, reason, tries, replaced_by}.
 A slot or Tier 2 language may carry `handed_off: ["<click-through lead id>", ...]` when a likely source
-needs a person. It is held, so --next passes over it, until none of those leads is still in hand
-(see lead_in_hand). It is never counted as covered while held.
+needs a person. A ready `"downloaded"` lead always holds the gap until frozen. A `"pending"` or `"requested"`
+lead (e.g. an ordered scan/ILL or click-through) ONLY holds the gap — suppressing further searches — when
+BOTH (a) we are highly confident it will fill the stratum (`pre_vet.confirmed_plates_ge_10` and
+`pre_vet.confirmed_original_script` are both true, or `high_confidence_hold: true`) AND (b) the gap has
+already been tried via other methods at least `policy.max_tries` (3) times (owner, 2026-12-24). Otherwise the
+gap stays open and searchable while the scan is in flight. It is never counted as covered while held.
 
 An off-list find is a good source that fills no open gap. "Good" (owner, 2026-12-24) means a kind of writing
 not already covered, not saturated, and wanted if the language had two or three times as many strata; an open
@@ -318,10 +322,44 @@ def lead_in_hand(lead: dict[str, Any] | None) -> str | None:
     return None
 
 
-def current_hold(entry: dict[str, Any], clickthroughs_dir: pathlib.Path) -> dict[str, str]:
-    """Lead id -> status for each handed-off lead still in hand; empty means the gap is selectable."""
-    found = {lead_id: lead_in_hand(load_lead(clickthroughs_dir, lead_id)) for lead_id in entry.get("handed_off") or []}
-    return {lead_id: status for lead_id, status in found.items() if status}
+def lead_high_confidence(lead: dict[str, Any] | None) -> bool:
+    """True when pre_vet confirms >=10 plates and original-script transcription (or explicit high_confidence_hold)."""
+    if not isinstance(lead, dict):
+        return False
+    if lead.get("high_confidence_hold") is True:
+        return True
+    pv = lead.get("pre_vet")
+    if not isinstance(pv, dict):
+        return False
+    return pv.get("confirmed_plates_ge_10") is True and pv.get("confirmed_original_script") is True
+
+
+def current_hold(
+    entry: dict[str, Any],
+    clickthroughs_dir: pathlib.Path,
+    *,
+    min_tries: int = 3,
+) -> dict[str, str]:
+    """Lead id -> status for each handed-off lead that actively holds this gap; empty means the gap is searchable.
+
+    Owner rule (2026-12-24):
+      - A ready 'downloaded' lead (on disk waiting to freeze) always holds the gap.
+      - A 'pending' or 'requested' lead (e.g. scan/ILL on order) only holds the gap if BOTH:
+          (a) we are highly confident it will fill the stratum (lead_high_confidence), AND
+          (b) the gap has already been tried via other methods at least `min_tries` (3) times.
+    """
+    tries_n = len(tries_of(entry))
+    out: dict[str, str] = {}
+    for lead_id in entry.get("handed_off") or []:
+        doc = load_lead(clickthroughs_dir, lead_id)
+        status = lead_in_hand(doc)
+        if not status:
+            continue
+        if status == "downloaded":
+            out[lead_id] = status
+        elif tries_n >= min_tries and lead_high_confidence(doc):
+            out[lead_id] = status
+    return out
 
 
 def tries_of(entry: dict[str, Any]) -> list[dict[str, Any]]:
@@ -340,6 +378,7 @@ def build_state(
     policy = plan.get("policy", {})
     sat_thr = float(policy.get("saturation_nes_threshold", 0.94))
     hard_thr = float(policy.get("hard_script_nes_threshold", 0.50))
+    hold_min_tries = int(policy.get("max_tries", 3))
 
     # --- Tier 1 ---
     tier1_langs_out = []
@@ -377,7 +416,7 @@ def build_state(
             saturated = bool(best_g_values) and max(best_g_values) >= sat_thr
             hard_flag = bool(best_g_values) and min(best_g_values) < hard_thr
             tries = tries_of(sl) if status == "open" else []
-            held = current_hold(sl, clickthroughs_dir) if status == "open" else {}
+            held = current_hold(sl, clickthroughs_dir, min_tries=hold_min_tries) if status == "open" else {}
             slots_out.append({
                 **({"held": held} if held else {}),
                 **({"tries": tries} if tries else {}),
@@ -424,7 +463,7 @@ def build_state(
         t1_ref = entry.get("tier1_ref")
         live_st = [s for s in entry.get("strata", []) if s in live_strata]
         covered = bool(live_st) or (t1_ref in t1_lang_map and t1_lang_map[t1_ref]["covered_slots"] > 0)
-        held = {} if covered else current_hold(entry, clickthroughs_dir)
+        held = {} if covered else current_hold(entry, clickthroughs_dir, min_tries=hold_min_tries)
         top40_out.append({
             **entry,
             **({"held": held} if held else {}),
@@ -435,7 +474,7 @@ def build_state(
     un_out = []
     for entry in plan["tier2"]["un_national_languages"]:
         live_st = [s for s in entry.get("strata", []) if s in live_strata]
-        held = {} if live_st else current_hold(entry, clickthroughs_dir)
+        held = {} if live_st else current_hold(entry, clickthroughs_dir, min_tries=hold_min_tries)
         un_out.append({
             **entry,
             **({"held": held} if held else {}),

@@ -234,7 +234,7 @@ def build_rows(
             covered = bool(live_ids)
             tries = bench_progress.tries_of(sl)
             followups = resolve_manual_followups(sl, clickthroughs_dir)
-            is_held = (not covered) and any(f["in_hand"] for f in followups)
+            is_held = (not covered) and bool(bench_progress.current_hold(sl, clickthroughs_dir, min_tries=max_tries))
             has_ks = (not covered) and bool(sl.get("known_source"))
             tries_n = len(tries)
 
@@ -299,7 +299,7 @@ def build_rows(
         covered = bool(live_ids)
         tries = bench_progress.tries_of(entry)
         followups = resolve_manual_followups(entry, clickthroughs_dir)
-        is_held = (not covered) and any(f["in_hand"] for f in followups)
+        is_held = (not covered) and bool(bench_progress.current_hold(entry, clickthroughs_dir, min_tries=max_tries))
         tries_n = len(tries)
 
         if covered:
@@ -353,7 +353,7 @@ def build_rows(
         covered = bool(live_ids)
         tries = bench_progress.tries_of(entry)
         followups = resolve_manual_followups(entry, clickthroughs_dir)
-        is_held = (not covered) and any(f["in_hand"] for f in followups)
+        is_held = (not covered) and bool(bench_progress.current_hold(entry, clickthroughs_dir, min_tries=max_tries))
         tries_n = len(tries)
 
         if covered:
