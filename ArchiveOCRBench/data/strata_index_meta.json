@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 437,
+    "strata_total": 438,
     "tier1_strata": 328,
-    "clusters_total": 1496,
-    "pages_total": 11260,
+    "clusters_total": 1500,
+    "pages_total": 11273,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -133,19 +133,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 371,
+      "excluded_atlas_only": 375,
       "unmapped_pending_audit": 205
     },
     "by_eligibility_clusters": {
       "eligible": 903,
-      "excluded": 371,
+      "excluded": 375,
       "pending": 222
     },
     "by_convention_flags_status": {
-      "pending_audit": 1496
+      "pending_audit": 1500
     },
     "by_difficulty_rating": {
-      "pending": 1496
+      "pending": 1500
     }
   },
   "strata": {
@@ -4241,6 +4241,18 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N29:malayalam-wikisource"
+      ]
+    },
+    "N290": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 4,
+      "source_cluster_ids": [
+        "N290:indeks-hikayat-si-miskin-or-3319-pdf",
+        "N290:indeks-syair-rakis-pdf",
+        "N290:indeks-syair-sinyor-kista-or-kost-344997",
+        "N290:indeks-syair-sultan-abdul-muluk-o-df7f25"
       ]
     },
     "N30": {
@@ -40866,6 +40878,130 @@
         "mal_Mlym"
       ],
       "fineweb2_below_100m": false
+    },
+    "N290:indeks-hikayat-si-miskin-or-3319-pdf": {
+      "source_cluster_id": "N290:indeks-hikayat-si-miskin-or-3319-pdf",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N290",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "zsm_Arab",
+      "fineweb2_pairs": [
+        "zsm_Arab"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N290:indeks-syair-rakis-pdf": {
+      "source_cluster_id": "N290:indeks-syair-rakis-pdf",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N290",
+      "gt_tier": "Tier 2",
+      "page_count": 9,
+      "script_family": "Arab",
+      "lang_script_family": "zsm_Arab",
+      "fineweb2_pairs": [
+        "zsm_Arab"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N290:indeks-syair-sinyor-kista-or-kost-344997": {
+      "source_cluster_id": "N290:indeks-syair-sinyor-kista-or-kost-344997",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N290",
+      "gt_tier": "Tier 2",
+      "page_count": 2,
+      "script_family": "Arab",
+      "lang_script_family": "zsm_Arab",
+      "fineweb2_pairs": [
+        "zsm_Arab"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N290:indeks-syair-sultan-abdul-muluk-o-df7f25": {
+      "source_cluster_id": "N290:indeks-syair-sultan-abdul-muluk-o-df7f25",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N290",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "zsm_Arab",
+      "fineweb2_pairs": [
+        "zsm_Arab"
+      ],
+      "fineweb2_below_100m": true
     },
     "N30:odia-wikisource": {
       "source_cluster_id": "N30:odia-wikisource",

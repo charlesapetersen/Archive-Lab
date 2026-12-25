@@ -319,7 +319,9 @@
     "n285_pl_szweda_gryps1.py": "14ffbfe226454e077782ee47a1b3ba561d7b5a9ca43a77d8b935cb846cc3a5d6",
     "n286_ru_muscovite_skoropis.py": "4df0f833c0ca041eb2e709de770d6d28bfdc3afe118b1c3a2dfd4e771e5ea95f",
     "n287_ps_acku_pashto.py": "a77b44f67d2b17e13d34cb8dc2440818b0b39b105d1b1c98013090ec80e1943b",
+    "n288_vi_quocngu_news.py": "869297d9bb6e171622f30498587396c62455740e0d3f071610e16de9c59166ae",
     "n289_so_akhriski_fududa.py": "27b27294a51feee770fdb06e765043de9220c713ddeef93a28e1beca5dcb9f21",
+    "n290_id_ms_hw_jawi_ms.py": "3e36fd2ff1d3537a516ca477f4fda1ab2ac8c1cd48f29fcfb828dd8240940190",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -441,8 +443,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n288_vi_quocngu_news.py": "869297d9bb6e171622f30498587396c62455740e0d3f071610e16de9c59166ae"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4194,6 +4195,15 @@
       "publisher_work": "https://huggingface.co/datasets/GiangLuu/historical-vietnamese-newspaper-ocr",
       "review_evidence": "Tier 1: 20 balanced strictly clean pages (10 Phong Hóa 1932–1936 Hanoi 3-column weekly + 10 Phụ Nữ Tân Văn 1929–1934 Saigon 2-column weekly; 99,291 chars; 20 distinct issues; 12 from release test split + 8 crisp dev pages) from GiangLuu/historical-vietnamese-newspaper-ocr (released 2026-12-24; dev.parquet SHA-256 23a0dbb0ff6a2a05f8a7e23a5f18143dcfdeb453dbb59650a3047a10a0f5224c; test.parquet SHA-256 cff62aedefecd152e710706d2caf0870a75bec36c3dad9e6764165be9ecd513f). Manually reviewed by a Vietnamese-speaking annotator preserving historical spelling, diacritics, hyphens, punctuation, headings, captions, and ads in reading order; zero `[...]` or `[reconstructed]` brackets. Built deterministically by n288_vi_quocngu_news.py (byte-for-byte reproducible, source-pairs.jsonl SHA-256 f80f13d44983019db1c529f2b1479ef4dc1b1e16351909f0586692130cc02951). Visually verified PH_185_p002, PH_001_p010, PNTV_059_p013_L, and PNTV_061_p017 against the scans (noted decorative unaccented woodblock headline 'CONG VIEC TRONG BEP' on PNTV_061_p017 and drop-cap 'O' for 'Ở' on PH_185_p002). Pinned CHURRO-DS cbeaba69 audit clean (n288-vi-quocngu-news-churro-audit.json, 107 shards / 99,491 rows, peak RSS 90.8 MB: 0 metadata/text/passage/SHA/intradraw/held-out/manifest hits).",
       "sha256": "9c27d0836e35cb7e0dd8545758cfd11b54cf8f5c8e82ee99abe41b8d3b0621aa",
+      "url_field": "reference_url"
+    },
+    "N290": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ms.wikisource.org",
+      "publisher": "Malay Wikisource (ms.wikisource.org) proofreading contributors (Hadithfajri, Hakimi97) against Wikimedia Commons / Leiden University Libraries facsimiles",
+      "publisher_work": "https://ms.wikisource.org/wiki/Kategori:Laman_indeks_karya_yang_asal_dalam_bahasa_Melayu_bertulisan_Jawi",
+      "review_evidence": "13 Proofread (pagequality level 3) Jawi-script pages (10,260 chars total) from four genuine 19c handwritten Malay Jawi literary manuscripts: Syair Rakis (Brunei, c. 1845-1847, pp. 1-9, public domain), Syair Sultan Abdul Muluk (Leiden Or. 1740, p. 7 full 4-column spread, CC BY 4.0), Syair Sinyor Kista (Leiden Or. 1895, p. 8 illuminated opening spread + p. 61 closing folio, CC BY 4.0), and Hikayat Si Miskin (Leiden Or. 3319, p. 9 illuminated opening spread, CC BY 4.0). Unproofread level 1 pages excluded (Or. 1696 p8/p9, Or. 1740 p8/p101). Visually inspected rakis_p01, rakis_p02, or1740_p07, or1895_p08, or1895_p61, and or3319_p09: crisp handwritten Jawi calligraphy matching Wikisource transcriptions with minor human typos preserved verbatim (zero LLM edits). Deterministic builder n290_id_ms_hw_jawi_ms.py (stage1 == stage2, 27/27 files identical, draw_digest b941bae21c9b87d9fc60326b4b6bedee627253f5a27eb55409ca433fefa85fc5). Pinned CHURRO-DS cbeaba69 audit (n290-id-ms-hw-jawi-ms-churro-audit.json, 107 shards / 99,491 rows, peak RSS 103.14 MB): 0 metadata hits, 0/395 passage hits, 0/99,491 exact image SHA-256 hits, 0/78 intra-draw matches, 0/30,420 held-out perceptual matches (1 borderline), 0 manifest duplicates, 1 Malay language record, 3 generic text_identifier_hits.",
+      "sha256": "2cb60fefbb8a2e4b3a55aa1351f728095fdacabf664106cb48af79c40d5ad47e",
       "url_field": "reference_url"
     }
   }
