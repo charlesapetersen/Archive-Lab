@@ -144,6 +144,7 @@
     "l192_mohawk_hale_1883.py": "7bea55adfa12aea81809a7c85d4236bcb56ea66ec03c077d33f1d1b8c362163d",
     "l193_pangasinan_noli_1963.py": "fbf3e74a57dc0c7d8a16c8b1f018a3bda8dc0fbf53b3082019f9818b97127540",
     "l194_ottawa_blackbird_1887.py": "9894a08ff5970bd430140d5bab11ed4043a82990fcffffdf634d1f48293af1fa",
+    "l195_jamaican_jekyll_1907.py": "0ce600ad6638ae1c470e32485932f149e28105db17e7167ed01bd61373484e94",
     "l196_wiradyuri_mathews_1904.py": "131f540811ceec1d0bcb47e538a37bc9e61ea92096b5a35fbf094dd4dc40cdc4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -373,6 +374,7 @@
     "n318_lagoos_hase_1841_greek_diary.py": "906e7b9ae9078eb0e5d71eecb082ff74ff0bfa24456cf49040145ca686ee7bf2",
     "n319_braj_rahim_1926.py": "1d7d7962563abd47c5fd2f47528e77545c583cdffeea0b943a8575795b27f7c8",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
+    "n320_awadhi_padmavat_1924.py": "211ac871ce533de6e0689631665615bef5e0fad1ed8eaac3973d450e33f5b7e7",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
@@ -491,8 +493,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l195_jamaican_jekyll_1907.py": "0ce600ad6638ae1c470e32485932f149e28105db17e7167ed01bd61373484e94"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -1593,6 +1594,14 @@
       "review_evidence": "12 consecutive crisp secular Ottawa/Odawa (ISO 639-3: otw, Central Algonquian) grammar, vocabulary, and dialogue pages (printed pp. 117-128; PDF pp. 125-136; 17,587 total chars, 410 lines) from Andrew J. Blackbird, History of the Ottawa and Chippewa Indians of Michigan (Ypsilanti, MI: Ypsilantian Job Printing House, 1887; IA historyofottawac00blac, PDF SHA-256 4b8a81f5a2737c8558c0a14c0cf3b03215e1e98f35fc7a569bf831cb66137840) paired with Project Gutenberg #6988 (TXT SHA-256 1097a0c7614f7da25ccf6e5cae8e35517c4b536a75ba4c54fa3833c0d3e188c5). All 12 scans visually inspected; Check 1 fixes applied on pp. 119-120; trailing editor note on p. 128 and earlier Ch. XIV religious translations excluded. HF specialist search: 0 models for ottawa/odawa/chippewa/anishinaabe OCR/HTR.",
       "sha256": "ea9668648ce22094f98d5093f2666e962637b0eadc2f4c489ab95a962d5eb459",
       "tier": 2,
+      "url_field": "reference_url"
+    },
+    "L195": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Folk-Lore Society / David Nutt (London, 1907; Internet Archive jamaicansongstor00jeky_0) & Project Gutenberg #35410",
+      "review_evidence": "12 clean printed Jamaican Patois folklore pages (Annancy trickster tales, printed pp. 11, 20, 23-24, 31-35, 60, 63, 78; PDF pp. 55, 64, 67-68, 75-79, 104, 107, 122; 16,747 chars, 333 lines) from Walter Jekyll (comp. & ed.), Jamaican Song and Story (London: Folk-Lore Society / David Nutt, 1907). First Jamaican Patois / Caribbean English-lexifier Creole (ISO 639-3 jam, Glottolog jama1262) stratum in ArchiveOCRBench. Excludes pages with musical notation/staves, footnote markers, or image plates. Rendered at 150 DPI from public-domain PDF jamaicansongstor00jeky_0.pdf; ground truth extracted deterministically by l195_jamaican_jekyll_1907.py (stage1 == stage2, source-pairs.jsonl SHA-256 9aab7219e6c628ce617216eaf7f2e3bc48040c384064e6db5e0e143e94eee35d) with two visually verified diplomatic fixes: printed p. 11 (PDF p. 55) 'Margaret-Powell-Alone!' -> 'Marg'ret-Powell-Alone!', and printed p. 31 (PDF p. 75) stripped trailing closing quote added by PG where the 1907 print omits it. Visually inspected rendered pages pp. 11 and 31 (plus prior session checks on pp. 20, 23, 32, 33, 35, 60, 63, 78).",
+      "sha256": "229f1c7dbd75d2a5d4ac8fe5bf0659ea22ca6ae3c23169151917570caf77c1a4",
       "url_field": "reference_url"
     },
     "L196": {
@@ -4128,6 +4137,16 @@
       "sha256": "fc1c01e6b5dd797d1c8edfeaaa03df4c2b97b1ee824d18479581b3985a30c94b",
       "url_field": "reference_url"
     },
+    "N320": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "hi.wikisource.org",
+      "notes": "Public domain 1924 Varanasi letterpress print; Wikimedia Commons DjVu scans (publish_image=false, licence_permits_images=true); Hindi Wikisource ProofreadPage q=3 human-proofread text (CC BY-SA 4.0) with deterministic Check 5 scan-verified typo fixes.",
+      "publisher": "Nagari Pracharini Sabha, Varanasi (1924) — Malik Muhammad Jayasi, Jayasi Granthavali (Padmavat), ed. Ramchandra Shukla; digitized on Wikimedia Commons & proofread (q=3) on Hindi Wikisource",
+      "review_evidence": "12 spread-out, crisp Awadhi chaupai-doha letterpress pages (DjVu pp. 186, 192, 198, 200, 210, 216, 222, 228, 234, 240, 246, 252; printed pp. 4-70; 20,072 chars) paired with 960px-wide RGB JPEGs from Wikimedia Commons File:जायसी ग्रंथावली.djvu. Extracted deterministically by n320_awadhi_padmavat_1924.py (stage1 == stage2) from Hindi Wikisource q=3 human-proofread revisions (running headers and rules stripped, verse body followed by bottom footnotes, NFC-normalized). All 12 pages visually inspected via contact sheet; 7/12 pages (pp. 186, 192, 198, 200, 210, 216, 222) inspected at full 960px resolution with 44 deterministic Check 5 typo fixes applied. First Awadhi (ISO 639-3: awa) stratum in ArchiveOCRBench; secular epic romance (Check 1 pass). HF search found 0 Awadhi OCR models/datasets. Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 61.67 MB peak RSS): 0 Awadhi records, 0 metadata hits, 0 passage hits (439 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs, 0 borderline), 0 held-out perceptual matches (28,080 pairs, 0 borderline), 20 benign text_identifier_hits (19 French laliberte + 1 jayadeva1926_004), 0 manifest duplicates.",
+      "script_sha256": "211ac871ce533de6e0689631665615bef5e0fad1ed8eaac3973d450e33f5b7e7",
+      "sha256": "6832869ab6f7cb1e4b3b8fb78a6f6039dd1f32a0524c0977d8b0465fdc8fd119",
+      "url_field": "reference_url"
+    },
     "N33": {
       "gt_origin": "external-human-verified",
       "host": "pa.wikisource.org",
@@ -4675,14 +4694,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L195": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "Folk-Lore Society / David Nutt (London, 1907; Internet Archive jamaicansongstor00jeky_0) & Project Gutenberg #35410",
-      "review_evidence": "12 clean printed Jamaican Patois folklore pages (Annancy trickster tales, printed pp. 11, 20, 23-24, 31-35, 60, 63, 78; PDF pp. 55, 64, 67-68, 75-79, 104, 107, 122; 16,747 chars, 333 lines) from Walter Jekyll (comp. & ed.), Jamaican Song and Story (London: Folk-Lore Society / David Nutt, 1907). First Jamaican Patois / Caribbean English-lexifier Creole (ISO 639-3 jam, Glottolog jama1262) stratum in ArchiveOCRBench. Excludes pages with musical notation/staves, footnote markers, or image plates. Rendered at 150 DPI from public-domain PDF jamaicansongstor00jeky_0.pdf; ground truth extracted deterministically by l195_jamaican_jekyll_1907.py (stage1 == stage2, source-pairs.jsonl SHA-256 9aab7219e6c628ce617216eaf7f2e3bc48040c384064e6db5e0e143e94eee35d) with two visually verified diplomatic fixes: printed p. 11 (PDF p. 55) 'Margaret-Powell-Alone!' -> 'Marg'ret-Powell-Alone!', and printed p. 31 (PDF p. 75) stripped trailing closing quote added by PG where the 1907 print omits it. Visually inspected rendered pages pp. 11 and 31 (plus prior session checks on pp. 20, 23, 32, 33, 35, 60, 63, 78).",
-      "sha256": "229f1c7dbd75d2a5d4ac8fe5bf0659ea22ca6ae3c23169151917570caf77c1a4",
       "url_field": "reference_url"
     }
   }
