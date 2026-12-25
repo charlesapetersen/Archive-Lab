@@ -4022,8 +4022,10 @@
             "format_note": "letters & diaries",
             "script": "Hant",
             "period": "1600–1940",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N353"
+            ],
+            "status_hint": "covered",
             "lead": "Academia Sinica / CText / Harvard-Yenching / Zenodo",
             "notes": "Highly cursive caoshu private correspondence and drafts, distinct from semi-cursive xingshu.",
             "tries": [
@@ -4070,7 +4072,12 @@
                 "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
                 "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
               }
-            ]
+            ],
+            "status": "covered",
+            "covered_by": [
+              "N353"
+            ],
+            "stratum": "N353"
           },
           {
             "slot_id": "zh-hw-vernacular-deeds",
@@ -18204,6 +18211,12 @@
       "region": "Europe",
       "country": "Russian Empire (Russia)",
       "modality": "print"
+    },
+    "N353": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-hw-caoshu-cursive"
     }
   },
   "updated_date": "2026-12-25",

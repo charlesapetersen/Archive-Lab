@@ -532,7 +532,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n353_zh_npm_caoshu_letters.py": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5113,6 +5114,16 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "N353": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "commons.wikimedia.org",
+      "note": "Tier 1.a zh-hw-caoshu-cursive (14 single-leaf Ming/Qing grass-script & running-grass private letters: 10 pure 草書 + 4 行草書 across 9 authors from National Palace Museum Taipei Open Data, CC BY 4.0). Tightly cropped to remove museum plaques, stickers & color charts. Zero overlap with N349.",
+      "publisher": "National Palace Museum, Taipei (Open Data 書畫類, CC BY 4.0; archived via bookget-py on Wikimedia Commons).",
+      "review_evidence": "Inspected n353_zh_npm_caoshu_letters.py (SHA-256 f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 14 cropped 300 ppi leaves (contact_sheet.jpg, recrop_check.jpg, p12 single check). 14 leaves (10 pure 草書 + 4 行草書), 1,351 chars, zero □ missing-char markers, zero overlap with N349, publish_image=false, licence_permits_images=true. Clean CHURRO-DS cbeaba69 audit (87.38 MB peak RSS, fast_index_used=true, 5,179 Chinese records, 0 metadata hits, 1 generic text hit m5hisdoc/image_459, 0/31 passage hits, 0/99,491 image SHA-256 hits, 0/32,760 held-out perceptual matches, 0/91 intradraw matches, 0 manifest duplicates). Dual-mirrored 29/29 files (49,700,549 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac).",
+      "script_sha256": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b",
+      "sha256": "1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac",
+      "url_field": "edition_url"
     }
   }
 }
