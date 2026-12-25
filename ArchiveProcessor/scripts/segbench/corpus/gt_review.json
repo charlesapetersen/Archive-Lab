@@ -122,6 +122,7 @@
     "l171_ilocano_gaerlan_1909.py": "5919d3b70de523ca038bae01f13388eccf7f7e0de7296ca7da9065804a3f545e",
     "l172_zoque_berendt_1862.py": "e7050debd27239d3ccada2a5a086b71758e1ac62ce7e789abbe886015c082fb8",
     "l173_allentiac_valdivia_1607.py": "3e1daa741e17ed5f6db59c6bf190785778141a32e875baeb491f363957d9bf07",
+    "l174_otomi_huichapan.py": "46fbd358de626245d3855110490eac60c1e5af3fdeaa30a123863f852a1fe010",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1350,6 +1351,14 @@
       "review_evidence": "13 clean two-column printed bilingual Spanish–Allentiac vocabulary pages (PDF pp. 79–88, 90–91, 95; 11,944 chars, 517 lines), all at Spanish Wikisource ProofreadPage quality 3 (Proofread). Excluded p. 77 (title page with Jesuit emblem), p. 78 (Spanish decree), p. 89 (Cyrillic homoglyphs Х/а/р), p. 92 ({{ilegible}} markers), and pp. 93–94 (Cyrillic homoglyphs х/а/р and Х/е/г/а). Kept conservatively at Tier 2 (external-human-unreviewed) because quality is 3 (single-proofread, not double-validated) and visual inspection of pp. 77, 79, 80, 81, 85, 90, 95 confirmed crisp 1607 Lima print with bleed-through alongside minor spelling/expansion normalizations (ſ->s, '. l.'->'|', Hentamné->Hentamnen, varõ->varon, Aborreſer->Aborrecir) and occasional small transcription typos (p. 81 Bautizarſe->Bautizarde, p. 85 Quillcataunen->Qullcataunen and Esto->Estoy, p. 90 Neu->Ncu). l173_allentiac_valdivia_1607.py performs mechanical template/chrome stripping and NFC normalization only; zero LLM edits. CHURRO-DS 107-shard audit (cbeaba69) clean (48.81 MB RSS): 0 metadata hits, 0 passage hits (434 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/30,420 heldout perceptual matches (0 borderline), 0 text hits for allentiac/doctrinachristia/huarpe/francisco del canto (20 unrelated generic valdivia mentions).",
       "sha256": "9f98d0c43e653973636ebb688d2193cafb8b1b11b0602ca27b9fdf595c691cb4",
       "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Doctrina_christiana_y_cathecismo_en_la_lengua_allentiac_(IA_doctrinachristia00vald).pdf",
+      "url_field": "reference_url"
+    },
+    "L174": {
+      "gt_origin": "external-human-verified",
+      "host": "www.researchgate.net",
+      "publisher": "David Charles Wright Carr (diplomatic paleographic transcription of Códice de Huichapan, 2015 revision, © 2001); INAH / BNAH photographic facsimiles",
+      "review_evidence": "Tier 1 scholarly diplomatic paleographic transcription of Códice de Huichapan (BNAH Testimonios Pictográficos 35-60, c. 1632, San Mateo Huichapan) by David Charles Wright Carr (El-Codice-de-Huichapan_Wright-Carr_2015.pdf, Microsoft Word 2013 native text, 41 pp.). Paired 1-to-1 with 12 full-resolution INAH photographic folio JPGs (codice_1137..1152, ~2100x3000 RGB) from https://repositorio.inah.gob.mx/o-53547. All 12 folios (f01r, f01v, f04v, f06r, f07v, f12v, f14r, f25v, f27r, f27v, f31r, f32r) visually verified against folio images and Wright-Carr PDF headings/incipits; editorial apparatus brackets ([borrado], [roto], [ilegible], [al margen ...], [entre renglones:], [?], [tachado: ...]) stripped deterministically by l174_otomi_huichapan.py while retaining diplomatic 17c Franciscan Otomí orthography and inline abbreviation expansions (s[an] -> san, a[ñ]os -> años). publish_image=false; copyrighted transcription text kept in private rehearsal cache only, never redistributed in git.",
+      "sha256": "01a4038349a8e610c82b9c6ea632c5aabbc25b83426838668ec572c53d86f42e",
       "url_field": "reference_url"
     },
     "L19": {

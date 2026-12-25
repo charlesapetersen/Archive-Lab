@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 432,
-    "tier1_strata": 324,
-    "clusters_total": 1490,
-    "pages_total": 11218,
+    "strata_total": 433,
+    "tier1_strata": 325,
+    "clusters_total": 1491,
+    "pages_total": 11230,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -88,6 +88,7 @@
       "Old Spanish|Arab",
       "Old Tupi / Portuguese / Latin|Latn",
       "Old Turkic|Orkh",
+      "Otomí (Hñähñu)|Latn",
       "Ottoman Turkish|Arab",
       "Ottoman Turkish|Arabic",
       "Pali|Sinh",
@@ -130,18 +131,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 370,
-      "unmapped_pending_audit": 202
+      "unmapped_pending_audit": 203
     },
     "by_eligibility_clusters": {
       "eligible": 901,
       "excluded": 370,
-      "pending": 219
+      "pending": 220
     },
     "by_convention_flags_status": {
-      "pending_audit": 1490
+      "pending_audit": 1491
     },
     "by_difficulty_rating": {
-      "pending": 1490
+      "pending": 1491
     }
   },
   "strata": {
@@ -1270,6 +1271,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L173:es-wikisource-allentiac-valdivia-1607"
+      ]
+    },
+    "L174": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L174:inah-bnah-codice-huichapan-1632"
       ]
     },
     "L19": {
@@ -14055,6 +14065,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Allentiac and Spanish|Latn"
+      ]
+    },
+    "L174:inah-bnah-codice-huichapan-1632": {
+      "source_cluster_id": "L174:inah-bnah-codice-huichapan-1632",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Otomí (Hñähñu)|Latn."
+      },
+      "stratum": "L174",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "otom-h-h-u_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Otomí (Hñähñu)|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {
