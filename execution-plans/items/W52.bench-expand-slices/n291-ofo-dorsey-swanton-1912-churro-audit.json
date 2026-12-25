@@ -1,0 +1,197 @@
+{
+  "stratum": "N291",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1443,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 5389,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "nzz",
+      "nzz/18990227_0_0_a1_p1_1"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1916_166_0035"
+    ],
+    [
+      "dev-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19330701_010"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1878_249_0450"
+    ],
+    [
+      "dev-00000-of-00003",
+      "fraktur",
+      "fraktur/litrdsch_1875_0084"
+    ],
+    [
+      "dev-00000-of-00003",
+      "spain",
+      "spain/bnf-esp-110_2"
+    ],
+    [
+      "dev-00000-of-00003",
+      "notarial",
+      "notarial/170025120000003,0455"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0102"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0004"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1871_07_20_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674480"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674497"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1876_11_18_pr-00002"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675367"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762180"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fcr",
+      "fcr/Ilmoitus_413"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fcr",
+      "fcr/Mynamaen_1862-1865_23"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fcr",
+      "fcr/Karjalan_1855-1860_10"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 105,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 21,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 35100,
+  "heldout_matches": [],
+  "heldout_borderline_count": 5,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      661,
+      "p339",
+      "borderline",
+      6,
+      93,
+      0.3455
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      661,
+      "p338",
+      "borderline",
+      6,
+      94,
+      0.2813
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      661,
+      "p334",
+      "borderline",
+      5,
+      89,
+      0.2572
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      661,
+      "p336",
+      "borderline",
+      5,
+      117,
+      0.2155
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      126,
+      "p338",
+      "borderline",
+      6,
+      123,
+      -0.0325
+    ]
+  ],
+  "peak_rss_mb": 1694.88,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "ofo_language_records": 0
+}

@@ -444,7 +444,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n291_ofo_dorsey_swanton_1912.py": "37672d5c5166c80ab1c8e36f2546536ef4cbb2573e9a6f777556485b6ea1a7cf"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4215,6 +4216,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N291": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "Smithsonian Institution / Bureau of American Ethnology (1912, Internet Archive dictionaryofbilo0047dors) & English Wikisource (Index:A Dictionary of the Biloxi and Ofo Languages.djvu, proofread by Pamputt)",
+      "review_evidence": "15 full, footnote-free two-column Ofo dictionary pages (pp. 319–325 Ofo–English and pp. 332–339 Index / English–Ofo; 39,898 total chars, 3,678 Boasian/Ofo phonetic markers, mean 2,659.9 chars/page) from Dorsey & Swanton 1912 A Dictionary of the Biloxi and Ofo Languages (BAE Bulletin 47). Rendered at 300 DPI from public-domain PDF dictionaryofbilo0047dors.pdf (offset PDF p. = printed p. + 12), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n291_ofo_dorsey_swanton_1912.py from quality-level-3 English Wikisource pages; visually spot-checked pp. 319, 320, 325, 332, and 339 against the scans, with verified typo fixes on pp. 332 and 339. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 35,100 held-out perceptual pairs; 0 Ofo/metadata/passage/SHA/held-out/intradraw matches).",
+      "sha256": "75ed5ef5b0918f67fd49266371b7373ae3a66f584121c59aa58d6df3bb5aa917",
       "url_field": "reference_url"
     }
   }
