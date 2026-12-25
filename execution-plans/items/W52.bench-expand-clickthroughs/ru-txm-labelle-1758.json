@@ -13,8 +13,11 @@
     "clean_text_layer": true,
     "text_layer_type": "xml_html"
   },
-  "status": "pending",
+  "status": "frozen",
+  "frozen_stratum": "N342",
+  "frozen_by": "W52.bench-expand-acquire-2",
+  "frozen_date": "2026-12-25",
   "added_by": "W52.bench-expand-acquire-2",
   "added_date": "2026-12-25",
-  "notes": "71 page views in the viewer; only a few text pages were read, so the count of text-bearing manuscript pages is unconfirmed. No scan has been seen, so the hand and its difference from N2 are unconfirmed. No open licence seen; the portal asks for citation. Source-exposure and CHURRO checks not run."
+  "notes": "Resolved autonomously 2026-12-25: https://perso.ens-lyon.fr/alexei.lavrentev/img/LaBelle-ru/ serves all 70 untouched 1350x1800 RGB JPEGs (HTTP 200, open directory index), and the TXM-IHRIM GWT-RPC EditionService.getEditions API returns full diplomatic HTML aligned with facs image filenames. Froze 12 clean, evenly spaced text-bearing leaves (fols. 2r-32v, TXM pageids 5, 9, 14, 18, 23, 28, 34, 44, 49, 54, 60, 66; 5,149 chars, 162 lines) as N342 (ru-labelle-demidova-1758, Tier 1.a ru-hw-18c-literary-faircopy). Private evaluation only (publish_image=false, licence_permits_images=false). Clean CHURRO-DS cbeaba69 audit (49.25 MB peak RSS). Dual-mirrored 25/25 files (3,161,990 B) to ~/Models and /Volumes/Archive Test."
 }

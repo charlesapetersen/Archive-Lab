@@ -1,0 +1,161 @@
+{
+  "stratum": "N342",
+  "draw_sha256": "1f77eab9d13697327c33f340fa065a0ecc0bbf688f32bc0c60bfabf5d17bad47",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 180,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 74,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "ecpo",
+      "ecpo/jb_3799_1939-04-25_0001+0004"
+    ],
+    [
+      "test-00001-of-00003",
+      "devanagari",
+      "devanagari/pyarelala1914_05"
+    ],
+    [
+      "test-00002-of-00003",
+      "transitional",
+      "transitional/BCU Timișoara 79138 1"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_arbeitgeber1049_1877_page_6"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer1630_1909_page_7"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz011_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz027b_1848_page_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz058b_1848_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz068_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz100_1848_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz104_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz278_1849_page_3"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Der_Bazar_1856-01-15_0011"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19110701_005"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_294"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_403"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_570"
+    ],
+    [
+      "train-00038-of-00101",
+      "fondue-fr-print-16",
+      "fondue-fr-print-16/Tyard_1549_btv1b8617188p_42"
+    ],
+    [
+      "train-00038-of-00101",
+      "fondue-fr-print-16",
+      "fondue-fr-print-16/Tyard_1549_btv1b8617188p_57"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Didot_1851a-415"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 5,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      767,
+      "N342-p05",
+      "borderline",
+      6,
+      80,
+      0.4508
+    ]
+  ],
+  "peak_rss_mb": 49.25,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "russian_language_records": 11
+}

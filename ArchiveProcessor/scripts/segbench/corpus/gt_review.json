@@ -406,6 +406,7 @@
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n340_zh_ntl_tw_1954_tables.py": "9edbbcdb50ed275f8e1044e031c3c1be9eff7c3e5b816077d693549f47e55f5d",
     "n341_de_semper_proofs.py": "5c582eb07fdd39b0e34e5ccfd099561ea7e30f474b7e5862f4d886eecc71d44b",
+    "n342_ru_labelle_1758.py": "78c1e72b448c0e41fd18a31bfb8d318fbc6c189fb7de5b76c73ef108da54f1c6",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4470,6 +4471,15 @@
       "review_evidence": "Inspected n341_de_semper_proofs.py (SHA-256 5c582eb07fdd39b0e34e5ccfd099561ea7e30f474b7e5862f4d886eecc71d44b, 226 lines): deterministic PAGE-XML parser reading Zenodo 21168640 (Chestnova & Weidmann 2026-07-03, Semper Edition USI/ETH Zürich gta Archives, CC BY 4.0) with no AI/LLM transcription calls; 12 unique 1855–1863 printed book proof pages/spreads (618 lines, 46 Kurrent/Latin marginalia lines, 32,588 chars; publish_image=false). N341-churro-audit.json (CHURRO-DS cbeaba69, 107 shards / 99,491 rows, 23,382 German records, fast_index_used=true, peak_rss_mb=98.84): 0/1,319 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates; 3 metadata_identifier_hits are benign unrelated Carl Semper (dta/semper_philippinen_1869_page_3/5/8). Dual mirrors verified under ~/Models and /Volumes/Archive Test/Models kept/N341/ (25/25 files each).",
       "script_sha256": "5c582eb07fdd39b0e34e5ccfd099561ea7e30f474b7e5862f4d886eecc71d44b",
       "sha256": "36e1054e5d374455b4f3119ea41bb15abb46437cfac3073505b541b829ef5ee4",
+      "url_field": "reference_url"
+    },
+    "N342": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "txm-ihrim.huma-num.fr",
+      "notes": "12 clean, evenly spaced, visually inspected 1758 Russian secular literary fair-copy manuscript leaves (fols. 2r-32v, 5,149 chars, 162 lines, 1350x1800 RGB JPEGs) from Kh. G. Demidova's Povest' o Labele i zvere (Saratov State University MS no. 456; TXM-IHRIM dipl layer by Kurysheva & Lavrentiev 2019). Fills Tier 1.a slot ru-hw-18c-literary-faircopy. Private evaluation only (publish_image=false, licence_permits_images=false).",
+      "publisher": "L. A. Kurysheva & A. M. Lavrentiev (2019), TXM-IHRIM / Saratov State University Rare Books MS no. 456",
+      "review_evidence": "12 clean, visually inspected 1758 Russian secular literary fair-copy manuscript leaves (fols. 2r-32v, 5,149 chars, 162 lines, 1350x1800 RGB JPEGs) from Kh. G. Demidova's Povest' o Labele i zvere (Saratov State University MS no. 456; TXM-IHRIM dipl layer by Kurysheva & Lavrentiev 2019). Zero corr/milestone/anchor tags on selected pages; two visually verified diplomatic fixes applied (pid=9 NBSP inside oskudali; pid=66 double-t svѣttѣ). Original 1758 orthography preserved. Tier 2 external-human-unreviewed; publish_image=false.",
+      "sha256": "1f77eab9d13697327c33f340fa065a0ecc0bbf688f32bc0c60bfabf5d17bad47",
       "url_field": "reference_url"
     },
     "N35": {
