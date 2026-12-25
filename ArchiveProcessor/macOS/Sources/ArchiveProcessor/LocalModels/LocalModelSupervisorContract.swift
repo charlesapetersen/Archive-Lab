@@ -197,7 +197,18 @@ enum LocalModelSupervisorContract {
         defer { try? FileManager.default.removeItem(at: root) }
         let script = root.appending(path: "stub.py")
         try? Data(stub.utf8).write(to: script)
-        let s = LocalModelSupervisor.forTest(root: root, interpreter: python, script: script)
+        do {
+            let bin = root.appending(path: "env/bin")
+            let interpreter = bin.appending(path: "python")
+            try FileManager.default.createDirectory(at: bin, withIntermediateDirectories: true)
+            // The system Python launcher uses its executable name to locate python3.
+            try Data("#!/bin/sh\nexec /usr/bin/python3 \"$@\"\n".utf8).write(to: interpreter)
+            try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: interpreter.path)
+        } catch {
+            check("scratch Python environment", false, "\(error)")
+            return out
+        }
+        let s = LocalModelSupervisor.forTest(root: root, script: script)
         defer { s.stopAll() }
         let a = LocalModelSupervisor.Model(name: "A", repo: "model-a", revision: "1", peakGB: 8, downloadGB: 1)
         let b = LocalModelSupervisor.Model(name: "B", repo: "model-b", revision: "1", peakGB: 8, downloadGB: 1)
@@ -232,6 +243,10 @@ enum LocalModelSupervisorContract {
                                                    peakGB: 5.8, downloadGB: 0.001, quantizeBits: 8)
         let alongside = LocalModelSupervisor.Model(name: "Alongside", repo: "model-alongside", revision: "1",
                                                    peakGB: 8, downloadGB: 0.001)
+        let installingSoftware = LocalModelSupervisor.Model(name: "Setup", repo: "model-setup", revision: "1",
+                                                            peakGB: 8, downloadGB: 0.001)
+        let setupStarted = root.appending(path: "setup-started")
+        let releaseSetup = root.appending(path: "release-setup")
         let conversionWorkers = root.appending(path: "conversion-workers")
         var fractions: [Double] = []
         var quantizedSteps: [LocalModelSupervisor.InstallStep] = []
@@ -241,9 +256,22 @@ enum LocalModelSupervisorContract {
             let uv = root.appending(path: "uv-aarch64-apple-darwin/uv")
             let fm = FileManager.default
             try fm.createDirectory(at: uv.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try Data("#!/bin/sh\nexit 0\n".utf8).write(to: uv)
+            let uvStub = #"""
+            #!/bin/sh
+            if [ "$ARCHIVE_MODEL_REPO" = model-setup ]; then
+                [ "$1" = pip ] && [ "$2" = install ] && [ "$7" = "$HOME/env/bin/python" ] || exit 1
+                touch "$HOME/setup-started"
+                for _ in $(seq 1 200); do
+                    [ ! -f "$HOME/release-setup" ] || exit 0
+                    sleep 0.1
+                done
+                exit 1
+            fi
+            exit 0
+            """#
+            try Data(uvStub.utf8).write(to: uv)
             try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: uv.path)
-            let install = try await s.withStage(b) {
+            let (install, setup) = try await s.withStage(b) {
                 _ = await read(b)
                 let task = Task {
                     try await s.install(quantized) { step in
@@ -284,8 +312,24 @@ enum LocalModelSupervisorContract {
                       s.isInstalled(alongside), "installingModel=\(String(describing: s.installingModel))")
                 otherTask.cancel()
                 _ = await otherTask.result
-                return task
+                let setup = Task { try await s.install(installingSoftware) { _ in } }
+                for _ in 0..<200 {
+                    if fm.fileExists(atPath: setupStarted.path) { break }
+                    try? await Task.sleep(for: .milliseconds(25))
+                }
+                return (task, setup)
             }
+            // The stage's exit wakes the converter. It must queue again while uv owns the same environment.
+            for _ in 0..<200 {
+                if s.waitingTurnCount > 0 || fm.fileExists(atPath: conversionWorkers.path) { break }
+                try? await Task.sleep(for: .milliseconds(25))
+            }
+            check("S-426 conversion and uv pip install never overlap",
+                  fm.fileExists(atPath: setupStarted.path) && s.waitingTurnCount > 0
+                      && !fm.fileExists(atPath: conversionWorkers.path),
+                  "uv started=\(fm.fileExists(atPath: setupStarted.path)), conversion started=\(fm.fileExists(atPath: conversionWorkers.path))")
+            try Data().write(to: releaseSetup)
+            try await setup.value
             try await install.value
             let workers = try String(contentsOf: conversionWorkers, encoding: .utf8)
             check("S-411 conversion starts after the old worker exits", workers == "0", workers)

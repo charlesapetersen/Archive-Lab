@@ -191,8 +191,11 @@ final class LocalModelSupervisor: ObservableObject {
     private var liveCaptures: Set<ObjectIdentifier> = []
     private var idle: Task<Void, Never>?
     private var generation = 0
-    /// One install at a time: two would write the shared runtime together.
+    /// One software setup or weights download at a time. A converter releases this slot before taking its model turn.
     @Published private(set) var installingModel: Model?
+    /// Setup and conversion can hold different turns, but must never use the same environment concurrently.
+    private var settingUpEnvironment: String?
+    private var convertingEnvironment: String?
     /// Every model currently inside `install(_:)`, including a quantized install waiting for a reading stage after
     /// releasing `installingModel` so non-quantized downloads can proceed.
     private var activeInstallModels: Set<Model> = []
@@ -539,16 +542,31 @@ final class LocalModelSupervisor: ObservableObject {
         let preparingCompact = model.requiresCompactRuntime && !Self.compactRuntimeInstalled(at: root)
         let environment = preparingCompact ? Self.compactEnvironment(root) : python.deletingLastPathComponent().deletingLastPathComponent()
         let installerPython = preparingCompact ? environment.appending(path: "bin/python") : python
-        if !FileManager.default.isExecutableFile(atPath: installerPython.path) {
-            try await run(uv, ["venv", "--no-config", "--no-project", "--managed-python", "--python", "3.12.13",
-                               environment.path], model: model, timeout: 600, failure: .software)
-        }
-        if preparingCompact || !Self.compactRuntimeInstalled(at: root) {
-            let version = preparingCompact ? "mlx-vlm==0.8.5" : "mlx-vlm==0.7.4"
-            let cutoff = preparingCompact ? "2026-12-21T23:00:00Z" : "2026-11-22T17:00:00Z"
-            try await run(uv, ["pip", "install", "--no-config", "--default-index", "https://pypi.org/simple",
-                               "--python", installerPython.path, "--only-binary", ":all:",
-                               "--exclude-newer", cutoff, version], model: model, timeout: 1200, failure: .software)
+        let needsEnvironment = !FileManager.default.isExecutableFile(atPath: installerPython.path)
+        let needsPackages = preparingCompact || !Self.compactRuntimeInstalled(at: root)
+        if needsEnvironment || needsPackages {
+            while convertingEnvironment == environment.path {
+                guard started == generation else { throw Failure.stopped }
+                try await wait()
+            }
+            try Task.checkCancellation()
+            guard started == generation else { throw Failure.stopped }
+            settingUpEnvironment = environment.path
+            defer {
+                settingUpEnvironment = nil
+                wakeAll()
+            }
+            if needsEnvironment {
+                try await run(uv, ["venv", "--no-config", "--no-project", "--managed-python", "--python", "3.12.13",
+                                   environment.path], model: model, timeout: 600, failure: .software)
+            }
+            if needsPackages {
+                let version = preparingCompact ? "mlx-vlm==0.8.5" : "mlx-vlm==0.7.4"
+                let cutoff = preparingCompact ? "2026-12-21T23:00:00Z" : "2026-11-22T17:00:00Z"
+                try await run(uv, ["pip", "install", "--no-config", "--default-index", "https://pypi.org/simple",
+                                   "--python", installerPython.path, "--only-binary", ":all:",
+                                   "--exclude-newer", cutoff, version], model: model, timeout: 1200, failure: .software)
+            }
         }
         // A recognised portable store already has these pinned weights.
         if !preparingCompact, Self.hasDownloadedWeights(model, storage: storage) {
@@ -581,7 +599,7 @@ final class LocalModelSupervisor: ObservableObject {
             if busy || removing || stage != nil {
                 step(.waitingForReading)
             }
-            try await withExclusiveInstallTurn(started: started) {
+            try await withExclusiveInstallTurn(started: started, converting: environment.path) {
                 step(.preparing)
                 try await finishDownload(.conversion)
             }
@@ -621,15 +639,20 @@ final class LocalModelSupervisor: ObservableObject {
         }
     }
 
-    private func withExclusiveInstallTurn(started: Int, _ work: @MainActor () async throws -> Void) async throws {
-        while busy || removing || stage != nil {
+    private func withExclusiveInstallTurn(started: Int, converting environment: String? = nil,
+                                          _ work: @MainActor () async throws -> Void) async throws {
+        while busy || removing || stage != nil || (environment != nil && settingUpEnvironment == environment) {
             guard started == generation else { throw Failure.stopped }
             try await wait()
         }
         try Task.checkCancellation()
         guard started == generation else { throw Failure.stopped }
         busy = true
-        defer { release() }
+        convertingEnvironment = environment
+        defer {
+            convertingEnvironment = nil
+            release()
+        }
         try await unload()
         try Task.checkCancellation()
         guard started == generation else { throw Failure.stopped }

@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — CHURRO-3B conversion during local model setup
+
+- CHURRO-3B conversion and Python package setup wait for each other when they use the same environment.
+  Another model can still install while CHURRO-3B is waiting for a reading stage to finish.
+  (accepted: S-426, fixed by W50.beta4-h-fix-s426-env-setup-lock)
+
 ## 2026-12-23 — Coptic Calamari on reused Colab runtimes
 
 - The older checkpoint format is converted on a temporary copy for each run. A local regression reproduces the previous pilot failure and verifies the fix across two runs using the same cache. The Colab pilot remains pending. [Slice record](../execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-calamari-warm-cache.md). (queued: W52.bench-lang-script-expand)

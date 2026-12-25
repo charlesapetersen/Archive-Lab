@@ -5054,9 +5054,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:546-552, 579-587, 624-637` (`install(_:step:)`, `withExclusiveInstallTurn(started:_:)`). Introduced by `ea670fde0`.
 - **Would confirm it:** a `LocalModelSupervisorContract` test where a quantized install `A` releases `installingModel` to wait on an active reading stage, a non-quantized install `B` starts `uv pip install` against `env`, and the stage ends — asserting `A`'s `download`/conversion and `B`'s `uv pip install` never overlap.
 - **Would clear it:** track an in-flight runtime-setup guard (or target env) around lines 542–552 and make `withExclusiveInstallTurn` wait until no `uv` setup targeting the same environment is running.
-- **Status:** Open (queued: `W50.beta4-h-fix-s426-env-setup-lock`).
+- **Status:** Fixed by `W50.beta4-h-fix-s426-env-setup-lock`.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `ea670fde0`).
+  - 2026-12-25 W50.beta4-h-fix-s426-env-setup-lock (Codex gpt-6.2-sol) — reproduced against unpatched code in `LocalModelSupervisorContract`: the conversion subprocess started before scratch `uv pip install` was released. Setup and conversion now reserve their environment before starting and release it after their subprocess returns. Gemini 4 Neon passed the cross-family Tier-2 review.
 
 ### S-427 · `noteBlocks` `tightNotesHeading` + lowered `minY = 0.065` splits a chapter's Notes block at repeating running headers
 
