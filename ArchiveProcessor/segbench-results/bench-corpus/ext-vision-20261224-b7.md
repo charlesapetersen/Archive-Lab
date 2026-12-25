@@ -2,7 +2,7 @@
 
 December 24, 2026 · 275 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 254 of 275 pages. 3 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 0, Vision led on 3 and 0 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 254 of 275 pages. 8 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 3, Vision led on 3 and 2 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,11 +13,11 @@ Apple Vision returned text on 254 of 275 pages. 3 strata could be paired page by
 | N252 | 1 | 10 (10) | 34.53% | 14.28% | not paired |  |
 | N253 | 1 | 11 (9) | 0.86% | 0.00% | 0.18% | +0.69 (+0.12 to +1.37) |
 | N256 | 1 | 11 (11) | 54.85% | 15.33% | not paired |  |
-| N255 | 1 | 23 (23) | 82.95% | 62.36% | not paired |  |
-| N257 | 1 | 14 (12) | 0.78% | 0.00% | not paired |  |
-| N259 | 1 | 19 (19) | 33.22% | 10.18% | not paired |  |
-| L156 | 1 | 27 (27) | 92.27% | 76.22% | not paired |  |
-| L157 | 2 | 10 (10) | 37.87% | 14.62% | not paired |  |
+| N255 | 1 | 23 (23) | 82.95% | 62.36% | 93.53% | -10.58 (-13.90 to -7.35) |
+| N257 | 1 | 14 (12) | 0.78% | 0.00% | 1.42% | -0.63 (-1.86 to +0.41) |
+| N259 | 1 | 19 (19) | 33.22% | 10.18% | 37.34% | -4.12 (-10.99 to +3.39) |
+| L156 | 1 | 27 (27) | 92.27% | 76.22% | 94.63% | -2.36 (-3.61 to -1.45) |
+| L157 | 2 | 10 (10) | 37.87% | 14.62% | 46.63% | -8.76 (-17.06 to -0.77) |
 | N260 | 1 | 30 (29) | 3.55% | 0.82% | not paired |  |
 | N262 | 2 | 13 (13) | 97.46% | 94.63% | not paired |  |
 | N263 | 2 | 30 (30) | 95.17% | 80.31% | not paired |  |

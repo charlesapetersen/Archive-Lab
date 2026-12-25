@@ -2,13 +2,13 @@
 
 December 24, 2026 · 50 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 50 of 50 pages. 0 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 0, Vision led on 0 and 0 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 50 of 50 pages. 2 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 1, Vision led on 1 and 0 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | N243 | 1 | 14 (14) | 97.68% | 94.36% | not paired |  |
-| N244 | 1 | 25 (25) | 97.24% | 90.14% | not paired |  |
-| N245 | 1 | 11 (11) | 6.28% | 0.00% | not paired |  |
+| N244 | 1 | 25 (25) | 97.24% | 90.14% | 97.76% | -0.51 (-0.80 to -0.25) |
+| N245 | 1 | 11 (11) | 6.28% | 0.00% | 1.73% | +4.54 (+2.72 to +6.28) |
 
 [Aggregate scores, settings and comparator files](ext-vision-20261224-b5.json). [Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).
 

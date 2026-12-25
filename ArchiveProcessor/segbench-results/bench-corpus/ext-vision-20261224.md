@@ -2,7 +2,7 @@
 
 December 24, 2026 · 2,021 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 1,840 of 2,021 pages. 89 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 36, Vision led on 21 and 32 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 1,840 of 2,021 pages. 93 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 37, Vision led on 23 and 33 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -96,11 +96,11 @@ Apple Vision returned text on 1,840 of 2,021 pages. 89 strata could be paired pa
 | N215 | 1 | 15 (9) | 0.27% | 0.00% | 1.72% | -1.45 (-3.53 to +0.27) |
 | N217 | 1 | 20 (20) | 93.70% | 74.31% | 90.30% | +3.40 (+2.73 to +4.16) |
 | N216 | 1 | 40 (39) | 3.10% | 0.00% | 54.66% | -51.56 (-63.46 to -39.22) |
-| N218 | 1 | 25 (21) | 1.74% | 0.00% | not paired |  |
+| N218 | 1 | 25 (21) | 1.74% | 0.00% | 32.88% | -31.15 (-41.91 to -21.09) |
 | N219 | 2 | 15 (15) | 25.25% | 7.75% | 35.79% | -10.54 (-20.33 to +0.17) |
-| N220 | 1 | 12 (12) | 15.38% | 0.00% | not paired |  |
-| N221 | 1 | 25 (25) | 14.49% | 0.00% | not paired |  |
-| N222 | 2 | 30 (30) | 28.50% | 9.17% | not paired |  |
+| N220 | 1 | 12 (12) | 15.38% | 0.00% | 9.26% | +6.12 (+2.31 to +9.89) |
+| N221 | 1 | 25 (25) | 14.49% | 0.00% | 12.53% | +1.96 (+0.35 to +3.88) |
+| N222 | 2 | 30 (30) | 28.50% | 9.17% | 26.86% | +1.65 (-3.61 to +7.27) |
 
 [Aggregate scores, settings and comparator files](ext-vision-20261224.json). [Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).
 

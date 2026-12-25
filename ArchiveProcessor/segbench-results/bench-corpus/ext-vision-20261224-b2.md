@@ -2,17 +2,17 @@
 
 December 24, 2026 · 303 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 249 of 303 pages. 8 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 5, Vision led on 2 and 1 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 249 of 303 pages. 12 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 9, Vision led on 2 and 1 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| N223 | 2 | 12 (12) | 10.26% | 1.47% | not paired |  |
+| N223 | 2 | 12 (12) | 10.26% | 1.47% | 92.46% | -82.20 (-84.19 to -79.85) |
 | L154 | 2 | 23 (23) | 89.75% | 78.90% | not paired |  |
-| N224 | 1 | 16 (16) | 10.41% | 0.09% | not paired |  |
-| N225 | 2 | 30 (0) | 0.00% | 0.00% | not paired |  |
+| N224 | 1 | 16 (16) | 10.41% | 0.09% | 51.62% | -41.21 (-56.51 to -25.25) |
+| N225 | 2 | 30 (0) | 0.00% | 0.00% | 45.81% | -45.81 (-55.03 to -36.14) |
 | N228 | 1 | 31 (29) | 0.51% | 0.70% | 19.77% | -19.26 (-24.57 to -13.68) |
 | L155 | 1 | 40 (40) | 52.15% | 3.58% | 17.23% | +34.92 (+31.98 to +37.88) |
-| N227 | 1 | 10 (10) | 24.98% | 8.48% | not paired |  |
+| N227 | 1 | 10 (10) | 24.98% | 8.48% | 47.57% | -22.59 (-32.93 to -10.56) |
 | N231 | 1 | 27 (27) | 92.44% | 77.88% | 94.18% | -1.74 (-4.28 to -0.11) |
 | N229 | 2 | 23 (1) | 0.00% | 0.00% | 22.24% | -22.24 (-25.86 to -18.02) |
 | N230 | 2 | 28 (28) | 1.53% | 4.63% | 9.95% | -8.42 (-10.04 to -6.69) |
