@@ -15284,6 +15284,110 @@
         "lead": "Acquire a >=10p print/woodblock/lithograph/newspaper/typescript stratum that would belong in Tier 1 or Tier 2 if strata counts were expanded 3x: distinct typography, genres, scripts, or periods not yet covered."
       }
     ],
-    "track_tries": {}
+    "track_tries": {},
+    "track_live_tries": {
+      "tables-ledgers": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Searched account book, tax register/defter, and parish register facsimiles; found Ottoman Survey Register of Podolia ca. 1681 (9854775, 2004), Devon parish taxpayers 1500-1650 (11832403, 2016, facsimiles), Registers of St Helens Chapel (12115248), and Church Book of Bunyan Meeting 1650-1821 (2114349). Filed leads t4-ottoman-podolia-defter-2004 and t4-devon-parish-taxpayers-2016.",
+          "reopen": "Request Stanford scans once Green Library reopens Jan 4 or locate open-access tabular ledger TEI+images."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Screened Brill (JESHO Ottoman Balkans), Project MUSE (Money and Banking in Medieval and Renaissance Venice), De Gruyter (500 on search), and Cambridge Core (Camden Third Series Red Book of Hereford Bishopric Estates). No directly downloadable >=10p PDF pairing ledger facsimiles with Unicode tabular truth.",
+          "reopen": "Check ProQuest/EBSCO or archive.org tabular ledger editions with TEI/XML."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('ledger', 'table ocr', 'census handwriting', 'accounting book' — only synthetic/model-output tables, no real historical ledger GT) and SDR Online Digital Collections (4082933 Baldwin Locomotive Works records 1854-1985, scans-only).",
+          "reopen": "Pair Stanford print leads (9854775, 11832403) or POPP/TCP/DTA TEI table corpora."
+        }
+      ],
+      "forms-mixed-ephemera": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Searched printed forms, ephemera, receipts, and telegrams facsimiles; found 19c American printed ephemera/broadsides (8135100, 8138031, 8132684) and Publishing Manifestos anthology (13249218, 2019, 339 pp. facsimiles). Filed lead t4-stanford-ephemera-broadsides-19c.",
+          "reopen": "Check Hoover Institution archival dossier/form collections with published transcriptions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Screened Brill (Li Guo Quseir al-Qadim Red Sea Port 8711, JESHO Ptolemaic Thebes tax receipts), MUSE (archival ephemera), and Cambridge Core (Westermann & Keyes Tax Lists and Transportation Receipts from Theadelphia; Modern Asian Studies North India Islamic charity receipts). No direct >=10p form-facsimile+text PDF available.",
+          "reopen": "Check Brill 8711 via EBSCO/print or locate archival form datasets with human ground truth."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('historical forms' = 0 hits) and SDR Online Digital Collections (24 hits including 4085197 Stanford family papers 1833-1964 and 4084278 Bracero letters 1943, scans-only).",
+          "reopen": "Pair SDR forms/receipts or request Stanford print leads."
+        }
+      ],
+      "degraded-microfilm": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Searched microfilm newspaper archives and samizdat facsimiles; found Kul'tura i soprotivlenie: samizdat v sovetskoi Belarusi 1968-1988 (in00001188027, 2025, 387 pp. illustrations, charts, facsimiles) and microfilm runs of The Times (425951) and The Sun (9599065). Filed lead t4-belarus-samizdat-facsimiles-2025.",
+          "reopen": "Complete owner two-rater degradation sheet on existing 14 Cat 2 candidates or scan in00001188027."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Screened Brill (Vatican Library Review History of Palimpsest Photography), MUSE (Soviet Samizdat, Paper Knowledge, Polish Opposition Press), and Cambridge Core (Ethiopian Manuscript Microfilm Library). Secondary studies/articles only; no >=10p degraded facsimile+Unicode PDF.",
+          "reopen": "Check Hoover Institution samizdat microfilm collections with published transcripts."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('microfilm ocr' = 0 hits; 'degraded ocr' = racineai/ocr-pdf-degraded which is synthetically degraded, excluded by Cat 2 real-degradation rule) and SDR Online Digital Collections (10 hits, scans-only).",
+          "reopen": "Fold two-rater degradation ratings on existing 14 corpus clusters (W52.bench-index-degradation-fold)."
+        }
+      ],
+      "complex-layout-marginalia": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Searched marginalia and scholia facsimiles (44 hits); found The First Folio of Shakespeare: a transcript of contemporary marginalia in the Kodama Memorial Library (4261567, 1998, 316 pp., facsimiles + transcripts) and Marginalia: readers writing in books (13063697, 2001, online 324 pp.). Filed lead t4-first-folio-marginalia-1998.",
+          "reopen": "Request Stanford scan of 4261567 or pair marginalia facsimiles with TEI editions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Screened Brill (Medieval and Renaissance Scholarship 1294, Buyurdum ki 62388, Syriac Biblical Manuscripts 75654), MUSE (Medieval Schoolbook glosses), and Cambridge Core (Byzantine canonical scholia; Old English Bede liturgical marginalia). No direct >=10p marginalia facsimile+diplomatic text PDF.",
+          "reopen": "Check AjMC/Perseus/E-Codices scholia corpora with aligned page images."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('marginalia' = stephenbtl/marginalia-drolleries-dataset, image-caption LoRA only, no transcription) and SDR Online Digital Collections (54 hits including 14723499 California Eagle 1879 multi-column newspaper, scans-only).",
+          "reopen": "Pair Stanford 4261567 or multi-column historical newspapers with human transcripts."
+        }
+      ],
+      "t1-t2-handwriting-3x": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Found Album de l'arabisant: recueil choisi d'autographes arabes suivis d'une transcription textuelle (14464156, 1856, 32 pp. facsimiles + literal Arabic transcriptions) and Hilda Grieve, Examples of English handwriting 1150-1750 with transcripts (862908, 1954, 28 leaves of plates + transcripts). Filed leads t4-album-arabisant-1856 and t4-english-handwriting-1150-1750.",
+          "reopen": "Request Stanford scans of 14464156 and 862908."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Downloaded Brill 56044 (In the Author's Hand: Holograph and Authorial Manuscripts in the Islamic Handwritten Tradition, 72.5 MB, 474 pp., 107 pages with manuscript images, 41,747 Arabic Unicode chars!) into clickthrough cache as t4-brill-islamic-holographs-2020. Also noted Brill Islamic Africa Barnawi script article.",
+          "reopen": "Triage and freeze t4-brill-islamic-holographs-2020."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Audited SDR Online Digital Collections (82 hits including 9142741 Diplomatic manuscript documents 1404-1781, 4084278 Bracero letters 1943, 5086309 musician letters 1833-1925) and confirmed t4-brill-islamic-holographs-2020 ready for triage.",
+          "reopen": "Freeze t4-brill-islamic-holographs-2020 and request Stanford 14464156 / 862908."
+        }
+      ],
+      "t1-t2-print-3x": [
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 1 (Stanford SearchWorks): Searched woodblock, lithograph, and broadside facsimile editions; found The Treatise of Gerard Mercator: Literarum latinarum, quas italicas, cursoriasque vocant, scribendarum ratio (8226770, 1930, 56 pp. italic woodblock manual facsimile) and Utamaro woodblock prints (2150146). Filed lead t4-mercator-literarum-latinarum-1930.",
+          "reopen": "Request Stanford scan of 8226770 or check East Asia Library woodblock editions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 2 (Stanford EZproxy Brill/De Gruyter/MUSE/Cambridge): Screened Brill, MUSE, and Cambridge Core (PMLA Black-Letter Broadside Ballad; Nuremberg Chronicle & Broadsides). Secondary scholarship without >=10p paired facsimile+diplomatic text PDF.",
+          "reopen": "Check EBBA/EEBO/ECCO/NIJL woodblock & broadside corpora."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened SDR Online Digital Collections (17 hits including 2922639 anti-Napoleon broadsides 1803, 11876946 San Francisco lithographs 1847-20c, 6780453 California lithographs 1850-1908 — image collections without transcriptions).",
+          "reopen": "Pair Stanford 8226770 or SDR broadsides with verified transcriptions."
+        }
+      ]
+    }
   }
 }

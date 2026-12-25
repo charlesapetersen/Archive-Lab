@@ -7,21 +7,20 @@ Generated: `2026-12-25` by `ArchiveProcessor/scripts/segbench/corpus/triage_clic
 | Bucket | Count | Action |
 |---|---:|---|
 | `already_frozen` | 0 | Synced JSON `status` → `"frozen"` + `frozen_stratum` |
-| `ready` | 2 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
+| `ready` | 1 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
 | `needs_pair` | 5 | Missing either ≥10 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |
 | `drop` | 2 | Unsuitable (<10-page floor, empty/corrupt, or transliteration-only without plates) |
-| **Total triaged** | **9** | |
+| **Total triaged** | **8** | |
 
 ## Already Frozen (Status Synced) (0)
 
 _None._
 
-## Ready for Immediate Extraction (2)
+## Ready for Immediate Extraction (1)
 
 | Lead ID | Language / Script | Stratum / Target | Triage Summary |
 |---|---|---|---|
-| `ru-wjbmattingly-ocs-poluustav` | Church Slavonic / Muscovite Russian (Cyrs, 16c poluustav) | ru-hw-poluustav-14c-16c (Tier 1.a, retired) | Scans/plates and target-script text present: 40 files (18.7 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 20 img files, 53,496 text chars [Cyrillic 100% (47,940), Vertical 0% (77)]. |
-| `uk-javorskyj-sermons-2025` | Ukrainian / Ruthenian (Cyrl — 17c Ruthenian manuscripts) | uk-hw-cossack-skoropys (Tier 1.b) | Scans/plates and target-script text present: 1 files (14.9 MB), 489 PDF pp. (42 pp. w/ 42 imgs), 0 img files, 870,736 text chars [Cyrillic 50% (407,070), Latin 50% (400,155), Greek 0% (22)]. |
+| `t4-brill-islamic-holographs-2020` | Arabic & Persian (Arab, authorial holograph manuscripts) | tier4:t1-t2-handwriting-3x (Tier 4 / Arabic-Persian Islamic holographs) | Scans/plates and target-script text present: 1 files (72.5 MB), 474 PDF pp. (107 pp. w/ 1087 imgs), 0 img files, 750,533 text chars [Latin 93% (608,294), Arabic 6% (40,046), Modifier 0% (2,016)]. |
 
 ## Needs Pair (Scans-Only, Text-Only, or Legacy Font) (5)
 
