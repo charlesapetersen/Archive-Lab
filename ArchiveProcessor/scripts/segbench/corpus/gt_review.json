@@ -309,6 +309,7 @@
     "n280_pegon_kitab_nusaaksara.py": "cfe013c6d5d0dcd176b087168d08e7f781e9c27b1db4e62918472a203fdc73ea",
     "n281_clarysse_diary.py": "d8e0ad8dc595a559cd4704c2f6139f3c6710ee32c9198ea0070cf65853e23a0d",
     "n282_tlingit_swanton_1909.py": "ff098d83b349a79812610fe26e0fe2f5320c3977a0a687b95a63647d4a44b6f1",
+    "n283_syc_vat_sir_135.py": "cb315c3135a94757600b67c5dfdb9fd36461d5c9219e9e62484144110ef52457",
     "n284_syc_serto_vat147.py": "c6fc542896fbaf649a554c6b67e879070778004befe00668af4c0cd9c8c90009",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
@@ -3491,6 +3492,15 @@
       "publisher": "Smithsonian Institution / Bureau of American Ethnology (1909, Internet Archive tlingitmythstext00swanrich) & Project Gutenberg Distributed Proofreaders (#78871, 2026-06-14)",
       "review_evidence": "12 full, footnote-free interlinear Tlingit–English printed pages (pp. 253, 257, 260, 262, 265, 268, 269, 270, 271, 272, 277, 278; 34,007 total chars, 9,761 Tlingit chars, mean 2,833.9 chars/page) from Swanton 1909 Tlingit Myths and Texts (BAE Bulletin 39). Rendered at 300 DPI from public-domain PDF tlingitmythstext00swanrich.pdf (offset PDF p. = printed p. + 14), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n282_tlingit_swanton_1909.py from human-proofread PGDP eBook #78871 HTML using visually verified English anchors and phrase indices (compensating for PGDP split-paragraph page shifts); top English free-translation prose, blank line, then Tlingit Boasian line + English gloss line; NFC normalized with trailing newline; running headers, marginal line numbers, and p. 257 printer signature line excluded. Visually inspected all 12 pages (p253, p257, p260, p262, p265, p268, p269, p270, p271, p272, p277, p278). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 54.66 MB peak RSS; 0 Tlingit records, 0 metadata/passage/SHA/held-out/intradraw matches).",
       "sha256": "3918d04126e3419d8e94d6ac9a7d78ded47aed087793c8418f3fc50dfb46d36e",
+      "url_field": "reference_url"
+    },
+    "N283": {
+      "gt_origin": "external-human-verified",
+      "host": "syriaccorpus.org",
+      "publisher": "Digital Syriac Corpus #515 and #516 (CC BY 4.0) paired with Biblioteca Apostolica Vaticana Vat. sir. 135 (DigiVatLib IIIF)",
+      "publisher_work": "https://syriaccorpus.org/515",
+      "review_evidence": "11 clean single-column 8th-century CE Classical Syriac Estrangela parchment manuscript pages (25,298 total chars, 19,947 pure Syriac Unicode chars; fols. f.3b, f.4a, f.4b, f.5b from DSC #515 and f.6b, f.7a, f.7b, f.8b, f.9a, f.10b, f.11a from DSC #516; non-scriptural correspondence between Barlaha and Simeon of Mart Maryam on the translation of the Psalter from Greek into Syriac). Human TEI XML transcription from srophe/syriac-corpus (James E. Walters, CC BY 4.0), extracted deterministically by n283_syc_vat_sir_135.py (NFC-normalized, XML tags stripped, whitespace collapsed; original Syriac Unicode, diacritics, punctuation, and red-rubric Psalm numerals preserved; zero LLM edits). Images from DigiVatLib IIIF MSS_Vat.sir.135 (VIII c., 1711x2495 px), gray copyright footer banner cropped at y=2374 (1711x2374 RGB JPEG q=92; faint parchment watermark remains, publish_image: false). Visually inspected f.1v, f.2r, f.3v, f.4r, f.4v, f.5v, f.6v, f.8v, f.9r, f.11a (cropped); confirmed early formal Estrangela hand, exact folio numbers, and 1-to-1 text alignment (noted small sewn tear on f.4r, 1 tiny '..' mark on f.4a and f.4b, vertical red marginal note on f.8v, and parenthetical Psalm numerals on f.5b). Clean pinned CHURRO-DS cbeaba69 audit (n283-syc-vat-sir-135-churro-audit.json, 62.23 MB peak RSS): 0 Syriac records, 0 metadata hits, 0/956 passage hits, 0/99,491 SHA-256 hits, 0/55 intradraw matches, 0/25,740 held-out perceptual matches (0 borderline).",
+      "sha256": "e59428890356b62229415fed815dee1357f9417e69d1f96d63ec6b7b1ba1f182",
       "url_field": "reference_url"
     },
     "N284": {

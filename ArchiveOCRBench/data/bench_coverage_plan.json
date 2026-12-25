@@ -3790,8 +3790,10 @@
             "format_note": "parchment/paper codex",
             "script": "Syrc",
             "period": "600–1800 CE",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N283"
+            ],
+            "status_hint": "covered",
             "lead": "Open: HMML vHMML / Syriaca.org / Digital Syriac Corpus (non-scriptural) or clickthrough",
             "notes": "Canonical Estrangela uncial bookhand (chronicle/homily/grammar); West Syriac Serto & East Syriac are tracked separately.",
             "tries": [
@@ -11106,6 +11108,17 @@
       "language_id": "syc",
       "slot_id": "syc-hw-serto-west",
       "language_name": "Classical Syriac"
+    },
+    "N283": {
+      "tier": "1.b",
+      "subgroup": "tier1_language_depth",
+      "language_id": "syc",
+      "language_name": "Classical Syriac",
+      "slot_id": "syc-hw-estrangela",
+      "script": "Syrc",
+      "region": "Middle East",
+      "country": "Syria",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",
