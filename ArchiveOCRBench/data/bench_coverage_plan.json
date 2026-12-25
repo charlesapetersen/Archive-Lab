@@ -1661,41 +1661,17 @@
             ]
           },
           {
-            "slot_id": "ru-hw-20c-soviet-cursive",
-            "title": "20c Soviet-era post-1918 everyday cursive notebooks & letters",
+            "slot_id": "ru-hw-old-believer-pomorskii",
+            "title": "18c–19c Old Believer Pomorskii/Vyg poluustav & polemical manuscript miscellany",
             "modality": "handwriting",
-            "format_note": "letters & notebooks",
-            "script": "Cyrl",
-            "period": "1920–1985",
+            "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves",
+            "script": "Cyrs",
+            "period": "1700–1900",
             "strata": [],
-            "status_hint": "open",
-            "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
-            "notes": "Modern post-reform Russian pen/pencil archival cursive.",
-            "tries": [
-              {
-                "date": "2026-12-23",
-                "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
-                "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab — contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
-                "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "ru-dokumenty-velikogo-oktiabria-1967",
-                "reason": "Stanford SearchWorks holds Dokumenty velikogo Oktiabria (2451328, 1967, 24 facsimile leaves + text); logged ru-dokumenty-velikogo-oktiabria-1967.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              }
-            ]
+            "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
+            "notes": "Autonomous substitute for ru-hw-20c-soviet-cursive (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)",
+            "substituted_from": "ru-hw-20c-soviet-cursive",
+            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)"
           }
         ],
         "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
@@ -14895,6 +14871,79 @@
       },
       "lead": "RSL / NLR / Zenodo Slavonic HTR",
       "format_note": "manuscript codex"
+    },
+    {
+      "id": "ru-hw-20c-soviet-cursive",
+      "language_id": "ru",
+      "title": "20c Soviet-era post-1918 everyday cursive notebooks & letters",
+      "modality": "handwriting",
+      "script": "Cyrl",
+      "period": "1920–1985",
+      "date": "2026-12-25",
+      "reason": "ru-hw-20c-soviet-cursive reached try 3/3 with no open-licensed unwatermarked >=10p post-1918 Soviet cursive notebook/letter corpus carrying diplomatic scan-aligned transcriptions.",
+      "reopen": "Open-licensed post-1918 Soviet-era Russian cursive diary/notebook/letter corpus (>=10 complete unwatermarked pages) with diplomatic original-script transcriptions keyed 1:1 to scans and cleared against MultiHTR/Prozhito/Memorial/ArchXAI models.",
+      "tries": [
+        {
+          "date": "2026-12-23",
+          "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
+          "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab — contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
+          "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: Checked pismapobedy.ru (AO Moskva Media) — serves 1920x2560 .l.jpg scans (3e9e6d51be6409ba, a058a701dbcdaf76, 3fd40d3e6ef0ef7e, 3a8a1d1c69e9d9ca), but visually inspected scans fail pre-freeze checks: (1) All-rights-reserved copyright notice + circular www.pismapobedy.ru watermark stamped over bottom-right corner; (2) crowdsourced transcripts silently modernize phonetic/vernacular spelling (e.g., 3a8a1d1c69e9d9ca scan writes жыз/здаров/палучиц/палявая/розришыте, transcript writes жив/здоров/получить/полевая/Разрешите), omit pre-printed postcard headers (a058a701dbcdaf76), and normalize punctuation; (3) incomplete scan-to-text alignment (3e9e6d51be6409ba uploads only side 2 while pasting both pages' text). Also checked cgako.ru (no direct PDF links on homepage; print compilation), ru.wikisource.org ns=106 (0 hits for рукопись 1920-1950), Zenodo API (0 Russian handwriting/diary/letter datasets; 24919372 is software), Hugging Face API (Limerencii/rustensai contemporary, Tigran83 university math, ArchXAI Cyrillic still 70B stub, PolinaStaroverova Prozhito text-only), nlomov/yolo-htr (19c Korf diaries), and Rychkov Archive (pre-1918 pre-reform notes). No open-licensed >=10p post-1918 Soviet cursive notebook/letter corpus with clean diplomatic scan-aligned text found.",
+          "reopen": "Open-licensed post-1918 Soviet-era Russian cursive diary/notebook/letter corpus (>=10 complete unwatermarked pages) with diplomatic original-script transcriptions keyed 1:1 to scans and cleared against MultiHTR/Prozhito/Memorial/ArchXAI models."
+        }
+      ],
+      "replaced_by": "ru-hw-old-believer-pomorskii",
+      "previous_slot": {
+        "slot_id": "ru-hw-20c-soviet-cursive",
+        "title": "20c Soviet-era post-1918 everyday cursive notebooks & letters",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Cyrl",
+        "period": "1920–1985",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
+        "notes": "Modern post-reform Russian pen/pencil archival cursive.",
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
+            "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab — contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
+            "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3: Checked pismapobedy.ru (AO Moskva Media) — serves 1920x2560 .l.jpg scans (3e9e6d51be6409ba, a058a701dbcdaf76, 3fd40d3e6ef0ef7e, 3a8a1d1c69e9d9ca), but visually inspected scans fail pre-freeze checks: (1) All-rights-reserved copyright notice + circular www.pismapobedy.ru watermark stamped over bottom-right corner; (2) crowdsourced transcripts silently modernize phonetic/vernacular spelling (e.g., 3a8a1d1c69e9d9ca scan writes жыз/здаров/палучиц/палявая/розришыте, transcript writes жив/здоров/получить/полевая/Разрешите), omit pre-printed postcard headers (a058a701dbcdaf76), and normalize punctuation; (3) incomplete scan-to-text alignment (3e9e6d51be6409ba uploads only side 2 while pasting both pages' text). Also checked cgako.ru (no direct PDF links on homepage; print compilation), ru.wikisource.org ns=106 (0 hits for рукопись 1920-1950), Zenodo API (0 Russian handwriting/diary/letter datasets; 24919372 is software), Hugging Face API (Limerencii/rustensai contemporary, Tigran83 university math, ArchXAI Cyrillic still 70B stub, PolinaStaroverova Prozhito text-only), nlomov/yolo-htr (19c Korf diaries), and Rychkov Archive (pre-1918 pre-reform notes). No open-licensed >=10p post-1918 Soviet cursive notebook/letter corpus with clean diplomatic scan-aligned text found.",
+            "reopen": "Open-licensed post-1918 Soviet-era Russian cursive diary/notebook/letter corpus (>=10 complete unwatermarked pages) with diplomatic original-script transcriptions keyed 1:1 to scans and cleared against MultiHTR/Prozhito/Memorial/ArchXAI models."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "ru-dokumenty-velikogo-oktiabria-1967",
+            "reason": "Stanford SearchWorks holds Dokumenty velikogo Oktiabria (2451328, 1967, 24 facsimile leaves + text); logged ru-dokumenty-velikogo-oktiabria-1967.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
+      },
+      "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
+      "format_note": "letters & notebooks"
     }
   ]
 }
