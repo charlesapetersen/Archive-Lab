@@ -26385,3 +26385,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead oceania-paradisec-nt3-storian-nafsan (the only text is a revised typed three-column edition, not page-aligned with the notebook); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-nafsan -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead persian-mss-hungary-38142 (catalogue; excerpts only, no page transcriptions); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-persian-hungary -->
+- 2026-12-24 W52.bench-expand-acquire-1 slice: dropped lead persian-arabic-birnbaum-38641 (catalogue, no page transcriptions); nothing frozen. The recovered uncommitted el-type-early-modern-venice screen was not reapplied: slot 5 had already recorded try 2 on that gap. $0. · §bench <!-- /W52.bench-expand-acquire-1-20261224-birnbaum -->
