@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 440,
+    "strata_total": 441,
     "tier1_strata": 329,
-    "clusters_total": 1502,
-    "pages_total": 11304,
+    "clusters_total": 1503,
+    "pages_total": 11319,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -121,6 +121,7 @@
       "Tundra Nenets (with Swedish/Russian glosses)|Latn+Cyrl",
       "Turrubul / English|Latn",
       "Tének (Huastec) and Spanish|Latn",
+      "Ulawa (Sa'a-Ulawa) / English|Latn",
       "Upper Sorbian|Latn",
       "West Uvean (Fagauvea) / English|Latn",
       "Yanesha|Latn",
@@ -135,19 +136,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 376,
+      "excluded_atlas_only": 377,
       "unmapped_pending_audit": 206
     },
     "by_eligibility_clusters": {
       "eligible": 903,
-      "excluded": 376,
+      "excluded": 377,
       "pending": 223
     },
     "by_convention_flags_status": {
-      "pending_audit": 1502
+      "pending_audit": 1503
     },
     "by_difficulty_rating": {
-      "pending": 1502
+      "pending": 1503
     }
   },
   "strata": {
@@ -1294,6 +1295,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L175:en-wikisource-kaqchikel-brinton-1885"
+      ]
+    },
+    "L176": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L176:p1"
       ]
     },
     "L19": {
@@ -14201,6 +14211,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Kaqchikel Maya|Latn"
+      ]
+    },
+    "L176:p1": {
+      "source_cluster_id": "L176:p1",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L176",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "ulawa-sa-a-ulawa-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ulawa (Sa'a-Ulawa) / English|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {
