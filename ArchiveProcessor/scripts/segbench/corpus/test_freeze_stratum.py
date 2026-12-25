@@ -321,6 +321,74 @@ class FreezeStratumTests(unittest.TestCase):
             self.assertFalse((local_kept / "N199").exists())
             self.assertEqual(fix["manifest"].read_text(encoding="utf-8"), "")
 
+    def test_rejects_existing_archive_kept_dir_without_mutating_either_mirror(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage, _ = _make_stage(root)
+            idx = _make_local_index(root, ["0" * 64])
+            fix = _make_repo_fixtures(root)
+            local_kept = root / "local-kept"
+            archive_kept = root / "archive-kept"
+            sentinel = archive_kept / "N199" / "keep.txt"
+            sentinel.parent.mkdir(parents=True)
+            sentinel.write_text("existing stratum data", encoding="utf-8")
+
+            with self.assertRaisesRegex(FileExistsError, "Archive Test kept root"):
+                fs.freeze_stratum(
+                    stage,
+                    _sample_meta(),
+                    local_index_root=idx,
+                    archive_root=root / "offline",
+                    expected_shards=1,
+                    skip_heldout_perceptual=True,
+                    local_kept_root=local_kept,
+                    archive_kept_root=archive_kept,
+                    manifest_path=fix["manifest"],
+                    base_manifest_path=fix["base_manifest"],
+                    gt_review_path=fix["gt_review"],
+                    registry_path=fix["registry"],
+                    coverage_plan_path=fix["plan"],
+                    skip_index_meta=True,
+                    skip_validation=True,
+                )
+            self.assertFalse((local_kept / "N199").exists())
+            self.assertTrue(sentinel.exists())
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing stratum data")
+            self.assertEqual(fix["manifest"].read_text(encoding="utf-8"), "")
+
+    def test_rejects_already_registered_stratum_before_mirroring(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage, _ = _make_stage(root)
+            idx = _make_local_index(root, ["0" * 64])
+            fix = _make_repo_fixtures(root)
+            local_kept = root / "local-kept"
+            archive_kept = root / "archive-kept"
+            review_doc = json.loads(fix["gt_review"].read_text(encoding="utf-8"))
+            review_doc["strata"]["N199"] = {"sha256": "deadbeef"}
+            fix["gt_review"].write_text(json.dumps(review_doc), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "already exists in gt_review.json"):
+                fs.freeze_stratum(
+                    stage,
+                    _sample_meta(),
+                    local_index_root=idx,
+                    archive_root=root / "offline",
+                    expected_shards=1,
+                    skip_heldout_perceptual=True,
+                    local_kept_root=local_kept,
+                    archive_kept_root=archive_kept,
+                    manifest_path=fix["manifest"],
+                    base_manifest_path=fix["base_manifest"],
+                    gt_review_path=fix["gt_review"],
+                    registry_path=fix["registry"],
+                    coverage_plan_path=fix["plan"],
+                    skip_index_meta=True,
+                    skip_validation=True,
+                )
+            self.assertFalse((local_kept / "N199").exists())
+            self.assertFalse((archive_kept / "N199").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

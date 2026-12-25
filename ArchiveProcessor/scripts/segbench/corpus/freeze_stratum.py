@@ -108,6 +108,67 @@ def _verify_staged_files(stage_dir: Path, rows: list[dict[str, Any]], stratum: s
     return verified
 
 
+def _check_stratum_not_taken(
+    stratum: str,
+    *,
+    local_kept_root: Path,
+    archive_kept_root: Path | None,
+    archive_mounted: bool,
+    manifest_path: Path,
+    gt_review_path: Path,
+    registry_path: Path,
+    allow_update: bool,
+) -> None:
+    """Reject collisions with existing kept/ mirrors or registered stratum metadata up front."""
+    local_dest = local_kept_root / stratum
+    if local_dest.exists():
+        raise FileExistsError(
+            f"stratum ID {stratum} already exists in local kept root: {local_dest} "
+            "(never overwrite or delete a pre-existing kept/ directory; pick the next free ID)"
+        )
+    if archive_kept_root is not None and archive_mounted:
+        archive_dest = archive_kept_root / stratum
+        if archive_dest.exists():
+            raise FileExistsError(
+                f"stratum ID {stratum} already exists in Archive Test kept root: {archive_dest} "
+                "(never overwrite or delete a pre-existing kept/ directory; pick the next free ID)"
+            )
+    if not allow_update:
+        if manifest_path.exists():
+            with manifest_path.open("r", encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    if json.loads(line).get("stratum") == stratum:
+                        raise ValueError(
+                            f"stratum ID {stratum} already exists in {manifest_path.name}; "
+                            "pick the next free ID"
+                        )
+        if gt_review_path.exists():
+            review_doc = json.loads(gt_review_path.read_text(encoding="utf-8"))
+            if stratum in (review_doc.get("strata") or {}):
+                raise ValueError(
+                    f"stratum ID {stratum} already exists in {gt_review_path.name}; "
+                    "pick the next free ID"
+                )
+        if registry_path.exists():
+            reg_doc = json.loads(registry_path.read_text(encoding="utf-8"))
+            strata_node = reg_doc.get("strata")
+            if isinstance(strata_node, dict) and stratum in strata_node:
+                raise ValueError(
+                    f"stratum ID {stratum} already exists in {registry_path.name}; "
+                    "pick the next free ID"
+                )
+            if isinstance(strata_node, list) and any(
+                isinstance(item, dict) and item.get("id") == stratum for item in strata_node
+            ):
+                raise ValueError(
+                    f"stratum ID {stratum} already exists in {registry_path.name}; "
+                    "pick the next free ID"
+                )
+
+
 def _mirror_stage_verified(
     stage_dir: Path,
     dest_stratum_dir: Path,
@@ -322,6 +383,19 @@ def freeze_stratum(
             f"Archive Test mirror is not mounted ({archive_kept_root}); mount /Volumes/Archive Test "
             "or pass --allow-archive-unmounted to mirror to local ~/Models only."
         )
+
+    reg_cfg_check = meta.get("register")
+    allow_update = bool(isinstance(reg_cfg_check, dict) and reg_cfg_check.get("update"))
+    _check_stratum_not_taken(
+        stratum,
+        local_kept_root=local_kept_root,
+        archive_kept_root=archive_kept_root,
+        archive_mounted=archive_mounted,
+        manifest_path=manifest_path,
+        gt_review_path=gt_review_path,
+        registry_path=registry_path,
+        allow_update=allow_update,
+    )
 
     summary: dict[str, Any] = {
         "status": "dry_run" if dry_run else "ok",
