@@ -271,6 +271,7 @@
     "n250_openiti_ottoman_print.py": "9e06a43a5f9ec3077c1221357fb42cae0d84edd8a5f3c50632f82dac22052185",
     "n252_arab_traders_letters.py": "ba3db569864e98e89002b4bb98405b1add0bcd3f8e3d98e6894294879321a9f7",
     "n253_aramaic_bowls_v2.py": "7b598e2b9025959c28bfb60c81a79b8247403960ce755dcaf8d0c063ae892802",
+    "n257_genizah_pirqa.py": "53d579e5fe2be1340a7b773f9561e483c0c856b96c1f02b530aff99b49c4370d",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
@@ -3078,6 +3079,31 @@
       "sha256": "e364c4c7b023215670a3f46978c28c61178e74f0262ec0dc1470379f3321d1bd",
       "url_field": "reference_url"
     },
+    "N255": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "note": "23 single-page crops (23,128 truth chars, 275 lines) of William Midleton, Bardhoniaeth, neu brydydhiaeth, y llyfr kyntaf (London, 1593; STC 17914 / EEBO-TCP A07530). 400 ppi ProQuest EEBO microfilm two-page spreads split on vertical gutter line (ProQuest footer cropped), scaled to 2,000 px longer edge; paired with CC0 human-keyed EEBO-TCP TEI XML body (front/marginal notes excluded, EOL hyphens joined, combining macrons preserved, NFC normalized). Visually verified a3r, p004, p016, and p017.",
+      "publisher": "ProQuest EEBO (Huntington Library copy, microfilm 437:05) / EEBO-TCP (CC0)",
+      "sha256": "acc0bc010cbeb5f37293970ed7c85e505b32ec273e8ee708312f10fe1baa84d8",
+      "url_field": "reference_url"
+    },
+    "N256": {
+      "gt_origin": "external-human-verified",
+      "host": "brill.com",
+      "publisher": "Brill (The Yemeni Manuscript Tradition, eds. Hollenberg, Rauch, & Schmidtke, 2015, ch. 2 by Ansari, Madelung, & Schmidtke)",
+      "publisher_work": "https://brill.com/edcollbook/title/27110",
+      "review_evidence": "11 complete folio sides (ff. 2b–7b) of MS Sanaa, al-Jami al-kabir, al-Maktaba al-Gharbiyya, kalam 797 (7th/13th c. Yemeni Zaydi Mutazili kalam treatise by Yusuf al-Basir). Double-page spreads (PDF pp. 69–74) split at gutter; left (a) folios rotated 90 deg CCW to upright. Partial f. 8a (7/16 lines transcribed) excluded after visual inspection. Critical edition text (PDF pp. 50–59) extracted with per-page bottom crop above apparatus rule, all 29 body ArabicTypesetting PUA ligatures deterministically decoded to standard Arabic Unicode, zero leaked footnotes/Latin/Hebrew/PUA verified across all 11 files. Private scholarly benchmark use only (publish_image=false).",
+      "sha256": "bf6ec6f30fb3714755fd93e17f690122aab7b39ad414803e8a6bbca2cc026845",
+      "url_field": "reference_url"
+    },
+    "N257": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "Brill (Anna Busa, The Art of Compilation: Midrash Pirqa de-Rabbenu ha-Qadosh in Popular Anthologies from the Cairo Genizah, 2026)",
+      "review_evidence": "14 manuscript plates paired with the named scholar's diplomatic transcription of the same folio side (414 lines, 12983 Hebrew characters), in a Brill monograph based on a doctoral dissertation. Truth is cut deterministically from the born-digital appendix by n257_genizah_pirqa.py; line numbers, lacuna dots, trace marks, line fillers and editorial brackets removed, reconstructed or corrected letters inside brackets kept. Pairing checked by comparing each plate with the start and end of its section; no text was edited. Source PDF sha256 5cea761e937d6e39cc861007539e674159d989a977cf08cf719ceddb1802d334.",
+      "sha256": "6fe410d7d9f1b10da63072142c5b4cbaaf2e69674b1dfb1760cf765d19644ed5",
+      "url_field": "reference_url"
+    },
     "N26": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
@@ -3674,23 +3700,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N256": {
-      "gt_origin": "external-human-verified",
-      "host": "brill.com",
-      "publisher": "Brill (The Yemeni Manuscript Tradition, eds. Hollenberg, Rauch, & Schmidtke, 2015, ch. 2 by Ansari, Madelung, & Schmidtke)",
-      "publisher_work": "https://brill.com/edcollbook/title/27110",
-      "review_evidence": "11 complete folio sides (ff. 2b–7b) of MS Sanaa, al-Jami al-kabir, al-Maktaba al-Gharbiyya, kalam 797 (7th/13th c. Yemeni Zaydi Mutazili kalam treatise by Yusuf al-Basir). Double-page spreads (PDF pp. 69–74) split at gutter; left (a) folios rotated 90 deg CCW to upright. Partial f. 8a (7/16 lines transcribed) excluded after visual inspection. Critical edition text (PDF pp. 50–59) extracted with per-page bottom crop above apparatus rule, all 29 body ArabicTypesetting PUA ligatures deterministically decoded to standard Arabic Unicode, zero leaked footnotes/Latin/Hebrew/PUA verified across all 11 files. Private scholarly benchmark use only (publish_image=false).",
-      "sha256": "bf6ec6f30fb3714755fd93e17f690122aab7b39ad414803e8a6bbca2cc026845",
-      "url_field": "reference_url"
-    },
-    "N255": {
-      "gt_origin": "external-human-verified",
-      "host": "github.com",
-      "note": "23 single-page crops (23,128 truth chars, 275 lines) of William Midleton, Bardhoniaeth, neu brydydhiaeth, y llyfr kyntaf (London, 1593; STC 17914 / EEBO-TCP A07530). 400 ppi ProQuest EEBO microfilm two-page spreads split on vertical gutter line (ProQuest footer cropped), scaled to 2,000 px longer edge; paired with CC0 human-keyed EEBO-TCP TEI XML body (front/marginal notes excluded, EOL hyphens joined, combining macrons preserved, NFC normalized). Visually verified a3r, p004, p016, and p017.",
-      "publisher": "ProQuest EEBO (Huntington Library copy, microfilm 437:05) / EEBO-TCP (CC0)",
-      "sha256": "acc0bc010cbeb5f37293970ed7c85e505b32ec273e8ee708312f10fe1baa84d8",
       "url_field": "reference_url"
     }
   }
