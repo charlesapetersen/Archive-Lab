@@ -2308,50 +2308,17 @@
             "notes": "N187: 24 HaZefirah pages (OmiLab, Tier 2); no score yet."
           },
           {
-            "slot_id": "he-hw-medieval-semicursive",
-            "title": "12c–16c Medieval Ashkenazi or Sephardi Semi-cursive (Rabbinic bookhand) MS",
+            "slot_id": "he-hw-yemenite-oriental-17c-19c",
+            "title": "17c–19c Yemenite or Oriental Hebrew manuscript (semi-cursive/square)",
             "modality": "handwriting",
-            "format_note": "manuscript codex",
+            "format_note": "letters, chronicles, diwan, or community records",
             "script": "Hebr",
-            "period": "1150–1580",
+            "period": "1600–1900",
             "strata": [],
-            "status_hint": "open",
-            "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
-            "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments.",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
-                "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
-                "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
-              }
-            ],
-            "fallback_candidates": [
-              {
-                "group": "B",
-                "pages": "8",
-                "tier": "Tier 1",
-                "source": "Princeton Geniza Project (pgp-text rev 43092628) — 8 zero-bracket Aramaic canvases (7 docs)",
-                "url": "https://geniza.princeton.edu/"
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "he-beit-arie-specimens-medieval-hebrew",
-                "reason": "Stanford SearchWorks holds Beit-Arié & Engel Specimens of Mediaeval Hebrew Scripts (216352) and Codices hebraicis litteris exarati (5337723); logged he-beit-arie-specimens-medieval-hebrew.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              }
-            ]
+            "lead": "Ktiv (NLI) / BL Oriental / Bodleian / Ben-Zvi Institute / Zenodo / Internet Archive",
+            "notes": "Autonomous substitute for he-hw-medieval-semicursive (2026-12-25). Distinct from existing strata: Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls.",
+            "substituted_from": "he-hw-medieval-semicursive",
+            "distinct_from": "Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls."
           },
           {
             "slot_id": "he-hw-italian-renaissance",
@@ -15702,6 +15669,88 @@
       },
       "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
       "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)"
+    },
+    {
+      "id": "he-hw-medieval-semicursive",
+      "language_id": "he",
+      "title": "12c–16c Medieval Ashkenazi or Sephardi Semi-cursive (Rabbinic bookhand) MS",
+      "modality": "handwriting",
+      "script": "Hebr",
+      "period": "1150–1580",
+      "date": "2026-12-25",
+      "reason": "Reached max_tries=3 (2026-12-25) with no open >=10p non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive Hebrew manuscript carrying downloadable page images and human transcription; BiblIA is biblical/11c Italian, HTR-School-Vienna is canonical Mishneh Torah, Sofer Mahir is canonical Tannaitic, MiDRASH is automatic, Shetaroth 1888 lacks plates. Substituted 1-for-1 with distinct 17c-19c Yemenite/Oriental Hebrew handwriting slot.",
+      "reopen": "An open-licensed human transcription of >=10 pages of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive Hebrew manuscript (letters, charters, pinkasim, responsa autographs, scientific/medical treatises) paired with downloadable page images.",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
+          "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
+          "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 (2026-12-25) across Zenodo API (bestmatch AND queries: only BiblIA 5167263/5468286/5468478/5468665, Pinkas 3569694=N55, HTR-School-Vienna 17920355=Mishneh Torah canonical, Torah scroll letters 14845347, MiDRASH automatic 17734473/18732245), Hugging Face (only bsesic isolated letters, nfiowegeo42nf/cairo_genizah empty metadata/README), GitHub (no Hebrew eScriptorium/Transkribus/PAGE-XML repos; openseforim/emden is 18c print), OpenAlex 2022-2026 (no new open >=10p medieval Hebrew semi-cursive dataset), Internet Archive (Shetaroth 1888 is 412pp English+Hebrew printed text without plates; Otsar kitve-yad is catalogue plates), HebrewPal (palaeography album specimens, /api/ 404), and FromThePage (no Hebrew manuscript transcription projects). No open >=10p non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript with downloadable page images and human transcription.",
+          "reopen": "An open-licensed human transcription of >=10 pages of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive Hebrew manuscript (letters, charters, pinkasim, responsa autographs, scientific/medical treatises) paired with downloadable page images."
+        }
+      ],
+      "replaced_by": "he-hw-yemenite-oriental-17c-19c",
+      "previous_slot": {
+        "slot_id": "he-hw-medieval-semicursive",
+        "title": "12c–16c Medieval Ashkenazi or Sephardi Semi-cursive (Rabbinic bookhand) MS",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Hebr",
+        "period": "1150–1580",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
+        "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments.",
+        "tries": [
+          {
+            "date": "2026-12-24",
+            "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
+            "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
+            "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 (2026-12-25) across Zenodo API (bestmatch AND queries: only BiblIA 5167263/5468286/5468478/5468665, Pinkas 3569694=N55, HTR-School-Vienna 17920355=Mishneh Torah canonical, Torah scroll letters 14845347, MiDRASH automatic 17734473/18732245), Hugging Face (only bsesic isolated letters, nfiowegeo42nf/cairo_genizah empty metadata/README), GitHub (no Hebrew eScriptorium/Transkribus/PAGE-XML repos; openseforim/emden is 18c print), OpenAlex 2022-2026 (no new open >=10p medieval Hebrew semi-cursive dataset), Internet Archive (Shetaroth 1888 is 412pp English+Hebrew printed text without plates; Otsar kitve-yad is catalogue plates), HebrewPal (palaeography album specimens, /api/ 404), and FromThePage (no Hebrew manuscript transcription projects). No open >=10p non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript with downloadable page images and human transcription.",
+            "reopen": "An open-licensed human transcription of >=10 pages of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive Hebrew manuscript (letters, charters, pinkasim, responsa autographs, scientific/medical treatises) paired with downloadable page images."
+          }
+        ],
+        "fallback_candidates": [
+          {
+            "group": "B",
+            "pages": "8",
+            "tier": "Tier 1",
+            "source": "Princeton Geniza Project (pgp-text rev 43092628) — 8 zero-bracket Aramaic canvases (7 docs)",
+            "url": "https://geniza.princeton.edu/"
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "he-beit-arie-specimens-medieval-hebrew",
+            "reason": "Stanford SearchWorks holds Beit-Arié & Engel Specimens of Mediaeval Hebrew Scripts (216352) and Codices hebraicis litteris exarati (5337723); logged he-beit-arie-specimens-medieval-hebrew.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
+      },
+      "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
+      "format_note": "manuscript codex"
     }
   ],
   "tier4": {
