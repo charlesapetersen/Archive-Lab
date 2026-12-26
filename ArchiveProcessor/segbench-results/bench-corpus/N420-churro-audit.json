@@ -1,0 +1,170 @@
+{
+  "stratum": "N420",
+  "draw_sha256": "d2d3d3744784b19694219571a30604343440f8153044661ed0e96714a24b262b",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 443,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 624,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "spain",
+      "spain/bnf-esp-65_fueros_navarre_1v_2r"
+    ],
+    [
+      "dev-00000-of-00003",
+      "castilian",
+      "castilian/pg_50"
+    ],
+    [
+      "dev-00000-of-00003",
+      "castilian",
+      "castilian/4_pg_55"
+    ],
+    [
+      "test-00000-of-00003",
+      "castilian",
+      "castilian/IB_15304-239v"
+    ],
+    [
+      "test-00000-of-00003",
+      "castilian",
+      "castilian/pg_31"
+    ],
+    [
+      "test-00000-of-00003",
+      "stories",
+      "stories/0810"
+    ],
+    [
+      "test-00000-of-00003",
+      "stories",
+      "stories/1230"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/358833_page_93"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360677_page_14"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/509200_page_9"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/511793_page_13"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/527796_page_39"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arnold_cyprian_1700_page_1"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/brunn_griechen02_1859_page_4"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/crosner_sermon2_1531_page_1"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus05_1654_page_105"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus05_1654_page_33"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus05_1654_page_648"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_1116"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_141"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      162,
+      "017-f10v",
+      "borderline",
+      6,
+      106,
+      0.0728
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      656,
+      "017-f10v",
+      "borderline",
+      6,
+      111,
+      0.0277
+    ]
+  ],
+  "peak_rss_mb": 109.05,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "italian_language_records": 480
+}

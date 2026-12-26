@@ -2486,10 +2486,12 @@
             "format_note": "ledger/catasto",
             "script": "Latn",
             "period": "1380–1680",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N420"
+            ],
+            "status_hint": "covered",
             "lead": "Archivio Datini / ASFi / Venice Time Machine",
-            "notes": "",
+            "notes": "Filled by N420 (11p, 228 lines, 12,447 chars; 1340–1651 Italian merchant ricordanze, property registers & account books from Newberry Library Italian Paleography — 001 Albizzi, 017 Orsucci, 025/321 Santa Maria degli Alberighi, 028 Mantiga, 031/062 Angelio, 313 Umbrian landed estate mercantesca; distinct from L120 & N418; CC BY-NC-ND 4.0, publish_image=false; exclude MEDUSA 0.2).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -22131,6 +22133,13 @@
       "language_name": "Armenian",
       "script": "Armn",
       "note": "First Armenian (Armn) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): 12 visually inspected q=3 proofread pages (13 tables, 315 rows, 1,332 cells, 21,891 chars, 424 lines) from National Archives of Armenia, Համահայկական խորհրդակցություններ (1912–1920 թթ.) (Yerevan, 2004 edition compiling 1912–1920 primary archival documents; PD-old-70 on Wikimedia Commons File:Հակահայկական խորհրդատվություններ (1912-1920թ․թ․).djvu, SHA-1 32e9bd0b895614a344b42e7187c9cc8f2c652582). Spans 1914-1915 cashbook income/expense ledger, 1915-1916 dollar remittance ledger, delegate quota allocation table, 228-row 5-column National Conference delegate register (with ditto marks), 1918-1919 electoral district population/quota table, and 1919 Paris National Congress Western Armenian delegate directory. CHURRO-DS cbeaba69 clean (0 metadata/passage/exact-image/heldout/intradraw matches; 3 unrelated European/Finnish text hits). Dual-mirrored 26/26 files (5,402,438 B) SHA-256 verified."
+    },
+    "N420": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "slot_id": "it-hw-catasto-merchant-ledgers-14c-17c",
+      "note": "11 complete 1340–1651 Italian merchant ricordanze, property registers & account books (228 lines, 12,447 chars) across 8 manuscripts from Newberry Library Italian Paleography (001/017/025/028/031/062/313/321; distinct from L120 & N418; CC BY-NC-ND 4.0, publish_image=false; exclude MEDUSA 0.2)."
     }
   },
   "updated_date": "2026-12-25",
