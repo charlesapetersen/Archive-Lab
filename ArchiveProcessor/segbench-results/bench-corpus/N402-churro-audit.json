@@ -1,0 +1,151 @@
+{
+  "stratum": "N402",
+  "draw_sha256": "6553c5de76bb129ee99ca34a2b47a1a7127cfeb1d8acc633264590973a163067",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 532,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 215,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "notarial",
+      "notarial/170025120000003,0234"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/guenther_sendschreiben_1711_page_43"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/holz_selicke_1890_page_29"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_arbeitgeber1051_1877_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_maehrisches108_1897_page_2"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19110701_005"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19110701_006"
+    ],
+    [
+      "train-00026-of-00101",
+      "reichenau",
+      "reichenau/7604802"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0014_page289"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0014_page312"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0014_page412"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0014_page490"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0030_page152"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0039_page006"
+    ],
+    [
+      "train-00030-of-00101",
+      "castilian",
+      "castilian/IB_15304-257v"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0403"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0913"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1359"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1418"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1582"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 85.25,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "spanish_language_records": 12938
+}
