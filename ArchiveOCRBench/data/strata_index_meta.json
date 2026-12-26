@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 563,
-    "tier1_strata": 355,
-    "clusters_total": 1734,
-    "pages_total": 12836,
+    "strata_total": 564,
+    "tier1_strata": 356,
+    "clusters_total": 1735,
+    "pages_total": 12848,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -183,7 +183,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 167,
-      "2_degraded_microfilm": 45,
+      "2_degraded_microfilm": 46,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
@@ -195,13 +195,13 @@
     "by_eligibility_clusters": {
       "eligible": 953,
       "excluded": 518,
-      "pending": 263
+      "pending": 264
     },
     "by_convention_flags_status": {
-      "pending_audit": 1734
+      "pending_audit": 1735
     },
     "by_difficulty_rating": {
-      "pending": 1734
+      "pending": 1735
     }
   },
   "strata": {
@@ -5615,6 +5615,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N387:fr-paul-virginie-didot-1806"
+      ]
+    },
+    "N388": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N388:fr-echo-alger-1925"
       ]
     },
     "N39": {
@@ -52645,6 +52654,39 @@
         "reason": "Historical print or complex layout (Early 19c French Didot-type literary edition (Paris: P. Didot l'Aîné, 1806))."
       },
       "stratum": "N387",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N388:fr-echo-alger-1925": {
+      "source_cluster_id": "N388:fr-echo-alger-1925",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N388",
       "gt_tier": "Tier 1",
       "page_count": 12,
       "script_family": "Latn",

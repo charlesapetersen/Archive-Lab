@@ -1,0 +1,151 @@
+{
+  "stratum": "N388",
+  "draw_sha256": "b93ff7fc0cabbf95bde56e74023262c70507919924382b1185941e11667ba79f",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 727,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 705,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "bln",
+      "bln/3206223340"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/dincklage_striethast_1910_page_18"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fitzner_anzeige_1736_page_1"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/goerres_revolution_1819_page_7"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heine_denunzianten_1837_page_35"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_388"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital02_1885_page_552"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg80_1871_page_9"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische130_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische131_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische174_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische191_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische212_1850_page_1"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische234_1850_page_1"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_charaktere02_1848_page_12"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_147"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_36"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_458"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_701"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_734"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 229.83,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "french_language_records": 18275
+}

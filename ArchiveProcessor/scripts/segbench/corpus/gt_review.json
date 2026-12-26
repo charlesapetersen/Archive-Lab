@@ -451,7 +451,9 @@
     "n383_de_semper_fair_copies.py": "a6d1f6be49ebe769e8c76a32f4a7ed1908eaba1309a4431d1d7f47a050094fe0",
     "n384_fr_beufves_1502.py": "9312ea99c935fe4e18968d5a290b32ded7059a6892ed305f2be585c94be3f9a3",
     "n385_fr_vieux_cordelier_1794.py": "1853cbdff22ab358b93aca9525a41d0da74afcfdbacd57dc6e14790d95ac1b8f",
+    "n386_bn_dharapat_1868_tables.py": "4104d3bc94b9397f57ed5d1f6dd751e14fb3d92600653418732b4ca2ab08b633",
     "n387_fr_paul_virginie_1806.py": "ee733d6e4f0c6d6c15530d853f3c62f3bd94f9e4e624f3ec0cc7ec2d63b6ee15",
+    "n388_fr_echo_alger_1925.py": "174baff05c971cd7f5bdc351f22ca3db4df07178d247168a841a94eb730195aa",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
     "n40_rasam.py": "a3c8032e8727fd260c68fe4d245a97f39b4ef6fa22da25e23be9aecb2e97abcb",
@@ -565,8 +567,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n386_bn_dharapat_1868_tables.py": "4104d3bc94b9397f57ed5d1f6dd751e14fb3d92600653418732b4ca2ab08b633"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4933,12 +4934,30 @@
       "sha256": "d91ecead148278d7a664d123e83639f19af58d0cb419f005cf5c4e166d322f80",
       "url_field": "reference_url"
     },
+    "N386": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "bn.wikisource.org",
+      "notes": "Public Domain (PD-old-70-1923) 1868 Calcutta (Battala) printed Bengali arithmetic, currency/measure & accounting-ledger primer (Nilmani Mukhopadhyay, ধারাপাত / Dharapat, BS 1274 Chaitra 10 / March 1868, Sudhanidhi Press; British Library Two Centuries of Indian Print BLL01019524389 / ark:/81055/vdc_100086623451.0x000001, Wikidata Q107133241; Wikimedia Commons PDF, 26 pp., 26,078,199 B, SHA-1 e9a5142e690a13080c34f3e13872bd1a5a21e9d2, SHA-256 52be28722112f478587dba6ec6cb628140d21df47da2ccd263e79df578d4dd0b, publish_image=false). Bengali Wikisource ProofreadPage q=3 (human proofread, Index Progress=V) transcriptions across 12 visually inspected, unclipped tabular pages (PDF pp. 2, 3, 7, 11, 12, 13, 15, 16, 18, 19, 23, 25; 33 tables, 296 rows, 9538 chars, 316 lines) spanning numeral grids, cowrie currency & fraction symbols, wavy-divider two-column addition/fraction tables, multiplication tables, a rotated 90-deg 10-column conversion matrix, 4 accounting ledgers, colspan dual tables, ditto marks, and rowspan curly-brace land-measure units. Includes structured tables.json sidecar (SHA-256: 1fc4933410cb118e267312933b89961de1ce0ca6d97ffe6f91de6d455be99ba2) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Beng cluster).",
+      "publisher": "Sudhanidhi Press, Calcutta, 1868 (British Library BLL01019524389 / PD on Wikimedia Commons; proofread q=3 on Bengali Wikisource)",
+      "review_evidence": "Twelve visually inspected 1868 Bengali Dharapat tabular pages (PDF pp. 2, 3, 7, 11, 12, 13, 15, 16, 18, 19, 23, 25; 33 tables, 296 rows, 9538 chars, 316 lines; bn.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted. ProofreadPage <noinclude> table delimiters preserved cleanly; running headers and formatting/rule/brace templates stripped; {{ditto}} keeps printed token; {{SIC}} keeps printed; Bengali currency & fraction signs preserved verbatim; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 62 Bangla records, 80 script-regex records, fast index, 273.20 MB peak RSS): 0 metadata hits, 0 text hits, 0/158 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (2 unrelated noise borderline entries on N386-p007: dev-00001 corr=0.1159, test-00000 corr=0.0792; all Bangla CHURRO records are in dev-00002), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "4104d3bc94b9397f57ed5d1f6dd751e14fb3d92600653418732b4ca2ab08b633",
+      "sha256": "f29e8d87b4534cc2df645753774b6f5c5cc00d81008c881d36c4750421ec2525",
+      "url_field": "reference_url"
+    },
     "N387": {
       "gt_origin": "external-human-verified",
       "host": "fr.wikisource.org",
       "note": "12 zero-template, quote-free, ellipsis-free double-validated (q=4) pages of Bernardin de Saint-Pierre, Paul et Virginie (Paris: P. Didot l'Aîné, 1806; BnF Gallica bpt6k1063752, Public Domain). Preserves authentic 1806 Didot typography and pre-1835 French orthography (-oit imperfects). Visually verified (p096, p116, p124, p160, p164, p180, p236).",
       "publisher": "fr.wikisource.org ProofreadPage q=4 (double-validated) / Wikimedia Commons (BnF Gallica bpt6k1063752)",
       "sha256": "8336ebdfeafde904fccbea01e0e267d6acc8a43caa920aa2e185d24151010a50",
+      "url_field": "reference_url"
+    },
+    "N388": {
+      "gt_origin": "external-human-verified",
+      "host": "fr.wikisource.org",
+      "note": "12 double-validated (q=4) single-column newspaper pages of H.-J. Magog, L'homme qui devint gorille..., serialized in L'Écho d'Alger (Algiers, French Algeria, 18 Nov – 27 Dec 1925). {{corr|printed|corrected}} resolved to printed text so GT matches the scan. Degraded grayscale newsprint/microfilm scan with bleed-through and uneven inking. Spot-checked visually (p015, p017, p028, p030, p035).",
+      "publisher": "fr.wikisource.org ProofreadPage q=4 (double-validated) / Wikimedia Commons (RetroNews/BnF copy of L'Écho d'Alger)",
+      "sha256": "b93ff7fc0cabbf95bde56e74023262c70507919924382b1185941e11667ba79f",
       "url_field": "reference_url"
     },
     "N39": {
@@ -5448,16 +5467,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N386": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "bn.wikisource.org",
-      "notes": "Public Domain (PD-old-70-1923) 1868 Calcutta (Battala) printed Bengali arithmetic, currency/measure & accounting-ledger primer (Nilmani Mukhopadhyay, ধারাপাত / Dharapat, BS 1274 Chaitra 10 / March 1868, Sudhanidhi Press; British Library Two Centuries of Indian Print BLL01019524389 / ark:/81055/vdc_100086623451.0x000001, Wikidata Q107133241; Wikimedia Commons PDF, 26 pp., 26,078,199 B, SHA-1 e9a5142e690a13080c34f3e13872bd1a5a21e9d2, SHA-256 52be28722112f478587dba6ec6cb628140d21df47da2ccd263e79df578d4dd0b, publish_image=false). Bengali Wikisource ProofreadPage q=3 (human proofread, Index Progress=V) transcriptions across 12 visually inspected, unclipped tabular pages (PDF pp. 2, 3, 7, 11, 12, 13, 15, 16, 18, 19, 23, 25; 33 tables, 296 rows, 9538 chars, 316 lines) spanning numeral grids, cowrie currency & fraction symbols, wavy-divider two-column addition/fraction tables, multiplication tables, a rotated 90-deg 10-column conversion matrix, 4 accounting ledgers, colspan dual tables, ditto marks, and rowspan curly-brace land-measure units. Includes structured tables.json sidecar (SHA-256: 1fc4933410cb118e267312933b89961de1ce0ca6d97ffe6f91de6d455be99ba2) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Beng cluster).",
-      "publisher": "Sudhanidhi Press, Calcutta, 1868 (British Library BLL01019524389 / PD on Wikimedia Commons; proofread q=3 on Bengali Wikisource)",
-      "review_evidence": "Twelve visually inspected 1868 Bengali Dharapat tabular pages (PDF pp. 2, 3, 7, 11, 12, 13, 15, 16, 18, 19, 23, 25; 33 tables, 296 rows, 9538 chars, 316 lines; bn.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted. ProofreadPage <noinclude> table delimiters preserved cleanly; running headers and formatting/rule/brace templates stripped; {{ditto}} keeps printed token; {{SIC}} keeps printed; Bengali currency & fraction signs preserved verbatim; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 62 Bangla records, 80 script-regex records, fast index, 273.20 MB peak RSS): 0 metadata hits, 0 text hits, 0/158 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (2 unrelated noise borderline entries on N386-p007: dev-00001 corr=0.1159, test-00000 corr=0.0792; all Bangla CHURRO records are in dev-00002), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
-      "script_sha256": "4104d3bc94b9397f57ed5d1f6dd751e14fb3d92600653418732b4ca2ab08b633",
-      "sha256": "f29e8d87b4534cc2df645753774b6f5c5cc00d81008c881d36c4750421ec2525",
       "url_field": "reference_url"
     }
   }
