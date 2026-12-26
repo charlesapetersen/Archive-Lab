@@ -927,6 +927,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEAD LOGGED): found & logged CC-BY-4.0 read_dataset_german_konzilsprotokolle (Zenodo 215383, 5.86 GB, Swiss/German council minutes HTR GT for de-hw-swiss-chancery-15c-18c); checked MHG Reference Corpus 13982324 (text-only)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3: OCR-D/gt_structure_text has 16 dirs in 1517-1580, but 13 already have leaves in L8 (single-stratum-per-work rule); only 3 unused works / 7 pages remain (<10p floor). Prior SBB VD16/17/18 GT repo excluded (MUFI PUA, license conflict, private-val-guard). Zenodo (13307952 metadata-only, 19348674 layout-only, 1344132 GT4HistOCR line-level only, 10610961 FoNDUE-MLT German is 19c-20c), HF (fraktur/VD16), HTR-United, and de.wikisource (sampled 1522 Flugschrift: long_s=0 normalized) yielded no >=10p full-page literal-long-s Reformation Flugschrift GT.",
+                "reopen": "Locate >=10 full-page 1517-1580 German Reformation pamphlets/broadsheets with human transcriptions preserving literal long-s (e.g. non-SBB VD16/HAB/MDZ/e-rara PAGE-XML/ALTO deposit, or add >=3p non-L8 16c pamphlets from another open source to pair with the 7 unused OCR-D/gt_structure_text pages)."
+              }
             ]
           },
           {
