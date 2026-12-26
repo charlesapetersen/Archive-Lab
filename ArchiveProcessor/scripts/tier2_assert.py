@@ -13,7 +13,7 @@ Segmentation accuracy vs the LLM is reported as a metric, not a hard gate.
 """
 import sys, os, csv, glob, logging
 from xml.parsers.expat import ExpatError
-from journey_bulk_ocr_check import field_value, read_catalogue
+from journey_bulk_ocr_check import field_value, page2_parts, read_catalogue
 
 # The Finder-tag xattr read is shared with assert_mac.py — one Spotlight-free reader, one place. Unlike the
 # legacy compatibility shape, this preserves the distinction between verified-empty and unreadable so the
@@ -32,16 +32,14 @@ GT_MAP = {'box': 'box_label', 'folder': 'folder_label',
 
 
 def pdf_facts(path):
-    """(pageCount, page2_text) via pypdf; (None,'') if unreadable."""
+    """(pageCount, page-2 header or None, page-2 body) via pypdf; (None, None, '') if unreadable."""
     if PdfReader is None:
-        return None, ''
+        return None, None, ''
     try:
         r = PdfReader(path)
-        n = len(r.pages)
-        p2 = r.pages[1].extract_text() if n > 1 else ''
-        return n, (p2 or '')
+        return (len(r.pages), *page2_parts(r))
     except Exception:
-        return None, ''
+        return None, None, ''
 
 
 def main():
@@ -61,7 +59,9 @@ def main():
     check(os.path.exists(manifest_path), "no manifest.tsv (driver did not finish)")
     header, entries = '', []
     if os.path.exists(manifest_path):
-        for line in open(manifest_path):
+        with open(manifest_path) as manifest:
+            lines = manifest.readlines()
+        for line in lines:
             line = line.rstrip('\n')
             if line.startswith('# provider'):
                 header = line
@@ -100,9 +100,10 @@ def main():
         check(os.path.exists(pdf_path), f"{name}: output PDF missing on disk")
         if not os.path.exists(pdf_path):
             continue
-        npages, p2 = pdf_facts(pdf_path)
+        npages, p2_header, p2_body = pdf_facts(pdf_path)
         check(npages == 2, f"{name}: pageCount={npages} (want 2)")
-        check(p2.startswith('Extracted text.'), f"{name}: page-2 header not 'Extracted text.' (got {p2[:20]!r})")
+        check(p2_header is not None, f"{name}: no page-2 header, in the XMP or on the page (got {p2_body[:20]!r})")
+        check(bool(p2_body), f"{name}: page 2 has no text")
 
         tags, label, status = read_tags(pdf_path)
         check(status != UNREADABLE, f"{name}: Finder metadata could not be read")

@@ -30,7 +30,7 @@ public struct ManualReviewPageDisplay: Sendable {
                 throw ManualReviewError.unavailableInput(source.relativePath)
             }
             let text = page.physicalIndices.count == 2
-                ? document.page(at: page.physicalIndices[1]).map { PDFHeaderParser.parse($0).body }
+                ? PDFHeaderParser.parse(in: document, at: page.physicalIndices[1])?.body
                 : first.string
             return Self(image: image, text: text?.trimmingCharacters(in: .whitespacesAndNewlines))
         }

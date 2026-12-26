@@ -38,7 +38,7 @@ public enum ImproveOCRPageLayout {
             switch roles[index] {
             case .image: headers[index] == nil && index + 1 < count && roles[index + 1] == .text
             case .text:
-                headers[index]?.rawProvenance != nil
+                index > 0 && roles[index - 1] == .image && headers[index]?.rawProvenance != nil
                     && (headers[index]?.classification.map(classifications.contains) ?? true)
             case .searchable: true
             }

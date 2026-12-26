@@ -221,6 +221,22 @@ final class PDFHeaderCarrierTests: XCTestCase {
         XCTAssertEqual(targets[0].header?.kind, .printed)
     }
 
+    /// W49.proc-s448-verify (S-449): a role list that names a text page with no image page before it is not the suite's
+    /// layout, so each page stands alone. It never pairs with page -1, a searchable page or another text page.
+    func testATextPageWithoutItsImagePageIsNotASuitePair() throws {
+        let malformed: [[PDFPageRole]] = [[.text], [.searchable, .text], [.image, .text, .text]]
+        for roles in malformed {
+            let url = try writePDF(roles.map { "The \($0.rawValue) page" },
+                                   carried: roles.map { $0 == .image ? nil : header }, roles: roles)
+            defer { try? FileManager.default.removeItem(at: url) }
+            let doc = try XCTUnwrap(PDFDocument(url: url))
+            XCTAssertEqual(PDFPageRole.roles(of: doc), roles)
+            let targets = try XCTUnwrap(ImproveOCRPageLayout.targets(in: doc))
+            XCTAssertEqual(targets.map(\.imageIndex), Array(roles.indices), "\(roles)")
+            XCTAssertEqual(targets.map(\.textIndex), Array(roles.indices), "\(roles)")
+        }
+    }
+
     func testReplacingXMPHeadersAndRolesPreservesCatalogueIdentity() throws {
         let id = CataloguePDFIdentity(fileID: UUID(), contentRevision: UUID())
         let base = try XCTUnwrap(PDFHeaderCarrier.adding(pages: [nil, header], roles: [.image, .text], to: Data(quartz.utf8)))

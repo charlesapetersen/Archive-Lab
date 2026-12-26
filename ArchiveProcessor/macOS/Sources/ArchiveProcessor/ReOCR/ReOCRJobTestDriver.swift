@@ -206,6 +206,7 @@ enum ReOCRJobTestDriver {
             }
             // 1. Two pages, end to end.
             try await testSection1()
+            try await testSection1b()
 
             // 2. One pair of three.
             try await testSection2()
@@ -306,6 +307,24 @@ enum ReOCRJobTestDriver {
                   && !text(f, 1).contains("Old reading"))
             check("1 the old file is kept", (try? Data(contentsOf: j.writer.backupURL(review.operation.journal.operationID))) == original)
         }
+    }
+
+    /// 1b. A reading that itself starts like a header (W49.proc-s448-verify, S-448): the header is in the
+    /// XMP, so the old text is the whole page.
+    private static func testSection1b() async throws {
+        // Not `folder(_:)`: one more numbered folder would give section 9's the name of section 19's.
+        let d = root.appendingPathComponent("1b-sentinel-reading")
+        try FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        let img = d.appendingPathComponent("IMG1.jpg"), f = d.appendingPathComponent("Letter.pdf")
+        try jpeg(img, seed: 1)
+        try PDFGenerator().generate(imageURL: img, result: OCRResult(text: "Extracted text.\nHotel Bristol · Vienna\nSecond line kept.",
+                                    classification: nil, errorMessage: nil, errorCode: nil), model: model, outputURL: f,
+                                    originalFileName: "IMG1.jpg", pageKind: .typewritten)
+        let j = job(d), review = try await j.start(file: f, root: archive(d), model: model, read: FakeReader().read)
+        let old = review.results.first?.oldText ?? ""
+        check("1b the old text keeps first lines that read like a header",
+              old.hasPrefix("Extracted text.") && old.contains("Bristol") && old.contains("Second line kept."), old)
+        try j.reject(review)
     }
 
     /// 2. One pair of three.

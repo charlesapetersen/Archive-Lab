@@ -15,8 +15,10 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
 import kit_continuation as KC  # noqa: E402
 import train_seg as T  # noqa: E402
+from page2_fixture import write_pair  # noqa: E402
 
 
 def image(path: Path, i: int):
@@ -175,6 +177,23 @@ class Pack(Fixture):
             self.assertIsNone(KC.pdf_text(self.root / "out", "IMG.pdf"))
         finally:
             os.environ["PATH"] = old
+
+    @unittest.skipUnless(KC.pdftotext() and KC.poppler("pdfinfo"), "poppler is not installed")
+    def test_a_page_whose_header_is_in_the_xmp_is_read_whole(self):
+        # W49.proc-s448-verify: since W52.pdf-drop-burned-in-header page 2 is the reading alone.
+        header = "Extracted text.\nIMG.jpg\nGemini \u00b7 Flash \u00b7 1 May 2026"
+        out = self.root / "out"
+        out.mkdir()
+        for name, body, headers, want in (
+                ("pair", ["Dear Sir,", "", "the letter body"], ["", header], "Dear Sir,\n\nthe letter body"),
+                ("sentinel", ["Extracted text.", "", "the letter body"], ["", header], "Extracted text.\n\nthe letter body"),
+                ("failed", ["No text returned by model.", "", "Error"], ["", header], ""),
+                ("inline", header.split("\n") + ["", "Dear Sir,"], None, "Dear Sir,"),
+                ("wrong-count", header.split("\n") + ["", "Dear Sir,"], [header], "Dear Sir,"),
+                ("no-header", ["Dear Sir,"], ["", ""], None)):
+            with self.subTest(name):
+                write_pair(out / f"{name}.pdf", body, headers)
+                self.assertEqual(KC.pdf_text(out, f"{name}.pdf"), want)
 
 
 class Heldout(Fixture):

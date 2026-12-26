@@ -87,8 +87,8 @@ and "recoverable" seem to conflict, ship both — err toward keeping data.
   fresh OCR). Vision, Local Agent and unpriced gateways show a billing note. Batch toggle; parallel workers.
   Input: drag-and-drop or open panel; JPEG, PNG, TIFF, HEIC, PDF (pre-OCRed: PDFs only). Model
   defaults (REFERENCE.md) are item decisions: don't change them silently. A live-key OCR smoke is the final OpenAI model-ID check.
-- **Output: each input image → one PDF, same base filename.** Page 1 the image; page 2 the text under `Extracted
-  text.` and `[Provider] · [Model] · [Day Month Year]`. **Critical: page 2 is arbitrarily tall — all text on one
+- **Output: each input image → one PDF, same base filename.** Page 1 the image; page 2 the reading alone. Its header
+  (`Extracted text.`, `[Provider] · [Model] · [Day Month Year]`) is in the PDF's XMP, not on the page. **Critical: page 2 is arbitrarily tall — all text on one
   page, never a third**, well-formatted and laid out. No text → `No text returned by model.` + the error code/reason. Show Gemini's
   `"Recitation"` refusal clearly. The batch log is opt-in (`DefaultsKeys.writeLogFile`, off) and lists each failed file with its error reason.
 

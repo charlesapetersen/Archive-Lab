@@ -9,7 +9,7 @@ Usage: journey_bulk_ocr_check.py <bulk-ocr dir> --truth <Ground Truth.csv> [--mo
 `spend.tsv` on a metered route) and `tags-guest.tsv`, the guest's own hex reading of every PDF's tag xattr.
 
 What it checks, per PDF: `qpdf --check` and `pdfcpu validate` pass; two pages (merging is off, one image to one
-PDF); page 2 starts with the SPEC header (sentinel, source name, `<Provider> · <Model> · <D Month YYYY>`, the
+PDF); page 2 has the SPEC header, in the XMP or inline (sentinel, source name, `<Provider> · <Model> · <D Month YYYY>`, the
 Classification the pipeline recorded); the catalogue belongs to the PDF and connects each physical page to its
 document. The current metadata must be in the catalogue, and Finder tags must be absent. Use
 `--legacy-finder-tags` to read pre-catalogue captures with their original rules. The split into documents is
@@ -29,6 +29,8 @@ import uuid
 from xml.dom import Node, minidom
 from xml.parsers.expat import ExpatError
 
+from page2_header import PROVENANCE, SENTINEL, reader_header, split_page2
+
 try:
     from pypdf import PdfReader
     from pypdf.errors import PdfReadError
@@ -45,7 +47,6 @@ MONTH = re.compile(r'^([1-9]|1[0-2]) (' + '|'.join(MONTHS) + r')$')
 MONTH_SHAPED = re.compile(r'^0?\d{1,2} [A-Z][a-z]+$')
 DAY = re.compile(r'^Day (?:[1-9]|[12]\d|3[01])$')
 DECADE = re.compile(r'^\d{3}0s$')   # W49.proc-fix-s042: the folder-date route's Decade token
-PROVENANCE = re.compile(r'^.+ · .+ · \d{1,2} (' + '|'.join(MONTHS) + r') \d{4}$')
 QUALITY = {'Q1', 'Q2', 'Q3'}
 COLOURS = {'Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Gray', 'Grey'}
 
@@ -141,13 +142,6 @@ def field_value(fields, name, default=None):
     return field['value'] if field.get('state') == 'value' else default
 
 
-def page_texts(path):
-    if PdfReader is None:
-        return None, []
-    r = PdfReader(path)
-    return len(r.pages), [(p.extract_text() or '') for p in r.pages]
-
-
 def units(labels):
     """[start, end] page spans: a box, folder or document start opens a unit; a continuation extends one."""
     spans = []
@@ -228,29 +222,28 @@ def check_tags(names, entries, cls, mode, fails, warns, label):
         warns.append(f'{label}: tag entries carry a colour: {coloured}')
 
 
-def check_page2(text, src_name, cls, fails, label):
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    if not lines or lines[0] != 'Extracted text.':
-        fails.append(f'{label}: page 2 does not start with the sentinel "Extracted text." ({lines[:1]})')
+def page2_parts(reader):
+    """(header, body) of page 2 in a pypdf reader; the header is None when the file has none (page2_header.py)."""
+    text = (reader.pages[1].extract_text() or '') if len(reader.pages) > 1 else ''
+    return split_page2(text, reader_header(reader))
+
+
+def check_page2(header, body, src_name, cls, fails, label):
+    lines = [ln.strip() for ln in (header or '').splitlines() if ln.strip()]
+    if not lines or lines[0] != SENTINEL:
+        fails.append(f'{label}: no page-2 header, in the XMP or on the page ({body[:20]!r})')
         return None
-    i = 1
-    if i < len(lines) and lines[i] == src_name:
-        i += 1
-    else:
+    prov = next((ln for ln in lines[1:] if PROVENANCE.match(ln)), None)
+    if prov is None:
+        fails.append(f'{label}: no "<Provider> · <Model> · <D Month YYYY>" line ({lines[1:3]})')
+        return None
+    if lines[1:lines.index(prov)] != [src_name]:
         fails.append(f'{label}: page 2 has no source-name line {src_name!r} after the sentinel ({lines[1:2]})')
-    if i < len(lines) and PROVENANCE.match(lines[i]):
-        prov = lines[i]
-        i += 1
-    else:
-        fails.append(f'{label}: no "<Provider> · <Model> · <D Month YYYY>" line ({lines[i:i + 1]})')
-        return None
-    got_cls = lines[i][len('Classification: '):] if i < len(lines) and lines[i].startswith('Classification: ') else None
+    prefix = 'Classification: '
+    got_cls = next((ln[len(prefix):] for ln in lines[lines.index(prov) + 1:] if ln.startswith(prefix)), None)
     want = DISPLAY.get(cls)
     if want and got_cls != want:
         fails.append(f'{label}: page-2 Classification {got_cls!r}, the pipeline recorded {want!r}')
-    body = [ln for ln in lines[i:] if not re.match(r'^(Classification|Kind|Document date|Sent with|Date evidence|'
-                                                   r'Document kind|Title|Byline|Publication|Publication date|'
-                                                   r'Recipient place): ', ln)]
     if not body:
         fails.append(f'{label}: page 2 has a header and no body')
     return prov
@@ -347,11 +340,12 @@ def main():
         rc, out = run(['pdfcpu', 'validate', '-q', path])
         if rc != 0:
             fails.append(f'{label}: pdfcpu validate failed: {out.splitlines()[-2:]}')
-        npages, texts = page_texts(path) if PdfReader else (None, [])
+        reader = PdfReader(path) if PdfReader else None
+        npages = len(reader.pages) if reader else None
         if npages != 2:
             fails.append(f'{label}: {npages} pages, want 2 (merging is off)')
-        prov = check_page2(texts[1] if len(texts) > 1 else '', os.path.splitext(r['pdf'])[0] + '.jpg', r['cls'],
-                           fails, label) if texts else None
+        prov = check_page2(*page2_parts(reader), os.path.splitext(r['pdf'])[0] + '.jpg', r['cls'],
+                           fails, label) if reader else None
         if prov:
             provs.add(prov.rsplit(' · ', 1)[0])
         hx = tag_xattr_hex(path)

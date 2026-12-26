@@ -1,3 +1,4 @@
+import AppKit
 import ArchiveCore
 import CoreGraphics
 import Foundation
@@ -46,6 +47,45 @@ struct ManualReviewPageDisplayTests {
             let fullInk = try inkFraction(full.image)
             #expect((0.15...0.29).contains(fullInk))
             #expect(abs(fullInk - thumbnailInk) < 0.03)
+        }
+    }
+
+    /// W49.proc-s448-verify (S-448): a text page whose header is in the XMP holds only the reading, so a reading that
+    /// itself starts like a header is shown whole.
+    @Test func showsTheWholeReadingWhenTheHeaderIsCarried() throws {
+        let directory = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let header = "Extracted text.\nmemo.jpg\nGemini · Flash · 1 May 2026"
+        let reading = "Extracted text.\nHotel Bristol · Vienna\nSecond line of the letter"
+        for (name, carried, page) in [("carried.pdf", true, reading), ("inline.pdf", false, header + "\n\n" + reading)] {
+            let pdf = directory.appendingPathComponent(name)
+            var bounds = CGRect(x: 0, y: 0, width: 612, height: 792)
+            let context = try #require(CGContext(pdf as CFURL, mediaBox: &bounds, nil))
+            context.beginPDFPage(nil)
+            paint(context, bounds: bounds)
+            context.endPDFPage()
+            context.beginPDFPage(nil)
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+            (page as NSString).draw(in: bounds.insetBy(dx: 40, dy: 40), withAttributes: [.font: NSFont.systemFont(ofSize: 11)])
+            NSGraphicsContext.restoreGraphicsState()
+            context.endPDFPage()
+            if carried {
+                let empty = """
+                    <x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\
+                    </rdf:RDF></x:xmpmeta>
+                    """
+                let xmp = try #require(PDFHeaderCarrier.adding(pages: [nil, header], roles: [.image, .text], to: Data(empty.utf8)))
+                context.addDocumentMetadata(xmp as CFData)
+            }
+            context.closePDF()
+
+            let source = try ManualReviewSource(root: directory, relativePath: name)
+            let display = try ManualReviewPageDisplay.load(page: .init(sourceID: source.id, physicalIndices: [0, 1]),
+                                                          source: source, root: directory, kind: .pdfs, maxPixels: 120)
+            #expect(display.text == reading, "\(name)")
         }
     }
 

@@ -146,8 +146,8 @@ struct ReOCRJob {
             for pair in selected {
                 try Task.checkCancellation()
                 let kind = kinds[pair.textIndex] ?? pair.header?.kind
-                let oldText = oldDoc?.page(at: pair.textIndex).map {
-                    pair.isSearchable ? ($0.string ?? "") : PDFHeaderParser.parse($0).body
+                let oldText = oldDoc.flatMap {
+                    pair.isSearchable ? $0.page(at: pair.textIndex)?.string : PDFHeaderParser.parse(in: $0, at: pair.textIndex)?.body
                 } ?? ""
                 let image = scratch.appendingPathComponent("\(op.journal.operationID.uuidString)-p\(pair.imageIndex + 1).jpg")
                 guard let input = try ReOCRImageInput.write(original, pageIndex: pair.imageIndex, lookup: originals, to: image)

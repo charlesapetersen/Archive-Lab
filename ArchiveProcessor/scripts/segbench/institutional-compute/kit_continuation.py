@@ -21,8 +21,8 @@ records says two boxes are one material: that is the user's word, as with `kit_c
 THE REQUEST is the one the app sends the shipped 2B (`window-local-seg-2b`, prompt c1, method_local.request): seven
 pages, stride three, each page's source image at 1024 px and its OCR text cut at 2,500 characters. The images are
 the source files the review records name, found by SHA-256 in the --sources folders (else by a name that is unique
-there) and turned upright by their EXIF orientation, as the app reads them; the text is the output PDF's text page (`--text pdf`, read with pdftotext: the body after the header's blank
-line) or "(no text found)" for every page (`--text none`). Page numbers are the run's. A window holds only recorded
+there) and turned upright by their EXIF orientation, as the app reads them; the text is the output PDF's text page (`--text pdf`, read with pdftotext: the whole page, or in an
+older file the body after the inline header's blank line) or "(no text found)" for every page (`--text none`). Page numbers are the run's. A window holds only recorded
 gaps, so a page the records do not name (a box or folder photo, a removed page) splits the run there.
 
 THE ROWS follow W46.seg-adapt-lora (segbench-results/seg-adapt-lora.md, k = 200: Lincoln box 2's errors 17.2 to 4.9
@@ -152,14 +152,35 @@ def find_source(page, index):
     return None
 
 
-def pdftotext():
-    tool = shutil.which("pdftotext") or "/opt/homebrew/bin/pdftotext"
+def poppler(name):
+    tool = shutil.which(name) or f"/opt/homebrew/bin/{name}"
     return tool if os.access(tool, os.X_OK) else None
 
 
+def pdftotext():
+    return poppler("pdftotext")
+
+
+def carried_header(path):
+    """Page 2's header in the PDF's XMP, None when the file has none there (an older file has it on the page)."""
+    tool = poppler("pdfinfo")
+    if not tool:
+        return None
+    sys.path.insert(0, str(HERE.parents[1]))   # not on the cluster, which runs `rows` alone
+    try:
+        import page2_header
+    finally:
+        sys.path.pop(0)
+    info, meta = (subprocess.run([tool, *flag, str(path)], capture_output=True).stdout.decode("utf-8", "replace")
+                  for flag in ([], ["-meta"]))
+    pages = re.search(r"^Pages:\s+(\d+)", info, re.M)
+    return page2_header.carried_header(meta, int(pages.group(1))) if pages else None
+
+
 def pdf_text(folder, output):
-    """The OCR text on the output PDF's text page: everything after the header's blank line, "" for the app's
-    "No text returned by model." page. None when the PDF is not found."""
+    """The OCR text on the output PDF's text page: the whole page when the header is in the XMP, else everything
+    after the inline header's blank line. "" for the app's "No text returned by model." page. None when the PDF is
+    not found or page 2 has no header."""
     if not output:
         return None
     p = Path(folder) / output
@@ -175,9 +196,13 @@ def pdf_text(folder, output):
     r = subprocess.run([tool, "-f", "2", "-l", "2", "-enc", "UTF-8", str(p), "-"], capture_output=True, text=True)
     if r.returncode != 0:
         return None
-    head, _, body = r.stdout.replace("\f", "").partition("\n\n")
-    if not head.startswith("Extracted text."):
-        return None
+    text = r.stdout.replace("\f", "")
+    if carried_header(p) is not None:
+        body = text
+    else:
+        head, _, body = text.partition("\n\n")
+        if not head.startswith("Extracted text."):
+            return None
     body = body.strip()
     return "" if body.startswith("No text returned by model.") else body
 

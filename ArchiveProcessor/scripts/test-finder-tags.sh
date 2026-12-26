@@ -1,10 +1,11 @@
 #!/bin/bash
 # test-finder-tags.sh — the Spotlight-free Finder-tag read, and the E2E oracle that depends on it.
 #
-# Three lanes, no app build, no key, no cost, no network:
+# Four lanes, no app build, no key, no cost, no network:
 #   1. `finder_tags.py --self-test`  — every status branch of the reader against a scratch fixture.
 #   2. `assert_mac.py` end-to-end    — a TESTOUT whose expected year exists ONLY as a Finder tag.
 #   3. `tier2_assert.py`             — every Process Files tagging mode fails closed when its tag read is blind.
+#   4. `test_page2_header.py`        — the page-2 header is read from the XMP, or inline from an older file.
 #
 # Lane 2 is the point. It builds the incident (Wave 26 · W26.oracle) inside the test lane: a fixture
 # under /tmp that Spotlight has never indexed, tagged on disk. Four assertions, and each one is there
@@ -152,7 +153,7 @@ try:
     # The PDF structure is separately asserted by pypdf in production. This scratch test isolates the tag
     # oracle: a valid two-page/text answer makes a failure prove that `read_tags` is fail-closed, not PDF noise.
     tier2_assert.PdfReader = object()
-    tier2_assert.pdf_facts = lambda _path: (2, 'Extracted text. scratch')
+    tier2_assert.pdf_facts = lambda _path: (2, 'Extracted text.', 'scratch')
     tier2_assert.read_catalogue = lambda _path: (
         {'fileID': 'fixture', 'fileFields': {}},
         {'id': 'doc', 'ownerFileID': 'fixture', 'fields': {}},
@@ -197,3 +198,7 @@ if fails:
     sys.exit(1)
 print('\nRESULT: PASS — tier2_assert rejects every blind tag read')
 PY
+
+echo
+echo "=== lane 4: page 2's header, from the XMP or inline ==="
+python3 "$HERE/test_page2_header.py" || { echo "RESULT: FAIL (page-2 header)"; exit 1; }

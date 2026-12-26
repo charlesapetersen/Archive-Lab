@@ -157,7 +157,7 @@ enum OutputMeasureTestDriver {
                     searchable.append(out)
                 } else {
                     check("\(name) \(form.name): two pages, the text page second", doc.pageCount == 2
-                          && doc.page(at: 1)?.string?.hasPrefix("Extracted text.") == true)
+                          && PDFHeaderParser.parse(in: doc, at: 1)?.header?.provenance != nil)
                     let placed = written.layer.route != .textPage
                     check("\(name) \(form.name): the image page's text is selectable where placed", placed == !imageText.isEmpty,
                           "placed \(placed), \(imageText.count) characters")

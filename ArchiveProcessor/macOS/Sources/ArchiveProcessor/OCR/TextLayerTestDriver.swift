@@ -14,7 +14,7 @@ import ProcessorCore
 ///   1. The rule (`TextLayerRule`): print kinds are placed, handwritten and mixed pages go to the hand placer once it
 ///      is downloaded (the text page alone before, with the switch off, or when the reading reflows). An unknown kind
 ///      is placed only when the reading aligns. RTL and CJK readings can be placed, and Thai still gets a text page.
-///   2. Each output still has its two pages, the text page first line `Extracted text.`, and the image page's text,
+///   2. Each output still has its two pages, the text page's header in the XMP, and the image page's text,
 ///      read back through PDFKit, holds the reading: a selection over each drawn line returns that line's words, in
 ///      order (the strict line pass, `05-placement.md` §3), on the JPEG fast path, the re-encoded path and a turned page.
 ///   3. A page the rule gives no layer, and a page written without one, have no text on the image page.
@@ -1396,7 +1396,8 @@ enum TextLayerTestDriver {
             return
         }
         archivalChecks(route, url)
-        check("S-108 \(route) keeps an image-and-text pair", text.string?.hasPrefix("Extracted text.") == true)
+        let page2 = PDFHeaderParser.parse(in: pdf, at: 1)
+        check("S-108 \(route) keeps an image-and-text pair", page2?.header?.provenance != nil && page2?.body.isEmpty == false)
         let image = jpegStreams(scan).max { $0.count < $1.count }
         let bytes = image?.count ?? 0
         lines.append("S-108 \(route) embedded JPEG: \(bytes) bytes")
