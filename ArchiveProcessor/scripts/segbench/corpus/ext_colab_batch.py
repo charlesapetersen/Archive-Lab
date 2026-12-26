@@ -176,6 +176,10 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'N229',
         'bandit-ocr',
     ): 'Sherlock 20261224b (57014920) pilot 0/3 answered (1 needed); all 3 pages (ko-aks-eongan__b0001-14,-20,-29) entered repetition loops inside dots JSON output hitting max_tokens=8192 (model_raw_len 8219-8309)',
+    (
+        'N375',
+        'qari-ocr-v03-2b',
+    ): 'd79692 (n375-qari-r200-20261225b, T4-hm) pilot 0/3 answered (1 needed); all 3 pages (ar-tuhfa-1869-tables__N375-p031,-p048,-p068) looped Arabic HTML to max_tokens=8192 (raw_len 10540-12743)',
 }
 
 
