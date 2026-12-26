@@ -4,15 +4,15 @@
   "target_slot": "el-hw-early-minuscule-9c-10c",
   "language": "Greek",
   "script": "Grek",
-  "status": "downloaded",
+  "status": "dropped",
   "url": "https://zenodo.org/records/17062972",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/el-zenodo-17062972-transcriboquest-greek",
   "license": "gpl-3.0-or-later",
   "discovered_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25 (32.1 MB, 4 files, GPL-3.0+). TranscriboQuest 2025 Greek manuscript HTR ground truth; ready for acquisition triage for Byzantine Greek minuscule slots. [2026-12-25 audit] 7 zipped Ancient Greek papyrus HTR sets inside data.zip + guidelines.pdf. Copied to standard clickthrough cache; ready to inspect page count & freeze.",
+  "notes": "Downloaded 2026-12-25 (32.1 MB, 4 files, GPL-3.0+). TranscriboQuest 2025 Greek manuscript HTR ground truth; ready for acquisition triage for Byzantine Greek minuscule slots. [2026-12-25 audit] 7 zipped Ancient Greek papyrus HTR sets inside data.zip + guidelines.pdf. Copied to standard clickthrough cache; ready to inspect page count & freeze. Dropped 2026-12-25 by W52.bench-expand-acquire-4 (lease 08c68fe2e6c4): (1) target_slot el-hw-early-minuscule-9c-10c is a mismatch — all 7 inner zips are 4th-1st c. BCE uncial/majuscule papyri (Timotheus Persians P. 9875, P.Eleph. 1, Menander Sicyonians MP3 1308.1 fr. 5/6/10/11, P.Köln Inv. 05604 & 04783), and both el-hw-papyri-hellenistic (N57/N84/N93) and el-hw-literary-papyri-bookhand (N315) are already covered; (2) only 9 image+ALTO-XML pages total (561 lines, 13,259 chars; 1 tiny 83-char fragment P.inv. 05604_1r and 1 small 197-char fragment P.inv. 04783r; papyrus 1/2 are only 946x685/1022x681 px), below the 10-page floor for new strata; (3) student-workshop GT contains cross-script homoglyphs: 187x Cyrillic U+0460 'Ѡ' for Greek Ω, 2x Latin 'A' (P_13500_R_001), 1x digit '0' (MP3 1308.1 fr. 11 bis); (4) license metadata conflicts between lead ('gpl-3.0-or-later'), YAML ('CC-BY 4.0'), and README (links to Zenodo 17061902). Kept out of manifest-ext-v1.jsonl; cached zip remains a clean source only if combined later with additional literary papyri.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "7 zipped Ancient Greek papyrus HTR sets inside data.zip + guidelines.pdf. Copied to standard clickthrough cache; ready to inspect page count & freeze."
+    "summary": "Dropped on inspection: 9 pages total (8 substantial, 1 83-char stub; below 10p floor), wrong target_slot (4th-1st c. BCE papyri, not 9c-10c minuscule; Hellenistic/literary papyrus slots already covered by N57/N84/N93/N315), 187x Cyrillic U+0460 homoglyphs + Latin A / digit 0 typos, and conflicting license metadata."
   }
 }
