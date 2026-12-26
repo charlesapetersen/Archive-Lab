@@ -5,13 +5,13 @@
   "title": "Akụkọ Ife nke Ndị Igbo (wikisource.org L3/L4)",
   "url": "https://wikisource.org/wiki/Index:Ak%E1%BB%A5k%E1%BB%8D_Ife_nke_Nd%E1%BB%8B_Igbo.pdf",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "5.1 MB PDF + 17 q3/q4 proofread wikitext pp downloaded! Direct hit for Top-40 Tier 2 tier2:ig!",
+  "notes": "5.1 MB PDF + 17 q3/q4 proofread wikitext pp downloaded! Direct hit for Top-40 Tier 2 tier2:ig! Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease 96016a426076): 10p staged candidate N434 (clean CHURRO-DS cbeaba69 audit, test_gt_integrity 18/18, test_extension_manifest 6/6, build --validate 626 OK, audit live=623) tripped private-val-guard (titles=6; values redacted; 1 file flagged) and was reverted cleanly without inspecting or bypassing the denylist. Uncommitted kept/N434 mirror folders remain at ~/Models/archive-suite/bench-corpus/extension-v1/kept/N434 and /Volumes/Archive Test/Models/archive-suite/bench-corpus/extension-v1/kept/N434 for cleanup.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (5.1 MB), 19 PDF pp. (19 pp. w/ 19 imgs), 0 img files, 22,184 text chars [Latin 100% (19,208)]."
+    "summary": "Dropped: staged candidate N434 tripped private-val-guard (titles=6, 1 file flagged) and was reverted cleanly without inspecting or bypassing the denylist."
   }
 }
