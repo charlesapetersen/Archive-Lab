@@ -5,13 +5,13 @@
   "title": "Studies on Greek and Coptic Majuscule Scripts and Books (De Gruyter OA SMC, 10.1515/9783110575446)",
   "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110575446/html",
   "access": "stanford-oa-smc",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-phase-abc",
   "added_date": "2026-12-26",
-  "notes": "19.5 MB born-digital PDF screened: 276 pp, 73 img pp (524 imgs), 2,561 Greek Unicode chars. Check paired plate+Greek page count for retired el-hw-majuscule-late-ant.",
+  "notes": "19.5 MB born-digital PDF screened: 276 pp, 73 img pp (524 imgs), 2,561 Greek Unicode chars. Check paired plate+Greek page count for retired el-hw-majuscule-late-ant. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease 5cdfa315f26e): no paired Greek/Coptic majuscule plate+transcription pages. Inspected all 276 pp. via pdftotext/pdfimages: only 14 pages have >=300px images (most of the 524 images are small inline glyph crops), and 0 pages combine >=1 Greek/Coptic Unicode char with a >=300px image. Top Greek-text pages (pp. 249-272) are References and List of Papyri and Manuscripts (bibliographic citations only). Also note el-hw-majuscule-late-ant was already retired/substituted with el-hw-byz-documentary-charters.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 1 files (19.5 MB), 276 PDF pp. (73 pp. w/ 524 imgs), 0 img files, 490,912 text chars [Latin 99% (412,874), Greek 1% (2,561), Cyrillic 0% (1)]."
+    "summary": "Dropped on inspection: 0 pages combine Greek/Coptic Unicode text with >=300px images (14 pages w/ >=300px imgs; top Greek pages pp. 249-272 are References and List of Manuscripts, no paired plate GT)."
   }
 }
