@@ -5,13 +5,13 @@
   "title": "HPGTR Dataset — Handwritten Paleographic Greek Text Recognition (vivianpl/hpgtr, 70 files)",
   "url": "https://github.com/vivianpl/hpgtr",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
-  "notes": "Revives RETIRED el-hw-postbyz-16c-18c! Cloned vivianpl/hpgtr (228.7 MB, 70 JPG + 1 DOCX + 1 zip).",
+  "notes": "Revives RETIRED el-hw-postbyz-16c-18c! Cloned vivianpl/hpgtr (228.7 MB, 70 JPG + 1 DOCX + 1 zip). Dropped 2026-12-26 by W52.bench-expand-acquire-4 (lease a87c76641639): already logged in W52.bench-expand-dead-ends.jsonl (line 680, 2026-12-24), and el-hw-postbyz-16c-18c was just filled by N433 (afcfa7dd9, Stavronikita Codex 79, 16th c., 12p). All 70 PAGE-XML files in alto.zip carry TranskribusMetadata status='IN_PROGRESS' (Creator: HPGTR(htr_id=41125)), not finalized Ground Truth, and diacritic density is inconsistent across MSS (Barocci-102 0.020 marks/letter, Barocci-184 0.004, Barocci-31 0.104 vs Barocci-37 0.258, Barocci-127 0.245, Barocci-59 0.235, Barocci-132 0.216). CHURRO-DS precheck was clear (0/32 anchors, 0 metadata/text hits).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 102 files (456.9 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 70 img files, 155,820 text chars [Greek 78% (111,896), Latin 22% (31,126)]."
+    "summary": "Dropped on inspection: already in dead-ends.jsonl (2026-12-24); target slot el-hw-postbyz-16c-18c already filled by N433 (afcfa7dd9); all 70/70 PAGE-XMLs have Transkribus status='IN_PROGRESS' (htr_id=41125) and 3/7 MSS have stripped/inconsistent diacritics (Barocci-102/184/31)."
   }
 }
