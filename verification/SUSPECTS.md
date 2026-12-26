@@ -5537,3 +5537,36 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Status:** `open` — queued as `W50.beta5-h-s464-spreads-goto-readback` `(agent: !gemini)` (S2).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-465 · `test-drive-transport.sh` fails to compile after `W52.capture-log-export` omits `CaptureDiagnostics.swift`
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-companions · cross-family review (`claude-sonnet-5-6`) + Gemini Neon at `d3a7a9128`.
+- **Suspected behaviour:** Commit `c65597b2d` (`W52.capture-log-export`) added `CaptureLog.warning(...)` calls to `ArchiveProcessor/ArchiveCaptureiOS/Sources/ArchiveCaptureiOS/Net/DriveRelayTransport.swift` (lines 64, 72, 80, 87, 97) and updated `test-ios-capture-queue.sh` and `test-ios-usb-relay.sh` to include `CaptureDiagnostics.swift`, but omitted it from `ArchiveProcessor/scripts/test-drive-transport.sh:126`. Running `ArchiveProcessor/scripts/test-drive-transport.sh` exits 1 with `error: cannot find 'CaptureLog' in scope`, disabling the iOS Cloud/Drive never-lose receipt, epoch, and fingerprint contract checks.
+- **Where:** `ArchiveProcessor/scripts/test-drive-transport.sh:126`, `ArchiveProcessor/ArchiveCaptureiOS/Sources/ArchiveCaptureiOS/Net/DriveRelayTransport.swift:64,72,80,87,97`.
+- **Would confirm it:** run `./ArchiveProcessor/scripts/test-drive-transport.sh` at `d3a7a9128` (already reproduced live: `EXIT=1`, `cannot find 'CaptureLog' in scope`).
+- **Would clear it:** add `"$NET/../Capture/CaptureDiagnostics.swift"` to the `swiftc` invocation in `ArchiveProcessor/scripts/test-drive-transport.sh:126` and verify `test-drive-transport.sh` compiles cleanly and passes all Drive relay mock checks.
+- **Status:** `open` — queued as `W50.beta5-h-s465-drive-transport-test-compile` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised & reproduced live (`EXIT=1` at `d3a7a9128`).
+
+### S-466 · Android `exportLogsTo` uses non-truncating mode `"w"` and unconditionally deletes the chosen SAF document on failure
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-companions · cross-family review (`claude-sonnet-5-6`) + Gemini Neon at `d3a7a9128`.
+- **Suspected behaviour:** In `ArchiveProcessor/ArchiveCapture/app/src/main/java/com/archiveprocessor/capture/capture/CaptureViewModel.kt:1303-1313`, `exportLogsTo(uri)` opens the user-selected Storage Access Framework document with `contentResolver.openOutputStream(uri)` (default mode `"w"`, which does not guarantee truncation on all Android SAF providers, risking stale trailing bytes when overwriting a longer file while reporting `"Saved diagnostics log"`), and unconditionally runs `DocumentsContract.deleteDocument(app.contentResolver, uri)` inside `.onFailure { ... }` — which can delete an existing user-selected file even if `CaptureLog.collectRecentLogs(app)` threw before opening the stream or the write failed mid-stream.
+- **Where:** `ArchiveProcessor/ArchiveCapture/app/src/main/java/com/archiveprocessor/capture/capture/CaptureViewModel.kt:1303-1314` (`exportLogsTo`).
+- **Would confirm it:** a failing-first Android JVM/Robolectric unit test for `exportLogsTo` verifying (1) `openOutputStream` is invoked with truncating mode `"wt"` and (2) an export failure does not call `DocumentsContract.deleteDocument` on an existing document (and builds the log payload before opening the URI).
+- **Would clear it:** build the log payload before touching `uri`, open with `openOutputStream(uri, "wt")` (falling back safely if needed without leaving stale bytes), remove the unconditional `deleteDocument` on failure, and verify with unit tests + `test-android-unit.sh`.
+- **Status:** `open` — queued as `W50.beta5-h-s466-android-log-export-saf-safety` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-467 · `CaptureLogSanitizer` defense-in-depth backstop misses API keys, short Drive IDs, quoted tokens, and private file paths
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-companions · cross-family review (`claude-sonnet-5-6`) + Gemini Neon at `d3a7a9128`.
+- **Suspected behaviour:** While all 52 current `CaptureLog.*` call sites in Android and iOS log only allowlisted structured fields (0 leaks at HEAD), both `CaptureLogSanitizer` defense-in-depth implementations (`CaptureDiagnostics.kt:89-109` and `CaptureDiagnostics.swift:92-124`) fail to redact several secret/PII classes if any future or fallback caller ever logs free-form text: (1) API keys (`api_key`, `apiKey`, `x-api-key`, `sk-...`, `AIza...`, typically <64 chars so missed by `LONG_BLOB`), (2) OAuth/auth parameters (`client_secret`, `id_token`, `code=`, quoted `token="..."`, `Authorization: Basic ...`), (3) Google Drive IDs (`folderId`, `fileId`, `driveId`, typically 28–33 chars), and (4) private user/corpus file paths (`/Users/...`, `/var/mobile/...`, `/data/user/...`, `/storage/emulated/...`, `file://...`).
+- **Where:** `ArchiveProcessor/ArchiveCapture/app/src/main/java/com/archiveprocessor/capture/data/CaptureDiagnostics.kt:89-109` (`CaptureLogSanitizer.sanitize`); `ArchiveProcessor/ArchiveCaptureiOS/Sources/ArchiveCaptureiOS/Capture/CaptureDiagnostics.swift:92-124` (`CaptureLogSanitizer.sanitize`).
+- **Would confirm it:** failing-first unit tests in `CaptureDiagnosticsTest.kt` and `HostTests/CaptureQueueTests.swift` passing synthetic strings containing an `api_key=...` / `AIza...` (39-char Google-style key) or `sk-...` prefix, `client_secret=cs123`, `id_token=idt123`, `token="quotedTok"`, `Authorization: Basic ...`, `folderId=1aBcDeFgHiJkLmNoPqRsTuVwXyZ012345`, `/Users/alice/Desktop/Google Drive/Archival Photos/box1.pdf`, and `/data/user/0/com.archivelabapp.capture/files/p.jpg` to `CaptureLogSanitizer.sanitize`, observing they pass through unredacted.
+- **Would clear it:** extend `CaptureLogSanitizer` on both Android and iOS to redact API keys, OAuth/Basic/quoted secret fields, Drive IDs, and private file paths (without breaking existing structured log lines like `group=g12345678`, `mode=cloud`, `/ping`, `/photo`, `/segment/complete`), add regression tests on both platforms, and verify `test-android-unit.sh` and `test-ios-capture-queue.sh` pass.
+- **Status:** `open` — queued as `W50.beta5-h-s467-capture-log-sanitizer-backstop` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised (S2; verified directly at `d3a7a9128`).
