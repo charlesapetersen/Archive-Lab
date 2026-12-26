@@ -504,7 +504,10 @@
     "n436_th_wikisource_ratchakitcha_1908.py": "f26ce508f6f19d0b176dabddf72f2a00ebbb7b9f35054b9dd9062331471cff0f",
     "n437_th_budget_1935_tables.py": "b8c844f023fe98b0566a5334d939c8c438164a2d8c8171625118fb882766dd5f",
     "n438_en_hirschfelder_1878_microfiche.py": "bc0fb1cc3d194538d01d28be08ee837596600a577bf7f08077fce0ac9f6c5b29",
+    "n439_zh_jiangnan_sinwenz_tables.py": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
     "n440_fr_dessaulles_1863_microfiche.py": "d9976f4eb4a1773b202c55d8f5c6be9f1a8bd5ece10b8ad1b0e9cb71dc825d47",
+    "n441_uk_yegorov_1924_tables.py": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17",
+    "n442_sv_berzelius_bref_8_microfilm.py": "2c1681dfb3af069eacc1fb40a9d542e4f943f3c7e4eccf420cccd44e1f01c22f",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -613,9 +616,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n439_zh_jiangnan_sinwenz_tables.py": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
-    "n441_uk_yegorov_1924_tables.py": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5485,6 +5486,16 @@
       "sha256": "ec2b34a9178a6b7bbcd23d2c39fe0265f8393cbb1c8c7886b1064574b4bcf3fd",
       "url_field": "reference_url"
     },
+    "N439": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zh.wikisource.org",
+      "notes": "Public domain (PD-old on Wikimedia Commons) 胡繩 (Hu Zen, ed.), 江南話新文字概論 (天馬書店 T'ien-mo Swtien, 1930s, CADAL 07014698, Fudan University scan; File:CADAL07014698 江南話新概說.djvu, 117 pp., 3,256,223 B, SHA-1 67c2f16989d28f16e8a4b1d13474e4cbaa609c5a, publish_image=false conservatively). 12 visually inspected, unclipped, watermark-free q=3 proofread pages (DjVu pp. 44, 45, 51, 52, 53, 54, 56, 75, 76, 77, 78, 79; 173 rows, 847 cells, 6,236 chars). Includes structured tables.json sidecar (SHA-256: 5cbf575615b0f9e0bc59d2bc26b7b99b74bd25a3b04225b4c08cbbd82aff6978) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Hant cluster alongside N340).",
+      "publisher": "天馬書店 T'ien-mo Swtien, Republican era 1930s (CADAL 07014698 PD-old; q=3 on zh.wikisource.org)",
+      "review_evidence": "Twelve visually inspected bilingual Traditional Chinese (Hant) + Latinxua Sin Wenz (Latn) table pages including 4-to-9-column ruled syllabary matrix tables (拼音表一/二/四/六), 6-column consonant alphabet tables, and 3-column rowspan vowel tables. Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 2e4c12d4e5bc0229d0f1c84dc41b10df249b8e5b8cbc2abb6a82ddb0a4afc0f6); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N439-churro-audit.json, 107 shards / 99,491 rows / 5,179 Chinese records, fast index, 51.16 MB peak RSS): 0 metadata hits, 3 unrelated text hits, 0/135 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
+      "sha256": "80be74b1d48f0051eca5bacd83485cd8a1e06dd2a905f224a97fda53d7912dfe",
+      "url_field": "item_url"
+    },
     "N44": {
       "gt_origin": "external-human-verified",
       "host": "ar.wikisource.org",
@@ -5501,6 +5512,25 @@
       "publisher": "French Wikisource ProofreadPage q=4 (CC BY-SA 4.0; scans: CIHM 23091 microfiche via Bibliothèque et Archives Canada / Internet Archive / Wikimedia Commons, Public Domain)",
       "review_evidence": "All 12 pages visually inspected via contact sheet and top-edge zoom crops (unclipped, two-column prose, authentic microfiche shadows, bleed-through, specks, and broken serifs). Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 0761efa8325e144537ed1468a54968c9693a18c6d0ac7938eb15e9e42dff518f). Clean CHURRO-DS cbeaba69 audit (N440-churro-audit.json, 107 shards / 99,491 rows / 18,275 French records, 87.42 MB peak RSS): 0 metadata/passage/exact/held-out/intradraw/manifest matches (28,080 held-out perceptual pairs checked).",
       "sha256": "d2b8daf8d4031aeb21cf6af3eeeb22e8dee9bb1ed05dde273157330f72bcadcc",
+      "url_field": "reference_url"
+    },
+    "N441": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "uk.wikisource.org",
+      "notes": "Public domain (Wikimedia Commons, Google Books scan) Проф. Єгоров, «Як збільшити врожай» (Черкаси: Державне видавництво України, 1924; File:Єгоров. Як збільшити врожай (Черкаси, 1924).djvu, 23 pp., 844,542 B, SHA-1 8a20994caf453f7c91d04d410f0da1fe90055848, publish_image=false conservatively). 12 visually inspected, unclipped, crisp q=3/q=4 proofread pages (DjVu pp. 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18; 23 tables, 103 rows, 426 cells, 14,273 chars; p. 8 is two-human-validated q=4). Skipped p. 6 (heavy right-edge scanner speckle) and p. 22 (darkened right address column). Includes structured tables.json sidecar (SHA-256: 5e4839204641ad759c05b54cfad82b53c337280b4b80acebe472b30ae1ccb9f7) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Cyrillic cluster alongside N351).",
+      "publisher": "Державне видавництво України, Черкаси, 1924 (PD Google Books scan; q=3/q=4 on uk.wikisource.org)",
+      "review_evidence": "Twelve visually inspected Ukrainian (uk, Cyrl) agricultural experiment station statistical yield table pages including multi-level colspan/rowspan ruled matrices, side-by-side variety comparison tables, a 9-column matrix with rotated vertical header (p. 15), and one q=4 validated page (p. 8). Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 b755b3431caf44ea5c1dc738b63c301b85b5b597f5a2b5ebeaf047a71af3fd14); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N441-churro-audit.json, 107 shards / 99,491 rows / 0 Ukrainian records, fast index, 101.39 MB peak RSS): 0 metadata hits, 12 unrelated text hits, 0/520 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline at 0.3725), 0/66 intradraw matches (7 borderline), 0 manifest duplicates.",
+      "script_sha256": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17",
+      "sha256": "0d043919057459994e5ce70df671ea5fe0b975e1e0e91657a4288fef5a9f81df",
+      "url_field": "item_url"
+    },
+    "N442": {
+      "gt_origin": "external-human-verified",
+      "host": "sv.wikisource.org",
+      "notes": "12 visually inspected Swedish pages from Gallica microfilm (DjVu pp. 4, 5, 6, 8, 9, 29, 86, 87, 88, 89, 90, 92; printed pp. 3–5, 7–8, 28, 85–89, 91; 22,257 chars) from Jöns Jacob Berzelius & Wilhelm Hisinger, Brevväxling mellan Berzelius och Wilhelm Hisinger (1804–1842), ed. Henrik Gustaf Söderbaum (Jac. Berzelius Bref VIII; Uppsala: Kungliga Svenska Vetenskapsakademien, 1921; BnF Gallica microfilm ark:/12148/bpt6k90108v; raw DjVu 5,461,260 B, SHA-256 1aff73cf6d56d8bfeac30fcd9ad30d44b35c32295326ed51c608131bf1c08187). Authentic Cat 2 Gallica microfilm characteristics: full-height speckled black reel-edge gutter bars, bitonal binarization specks, and light-to-moderate ink spread/serif rounding. Reference extracted verbatim from pinned sv.wikisource.org ProofreadPage q=4 Validated revisions (CC BY-SA 4.0); no wording amended against the scan (including printed [incipium] on p. 29 and 19c Swedish orthography). Clean CHURRO-DS cbeaba69 audit (0 hits across 822 Swedish records / 28,080 held-out perceptual pairs).",
+      "publisher": "Swedish Wikisource ProofreadPage q=4 (CC BY-SA 4.0; scans: BnF Gallica microfilm ark:/12148/bpt6k90108v via Wikimedia Commons, Public Domain)",
+      "review_evidence": "All 12 pages visually inspected via contact sheet (unclipped, upright, authentic speckled microfilm edge bar, binarization specks, and light-to-moderate ink spread) plus 1:1 text zoom crop on DjVu p. 6. Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 038d8c9ba4ea8f1823d7bf6d70870dd098d200c7f33d54f2c1a03a9cf441848d). Clean CHURRO-DS cbeaba69 audit (N442-churro-audit.json, 107 shards / 99,491 rows / 822 Swedish records, 190.91 MB peak RSS): 0 metadata/passage/exact/held-out/intradraw/manifest matches (28,080 held-out perceptual pairs checked).",
+      "sha256": "b490da08d7a8c3618c4a1fb0847dc5389123ab3ec9021d5369f07b7105641a14",
       "url_field": "reference_url"
     },
     "N45": {
@@ -5969,26 +5999,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N439": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "zh.wikisource.org",
-      "notes": "Public domain (PD-old on Wikimedia Commons) 胡繩 (Hu Zen, ed.), 江南話新文字概論 (天馬書店 T'ien-mo Swtien, 1930s, CADAL 07014698, Fudan University scan; File:CADAL07014698 江南話新概說.djvu, 117 pp., 3,256,223 B, SHA-1 67c2f16989d28f16e8a4b1d13474e4cbaa609c5a, publish_image=false conservatively). 12 visually inspected, unclipped, watermark-free q=3 proofread pages (DjVu pp. 44, 45, 51, 52, 53, 54, 56, 75, 76, 77, 78, 79; 173 rows, 847 cells, 6,236 chars). Includes structured tables.json sidecar (SHA-256: 5cbf575615b0f9e0bc59d2bc26b7b99b74bd25a3b04225b4c08cbbd82aff6978) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Hant cluster alongside N340).",
-      "publisher": "天馬書店 T'ien-mo Swtien, Republican era 1930s (CADAL 07014698 PD-old; q=3 on zh.wikisource.org)",
-      "review_evidence": "Twelve visually inspected bilingual Traditional Chinese (Hant) + Latinxua Sin Wenz (Latn) table pages including 4-to-9-column ruled syllabary matrix tables (拼音表一/二/四/六), 6-column consonant alphabet tables, and 3-column rowspan vowel tables. Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 2e4c12d4e5bc0229d0f1c84dc41b10df249b8e5b8cbc2abb6a82ddb0a4afc0f6); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N439-churro-audit.json, 107 shards / 99,491 rows / 5,179 Chinese records, fast index, 51.16 MB peak RSS): 0 metadata hits, 3 unrelated text hits, 0/135 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
-      "script_sha256": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
-      "sha256": "80be74b1d48f0051eca5bacd83485cd8a1e06dd2a905f224a97fda53d7912dfe",
-      "url_field": "item_url"
-    },
-    "N441": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "uk.wikisource.org",
-      "notes": "Public domain (Wikimedia Commons, Google Books scan) Проф. Єгоров, «Як збільшити врожай» (Черкаси: Державне видавництво України, 1924; File:Єгоров. Як збільшити врожай (Черкаси, 1924).djvu, 23 pp., 844,542 B, SHA-1 8a20994caf453f7c91d04d410f0da1fe90055848, publish_image=false conservatively). 12 visually inspected, unclipped, crisp q=3/q=4 proofread pages (DjVu pp. 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18; 23 tables, 103 rows, 426 cells, 14,273 chars; p. 8 is two-human-validated q=4). Skipped p. 6 (heavy right-edge scanner speckle) and p. 22 (darkened right address column). Includes structured tables.json sidecar (SHA-256: 5e4839204641ad759c05b54cfad82b53c337280b4b80acebe472b30ae1ccb9f7) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Cyrillic cluster alongside N351).",
-      "publisher": "Державне видавництво України, Черкаси, 1924 (PD Google Books scan; q=3/q=4 on uk.wikisource.org)",
-      "review_evidence": "Twelve visually inspected Ukrainian (uk, Cyrl) agricultural experiment station statistical yield table pages including multi-level colspan/rowspan ruled matrices, side-by-side variety comparison tables, a 9-column matrix with rotated vertical header (p. 15), and one q=4 validated page (p. 8). Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 b755b3431caf44ea5c1dc738b63c301b85b5b597f5a2b5ebeaf047a71af3fd14); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N441-churro-audit.json, 107 shards / 99,491 rows / 0 Ukrainian records, fast index, 101.39 MB peak RSS): 0 metadata hits, 12 unrelated text hits, 0/520 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline at 0.3725), 0/66 intradraw matches (7 borderline), 0 manifest duplicates.",
-      "script_sha256": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17",
-      "sha256": "0d043919057459994e5ce70df671ea5fe0b975e1e0e91657a4288fef5a9f81df",
-      "url_field": "item_url"
     }
   }
 }
