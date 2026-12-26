@@ -44,6 +44,7 @@ enum SettingsLayersTestDriver {
         resolution(root)
         hebrewHandwritingInheritance()
         clearedInheritedMix()
+        scopeResetsWritingAnswersTogether(root)
         money()
         solverInputs()
         documentWrites(root)
@@ -566,6 +567,56 @@ enum SettingsLayersTestDriver {
         eq("S-431 an older saved layer does not inherit General's kinds", older.measuredShares, [:])
         eq("S-431 the older layer's run record uses the built-in mix",
            resolver.resolveAll()[SettingsKey.mix.rawValue]?.value, SettingsKey.mix.defaultValue)
+    }
+
+    /// S-455: the writing answers resolve as one group, so Settings must list, reset and describe them as one.
+    private static func scopeResetsWritingAnswersTogether(_ root: URL) {
+        let source = SettingsSource.setByUser(day)
+        let store = SettingsLayerStore(directory: folder(root, "scope-group-store"))
+        store.setGeneral(.languages, .strings(["fr"]), source: source)
+        store.setGeneral(.mix, .numbers(["typewritten": 100]), source: source)
+        guard let project = store.addProject(named: "Hebrew Letters") else { return check("S-455 a project", false) }
+        store.updateProject(project.id) {
+            $0.set(.languages, .strings(["he"]), source: source)
+            $0.set(.mix, .numbers(["handwritten": 100]), source: source)
+        }
+        let scope = SettingsScopeModel(store: store, folder: folder(root, "scope-group"))
+        func answer() {
+            scope.updateCollection {
+                $0.projectID = project.id
+                $0.collection.set(.languages, .strings(["en"]), source: source)
+                $0.collection.set(.mix, .numbers(["printed": 100]), source: source)
+                $0.collection.set(.strata, .numbers(["print": 100]), source: source)
+                $0.collection.set(.hours, .double(8), source: source)
+            }
+        }
+        answer()
+        eq("S-455 the collection's own languages apply", scope.resolve(.languages).value, .strings(["en"]))
+        eq("S-455 the writing answers are one held row", scope.heldKeys, [.mix, .hours])
+        eq("S-455 the held row lists each answer", scope.heldLines(.mix).count, 3)
+        eq("S-455 the test sets' button names the project", scope.inheritedLayer(.strata), .project)
+        check("S-455 the button's help names what goes and what applies",
+              scope.resetHelp(.mix).contains("Kinds of document, Public test sets that apply, Languages")
+              && scope.resetHelp(.mix).contains("Languages: Hebrew"), scope.resetHelp(.mix))
+        for key in [SettingsKey.languages, .mix, .strata] {
+            answer()
+            let promised = scope.inherited(key)
+            scope.reset(key)
+            eq("S-455 resetting \(key.rawValue) gives what its button promised", scope.resolve(key), promised)
+            eq("S-455 resetting \(key.rawValue) restores the project's languages",
+               scope.resolve(.languages).value, .strings(["he"]))
+            eq("S-455 resetting \(key.rawValue) restores the project's kinds",
+               scope.resolve(.mix).value, .numbers(["handwritten": 100]))
+            eq("S-455 resetting \(key.rawValue) leaves no public test sets behind", scope.resolve(.strata).layer, nil)
+            eq("S-455 resetting \(key.rawValue) keeps the collection's other settings", scope.heldKeys, [.hours])
+        }
+
+        scope.scope = .general
+        let promised = scope.inherited(.languages)
+        scope.reset(.languages)
+        eq("S-455 General's reset gives what its button promised", scope.resolve(.languages), promised)
+        eq("S-455 General's reset takes the kinds with the languages", scope.resolve(.mix).layer, nil)
+        eq("S-455 General's reset is saved", SettingsLayerStore(directory: store.directory).general.entries.count, 0)
     }
 
     /// The snapshot rides in the pending run and batch, survives a write and a read, and changes neither fingerprint.

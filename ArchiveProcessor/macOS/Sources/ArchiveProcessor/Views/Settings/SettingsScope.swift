@@ -15,10 +15,13 @@ final class SettingsScopeModel: ObservableObject {
     @Published private(set) var runCount = 0
 
     let store: SettingsLayerStore
+    private let fixedFolder: URL?
     private var watching: AnyCancellable?
 
-    init(store: SettingsLayerStore = .shared) {
+    /// `folder` fixes the collection in place of Process Files' own (the headless test's scratch folder).
+    init(store: SettingsLayerStore = .shared, folder: URL? = nil) {
         self.store = store
+        fixedFolder = folder
         // A write by another view (Process Files, the settings sheet) redraws the window and rereads the collection.
         watching = store.objectWillChange.sink { [weak self] in
             Task { @MainActor in self?.objectWillChange.send() }
@@ -29,6 +32,7 @@ final class SettingsScopeModel: ObservableObject {
     /// The folder Process Files writes into, resolved exactly as it resolves it (the saved folder, else Downloads; the
     /// UI suite's own folder under test).
     var folder: URL? {
+        if let fixedFolder { return fixedFolder }
         #if DEBUG
         if let folder = ProcessorUITestConfiguration.outputDirectory { return folder }
         #endif
@@ -45,29 +49,52 @@ final class SettingsScopeModel: ObservableObject {
 
     func resolve(_ key: SettingsKey) -> ResolvedSetting { resolver.resolve(key) }
 
-    /// Whether the edited layer holds its own value for `key` (so its row can restore the inherited value).
-    func holdsOwn(_ key: SettingsKey) -> Bool {
-        if key.allowed(in: .collection) == false || effectiveScope == .general { return store.general.entry(key) != nil }
-        return doc?.collection.entry(key) != nil
+    private func editsGeneral(_ key: SettingsKey) -> Bool {
+        effectiveScope == .general || !key.allowed(in: .collection)
     }
 
-    /// The value the edited layer would inherit if it held none of its own.
+    /// Whether the edited layer holds its own value for `key`, or for a key that resolves with it (so its row can
+    /// restore the inherited value).
+    func holdsOwn(_ key: SettingsKey) -> Bool { !held(with: key).isEmpty }
+
+    /// The values the edited layer holds that `reset(key)` removes.
+    func held(with key: SettingsKey) -> [SettingsKey] {
+        let layer = editsGeneral(key) ? store.general : doc?.collection
+        return key.resolvedTogether.filter { layer?.entry($0) != nil }
+    }
+
+    /// The value the edited layer would inherit after `reset(key)`.
     func inherited(_ key: SettingsKey) -> ResolvedSetting {
         var r = resolver
-        if key.allowed(in: .collection) == false || effectiveScope == .general {
-            r.collection = nil
+        r.collection = nil
+        if editsGeneral(key) {
             r.project = nil
-            r.general.reset(key)
-        } else {
-            r.collection = nil
+            for k in key.resolvedTogether { r.general.reset(k) }
         }
         return r.resolve(key)
+    }
+
+    /// The layer `reset(key)` falls back to; nil is the app's defaults. A writing answer that layer left out resolves to
+    /// the app default, but the layer still answers for the group.
+    func inheritedLayer(_ key: SettingsKey) -> SettingsLayerKind? {
+        key.resolvedTogether.lazy.compactMap { self.inherited($0).layer }.first
+    }
+
+    /// The reset button's tooltip: what goes, and what applies instead.
+    func resetHelp(_ key: SettingsKey) -> String {
+        guard key.resolvedTogether.count > 1 else {
+            return "Remove this saved choice for \(key.label). The inherited value is \(key.describe(inherited(key).value))."
+        }
+        let going = held(with: key)
+        let after = key.resolvedTogether.filter { going.contains($0) || inherited($0).layer != nil }
+            .map { "\($0.label): \($0.describe(inherited($0).value))" }
+        return "Remove the saved choices for \(going.map(\.label).joined(separator: ", ")). They are inherited together. The inherited values are \(after.joined(separator: "; "))."
     }
 
     /// Store `value` in the edited layer. A key only the general layer may hold always goes there.
     func set(_ key: SettingsKey, _ value: SettingsValue) {
         let source = SettingsSource.setByUser(Date())
-        if effectiveScope == .general || !key.allowed(in: .collection) {
+        if editsGeneral(key) {
             problem = store.setGeneral(key, value, source: source) ? nil : (store.lastProblem ?? "The change could not be saved.")
             return
         }
@@ -80,13 +107,17 @@ final class SettingsScopeModel: ObservableObject {
         }
     }
 
-    /// Remove the edited layer's own value, so the inherited one applies again.
+    /// Remove the edited layer's own value, with any that resolve with it, so the inherited one applies again.
     func reset(_ key: SettingsKey) {
-        if effectiveScope == .general || !key.allowed(in: .collection) {
-            problem = store.resetGeneral(key) ? nil : store.lastProblem
+        if editsGeneral(key) {
+            var general = store.general
+            for k in key.resolvedTogether { general.reset(k) }
+            problem = store.replaceGeneral(general) ? nil : store.lastProblem
             return
         }
-        updateCollection { $0.collection.reset(key) }
+        updateCollection { doc in
+            for k in key.resolvedTogether { doc.collection.reset(k) }
+        }
     }
 
     func updateCollection(_ change: (inout CollectionSettingsDocument) -> Void) {
@@ -113,13 +144,29 @@ final class SettingsScopeModel: ObservableObject {
         }
     }
 
-    /// The values the collection holds itself, for the scope bar's list.
+    /// The settings the collection holds itself, for the scope bar's list: one row per key, and one row (its first held
+    /// key) for the writing answers, which are kept and reset together.
     var heldKeys: [SettingsKey] {
         guard let doc else { return [] }
         return doc.collection.entries.keys.map(SettingsKey.init(rawValue:))
-            .filter { doc.collection.entry($0) != nil }
-            .sorted { $0.label < $1.label }
+            .filter { key in
+                doc.collection.entry(key) != nil
+                    && key.resolvedTogether.first { doc.collection.entry($0) != nil } == key
+            }
+            .sorted { $0.heldLabel < $1.heldLabel }
     }
+
+    /// What the collection holds in a `heldKeys` row, one line per value.
+    func heldLines(_ key: SettingsKey) -> [String] {
+        let keys = key.resolvedTogether
+        guard keys.count > 1 else { return [key.describe(resolve(key).value)] }
+        return keys.compactMap { k in doc?.collection.entry(k).map { "\(k.label): \(k.describe($0.value))" } }
+    }
+}
+
+extension SettingsKey {
+    /// The name of this key's row in the list of settings a collection holds.
+    var heldLabel: String { resolvedTogether.count > 1 ? "Documents and writing" : label }
 }
 
 extension ResolvedSetting {
@@ -158,15 +205,14 @@ struct UseInheritedSettingButton: View {
     let key: SettingsKey
 
     var body: some View {
-        let inherited = scope.inherited(key)
-        let title = switch inherited.layer {
+        let title = switch scope.inheritedLayer(key) {
         case .project?: "Use Project Setting"
         case .general?: "Use General Setting"
         default: "Use App Default"
         }
         Button(title) { scope.reset(key) }
             .controlSize(.small)
-            .help("Remove this saved choice for \(key.label). The inherited value is \(key.describe(inherited.value)).")
+            .help(scope.resetHelp(key))
     }
 }
 

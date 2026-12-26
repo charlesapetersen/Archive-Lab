@@ -5425,6 +5425,19 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsLayers.swift:581-596` (`SettingsResolver.resolvedEntry(_:)`), `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/Settings/SettingsScope.swift:55-65,84-90,117-122,156-171` (`SettingsScopeModel.inherited(_:)`, `reset(_:)`, `heldKeys`, `UseInheritedSettingButton`), `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/Settings/SettingsGeneralTab.swift:145-157`.
 - **Would confirm it:** a failing-first test in `SettingsLayersTestDriver` (and `SettingsScopeModel`) with Project `languages = ["he"], mix = ["handwritten": 100]` and Collection `languages = ["en"], mix = ["printed": 100]`: after `scope.reset(.languages)`, asserting `scope.resolve(.languages).value == ["he"]` (currently returns `[]`, `layer == nil`) and after `scope.reset(.mix)`, observing `mix` drops to built-in default while `strata` remains from `collection`.
 - **Would clear it:** align `SettingsScopeModel` (`heldKeys`, `inherited(_:)`, `reset(_:)`, and `UseInheritedSettingButton`) with `mixGroup` atomicity — e.g. resetting the whole `mixGroup` together (and displaying it as one grouped writing/mix hold in `heldKeys` or resetting all `mixGroup` keys when any is reset so the resolved value matches `scope.inherited(key)` verbatim).
-- **Status:** Open — queued as `W49.proc-s455-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s455-verify`, Claude Opus 5.6). 14 checks failed on the unpatched reset code. The writing answers are now held, inherited and reset together, matching `SettingsResolver.resolvedEntry(_:)`.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s455-verify (Claude Opus 5.6) — confirmed & fixed; checked in the VM.
+
+
+### S-456 · test-settings-tabs.sh fails: the S-383 check still expects the old Gemini guidance wording
+
+- **Raised:** 2026-12-25 · W49.proc-s455-verify · Claude Opus 5.6 at `33f83c56e`.
+- **Suspected behaviour:** `test-settings-tabs.sh` exits 1 with one failure, `S-383 Gemini guidance names the reading choices in plain language`. The check requires the phrase "historical handwriting", while `LocalAgentSpec.geminiModelGuidance` says "historical Hebrew handwriting". The narrower wording looks deliberate: `77f2d80a4` (`W46.p27-gemini-effort-evidence`) offers Medium only for identified historical Hebrew handwriting. That points to a stale check rather than wrong guidance.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsTabsTestDriver.swift` (the S-383 check), `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Models/LocalAgentSpec.swift` (`geminiModelGuidance`).
+- **Would confirm it:** run `test-settings-tabs.sh` on unpatched `main`, and find the commit that changed the guidance.
+- **Would clear it:** the check expects the current Hebrew-only wording and still rejects model IDs, multipliers and "strict accuracy".
+- **Status:** Open — queued as `W49.proc-s456-verify` `(agent: !claude)`.
+- **History:**
+  - 2026-12-25 W49.proc-s455-verify — raised (S3; seen in a suite run, code read).

@@ -796,6 +796,66 @@ final class SettingsTabsUITests: XCTestCase {
         XCTAssertEqual(monthFirst.value.map { String(describing: $0) }, "1", "the collection inherits month first again")
     }
 
+    /// S-455: a collection's writing answers are one held row, and "Use Project Setting" restores the project's answers
+    /// rather than the app's defaults.
+    func testWritingAnswersReturnToTheProjectsTogether() throws {
+        // The spending journey's scratch store keeps this project out of the app's own settings; it asks for this layout.
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let out = root.appendingPathComponent("out", isDirectory: true)
+        let hidden = out.appendingPathComponent(".archivesuite", isDirectory: true)
+        for folder in [hidden, root.appendingPathComponent("state"), root.appendingPathComponent("backup")] {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        }
+        func entry(_ type: String, _ value: Any) -> [String: Any] {
+            ["value": ["type": type, "value": value], "source": ["setByUser": ["_0": "2026-12-25T12:00:00Z"]]]
+        }
+        func layer(_ kind: String, _ name: String, _ id: String, _ entries: [String: Any]) -> [String: Any] {
+            ["id": id, "kind": kind, "name": name, "entries": entries]
+        }
+        let project = UUID().uuidString
+        let general: [String: Any] = [
+            "schemaVersion": 1, "ledger": [Any](), "general": layer("general", "General", UUID().uuidString, [:]),
+            "projects": [layer("project", "Hebrew Letters", project, [
+                "languages": entry("strings", ["he"]), "mix": entry("numbers", ["handwritten": 100])])],
+        ]
+        let collection: [String: Any] = [
+            "schemaVersion": 1, "createdAt": "2026-12-25T12:00:00Z", "projectID": project, "projectName": "Hebrew Letters",
+            "collection": layer("collection", "out", UUID().uuidString, [
+                "languages": entry("strings", ["en"]), "mix": entry("numbers", ["printed": 100]),
+                "strata": entry("numbers", ["print": 100])]),
+        ]
+        let file = hidden.appendingPathComponent("collection-settings.json")
+        try JSONSerialization.data(withJSONObject: general)
+            .write(to: root.appendingPathComponent("state/settings-general.json"))
+        try JSONSerialization.data(withJSONObject: collection).write(to: file)
+        app.launchArguments = UITestLaunch.arguments([
+            "-APUITestMode", "-APUITestMoneyJourney", "-APUITestMonthlyLimit", "50",
+            "-APUITestOutputDirectory", out.path, "-offerExperimentalRoutes", "NO",
+        ])
+        app.launchEnvironment["ARCHIVEPROC_TEST_BACKUP_ROOT"] = root.appendingPathComponent("backup").path
+
+        guard let settings = launch() else { return }
+        XCTAssertTrue(app.showSettingsPanel("General"))
+        app.expandScopeDisclosure()
+        let held = settings.buttons["ap.settings.collection.held"].firstMatch
+        XCTAssertTrue(held.waitForExistence(timeout: 5), settings.debugDescription)
+        bringIntoView(held, in: settings)
+        XCTAssertTrue(held.label.contains("1 setting held"), held.debugDescription)
+        let reset = settings.buttons["ap.settings.held.reset.mix"].firstMatch
+        if !reset.exists { held.click() }
+        XCTAssertTrue(reset.waitForExistence(timeout: 5), settings.debugDescription)
+        bringIntoView(reset, in: settings)
+        XCTAssertEqual(reset.label, "Use Project Setting")
+        shoot(settings, "settings-held-writing-answers")
+        reset.click()
+        XCTAssertTrue(settings.descendants(matching: .any)["ap.settings.collection.none"].firstMatch
+            .waitForExistence(timeout: 5), "the collection holds nothing of its own")
+        shoot(settings, "settings-held-writing-answers-reset")
+        let saved = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        XCTAssertEqual(((saved["collection"] as? [String: Any])?["entries"] as? [String: Any])?.count, 0)
+        XCTAssertEqual(saved["projectID"] as? String, project, "the collection stays in its project")
+    }
+
     /// An Advanced setting in use is named on Processing, with View and Reset (§5.5). It starts with nothing Advanced in
     /// use whatever ran before it in the guest, and presses the dialog's own Reset: a general setting an earlier test left
     /// (a money ceiling, Keep pages on this Mac) puts a row Reset on Processing too (W49.proc-fix-advanced-reset-uitest-order).

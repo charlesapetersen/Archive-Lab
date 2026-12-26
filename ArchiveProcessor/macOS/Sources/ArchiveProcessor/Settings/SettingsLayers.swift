@@ -339,6 +339,13 @@ struct SettingsKey: Hashable, Sendable, RawRepresentable {
 }
 
 extension SettingsKey {
+    /// The keys whose values always come from the same layer as this one's (`SettingsResolver.resolvedEntry`): the
+    /// writing answers together, any other key alone. A layer gives them up together or the rest hide the inherited ones.
+    var resolvedTogether: [SettingsKey] {
+        let mixGroup = CollectionInterviewAnswers.mixGroup
+        return mixGroup.contains(self) ? mixGroup : [self]
+    }
+
     /// The name the Settings window shows, in words a user can explain from the screen.
     var label: String {
         if isOverride {

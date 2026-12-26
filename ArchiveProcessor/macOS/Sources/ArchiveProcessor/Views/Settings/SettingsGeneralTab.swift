@@ -147,11 +147,17 @@ struct SettingsGeneralTab: View {
                 ForEach(held, id: \.self) { key in
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(key.label)
-                            Text(key.describe(scope.resolve(key).value)).font(.caption).foregroundStyle(.primary)
+                            Text(key.heldLabel)
+                            ForEach(scope.heldLines(key), id: \.self) {
+                                Text($0).font(.caption).foregroundStyle(.primary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("ap.settings.held.\(key.rawValue)")
                         Spacer()
                         UseInheritedSettingButton(key: key)
+                            .accessibilityIdentifier("ap.settings.held.reset.\(key.rawValue)")
                     }
                 }
             }

@@ -2,6 +2,13 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — “Use Project Setting” dropped a collection's writing answers to the app's defaults
+
+- Kinds of document, languages, scripts, period, test sets and historical Hebrew handwriting are inherited together.
+  Settings listed them separately, and removing one gave the app's default rather than the project's or your general
+  answer. They are now one row, and its button returns all of them to the inherited answers.
+  (accepted: S-455, fixed by W49.proc-s455-verify)
+
 ## FIXED (2026-12-25) — Two-column articles and books could lose their note and reference links
 
 - A portrait two-column document of four or more pages was read as scans of facing pages, so its endnotes
