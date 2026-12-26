@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 590,
-    "tier1_strata": 367,
-    "clusters_total": 1772,
-    "pages_total": 13159,
+    "strata_total": 597,
+    "tier1_strata": 371,
+    "clusters_total": 1794,
+    "pages_total": 13242,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,25 +184,25 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 169,
-      "2_degraded_microfilm": 51,
+      "2_degraded_microfilm": 53,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 190,
-      "5_pre_modern_paleography": 457,
+      "5_pre_modern_paleography": 474,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 543,
+      "excluded_atlas_only": 546,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
-      "eligible": 959,
-      "excluded": 543,
-      "pending": 270
+      "eligible": 976,
+      "excluded": 546,
+      "pending": 272
     },
     "by_convention_flags_status": {
-      "pending_audit": 1772
+      "pending_audit": 1794
     },
     "by_difficulty_rating": {
-      "pending": 1772
+      "pending": 1794
     }
   },
   "strata": {
@@ -5890,6 +5890,15 @@
         "N415:n415-il-baretti-1926-iii-1"
       ]
     },
+    "N416": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N416:en-colnett-1798-microfiche"
+      ]
+    },
     "N417": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -5897,6 +5906,32 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N417:it-lecco-brigata-1945"
+      ]
+    },
+    "N418": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 9,
+      "source_cluster_ids": [
+        "N418:011",
+        "N418:016",
+        "N418:032",
+        "N418:033",
+        "N418:034",
+        "N418:037",
+        "N418:042",
+        "N418:047",
+        "N418:049"
+      ]
+    },
+    "N419": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N419:hy-panarmenian-1912-1920-tables"
       ]
     },
     "N42": {
@@ -5935,6 +5970,49 @@
         "N42:ybl7",
         "N42:ybl8",
         "N42:ybl9"
+      ]
+    },
+    "N420": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 8,
+      "source_cluster_ids": [
+        "N420:001",
+        "N420:017",
+        "N420:025",
+        "N420:028",
+        "N420:031",
+        "N420:062",
+        "N420:313",
+        "N420:321"
+      ]
+    },
+    "N421": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N421:it-leopardi-virtu-1811"
+      ]
+    },
+    "N423": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N423:fr-manifeste-1847-microfiche"
+      ]
+    },
+    "N424": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N424:wikisource-la-ribbeck-1897-teubner"
       ]
     },
     "N44": {
@@ -54231,6 +54309,39 @@
       ],
       "fineweb2_below_100m": false
     },
+    "N416:en-colnett-1798-microfiche": {
+      "source_cluster_id": "N416:en-colnett-1798-microfiche",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N416",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "eng_Latn",
+      "fineweb2_pairs": [
+        "eng_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
     "N417:it-lecco-brigata-1945": {
       "source_cluster_id": "N417:it-lecco-brigata-1945",
       "category": "2_degraded_microfilm",
@@ -54261,6 +54372,336 @@
       "lang_script_family": "ita_Latn",
       "fineweb2_pairs": [
         "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:011": {
+      "source_cluster_id": "N418:011",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1469)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:016": {
+      "source_cluster_id": "N418:016",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1485)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:032": {
+      "source_cluster_id": "N418:032",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1450–1570)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:033": {
+      "source_cluster_id": "N418:033",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1559)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:034": {
+      "source_cluster_id": "N418:034",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (c. 1560)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:037": {
+      "source_cluster_id": "N418:037",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (c. 1570)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:042": {
+      "source_cluster_id": "N418:042",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1570 (copy 1595))."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:047": {
+      "source_cluster_id": "N418:047",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1568–1571)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N418:049": {
+      "source_cluster_id": "N418:049",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1500–1599)."
+      },
+      "stratum": "N418",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N419:hy-panarmenian-1912-1920-tables": {
+      "source_cluster_id": "N419:hy-panarmenian-1912-1920-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N419",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Armn",
+      "lang_script_family": "hye_Armn",
+      "fineweb2_pairs": [
+        "hye_Armn"
       ],
       "fineweb2_below_100m": false
     },
@@ -55253,6 +55694,369 @@
         "chr_Cher"
       ],
       "fineweb2_below_100m": true
+    },
+    "N420:001": {
+      "source_cluster_id": "N420:001",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:017": {
+      "source_cluster_id": "N420:017",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:025": {
+      "source_cluster_id": "N420:025",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:028": {
+      "source_cluster_id": "N420:028",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:031": {
+      "source_cluster_id": "N420:031",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:062": {
+      "source_cluster_id": "N420:062",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:313": {
+      "source_cluster_id": "N420:313",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N420:321": {
+      "source_cluster_id": "N420:321",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1340–1651 (late medieval & early modern Italian merchant ledgers, ricordanze & account books))."
+      },
+      "stratum": "N420",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N421:it-leopardi-virtu-1811": {
+      "source_cluster_id": "N421:it-leopardi-virtu-1811",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N421",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N423:fr-manifeste-1847-microfiche": {
+      "source_cluster_id": "N423:fr-manifeste-1847-microfiche",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N423",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N424:wikisource-la-ribbeck-1897-teubner": {
+      "source_cluster_id": "N424:wikisource-la-ribbeck-1897-teubner",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": true,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N424",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N44:commons-mahdawi-diwan-3": {
       "source_cluster_id": "N44:commons-mahdawi-diwan-3",

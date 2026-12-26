@@ -598,7 +598,8 @@
     "n419_hy_panarmenian_1912_1920_tables.py": "09652757c834e89a8d156a645d4d9ca51c6032ee9ba82598c1c76a83d885500a",
     "n420_it_newberry_ledgers.py": "7d877d82fe8ee6fcb291ff7601bca81c53d200765dc915f640d98f3212607e99",
     "n421_it_leopardi_virtu_1811.py": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c",
-    "n424_la_ribbeck_1897_wikisource.py": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65"
+    "n424_la_ribbeck_1897_wikisource.py": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65",
+    "n423_fr_manifeste_1847_microfiche.py": "25bdd3d9f303ace96a396ca6863b8606c9690af8eaaaf12a4ae49fc0c54b968b"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5795,6 +5796,15 @@
       "review_evidence": "Twelve visually inspected Latin critical-edition pages (1980-2010x3146 RGB PNGs; 2x q=4 pp. 3/157 + 10x q=3; 17,099 chars, 237 lines). Zero leaked wiki/template/HTML markup; editorial angle brackets (<non>, <iám>, <si>), Greek sigla (ω, φ, ψ, χ), superscript hand indices, interlinear correction glyphs (aͦre, oͮloreste), and marginal line numbers preserved. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 81.06 MB peak RSS): 0 metadata hits, 55 unrelated German-book text hits, 0/638 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
       "script_sha256": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65",
       "sha256": "7a3a26af0abdd80f64bd598f70b1e5ecd96d979fbc35da5ee0e3419ca9473c9f",
+      "url_field": "reference_url"
+    },
+    "N423": {
+      "gt_origin": "external-human-verified",
+      "host": "fr.wikisource.org",
+      "notes": "13 degraded pages of a French Canadian political pamphlet (Québec: Fréchette & Frère, 1847), CIHM 34127 microfiche. Degradation: washed-out and missing letters (parts of words gone on DjVu 7; strong on 18, 20, 22), gutter shadow over line starts on odd book pages, broken type. The reference is the edition exactly as pinned, with no amendment. It is lightly normalized rather than strictly diplomatic: modern punctuation spacing, typographic apostrophes, and a few silently modernized or misread words (for example DjVu 6 'et' for printed 'ou de', DjVu 21 'changements' for 'changemens'). These add a small, equal error floor to every reader; a perfect reading does not score exactly zero.",
+      "publisher": "French Wikisource ProofreadPage, all pages Validated (CC BY-SA 4.0; scans: CIHM 34127 microfiche via Wikimedia Commons, Public Domain)",
+      "review_evidence": "Every page is Wikisource level 4 (Validated by a second contributor). An agent viewed the pages at reading size for page selection only, and has not checked them word for word or changed any reference text. Of 28 DjVu pages, 15 were left out: front matter and tables (1-3, 28), quotations whose line-initial quote marks the edition drops (4, 5, 8, 10, 11, 13, 14), line ends lost at the frame (12, 24, 26), and a printed word absent from the reference (23). Two builds from the pinned DjVu and revisions are byte-identical.",
+      "sha256": "b98a2b3c2e5c7a7b38f5963c887dd1d620a6307a687fe7f9245f207814f85ef6",
       "url_field": "reference_url"
     }
   }
