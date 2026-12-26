@@ -5449,3 +5449,91 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **History:**
   - 2026-12-25 W49.proc-s455-verify — raised (S3; seen in a suite run, code read).
   - 2026-12-25 W49.proc-s456-verify (Gemini Neon) — confirmed failing-first on unpatched build, verified Hebrew-only wording intent (`7584b9fd6` / `77f2d80a4`), updated both checks.
+
+### S-457 · Front-matter delimiter injection & silent truncation via unescaped line terminators in `tags` flow lists
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** `FrontMatterCodec.quoteScalar` checks `BlockParser.containsLineTerminator(s)` and escapes `\r`/`\n`, whereas `quoteFlowElement` does not escape `\r` or `\n`, `needsQuoting` checks `\n` without checking `\r`, and `parseFlowList` (line 455) appends literal `n`/`r` rather than decoding `\n`/`\r`. A tag containing `\n---\n` injects a front-matter closing delimiter, truncating all subsequent front-matter keys (`roundup`, `zotero`, `created`, `modified`, `unknownFrontMatter`) into `trailingBodyRaw` and dropping remaining tags. A tag containing `\nroundup: true` injects/overwrites arbitrary keys; a lone `\r` splits the physical line unquoted.
+- **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:432-474,687-727` (`parseFlowList`, `needsQuoting`, `needsQuotingInFlow`, `quoteFlowElement`, `emitFlowList`).
+- **Would confirm it:** round-trip an `Item` with `tags = ["a\n---\nbody", "important"]`, `roundup = true` through `FrontMatterCodec.decode(FrontMatterCodec.encode(item))` and observe `tags` becomes `["[\"a"]`, `roundup` becomes `false`, and `trailingBodyRaw` receives the truncated front-matter tail.
+- **Would clear it:** check `BlockParser.containsLineTerminator` in `needsQuoting`/`quoteFlowElement`, escape `\r`/`\n` in `quoteFlowElement`, and decode `\r`/`\n` in `parseFlowList` so round-trip preserves exact tags and front matter.
+- **Status:** `open` — queued as `W50.beta5-h-s457-frontmatter-flow-injection` `(agent: !gemini)` (S1).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S1; verified directly at `d3a7a9128`).
+
+### S-458 · `FrontMatterCodec.parseZoteroBlock` silently drops first-line unknown keys, partial entries, and entries after a blank line
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** Three silent drops in `parseZoteroBlock`: (1) an unknown key on the opener line (`  - futureKey: foo`) stores the `- ` prefix inside `rawLines`, which `encode` (lines 129–143) emits at the end of the item as a new list item missing `selectLink`/`itemKey`/`library`, causing the next `decode` to drop it in `flushCurrent()`; (2) `while j < lines.count && isIndented(lines[j])` (line 580) exits on a blank line, dropping subsequent entries; (3) partial/malformed entries missing any of `selectLink`/`itemKey`/`library` or unknown-key-only entries are silently dropped instead of preserved verbatim.
+- **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:129-143,559-606` (`encode`, `parseZoteroBlock`).
+- **Would confirm it:** round-trip twice a Zotero block whose opener line is `  - futureKey: foo` (with valid `selectLink`/`itemKey`/`library` below) and assert `futureKey: foo` survives — currently dropped on the second round-trip. Also test a blank line between two Zotero entries.
+- **Would clear it:** strip `- ` opener prefix when storing first-line unknown keys, allow blank lines inside `zotero:`, and preserve partial/unrecognized entries verbatim.
+- **Status:** `open` — queued as `W50.beta5-h-s458-frontmatter-zotero-roundtrip` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-459 · Blank line inside block-form `tags:` or `additional_dates:` silently drops all subsequent entries
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** `parseList` (line 418) checks `isIndented(lines[j])` and `parseAdditionalDates` (line 535) checks `isIndented(lines[j]) || isListEntryOpener(lines[j])`. For an empty line `""`, both return `false`, terminating the loop early. `parseFrontMatter` then skips subsequent indented lines via `!keyPart.contains(" ")`, silently dropping every remaining tag or additional-date entry.
+- **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:418,535` (`parseList`, `parseAdditionalDates`).
+- **Would confirm it:** decode front matter with two `additional_dates:` (or block-form `tags:`) entries separated by a blank line and assert count is 2 — currently returns 1.
+- **Would clear it:** skip blank lines that are followed by indented/list-opener continuation lines in both parsers.
+- **Status:** `open` — queued as `W50.beta5-h-s459-frontmatter-block-blank-lines` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-460 · `SegmentPDFExport.applyReviewedFields` silently drops inherited `documentDate.uncertain = true`
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** When a Manual Review edits a document's date text without toggling the `uncertain` checkbox (`review.entries[.date] != nil`, `review.uncertain == nil`), `applyReviewedFields` computes `"uncertain": field == .date && review.uncertain == true`, silently overwriting an inherited `documentDate.uncertain = true` with `false`. The in-place save path (`ReaderManualReviewMetadata.swift:397`) preserves it via `reviewed.uncertain ?? value(old?.documentDate)?.uncertain ?? false`.
+- **Where:** `ArchiveReader/macOS/Sources/ArchiveReader/Core/SegmentPDFExport+ManualReview.swift:402-407` (`SegmentPDFExport.applyReviewedFields`).
+- **Would confirm it:** prepare a Manual Review export for a document with inherited `documentDate = {"date": "1920", "uncertain": true}`, set `entries[.date]` to `"1921"` leaving `uncertain = nil`, and assert exported `documentDate.value.uncertain == true` — currently `false`.
+- **Would clear it:** preserve inherited `uncertain` flag when `review.uncertain == nil`, matching `ReaderManualReviewMetadata.swift:397`.
+- **Status:** `open` — queued as `W50.beta5-h-s460-export-date-uncertain` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-461 · `publishCloudContainer` leaks staged `edge.name` on pre-swap failure and misreports it as `recoveryRequired`
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** `CatalogueWriter.publishCloudContainer` creates `edge.name` (`.archivesuite-cloud-<before>-<after>.json`) with `O_CREAT | O_EXCL` at line 62. Any failure before `swapContainer` (line 90) — write error/`ENOSPC`, `fcopyfile`/`fsync`, metadata mismatch, `readCloudContainer`, `validate()` throwing `CancellationError` or `changed`, or version mismatch — jumps to the outer `catch` (lines 113–115) without unlinking `edge.name`, permanently leaking up to 64 MB and throwing `Failure.recoveryRequired` even though `containers.json` was never swapped. Similarly, `retainCloudParent` creates ancestry edge files before `commit`/`publishCloudContainer` and leaves them orphaned on later failure.
+- **Where:** `packages/ArchiveCore/Sources/ArchiveCore/Catalogue/CatalogueCloudContainerWriter.swift:62-115` (`publishCloudContainer`); `packages/ArchiveCore/Sources/ArchiveCore/Catalogue/CatalogueCloudSyncWriter.swift:123,149,201-211` (`reconcileCloudCopy`, `reconcileCloudContainer`, `retainCloudParent`).
+- **Would confirm it:** call `publishCloudContainer` with a `validate` closure that throws `CancellationError()` on its second invocation (line 84, pre-swap); assert it throws `Failure.recoveryRequired` instead of `CancellationError` and leaves `edge.name` on disk while `containers.json` is unchanged.
+- **Would clear it:** unlink `edge.name` and rethrow the original error on pre-swap failures; only report `recoveryRequired` after `swapContainer` has executed. Clean up newly created `retainCloudParent` edges when the following commit/publish fails.
+- **Status:** `open` — queued as `W50.beta5-h-s461-cloud-container-stage-leak` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-462 · `qpdf` exit code 3 (warnings) silently accepted with stderr discarded and no content-stream/image verification
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** `SearchableArchival.run` defaults to `allowWarnings: true` (used by `prepare` lines 135/159 and `jsonShape`), and `ScannedPDFSpreads.writeSplitCopy` accepts `[0, 3].contains(process.terminationStatus)` (line 223). On exit 3 ("succeeded with warnings"), `qpdf`'s stderr is discarded and neither `check()` nor read-back renders pages or verifies content/image streams or font dictionaries. If `qpdf` repairs a damaged PDF by dropping/truncating an image XObject or font while leaving text intact, the degraded/blank output passes verification silently.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/SearchableArchival.swift:135,159,168-214,276-304`; `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFSpreads.swift:223-226,249-256`.
+- **Would confirm it:** pass a 1-page searchable PDF with a corrupted image stream length/dictionary (so `qpdf` warns and exits 3 while dropping the image) through `SearchableArchival.data` or `ScannedPDFSpreads.writeSplitCopy`; assert it succeeds silently with a blank rendered page.
+- **Would clear it:** refuse or surface `qpdf` exit 3 warnings (passing `allowWarnings: false` or logging/failing on stream-repair warnings) and verify image/content integrity on read-back where warnings are permitted.
+- **Status:** `open` — queued as `W50.beta5-h-s462-qpdf-exit3-warnings` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-463 · `SearchableArchival.prepare(..., replacing:)` uses `--empty --pages`, silently stripping document-level catalog entries
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** Single-page replacement via `SearchableArchival.prepare(..., replacing:)` invokes `qpdf --empty --pages <before> <replacement> <after> -- merged.pdf` (line 135), creating a fresh empty catalog and silently discarding `/Outlines`, `/PageLabels`, `/Names`, `/StructTreeRoot`, `/Lang`, `/ViewerPreferences`, and `/Info`. `check()` (lines 168–214) does not verify any of those catalog entries or `/CropBox`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/SearchableArchival.swift:124-135,168-214`; caller `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/PDFGenerator+DateEvidence.swift:190` (`searchableRewrite`).
+- **Would confirm it:** build a 2-page PDF with an outline bookmark pointing to page 2 and a `/PageLabels` entry; replace page 1 via `SearchableArchival.data([url], pageHeaders: [nil, nil], replacing: (0, newPageURL))`. Assert it succeeds `check()` while `outlineRoot` is `nil` and `/PageLabels` is absent.
+- **Would clear it:** use the source PDF as qpdf's main input (preserving catalog entries) when `replacing != nil`, or carry over catalog entries explicitly and assert them in `check()`.
+- **Status:** `open` — queued as `W50.beta5-h-s463-searchable-replace-catalog` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-464 · `ScannedPDFSpreads.writeSplitCopy` read-back only checks `annotations.count`, missing broken `GoTo` targets
+
+- **Raised:** 2026-12-26 · W50.beta5-h-audit-skimmed-core · Gemini Helium (Medium) at `d3a7a9128`.
+- **Suspected behaviour:** When an unsplit page contains a `GoTo` link annotation targeting a page that is approved for splitting, `writeSplitCopy` omits the split page object from qpdf's `.` selection and inserts rendered JPEG pages from `halves.pdf`. On read-back, line 255 checks only `new.annotations.count == old.annotations.count` (unlike `SearchableArchival.annotationsAgree`), so broken/nil destinations pass verification silently.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFSpreads.swift:108,207,249-256` (`writeSplitCopy`).
+- **Would confirm it:** create a 2-page PDF where page 1 is a 2-up spread and page 2 has a `GoTo` link annotation targeting page 1; run `ScannedPDFSpreads.writeSplitCopy` splitting page 1 and assert it succeeds while the link annotation on page 3 has a broken/nil destination.
+- **Would clear it:** verify annotation types, bounds, contents, URLs, and valid `GoTo` destinations (and reject or remap unsplit-page links pointing to split pages).
+- **Status:** `open` — queued as `W50.beta5-h-s464-spreads-goto-readback` `(agent: !gemini)` (S2).
+- **History:**
+  - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
