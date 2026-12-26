@@ -1039,10 +1039,12 @@
             "format_note": "medieval MS",
             "script": "Latn",
             "period": "1220–1380",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N378"
+            ],
+            "status_hint": "covered",
             "lead": "Handschriftencensus / e-codices / BSB",
-            "notes": "",
+            "notes": "Closed by N378 (2026-12-25): BSB Munich Cgm 19 (Parzival Hs. G, ~1250, 12p, 2,583 lines, 73,524 chars, Tier 2 external-human-unreviewed, publish_image=false).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21652,6 +21654,13 @@
       "region": "Europe",
       "country": "Finland",
       "modality": "type"
+    },
+    "N378": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-middle-high-german-13c-14c",
+      "note": "12 undamaged 3-column Gothic Textualis parchment folios (2,583 lines, 73,524 chars, ~1250) from Wolfram von Eschenbach, Parzival, BSB Munich Cgm 19 (Hs. G; DHBern/parzival-digitalfaksimile-cgm19, DOI 10.24894/978-3-7965-4223-7, publish_image=false). Distinct witness from CHURRO-DS parzival/d-* (Cod. Sang. 857): 0/575 passage hits, 0/99,491 SHA hits, 0/28,080 held-out perceptual hits."
     }
   },
   "updated_date": "2026-12-25",
