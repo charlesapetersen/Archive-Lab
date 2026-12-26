@@ -619,7 +619,8 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n443_ta_kalvettil_1983_tables.py": "8b05fa4179cdf5e6dff0f6fa902e164b9dd6d1cdbfbcf564fab44565416654b9",
-    "n445_te_divyadesa_1997_tables.py": "796e1fe6180d910bc843c516f57bbf2d828c6a8ad6009a846c822dc395dd63ee"
+    "n445_te_divyadesa_1997_tables.py": "796e1fe6180d910bc843c516f57bbf2d828c6a8ad6009a846c822dc395dd63ee",
+    "n446_hy_sae10_1984_tables.py": "951082785b39e3adf414997942cd405f90e87e143986b34128cea3598e056f79"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -6031,6 +6032,16 @@
       "review_evidence": "Visual check on rendered title pages (p.1, p.2) and all 11 selected body pages inspected (p.351, p.353-p.362; plus p.352 rejected for faded ink on row 6, and p.364 inspected) confirmed crisp, unclipped, watermark-free 1997 Telugu typeset 3-column borderless hymn index tables with hand-drawn stippled section boxes and printed inline Tamil ழி glyphs. Zero leaked wiki/XML/HTML markup asserted. Byte-for-byte deterministic staging verified (stage_N445 == stage_N445_check). Clean CHURRO-DS cbeaba69 audit (fast index, 73.52 MB peak RSS): 0 Telugu records, 4 script-regex hits, 0 metadata/text/passage/exact-image/held-out/intra-draw/manifest matches. Dual-mirrored 26/26 files (4,041,142 B) SHA-256 verified.",
       "script_sha256": "796e1fe6180d910bc843c516f57bbf2d828c6a8ad6009a846c822dc395dd63ee",
       "sha256": "4613d1e0af507af7158d10a5e92dd8541be54ec242159c5ec49df0d9be72346f",
+      "url_field": "reference_url"
+    },
+    "N446": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "hy.wikisource.org",
+      "notes": "1984 Armenian encyclopedia census, demographic, administrative-territorial, publishing & industrial statistical tables: Հայկական Սովետական Հանրագիտարան, հատոր 10 (Ռուսամ-ՍՍՀՄ) (Soviet Armenian Encyclopedia, Vol. 10, Yerevan, 1984; Wikimedia Commons File:Հայկական Սովետական Հանրագիտարան (Soviet Armenian Encyclopedia) 10.djvu, 736 pp., 4696x5796 native, 64,526,877 B, SHA-1 f850b3fa57accd3c8ca3cdba279ac8378b443dcb, CC BY-SA 3.0, publish_image=false). Armenian Wikisource ProofreadPage verbatim text across 12 visually inspected pages (4 q=4 validated: DjVu pp. 682, 719, 720, 723; 8 q=3 proofread: DjVu pp. 542, 552, 553, 555, 557-560): 23 tables, 579 rows, 3,133 non-empty cells, 64,824 NFC chars (39,144 Armenian / 60.39%, 8,897 digits), 675 lines. Includes structured tables.json sidecar (SHA-256: 77c44f64af4f163344784e5de24b070421bcb95b52b3078e16d7aff019b63edf) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Armenian cluster completing 2-cluster Armn cap alongside N419).",
+      "publisher": "Armenian SSR Academy of Sciences / Chief Editorial Board of the Armenian Encyclopedia, Yerevan, 1984 (CC BY-SA 3.0 on Wikimedia Commons); Armenian Wikisource ProofreadPage (CC BY-SA 4.0)",
+      "review_evidence": "Visual inspection of title page (p.3: ԵՐԵՎԱՆ 1984), colophon (p.735), and all 12 selected body pages (p.542, p.552, p.553, p.555, p.557-560, p.682, p.719, p.720, p.723) confirmed crisp, unclipped, watermark-free 1984 Armenian statistical tables with rotated headers, multi-level spans, curly-brace row groupings, and 3-column surrounding encyclopedia prose. Zero leaked wiki/XML/HTML markup asserted (fixed TABLE_RE for p.723's literal curly-brace cell '| rowspan=\"2\" |}'). Byte-for-byte deterministic staging verified (stage_a == stage_b). Clean CHURRO-DS cbeaba69 audit (fast index, 50.05 MB peak RSS): 0 Armenian records, 7 script-regex hits, 0 metadata/text/passage/exact-image/held-out/intra-draw/manifest matches. Dual-mirrored 26/26 files (17,108,220 B) SHA-256 verified.",
+      "script_sha256": "951082785b39e3adf414997942cd405f90e87e143986b34128cea3598e056f79",
+      "sha256": "f8424d34b2335fccf34fc7ce481ddefad6a0e4aeeaaa7cbd1449b4bd4b0958a7",
       "url_field": "reference_url"
     }
   }
