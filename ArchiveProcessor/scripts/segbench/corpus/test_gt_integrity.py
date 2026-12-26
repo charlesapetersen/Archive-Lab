@@ -22,6 +22,11 @@ class GroundTruthTests(unittest.TestCase):
         manifest.validate(self.rows, self.baseline, complete=True)
         self.assertEqual(len(self.baseline), 895)
 
+    def test_all_reviewed_strata_have_review_evidence(self):
+        strata = gt.review_record()['strata']
+        missing = [sid for sid, entry in strata.items() if not entry.get('review_evidence', '').strip()]
+        self.assertEqual(missing, [], f'gt_review.json strata missing review_evidence: {missing}')
+
     def test_no_directory_or_embedded_corrections_even_if_repinned(self):
         for source in ("parser.add_argument('references', type=Path)",
                        "parser.add_argument('--gt-dir')",

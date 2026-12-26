@@ -292,15 +292,15 @@ else
   fails=$((fails+1))
 fi
 
-# W52.bench-goals-3: unified bench-expand charter & 70/15/15 Tier rotation (2026-12-19).
+# W52.bench-goals-3: unified bench-expand charter & Tier rotation (2026-12-19; updated to 70/5/5/20 with Tier 4 by owner 2026-12-25 in 560e3d1d9).
 if grep -qF 'Single Source of Truth (Owner, 2026-12-19' "$expansion_plan" \
-   && grep -qF '70% Tier 1 / 15% Tier 2 / 15% Tier 3' "$expansion_plan" \
+   && grep -qF '70% Tier 1 / 5% Tier 2 / 5% Tier 3 / 20% Tier 4' "$expansion_plan" \
    && grep -qF 'bench_progress.py' "$expansion_plan" \
    && grep -qF 'ROTATE_TIER_WEIGHTS' ops/agent/hooks.py \
    && ! grep -qF 'ROTATE_INTERLEAVE = (("bench-depth", "bench-strata", 2),)' ops/agent/hooks.py; then
   printf '  %s bench-expand-charter\n' "$(green '✓')"
 else
-  printf '  %s bench-expand-charter — restore unified charter & 70/15/15 Tier rotation in hooks.py\n' "$(red '✗')"
+  printf '  %s bench-expand-charter — restore unified charter & 70/5/5/20 Tier rotation\n' "$(red '✗')"
   fails=$((fails+1))
 fi
 
