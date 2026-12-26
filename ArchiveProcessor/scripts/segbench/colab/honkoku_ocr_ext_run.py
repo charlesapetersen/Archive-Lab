@@ -242,9 +242,11 @@ def _default_pipeline_factory(entry: dict[str, Any]) -> tuple[Callable[[Any], li
     from huggingface_hub import hf_hub_download, snapshot_download  # noqa: PLC0415
     from transformers import AutoImageProcessor, AutoModel, AutoTokenizer  # noqa: PLC0415
 
+    key = entry.get("key", "honkoku-ocr")
     det_repo = entry["detector_repo"]
     det_rev = entry["detector_ref"]
     det_file = entry["detector_file"]
+    print(f"[{key}] downloading detector {det_repo}@{det_rev}:{det_file}", flush=True)
     det_path = Path(hf_hub_download(repo_id=det_repo, filename=det_file, revision=det_rev))
     expected_det_sha = entry.get("detector_sha256")
     if expected_det_sha:
@@ -255,6 +257,7 @@ def _default_pipeline_factory(entry: dict[str, Any]) -> tuple[Callable[[Any], li
     providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
     available = ort.get_available_providers()
     ort_providers = [p for p in providers if p in available] or ["CPUExecutionProvider"]
+    print(f"[{key}] creating ONNX detector session providers={ort_providers}", flush=True)
     det_sess = ort.InferenceSession(str(det_path), providers=ort_providers)
     det_input = det_sess.get_inputs()[0]
     det_input_name = det_input.name
@@ -283,11 +286,14 @@ def _default_pipeline_factory(entry: dict[str, Any]) -> tuple[Callable[[Any], li
 
     model_id = entry["model"]
     revision = entry["ref"]
+    print(f"[{key}] downloading model {model_id}@{revision}", flush=True)
     local_dir = snapshot_download(repo_id=model_id, revision=revision)
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"[{key}] loading model onto device={device}", flush=True)
     tok = AutoTokenizer.from_pretrained(local_dir)
     proc = AutoImageProcessor.from_pretrained(local_dir, trust_remote_code=True)
     model = AutoModel.from_pretrained(local_dir, trust_remote_code=True).to(device).eval()
+    print(f"[{key}] pipeline ready on device={device}", flush=True)
     batch_size = max(1, int(entry.get("line_batch_size", 8)))
 
     def recognize_lines(crops: list[Any]) -> list[str]:
@@ -387,11 +393,20 @@ def run_candidate(
         r for r in manifest_rows if slug_for_row(r) not in pilot_slugs
     ]
 
+    counts = {"ok": 0, "cap": 0, "error": 0, "pilot_passed": 0}
+    status_path.write_text(
+        json.dumps(
+            _build_status(entry, str(entry.get("ref") or ""), "loading", load_s=0.0, wall_s=0.0, counts=counts),
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
     t_load = time.monotonic()
     detect_crops, recognize_lines, resolved_rev = pipeline_factory(entry)
     load_s = time.monotonic() - t_load
 
-    counts = {"ok": 0, "cap": 0, "error": 0, "pilot_passed": 0}
     pilot_ok = 0
     pilot_done = 0
     pilot_min_ok = int(entry.get("pilot_min_ok", 1))
@@ -406,7 +421,8 @@ def run_candidate(
         encoding="utf-8",
     )
 
-    for row in ordered_rows:
+    total_rows = len(ordered_rows)
+    for idx, row in enumerate(ordered_rows, 1):
         slug = slug_for_row(row)
         res_path = res_dir / f"{slug}.json"
         expected_sha = row.get("sha256") or row.get("image_sha256")
@@ -450,6 +466,10 @@ def run_candidate(
             if error_msg:
                 rec["error"] = error_msg
             res_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(
+                f"[{key}] {idx}/{total_rows} {slug} {status} ({elapsed}s, {n_crops} crops, {n_lines} lines)",
+                flush=True,
+            )
 
         status = rec["status"]
         counts[status] += 1

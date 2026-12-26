@@ -108,13 +108,14 @@ def _pkg_satisfied(spec: str) -> bool:
     return _parse_ver_cmp(installed, op, want)
 
 
-def _ensure_pip(specs: list[str]) -> None:
+def _ensure_pip(specs: list[str], *, timeout: int = 300) -> None:
     """Install only pip requirements not already satisfied in this Python environment (fast on warm VMs)."""
     missing = [s for s in specs if not _pkg_satisfied(s)]
     if not missing:
         print(f"Deps already installed (skipping pip): {', '.join(specs)}", flush=True)
         return
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *missing])
+    print(f"Installing pip deps ({timeout}s timeout): {', '.join(missing)}", flush=True)
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *missing], timeout=timeout)
 
 
 def install_deps(selected_packs: list[str]) -> None:
