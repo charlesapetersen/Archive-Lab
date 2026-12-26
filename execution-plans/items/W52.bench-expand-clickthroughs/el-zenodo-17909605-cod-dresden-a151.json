@@ -4,7 +4,7 @@
   "target_slot": "el-hw-perlschrift-11c-12c",
   "language": "Greek",
   "script": "Grek",
-  "status": "downloaded",
+  "status": "frozen",
   "url": "https://zenodo.org/records/17909605",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/el-zenodo-17909605-cod-dresden-a151",
   "license": "cc-by-4.0",
@@ -13,6 +13,9 @@
   "triage": {
     "bucket": "needs_pair",
     "checked_date": "2026-12-25",
-    "summary": "92 PageXML files only (0 local images). Pair with SLUB Dresden IIIF scans of Cod. Dresden A.151. (Not N103 — triage token match was a false positive.)"
-  }
+    "summary": "Already frozen as N103 (30 pp. in manifest); manifest N103 (divergent-tibetan-newspapers-1951-1965) matches tokens [ground, truth, zenodo].",
+    "note": "Manual override after triage_clickthroughs.py: false-positive token match against N103 (divergent-tibetan-newspapers-1951-1965); archive has 92 XML, 0 images — needs paired scans.",
+    "manual_override": true
+  },
+  "frozen_stratum": "N103"
 }

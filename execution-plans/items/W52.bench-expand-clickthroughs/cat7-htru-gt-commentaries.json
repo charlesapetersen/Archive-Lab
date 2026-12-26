@@ -1,0 +1,24 @@
+{
+  "id": "cat7-htru-gt-commentaries",
+  "stratum": "tier4:complex-layout-marginalia",
+  "language_script": "English / German / Ancient Greek (Latn+Grek — historical classical commentaries, 1835–1903)",
+  "title": "GT4HistCommentLayout: Layout Ground Truth for Historical Commentaries (AjaxMultiCommentary, CC-BY-4.0)",
+  "url": "https://github.com/AjaxMultiCommentary/GT-commentaries-OLR",
+  "access": "open-repository",
+  "status": "downloaded",
+  "added_by": "live-sweep-20261225",
+  "added_date": "2026-12-25",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "HTR-United / AjaxMultiCommentary (GitHub)"
+  },
+  "triage": {
+    "bucket": "needs_pair",
+    "checked_date": "2026-12-25",
+    "summary": "Has >=10 scan/plate pages but 0 Unicode target-script chars (legacy font or transliteration-only; needs Unicode transcript pair or drop): 1153 files (134.0 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 372 img files, 172,145 text chars [Latin 100% (82,300)]."
+  },
+  "notes": "Found via Wave 3 HTR-United full catalog sweep (2026-12-25) targeting Tier 4 complex-layout-marginalia (Index Cat 7 / Cat 1)."
+}

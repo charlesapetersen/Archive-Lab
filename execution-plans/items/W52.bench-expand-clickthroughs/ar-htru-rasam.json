@@ -1,0 +1,24 @@
+{
+  "id": "ar-htru-rasam",
+  "stratum": "ar-hw-maghrebi",
+  "language_script": "Arabic (Arab — Maghrebi manuscript ground truth)",
+  "title": "RASAM 1: Open Dataset for Recognition and Analysis of Scripts in Arabic Manuscripts (calfa-co/rasam-dataset, Apache-2.0)",
+  "url": "https://github.com/calfa-co/rasam-dataset",
+  "access": "open-repository",
+  "status": "downloaded",
+  "added_by": "live-sweep-20261225",
+  "added_date": "2026-12-25",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "HTR-United / Calfa (GitHub)"
+  },
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-25",
+    "summary": "Scans/plates and target-script text present: 955 files (30.1 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 375 img files, 1,434,210 text chars [Arabic 86% (1,170,657), Latin 14% (187,394)]."
+  },
+  "notes": "Found via Wave 3 HTR-United full catalog sweep (2026-12-25). Cloned to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ar-htru-rasam/. Run CHURRO-DS & Check 1 hygiene before freezing."
+}
