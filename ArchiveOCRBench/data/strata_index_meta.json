@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 579,
-    "tier1_strata": 364,
-    "clusters_total": 1753,
-    "pages_total": 13030,
+    "strata_total": 580,
+    "tier1_strata": 365,
+    "clusters_total": 1754,
+    "pages_total": 13042,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,7 +184,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 168,
-      "2_degraded_microfilm": 49,
+      "2_degraded_microfilm": 50,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 190,
       "5_pre_modern_paleography": 457,
@@ -196,13 +196,13 @@
     "by_eligibility_clusters": {
       "eligible": 958,
       "excluded": 527,
-      "pending": 268
+      "pending": 269
     },
     "by_convention_flags_status": {
-      "pending_audit": 1753
+      "pending_audit": 1754
     },
     "by_difficulty_rating": {
-      "pending": 1753
+      "pending": 1754
     }
   },
   "strata": {
@@ -5781,6 +5781,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N405:fr-meigret-1550-microform"
+      ]
+    },
+    "N406": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N406:cano-guijarro-memorias-1975"
       ]
     },
     "N41": {
@@ -53493,6 +53502,39 @@
       "lang_script_family": "fra_Latn",
       "fineweb2_pairs": [
         "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N406:cano-guijarro-memorias-1975": {
+      "source_cluster_id": "N406:cano-guijarro-memorias-1975",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N406",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
       ],
       "fineweb2_below_100m": false
     },
