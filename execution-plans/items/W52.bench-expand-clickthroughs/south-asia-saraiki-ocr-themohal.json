@@ -19,6 +19,9 @@
   "added_date": "2026-12-24",
   "notes": "Found during tier3:South Asia pass 2. All 22 Eighth Schedule Indian languages are already covered in ArchiveOCRBench (most recently N270 Kashmiri, N271 Dogri, N274 Bodo, N275 Maithili from sarvamai/indic-ocr-bench). Saraiki (skr, Shahmukhi) has no stratum yet. Note: themohal also hosts a separate synthetic dataset (themohal/saraiki-synthetic-ocr-dataset), so verify that general-dataset contains genuine real scans/photos before freezing. 2026-12-24: Owner submitted Hugging Face gated-repo access request; pending author approval.",
   "request": {
+    "numbers": [
+      "themohal/saraiki-ocr-general-dataset"
+    ],
     "route": "hf-manual-gate",
     "placed": "2026-12-24",
     "expected": null
