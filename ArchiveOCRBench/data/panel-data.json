@@ -52659,6 +52659,30 @@
     "pages": 1
    },
    {
+    "stratum": "N405",
+    "language": "French",
+    "script": "Latn",
+    "era": "16th-century Middle French reformed phonetic print on degraded microfiche (1550)",
+    "kind": "Degraded bitonal microfiche scan of 1550 Middle French phonetic orthography print (Louis Meigret, Defenses)",
+    "pages": 12
+   },
+   {
+    "stratum": "N406",
+    "language": "Spanish",
+    "script": "Latn",
+    "era": "1969\u20131975 (20c Spanish Civil War memoir typescript)",
+    "kind": "20c Spanish archival memoir typescript & correspondence (manual typewriter, uneven ribbon ink, verso bleed-through)",
+    "pages": 12
+   },
+   {
+    "stratum": "N407",
+    "language": "Malayalam",
+    "script": "Mlym",
+    "era": "1877 Mudravilasa Press Trivandrum",
+    "kind": "19th-century printed Malayalam grammatical tables (1877)",
+    "pages": 12
+   },
+   {
     "stratum": "N41",
     "language": "Amharic",
     "script": "Ethi",
@@ -105904,6 +105928,34 @@
     "report": "bench-corpus/ext-mc172-paddle-r100-auto-20261225.md"
    },
    {
+    "stratum": "N359",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.40349464275921326,
+    "word_f1": 0.3049359824770902,
+    "chars_read": 33456,
+    "truth_chars": 10499,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.20214138709926555,
+     0.6141134882775816
+    ],
+    "word_f1_ci95": [
+     0.14525554441976782,
+     0.46892788904594823
+    ],
+    "median_nes": 0.6462962962962964,
+    "cap_pages": 7,
+    "error_pages": 0,
+    "non_cap_nes": 0.7907459093216911,
+    "non_cap_word_f1": 0.5532850678299767,
+    "wall_seconds": 227.34,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
+   },
+   {
     "stratum": "N362",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
@@ -106281,6 +106333,34 @@
     "report": "bench-corpus/ext-b10-paddle-20261217.md"
    },
    {
+    "stratum": "N370",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.20616384739284752,
+    "word_f1": 0.09055363005533408,
+    "chars_read": 38390,
+    "truth_chars": 8657,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07640816456408571,
+     0.3655178346483934
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.21911261539550525
+    ],
+    "median_nes": 0.04040404040404044,
+    "cap_pages": 6,
+    "error_pages": 0,
+    "non_cap_nes": 0.36655530950701437,
+    "non_cap_word_f1": 0.16704505961718974,
+    "wall_seconds": 245.2,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
+   },
+   {
     "stratum": "N371",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
@@ -106635,6 +106715,62 @@
     "report": "bench-corpus/ext-mc11-paddle-r300-20261219.md"
    },
    {
+    "stratum": "N381",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.05619848095829855,
+    "word_f1": 0.02114746844569275,
+    "chars_read": 55136,
+    "truth_chars": 13043,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.04148072950846168,
+     0.07006338960586227
+    ],
+    "word_f1_ci95": [
+     0.0059725248998031754,
+     0.041301085678734153
+    ],
+    "median_nes": 0.062164662349676214,
+    "cap_pages": 12,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 223.69,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
+   },
+   {
+    "stratum": "N386",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.15476209328618043,
+    "word_f1": 0.10388327814795255,
+    "chars_read": 44260,
+    "truth_chars": 6137,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.030722312764205357,
+     0.3303703372833612
+    ],
+    "word_f1_ci95": [
+     0.00551886061737455,
+     0.24453306441755285
+    ],
+    "median_nes": 0.03304843304843308,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.7572408850944485,
+    "non_cap_word_f1": 0.5817212490479817,
+    "wall_seconds": 192.36,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
+   },
+   {
     "stratum": "N39",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -106814,6 +106950,62 @@
     "non_cap_word_f1": 0.9019288833594274,
     "wall_seconds": 58.36,
     "report": "bench-corpus/ext-b10-paddle-20261217.md"
+   },
+   {
+    "stratum": "N391",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.7018590139341842,
+    "word_f1": 0.6560059121908225,
+    "chars_read": 2992,
+    "truth_chars": 3376,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6199910916410175,
+     0.7746837718546712
+    ],
+    "word_f1_ci95": [
+     0.6186952198079175,
+     0.6920849692772815
+    ],
+    "median_nes": 0.7814207650273224,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7018590139341842,
+    "non_cap_word_f1": 0.6560059121908225,
+    "wall_seconds": 192.36,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
+   },
+   {
+    "stratum": "N396",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.06795525833531739,
+    "word_f1": 0.0036938939252065053,
+    "chars_read": 39910,
+    "truth_chars": 7924,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.044717146140434545,
+     0.09556510720634993
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.008594119586564789
+    ],
+    "median_nes": 0.07252440725244069,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.14563324369317454,
+    "non_cap_word_f1": 0.017188239173129578,
+    "wall_seconds": 232.12,
+    "report": "bench-corpus/ext-mc180-indic-ocr-09b-r200-20261225.md"
    },
    {
     "stratum": "N40",
@@ -107000,6 +107192,34 @@
     "non_cap_word_f1": 0.08049903358596248,
     "wall_seconds": 367.42,
     "report": "bench-corpus/ext-mc30-paddle-r300-20261220.md"
+   },
+   {
+    "stratum": "N403",
+    "reader": "Indic OCR 0.9B (Colab T4)",
+    "setting": "vllm chat plain (prompt='OCR:', max_num_seqs=8, T4-std)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.8016361729315501,
+    "word_f1": 0.6683595085332671,
+    "chars_read": 7317,
+    "truth_chars": 7806,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7653808877453958,
+     0.8345000041552542
+    ],
+    "word_f1_ci95": [
+     0.6161802204016688,
+     0.7170805005490778
+    ],
+    "median_nes": 0.8285714285714285,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8016361729315501,
+    "non_cap_word_f1": 0.6683595085332671,
+    "wall_seconds": 22.98,
+    "report": "bench-corpus/ext-n403-indic-ocr-09b-r200-20261225.md"
    },
    {
     "stratum": "N41",
@@ -259663,7 +259883,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -259686,16 +259906,40 @@
      "x": 673.88,
      "y": 201.22,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 40.35,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 40.35,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 40.35,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 40.35,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Kannada (Knda) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3). M. Ramabrahma, Elementary Study of Natural Phenomena / Srstivyaparagala Niriksane (1921, 12 visually inspected q=4 pages, 14 tables, 118 rows, 12,610 chars, 177 lines). Includes structured tables.json sidecar. Tier 2 reference (external-human-unreviewed Kannada Wikisource ProofreadPage q=4; independent proofreading undocumented).",
      "source_links": [
       {
@@ -261094,7 +261338,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -261117,16 +261361,40 @@
      "x": 664.97,
      "y": 178.29,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 20.62,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 20.62,
+      "answered_pages": 13,
+      "refused_pages": 0,
+      "pages_scored": 13,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 20.62,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 20.62,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Gujarati (Gujr) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3). Dahyabhai P. Derasari, Sathina Sahityanu Digdarshan (1911, 13 visually inspected q=4 pages, 13 tables, 202 rows, 10,920 chars, 206 lines). Includes structured tables.json sidecar. Tier 2 reference (external-human-unreviewed Gujarati Wikisource ProofreadPage q=4; independent proofreading undocumented).",
      "source_links": [
       {
@@ -262270,7 +262538,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1750_1900",
@@ -262293,16 +262561,40 @@
      "x": 674.14,
      "y": 208.93,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 5.62,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 5.62,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 5.62,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 5.62,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Malayalam (Mlym) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3). Basel Mission, The Malayalam Almanac 1868 (12 visually inspected q=3 pages, 14 tables, 277 rows, 18,510 chars, 304 lines; calendars, 25-col landscape planetary positions, postal/telegraph tariffs, official roster, steam railway timetables). Includes structured tables.json sidecar. Tier 2 reference (external-human-unreviewed Malayalam Wikisource ProofreadPage q=3).",
      "source_links": [
       {
@@ -262811,7 +263103,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1750_1900",
@@ -262834,16 +263126,40 @@
      "x": 705.45,
      "y": 179.66,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 15.48,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 15.48,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 15.48,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 15.48,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Bengali (Beng) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3). Nilmani Mukhopadhyay, Dharapat (BS 1274 Chaitra 10 / March 1868; 12 visually inspected q=3 pages, 33 tables, 296 rows, 9538 chars, 316 lines; numeral grids, cowrie currency & fraction symbols, wavy-divider two-column tables, multiplication tables, rotated 90-deg 10-col conversion matrix, 4 accounting ledgers, colspan dual tables, ditto marks, rowspan curly-brace units). Includes structured tables.json sidecar. Tier 2 reference (external-human-unreviewed Bengali Wikisource ProofreadPage q=3).",
      "source_links": [
       {
@@ -263267,7 +263583,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -263290,16 +263606,40 @@
      "x": 669.96,
      "y": 191.94,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 70.19,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 70.19,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 70.19,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 70.19,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Marathi / Devanagari (Deva) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): Dattatray Kamalakar Dikshit, Mahabaleshwar (1902, Pune); 12 q=4 validated pages (12 tables, 211 rows). Tier 2 reference (external-human-unreviewed: Marathi Wikisource q=4 validated transcriptions; not independently re-keyed by ArchiveOCRBench).",
      "source_links": [
       {
@@ -263580,7 +263920,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -263603,16 +263943,40 @@
      "x": 700.09,
      "y": 186.05,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 6.8,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 6.8,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 6.8,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 6.8,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "First Odia (Orya) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): Artatrana Satpathy, Apabhramsabodhini (1928, Cuttack); 12 q=4 validated pages (12 tables, 311 rows, 615 entries). Tier 2 reference (external-human-unreviewed: Odia Wikisource q=4 validated transcriptions; not independently re-keyed by ArchiveOCRBench).",
      "source_links": [
       {
@@ -264141,7 +264505,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -264164,16 +264528,40 @@
      "x": 688.12,
      "y": 198.04,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 80.16,
+      "reader": "Indic OCR 0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 80.16,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 80.16,
+        "reader": "Indic OCR 0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 80.16,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "awaiting_cloud",
      "note": "First Telugu (Telu) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): Digavalli Venkata Sivarao, British Rajyatantrayugamu anu British India Charitra (1938); 12 q=4 validated pages (19 tables, 189 rows, 572 cells). Tier 2 reference (external-human-unreviewed: Telugu Wikisource q=4 validated transcriptions; not independently re-keyed by ArchiveOCRBench).",
      "source_links": [
       {
@@ -264342,20 +264730,276 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N405",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1550 (Renaissance Middle French reformed phonetic print on microfiche)",
+     "script": "Latn",
+     "languages": "French",
+     "kind": "Degraded bitonal microfiche scan of 1550 Middle French phonetic orthography print (Louis Meigret, Defenses)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "FR"
+     ],
+     "place": "Paris, France",
+     "place_precision": "provenance",
+     "place_basis": "Paris: Chrestien Wechel (1550 title page); digitized from University of Ottawa microfiche (IA fre_b2063628).",
+     "lon": 2.3522,
+     "lat": 48.8566,
+     "x": 485.43,
+     "y": 100.73,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "12 visually inspected degraded bitonal microfiche pages (16,865 chars) from Louis Meigret, Defenses de Louis Meigret touchant son orthographe fran\u00e7oeze (Paris: Chrestien Wechel, 1550; University of Ottawa microfiche / IA fre_b2063628; Public Domain) for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2. Diplomatic fr.wikisource q=3 transcription preserving 1550 reformed phonetic French orthography (\u017f, \u0119, c\u0328, \ua749, \ua770, nasal tildes). Clean CHURRO-DS cbeaba69 audit (0 metadata/passage/exact/held-out hits). publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fre_b2063628"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/6"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/8"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/10"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/12"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/14"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/16"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/20"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/22"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/24"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/26"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/28"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fr.wikisource.org/wiki/Page:D%C3%A9fenses_de_Louis_Meigret_touchant_son_orthographe_francoeze_..._(microforme)_(IA_fre_b2063628).pdf/34"
+      }
+     ],
+     "licences": [
+      "Public Domain (1550 print, Paris: Chrestien Wechel; fr.wikisource CC BY-SA 4.0 text)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N406",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1969\u20131975 (20c Spanish Civil War memoir typescript)",
+     "script": "Latn",
+     "languages": "Spanish",
+     "kind": "20c Spanish archival memoir typescript & correspondence (manual typewriter, uneven ribbon ink, verso bleed-through)",
+     "medium": "typescript",
+     "medium_label": "Typescripts",
+     "pages": 12,
+     "countries": [
+      "ES"
+     ],
+     "place": "Barcelona, Spain",
+     "place_precision": "provenance",
+     "place_basis": "Typed in Barcelona (completed 23 March 1975) by Manuel Cano Guijarro (1907\u20131988); includes 1969 resignation letter signed in Barcelona (Radio Barcelona / DARSA). Internet Archive memorias-manuel-cano-guijarro-orig-mecanografiado.",
+     "lon": 2.1734,
+     "lat": 41.3851,
+     "x": 485.21,
+     "y": 122.94,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "12 full pages (206 lines, 16,271 chars) of authentic 1969\u20131975 Spanish mechanical typescript covering Civil War mobilization, Manzanares/Valdenoceda/Burgos Francoist prisons, and postwar Radio Barcelona work. CC BY-NC-ND 4.0 (publish_image=false). Clean CHURRO-DS cbeaba69 audit.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/memorias-manuel-cano-guijarro-orig-mecanografiado"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://archive.org/details/manuel-1907-1988-isbn-978-952-94-9968-7"
+      }
+     ],
+     "licences": [
+      "CC BY-NC-ND 4.0 (research/evaluation only; no commercial use or redistribution)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N407",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1877",
+     "script": "Mlym",
+     "languages": "Malayalam",
+     "kind": "19th-century printed Malayalam grammatical tables (1877)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "IN"
+     ],
+     "place": "Thiruvananthapuram, India",
+     "place_precision": "provenance",
+     "place_basis": "U. Padmanabha Mudaliar Mudravilasa Press, Trivandrum (ME 1052 / 1877 CE title page)",
+     "lon": 76.9366,
+     "lat": 8.5241,
+     "x": 680.42,
+     "y": 222.22,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Second Malayalam (Mlym) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): Vaikkom Pachumoothathu, Kerala Bhasha Vyakaranam (1877, Trivandrum); 12 q=3 human-proofread pages (17 tables, 124 rows, 548 entries). Tier 2 reference (external-human-unreviewed: Malayalam Wikisource GundertLegacyProject q=3 transcriptions).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d38\u0d42\u0d1a\u0d3f\u0d15:CiXIV279.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/49"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/62"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/63"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/65"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/73"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/103"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/104"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/105"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/106"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/107"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/110"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ml.wikisource.org/wiki/\u0d24\u0d3e\u0d7e:CiXIV279.pdf/111"
+      }
+     ],
+     "licences": [
+      "Public domain (1877 work; ml.wikisource CC BY-SA 4.0 text)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 596,
-    "captured_pages": 13908,
+    "captured_strata": 599,
+    "captured_pages": 13944,
     "frozen_pages": 895,
-    "extension_pages": 13018,
-    "total_pages": 13913,
+    "extension_pages": 13054,
+    "total_pages": 13949,
     "local_ready": 204,
     "open_ready": 23,
     "cloud_leads": 65,
-    "both_struggle": 225,
+    "both_struggle": 231,
     "awaiting_local": 0,
-    "awaiting_cloud": 25
+    "awaiting_cloud": 26
    }
   },
   "coverage_progress": {
@@ -264423,20 +265067,20 @@
     "exhausted_rolls_to": "tier4"
    },
    "totals": {
-    "live_strata": 593,
+    "live_strata": 596,
     "base_strata": 15,
-    "ext_strata": 578,
+    "ext_strata": 581,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 524
+    "local_any_scored": 531
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 0,
-      "covered_slots": 203,
+      "covered_slots": 204,
       "total_slots": 339
      },
      "1.b": {
@@ -267145,8 +267789,8 @@
       ],
       "headroom_note": "19c print saturated (E23 0.973, L13 0.974); colonial/19c handwriting retains headroom (L33 0.737, L12 0.863).",
       "material_strategy": "Type is saturated across Spain & Latin America; keep focus on colonial procesal/cortesana paleography if adding one more hand.",
-      "covered_slots": 13,
-      "open_slots": 7,
+      "covered_slots": 14,
+      "open_slots": 6,
       "total_slots": 20,
       "complete": false,
       "slots": [
@@ -267667,21 +268311,43 @@
         "format_note": "typescript",
         "script": "Latn",
         "period": "1935\u20131980",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N406",
+          "origin": "ext",
+          "pages": 12,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "PARES / CDMH / Hoover Institution",
-        "notes": "",
-        "attempts": 0,
+        "notes": "Filled by N406 (12p, 206 lines, 16,271 chars; Manuel Cano Guijarro, Memorias Original Mecanografiado, Barcelona 1975-03-23 + 1969 signed DARSA resignation letter; IA memorias-manuel-cano-guijarro-orig-mecanografiado, CC BY-NC-ND 4.0, publish_image=false; diplomatic GT visually verified & cross-checked with 2025 edition ISBN 978-952-94-9968-7; note pre-existing live_tries above were copied from es-type-colonial-mexico-peru-16c-18c).",
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "high",
-        "fill_likelihood_label": "High (~80%)",
-        "fill_likelihood_note": "Untried print/type gap; most untried print slots fill on the first search."
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-25",
+          "reason": "Streamed 16 pure-handwriting TIFF+PAGE-XML pages from b001/ of Oficio de Hipotecas de Girona (Zenodo 1322666, 1769 Castilian Spanish notarial deeds) and staged 12 clean non-stamped pages (484 lines, 22,471 chars) as candidate N406; pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows) REJECTED it \u2014 entire collection notarial/170025120000003 is inside CHURRO-DS (dev: 6, test: 5 incl. 0052, train-00034-of-00101: all 12 staged pages 0021-0059; 3 passage hits). Deleted staged files immediately. Also screened gabebulacio/notarial-htr (Ancasti 1794-1799 pipeline, no bundled GT), MU-Data-Science/KGSAR & UMKC-BigDataLab/DeepLearningSpanishAmerican (word/char OCR + KG only, no full-page GT), Millares Carlo IA album (text-only Tomo I, plates restricted), and UNED 1997 Laminas (copyrighted textbook).",
+          "reopen": "Locate a 16c-18c Spanish/colonial protocolos notariales or actas de cabildo dataset (>=10p, open licence, full-page human GT) outside CHURRO-DS (do NOT retry Zenodo 1322666 / OHG 170025120000003)."
+         }
+        ],
         "slot_id": "es-hw-notarial-protocolos-16c-18c",
         "title": "16c\u201318c Spanish & colonial protocolos notariales & municipal actas",
         "modality": "handwriting",
@@ -267694,13 +268360,13 @@
         "strata": [],
         "lead": "PARES / AGN / Zenodo Spanish HTR",
         "notes": "",
-        "attempts": 0,
+        "attempts": 1,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate_high",
-        "fill_likelihood_label": "Mod\u2013High (~60%)",
-        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~30\u201340%)",
+        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
        },
        {
         "slot_id": "es-hw-inquisition-16c-18c",
@@ -267724,6 +268390,13 @@
         "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-25",
+          "reason": "Searched source_harvest, Hugging Face (11 Spanish colonial/treasury/HTR queries + Humanitalis), Zenodo (11 AGI/Real Hacienda/Cajas Reales/Contrataci\u00f3n/Flota/tributos queries + inspected 24430605, 25062610, 15084265, 17902212, 10800223, 10569676, 22673813), GitHub/HTR-United, Internet Archive (Real Hacienda, Casa de la Contrataci\u00f3n, Cajas Reales, paleograf\u00eda hispanoamericana, AGI facsimiles), and web (Stanford, LoC, Newberry, NYPL, BNE, UNAM, CSIC, Colmex). Found no open-access, downloadable page-image + human-transcription dataset for 16c-18c Casa de la Contrataci\u00f3n / colonial treasury & tribute registers.",
+          "reopen": "Open-access IIIF/image + diplomatic transcription release of AGI Contadur\u00eda/Contrataci\u00f3n or colonial cajas reales/tribute registers, or a public-domain facsimile+transcription edition; Millares Carlo & Mantec\u00f3n \u00c1lbum de paleograf\u00eda hispanoamericana (1955/1975) is borrow-only/in-copyright on IA."
+         }
+        ],
         "slot_id": "es-hw-indies-shipping-ledgers",
         "title": "16c\u201318c Casa de la Contrataci\u00f3n / colonial treasury & tribute registers",
         "modality": "handwriting",
@@ -267736,13 +268409,13 @@
         "strata": [],
         "lead": "AGI Seville / PARES",
         "notes": "",
-        "attempts": 0,
+        "attempts": 1,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate_high",
-        "fill_likelihood_label": "Mod\u2013High (~60%)",
-        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~30\u201340%)",
+        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
        },
        {
         "slot_id": "es-hw-philippines-pacific-colonial",
@@ -267787,8 +268460,8 @@
         "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
        }
       ],
-      "strata_count": 14,
-      "pages_total": 314,
+      "strata_count": 15,
+      "pages_total": 326,
       "gemini_scored": 11,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -283747,12 +284420,13 @@
        "L33",
        "N400",
        "N402",
-       "N404"
+       "N404",
+       "N406"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 14,
-      "pages_total": 314,
+      "strata_count": 15,
+      "pages_total": 326,
       "gemini_scored": 11,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -294309,6 +294983,34 @@
      "language_name": "Spanish",
      "slot_id": "es-type-20c-book-periodical",
      "note": "12p 20c Latin American printed books (1922; unwatermarked HathiTrust scans, double-human-proofread es.wikisource.org ProofreadPage quality=4 Validado): 6p Segundo Huarpe (Narciso S. Mallea), Cuentos cortos (Buenos Aires: Sucesi\u00f3n de Augusto Galli, 1922; HathiTrust inu.39000002606965) + 6p Gabriela Mistral, Desolaci\u00f3n (New York: Instituto de las Espa\u00f1as, 1922; HathiTrust uc1.$b761380; 3 poetry + 3 prose)."
+    },
+    "N405": {
+     "tier": "4",
+     "subgroup": "tier4_degraded_microfilm",
+     "track_id": "degraded-microfilm",
+     "language_id": "fr",
+     "language_name": "French",
+     "script": "Latn",
+     "region": "Europe",
+     "country": "France",
+     "modality": "print",
+     "note": "12 visually inspected degraded bitonal microfiche pages (16,865 chars) from Louis Meigret, Defenses (Paris: Chrestien Wechel, 1550; University of Ottawa microfiche / IA fre_b2063628; Public Domain) for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2. Diplomatic fr.wikisource q=3 transcription preserving Meigret's 1550 reformed phonetic French orthography (\u017f, \u0119, c\u0328, \ua749, \ua770, \u00e3/\u1ebd/\u0129/\u00f5/\u0169, \u00ed/\u00f3/\u0119\u0301). Clean CHURRO-DS cbeaba69 audit (0 metadata/passage/exact/held-out hits)."
+    },
+    "N406": {
+     "tier": "1.a",
+     "language_id": "es",
+     "language_name": "Spanish",
+     "slot_id": "es-type-20c-typescript",
+     "note": "12p 1969\u20131975 Spanish mechanical typescript \u2014 Manuel Cano Guijarro, Memorias (Civil War mobilization, Manzanares/Valdenoceda/Burgos prisons, 1969 signed Radio Barcelona resignation letter; IA memorias-manuel-cano-guijarro-orig-mecanografiado, CC BY-NC-ND 4.0, publish_image=false; diplomatic GT cross-checked with 2025 edition ISBN 978-952-94-9968-7)."
+    },
+    "N407": {
+     "tier": "4",
+     "subgroup": "tier4_tables_ledgers",
+     "track_id": "tables-ledgers",
+     "language_id": "ml",
+     "language_name": "Malayalam",
+     "script": "Mlym",
+     "note": "Second Malayalam (Mlym) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3; cap <=2 per script family): 12 q=3 human-proofread pages (17 tables, 124 rows, 548 entries, 7712 chars, 142 lines) from Vaikkom Pachumoothathu, Kerala Bhasha Vyakaranam (ME 1052 / 1877 CE, U. Padmanabha Mudaliar Mudravilasa Press, Trivandrum; Public Domain Wikimedia Commons File:CiXIV279.pdf). Ruled & unruled multi-column grammatical declension and verb conjugation tables (portrait and 90-deg rotated landscape matrices, colspan headers). Distinct press, city, author, and genre from N381 (1868 Basel Mission Almanac, Mangalore). CHURRO-DS cbeaba69 clean (0 metadata/text/passage/exact/held-out hits). Includes tables.json sidecar."
     }
    }
   }
