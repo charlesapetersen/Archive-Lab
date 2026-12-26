@@ -569,7 +569,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n389_sv_tidningar_1871_1897.py": "d684dd275405c9a1452cb499bed3fd441240855b232e19aba4183df7744f6a42"
+    "n389_sv_tidningar_1871_1897.py": "d684dd275405c9a1452cb499bed3fd441240855b232e19aba4183df7744f6a42",
+    "n391_mr_mahabaleshwar_1902_tables.py": "821f435a29a02adc54a68840e1c6b2fee4c8be7b3a08237305b48c00d84493c6"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5487,6 +5488,16 @@
       "review_evidence": "Twelve visually inspected degraded Swedish broadsheet pages (contact sheet reviewed; Stockholms Dagblad 1871, Kalmar 1872, Karlshamns Allehanda 1873, Gotlands Tidning 1877, Norrbottenskuriren 1878, Hallandsposten 1879, Sundsvalls Tidning 1883, Faluposten 1884, Sydsvenska Dagbladet 1887, Hvad Nytt 1889, Lunds Weckoblad 1892, Stockholms-Tidningen 1897). Paired typographic tags stripped cleanly with zero leaked markup asserted; diplomatic long-s (ſ) and double-hyphen (=) preserved verbatim; NFC-normalized. Verified via pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 records, 822 Swedish records, fast index, 100.17 MB peak RSS): 0 metadata hits, 0/2,828 passage hits, 0/99,491 exact image SHA-256 hits (incl. source tarball SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates, 17 generic text_identifier_hits (city names such as 'kalmar' in unrelated European/French/German newspapers).",
       "script_sha256": "d684dd275405c9a1452cb499bed3fd441240855b232e19aba4183df7744f6a42",
       "sha256": "a530d6281ab47b2c18fa15ff9c9f3df7e341989b6bde4bebe7aaf66a9400ccb9",
+      "url_field": "reference_url"
+    },
+    "N391": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "mr.wikisource.org",
+      "notes": "Public Domain (PD-old-70-expired) 1902 Pune printed Marathi botanical/medicinal-plant index tables (Dattatray Kamalakar Dikshit, महाबळेश्वर / Mahabaleshwar, Dnyanprakash Press, 1902; Wikimedia Commons DjVu, 419 pp., 60,979,693 B, SHA-1 0352a99083db84f8ffbda6b0e98cef918847539e, SHA-256 ed06b7691a23290096fc6b971aa7b31deeea4ed5cff21ce3345fa84480b197fa, publish_image=false). Marathi Wikisource ProofreadPage q=4 (validated — double-proofread by two independent contributors) transcriptions across 12 visually inspected, unclipped tabular pages (DjVu pp. 129–139, 142; printed pp. 94–104, 107; 12 tables, 211 rows, 4595 chars, 214 lines). Skipped p. 140 (sparse) and p. 143 (compositor header typo). Includes structured tables.json sidecar (SHA-256: ff02e99a60ca40576ec2a2706e026230b7c917da0f3267e693dce61d9b9f800e) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Deva cluster).",
+      "publisher": "Dnyanprakash Press, Pune, 1902 (PD on Wikimedia Commons via IA; validated q=4 on Marathi Wikisource)",
+      "review_evidence": "Twelve visually inspected 1902 Marathi Mahabaleshwar botanical table pages (DjVu pp. 129–139, 142; 12 tables, 211 rows, 4595 chars, 214 lines; mr.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers and formatting templates stripped; NFC-normalized; Devanagari numerals and orthography preserved verbatim. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Marathi records, 933 Devanagari-script-regex records, fast index, 92.2 MB peak RSS): 0 metadata hits, 3 unrelated text hits matching generic surname दीक्षित (devanagari/diksita1895_00c, postocr/BHSv1S1_page-093, postocr/BHSv1S1_page-096), 0/65 passage hits, 0/99,491 exact image SHA-256 hits (incl. source DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "821f435a29a02adc54a68840e1c6b2fee4c8be7b3a08237305b48c00d84493c6",
+      "sha256": "7cf4e563ee06d958016649049711bbe4c8a7c13aeae9109512b8592a53307e0d",
       "url_field": "reference_url"
     }
   }
