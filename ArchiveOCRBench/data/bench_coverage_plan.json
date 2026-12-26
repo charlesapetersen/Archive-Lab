@@ -1132,10 +1132,12 @@
             "format_note": "imperial Kurrent",
             "script": "Latn",
             "period": "1650–1918",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N382"
+            ],
+            "status_hint": "covered",
             "lead": "ÖStA / ÖNB / Transkribus READ",
-            "notes": "",
+            "notes": "Filled by N382 (12 clean, 0-cipher, 0-gap autograph diplomatic letter pages, 1657–1666; 197 lines, 8,953 chars; 7 OÖLA Lamberg + 5 ÖStA HHStA Pötting) from HTR Winter School 2025 (DOI 10.5281/zenodo.17911243, released 2025-12-12, CC-BY 4.0 transcriptions).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21716,6 +21718,13 @@
       "language_name": "Malayalam",
       "script": "Mlym",
       "note": "First Malayalam (Mlym) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): 12 q=3 human-proofread pages (14 tables, 277 rows, 18,510 chars) from Basel Mission, The Malayalam Almanac 1868 (UB Tübingen CiXIV130_1868, Wikidata Q108219429; calendars, 25-col landscape planetary positions, postal/telegraph tariffs, official roster, and steam railway timetables with rowspan/colspan and Malayalam numerals). CHURRO-DS cbeaba69 clean (0 CiXIV130_1868 hits; 10 CiXIV130_1874 records are separate 1874 ed.; 0 exact/passage/held-out hits). Includes tables.json sidecar."
+    },
+    "N382": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-habsburg-imperial-17c-19c",
+      "note": "12 clean, 0-cipher, 0-gap autograph letter pages (1657–1666; 197 lines, 8,953 chars; 7 OÖLA Lamberg + 5 HHStA Pötting) from HTR Winter School 2025 (DOI 10.5281/zenodo.17911243, CC-BY 4.0 transcriptions, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
