@@ -14,8 +14,10 @@
     "ill_page_range": null,
     "provider": "Hugging Face / U4RASD (ACRPS)"
   },
-  "status": "pending",
+  "status": "requested",
   "added_by": "W52.bench-expand-acquire-5",
   "added_date": "2026-12-25",
-  "notes": "Serves Tier 1.a slot ar-hw-20c-personal-letters-notebooks. CC BY 4.0 per the dataset card; 6,395 scanned pages. Provenance (NAKBA NLP 2026 overview paper, aclanthology 2026.nakbanlp-1.7, sec. 3.3) covers the LINE-level subset: first 15 pages of each of 16 documents, transcribed by hand by three trained annotators, cross-reviewed, no automatic transcription system used. The card calls the full DOCX files 'expert transcriptions', but the paper does not say how those were made. Check first: (1) who made the DOCX text and whether any tool drafted it; (2) whether DOCX page breaks or markers match PDF pages without any judgement; most images show two facing pages. Prefer a year or page range outside the first 15 pages of each document: those pages are in the public line-level training split (15,962 lines), so models may have trained on them. The memoir may also overlap the printed 'al-Marahil' (2001); screen for exposure. The ungated Misraj/AR_Nakba_* sets are line crops, not pages, and are not a substitute."
+  "notes": "Serves Tier 1.a slot ar-hw-20c-personal-letters-notebooks. CC BY 4.0 per the dataset card; 6,395 scanned pages. Provenance (NAKBA NLP 2026 overview paper, aclanthology 2026.nakbanlp-1.7, sec. 3.3) covers the LINE-level subset: first 15 pages of each of 16 documents, transcribed by hand by three trained annotators, cross-reviewed, no automatic transcription system used. The card calls the full DOCX files 'expert transcriptions', but the paper does not say how those were made. Check first: (1) who made the DOCX text and whether any tool drafted it; (2) whether DOCX page breaks or markers match PDF pages without any judgement; most images show two facing pages. Prefer a year or page range outside the first 15 pages of each document: those pages are in the public line-level training split (15,962 lines), so models may have trained on them. The memoir may also overlap the printed 'al-Marahil' (2001); screen for exposure. The ungated Misraj/AR_Nakba_* sets are line crops, not pages, and are not a substitute. 2026-12-25: Owner submitted Hugging Face gated-repo access request on U4RASD/omar-al-saleh-manuscripts-full; awaiting author approval.",
+  "target_slot": "ar-hw-20c-personal-letters-notebooks",
+  "requested_date": "2026-12-25"
 }
