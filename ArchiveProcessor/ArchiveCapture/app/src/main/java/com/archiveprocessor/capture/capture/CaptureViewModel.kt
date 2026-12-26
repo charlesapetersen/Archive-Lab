@@ -2,7 +2,6 @@ package com.archiveprocessor.capture.capture
 
 import android.app.Application
 import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -1302,15 +1301,15 @@ class CaptureViewModel internal constructor(
             val outcome = withContext(Dispatchers.IO) {
                 runCatching {
                     val payload = CaptureLog.collectRecentLogs(app).toByteArray(Charsets.UTF_8)
-                    val stream = app.contentResolver.openOutputStream(uri)
+                    // The operator may have picked an existing file: "w" alone need not truncate it.
+                    val stream = app.contentResolver.openOutputStream(uri, "wt")
                         ?: error("Could not open destination file")
                     stream.use { out ->
                         out.write(payload)
                         out.flush()
                     }
-                }.onFailure {
-                    runCatching { DocumentsContract.deleteDocument(app.contentResolver, uri) }
                 }
+                // On failure the file stays: it may be one the operator already had, so never delete it.
             }
             if (outcome.isSuccess) {
                 val msg = "Saved diagnostics log"
@@ -1319,7 +1318,7 @@ class CaptureViewModel internal constructor(
             } else {
                 val errType = outcome.exceptionOrNull()?.javaClass?.simpleName ?: "UnknownError"
                 CaptureLog.error(CaptureLogCategory.DIAGNOSTICS, "diagnostics log export failed ($errType)")
-                val msg = "Could not export logs ($errType)"
+                val msg = "Could not export logs ($errType). The chosen file may be empty or incomplete."
                 statusMessage = msg
                 onResult?.invoke(false, msg)
             }

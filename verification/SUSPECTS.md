@@ -5562,9 +5562,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ArchiveCapture/app/src/main/java/com/archiveprocessor/capture/capture/CaptureViewModel.kt:1303-1314` (`exportLogsTo`).
 - **Would confirm it:** a failing-first Android JVM/Robolectric unit test for `exportLogsTo` verifying (1) `openOutputStream` is invoked with truncating mode `"wt"` and (2) an export failure does not call `DocumentsContract.deleteDocument` on an existing document (and builds the log payload before opening the URI).
 - **Would clear it:** build the log payload before touching `uri`, open with `openOutputStream(uri, "wt")` (falling back safely if needed without leaving stale bytes), remove the unconditional `deleteDocument` on failure, and verify with unit tests + `test-android-unit.sh`.
-- **Status:** `open` — queued as `W50.beta5-h-s466-android-log-export-saf-safety` `(agent: !gemini)` (S2).
+- **Status:** `fixed` — `W50.beta5-h-s466-android-log-export-saf-safety` (2026-12-26).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised (S2; verified directly at `d3a7a9128`).
+  - 2026-12-26 W50.beta5-h-s466-android-log-export-saf-safety (Claude Opus 5.6) — reproduced by failing tests (`"w"` mode; `deleteDocument` called after a failed write), fixed; Gemini review PASS.
 
 ### S-467 · `CaptureLogSanitizer` defense-in-depth backstop misses API keys, short Drive IDs, quoted tokens, and private file paths
 
