@@ -12105,6 +12105,25 @@
         "IN"
       ],
       "medium": "handwriting"
+    },
+    "N431": {
+      "lon": 2.3522,
+      "lat": 48.8566,
+      "place": "Paris, France",
+      "precision": "provenance",
+      "basis": "Archives nationales de France (Minutier central des notaires de Paris) & Inria ALMAnaCH, HTR-United/lectaurep-repertoires (CC BY 4.0).",
+      "region": "west_europe_americas",
+      "era": "1900_present",
+      "period_detail": "1830–1930 (2 pages 1830 Riant microfilm; 10 pages 1907–1930 color ledgers)",
+      "script": "Latin",
+      "languages": "French",
+      "kind": "Pre-printed French Parisian notarial tabular repertoire registers filled in by hand (1830–1930)",
+      "corpus": "extension",
+      "note": "Tier 2 reference (external-human-unreviewed LECTAUREP eScriptorium PAGE-XML ground truth, CC BY 4.0; independent second-pass proofreading beyond project QC undocumented). First French (Latn) historical tabular ledger / mixed pre-printed-form + handwriting cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3 + Cat 7). 12 multi-column pages across riant-4 (1830), rigault-6 (1908), random-set-1 (1907-1916), random-set-2 (1908, 1930), 0 XXX, 0 ^. CHURRO-DS cbeaba69 train-split overlap acknowledged (12/12 exact image SHA-256 matches in train-00055/00056, 0/28,080 held-out matches); exclude CHURRO-3B and LECTAUREP-trained models when scoring. HF <=9B French HTR search: lapislazuli666/kraken-htr-medieval-french (dl=33), 6lackWater/htr-french-1000-1900 (dl=0).",
+      "countries": [
+        "FR"
+      ],
+      "medium": "ledger_form"
     }
   }
 }

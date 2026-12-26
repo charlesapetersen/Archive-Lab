@@ -497,6 +497,7 @@
     "n428_antiphonary_bangor.py": "938ae52bc46df98be41a95b7f8df8e0a4547b2dc623e9c670ee727e1c07a98bc",
     "n429_la_clm4460_romanesque.py": "828150022eda0bf280171e94b0bb956561664cc10d17abc53516a2241a3b602a",
     "n42_kilpatrick_cherokee.py": "60dc262c05cef2fe15f4d9c4e5904d7e952cfe91de3b397a500104a81c2e13f0",
+    "n431_fr_lectaurep_repertoires.py": "e35522f6181a441532b2ba75abab519e639fff82c68593667b0b1ff4f0415c3c",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -5392,6 +5393,14 @@
       "publisher_work": "https://capitularia.uni-koeln.de/en/mss/muenchen-bsb-lat-4460/",
       "review_evidence": "10 clean, undamaged, non-scriptural 11th-century South German Romanesque / late-Caroline Latin monastic bookhand pages (BSB Clm 4460 ff. 24r, 24v, 92r [lower 9-line block cropped to lines 16-24 matching XML], 92v, 93r, 93v, 94r, 94v, 95r, 95v; 242 lines, 12,201 chars) paired with Capitularia TEI P5 XML (muenchen-bsb-lat-4460.xml, CC BY-SA 4.0) and BSB IIIF bsb00090297 (Public Domain Mark 1.0). Extracted deterministically by n429_la_clm4460_romanesque.py keeping <expan>, <orig>, <sic>, and scribal <add>, skipping <del>, <note>, <metamark>, <gap>, and f.24r clipped right-margin <add> containing <gap>; NFC, 0 PUA, pure-whitespace inside <choice>/<subst> stripped (verified conpellandvs, manniatur). Visually inspected 24r, 24v, 92r crop, 92v, 93r, 93v, 94r, 95v. HF specialist search (<=9B): LaMOP/TrOCR_Manicule_2026_Latin_Medieval, LaMOP/TrOCR_Large_Manicule_2026_Latin_Medieval, medieval-data/trocr-medieval-latin-caroline.",
       "sha256": "9f84403d68b37d7e4e809a51db3ee2ed02636a76e23568945d9139a11099eb28",
+      "url_field": "reference_url"
+    },
+    "N431": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "raw.githubusercontent.com",
+      "note": "12 visually inspected Parisian notarial tabular repertoire pages (1830-1930, 4 subsets, >=7 non-empty column regions, 0 XXX, 0 ^ superscript markers, NFC Unicode, 48,629 chars / 2,339 lines). CHURRO-DS cbeaba69 train-split overlap acknowledged (12/12 exact SHA-256 matches in train-00055/00056, 0/28,080 held-out matches); exclude CHURRO-3B and LECTAUREP-trained models when scoring.",
+      "publisher": "Archives nationales de France / Inria ALMAnaCH / HTR-United (lectaurep-repertoires, CC BY 4.0)",
+      "sha256": "dd977eb200569048f6c458225f3cfa283771d61926260a1d399610c11f3adf11",
       "url_field": "reference_url"
     },
     "N44": {
