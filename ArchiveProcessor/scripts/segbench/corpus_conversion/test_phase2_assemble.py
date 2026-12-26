@@ -42,14 +42,9 @@ def _find_processor_binary() -> Path | None:
     if env_bin and Path(env_bin).is_file():
         return Path(env_bin)
     repo = Path(__file__).resolve().parents[4]
-    for rel in (
-        "ArchiveProcessor/macOS/build/DD-release/Build/Products/Release/ArchiveProcessor.app/Contents/MacOS/ArchiveProcessor",
-        "ArchiveProcessor/macOS/build/DD/Build/Products/Debug/ArchiveProcessor.app/Contents/MacOS/ArchiveProcessor",
-    ):
-        cand = repo / rel
-        if cand.is_file():
-            return cand
-    return None
+    # Only the Debug configuration has the corpus worker; a Release build would start the app itself.
+    cand = repo / "ArchiveProcessor/macOS/build/DD/Build/Products/Debug/ArchiveProcessor.app/Contents/MacOS/ArchiveProcessor"
+    return cand if cand.is_file() else None
 
 
 class TestPhase2AssembleUnit(unittest.TestCase):

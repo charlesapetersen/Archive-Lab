@@ -1,4 +1,4 @@
-#if DEBUG || CORPUS_CONVERSION_TOOL
+#if DEBUG
 import ArchiveCore
 import CoreGraphics
 import CoreImage

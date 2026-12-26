@@ -8,14 +8,12 @@ import ProcessorCore
 private enum ProcessorMain {
     @MainActor
     static func main() {
-        let args = CommandLine.arguments
 #if DEBUG
+        let args = CommandLine.arguments
         if args.count == 3, args[1] == "--capture-chaos" {
             Task { @MainActor in await FileRelayTestDriver.CaptureChaosRelay.run(in: args[2]) }
             dispatchMain()
         }
-#endif
-#if DEBUG || CORPUS_CONVERSION_TOOL
         if args.count >= 3, args[1] == "--corpus-conversion" {
             let command = args[2]
             let input = args.count >= 4 ? args[3] : ""

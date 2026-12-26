@@ -5315,9 +5315,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/CorpusConversionTool.swift:1`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/ArchiveProcessorApp.swift:11-33`, `ArchiveProcessor/scripts/lint-release-drivers.sh`, `ArchiveProcessor/scripts/check-pipeline-seam.sh:80-90`.
 - **Would confirm it:** running `ArchiveProcessor/scripts/lint-release-drivers.sh` at `24a8560d0` (exits 1 on `CorpusConversionTool.swift`) and building `ArchiveProcessor` in `Release` configuration (emits unused `args` warning on `ArchiveProcessorApp.swift:11`).
 - **Would clear it:** restore an unbroken `#if DEBUG` boundary (or move the offline corpus worker into a dedicated non-Release target / cleanly scoped opt-in that never enters Release builds and satisfies both `lint-release-drivers.sh` + `--self-test` and `check-pipeline-seam.sh` while keeping `phase2_assemble.py`'s optimized `-O` corpus-conversion path working), and keep `let args = CommandLine.arguments` inside the conditional block so Release compiles with zero warnings.
-- **Status:** Open — queued as `W49.proc-s446-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s446-verify`, Claude Opus 5.6). The lint failure reproduced at `b098df19d`. The Release `args` warning did not: a Release build gave none, because Swift does not report a variable used in an inactive `#if` branch. Both places are plain `#if DEBUG` again; the optimized corpus worker is a Debug build and is unaffected.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; reproduced live with `lint-release-drivers.sh` exit 1 at `24a8560d0`).
+  - 2026-12-25 W49.proc-s446-verify (Claude Opus 5.6) — confirmed (lint) & fixed; the Release warning part refuted.
 
 
 ### S-447 · ScannedPDFNoteLinkTests.swift adds a new inline DEBUG test file to the app target and release-driver allowlist
@@ -5327,9 +5328,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDFNoteLinkTests.swift:1-182`, `ArchiveProcessor/scripts/release-driver-allowlist.txt:76`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/TextLayerNoteLinkTests.swift`.
 - **Would confirm it:** inspecting `git show 9b7e40a2b -- ArchiveProcessor/scripts/release-driver-allowlist.txt ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDFNoteLinkTests.swift`.
 - **Would clear it:** move the tests into `ArchiveProcessorTests` (or fold them into the existing grandfathered `TextLayerNoteLinkTests.swift` if app-target types are required), remove `ScannedPDFNoteLinkTests.swift` and its allowlist row, and verify both `lint-release-drivers.sh` and the S-445 scanned-PDF note-link regression tests stay green.
-- **Status:** Open — queued in `W49.proc-s446-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s446-verify`, Claude Opus 5.6). The checks moved into `TextLayerNoteLinkTests.swift`; the file and its allowlist row are gone, and all 6 S-445 checks still pass.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s446-verify (Claude Opus 5.6) — confirmed & fixed.
 
 
 ### S-448 · Six Page-2 "Extracted text." consumers and inline-only body parses were missed when W52.pdf-drop-burned-in-header moved headers to XMP
