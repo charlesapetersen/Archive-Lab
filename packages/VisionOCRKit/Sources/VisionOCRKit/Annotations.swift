@@ -851,9 +851,10 @@ enum Annotations {
         register(process)
         let data = errors.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        // qpdf exits 3 for warnings — "operation succeeded with warnings" — and those
-        // are routine on library scans. Only 0 and 3 are success.
-        guard process.terminationStatus == 0 || process.terminationStatus == 3 else {
+        // qpdf exits 3 for warnings ("operation succeeded with warnings"), which can still
+        // write a damaged image stream as empty without changing text or page boxes (S-462 / S-469).
+        // Only exit 0 is accepted.
+        guard process.terminationReason == .exit, process.terminationStatus == 0 else {
             let message = String(data: data, encoding: .utf8) ?? "exit \(process.terminationStatus)"
             throw Failure.qpdfFailed(stage: stage,
                                      message: message.trimmingCharacters(in: .whitespacesAndNewlines))

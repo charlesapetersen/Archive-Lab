@@ -178,9 +178,9 @@ enum JBIG2 {
     /// One pass, not one `--show-object` a page: qpdf re-reads the whole file
     /// each time it runs, and on a file whose cross-reference table it has to
     /// rebuild (Hayek 1978, 574 pages) that was 1.18 s a call against the 0.07 s
-    /// encode it replaced. Exit 3, qpdf's warning, is accepted because that file
-    /// always earns one; what a damaged stream would cost is caught by `Model`
-    /// decoding the kept stream before it is used.
+    /// encode it replaced. Exit 3, qpdf's warning, is refused (S-462 / S-469) so a
+    /// damaged stream is never silently written empty; on refusal this returns
+    /// empty and every page goes down the encoder as before.
     ///
     /// Only the streams of a page whose own dictionary names its resources are
     /// looked at by `Flattener.sourceBitmap`, so a page inheriting them from
@@ -296,7 +296,8 @@ enum JBIG2 {
         return found
     }
 
-    /// qpdf's stdout, or a throw. 3 is its warning exit and still an answer.
+    /// qpdf's stdout, or a throw. Exit 3 ("succeeded with warnings") fails too: qpdf can
+    /// write a damaged image stream as empty (S-462 / S-469).
     private static func runQPDF(_ arguments: [String], using qpdf: String,
                                 budget: PDFChildBudget? = nil,
                                 register: (Process) -> Void = { _ in }) throws -> Data {
@@ -305,7 +306,7 @@ enum JBIG2 {
         process.arguments = arguments
         let (out, err) = try PDFChildBudget.capture(process, stdout: true, stderr: true,
                                                      budget: budget, register: register)
-        guard process.terminationStatus == 0 || process.terminationStatus == 3 else {
+        guard process.terminationReason == .exit, process.terminationStatus == 0 else {
             let message = String(decoding: err, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             throw Failure.encoderFailed(message.isEmpty
@@ -1064,9 +1065,9 @@ enum JBIG2 {
         process.standardOutput = FileHandle.nullDevice
         let err = try PDFChildBudget.capture(process, stderr: true, budget: budget, register: register).err
 
-        // 3 is qpdf's warning exit, which still produces valid output — the
-        // same reading `overlay` has always taken.
-        guard process.terminationStatus == 0 || process.terminationStatus == 3,
+        // Exit 3 ("succeeded with warnings") fails too: qpdf can write a damaged image
+        // stream as empty without changing page counts (S-462 / S-469).
+        guard process.terminationReason == .exit, process.terminationStatus == 0,
               FileManager.default.fileExists(atPath: destination.path) else {
             let message = String(decoding: err, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1254,7 +1255,8 @@ enum JBIG2 {
             process.arguments = arguments
             let (data, err) = try PDFChildBudget.capture(process, stdout: true, stderr: true,
                                                          budget: budget, register: register)
-            guard process.terminationStatus == 0 || process.terminationStatus == 3 else {
+            // Exit 3 fails too: qpdf can write a damaged image stream as empty (S-462 / S-469).
+            guard process.terminationReason == .exit, process.terminationStatus == 0 else {
                 let message = String(decoding: err, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
                 throw Failure.textlessCopyFailed(message.isEmpty
                     ? "qpdf exited with code \(process.terminationStatus)" : message)
@@ -1539,8 +1541,9 @@ enum JBIG2 {
         process.standardOutput = FileHandle.nullDevice
         let err = try PDFChildBudget.capture(process, stderr: true, budget: budget, register: register).err
 
-        // qpdf uses exit code 3 for warnings, which still produce valid output.
-        guard process.terminationStatus == 0 || process.terminationStatus == 3,
+        // Exit 3 ("succeeded with warnings") fails too: qpdf can write a damaged image
+        // stream as empty (S-462 / S-469).
+        guard process.terminationReason == .exit, process.terminationStatus == 0,
               FileManager.default.fileExists(atPath: destination.path) else {
             let message = String(decoding: err, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1623,7 +1626,7 @@ enum JBIG2 {
                 + keys.map { "--json-key=\($0)" }
             process.standardError = FileHandle.nullDevice
             let data = try PDFChildBudget.capture(process, stdout: true, budget: budget, register: register).out
-            guard process.terminationStatus == 0 || process.terminationStatus == 3,
+            guard process.terminationReason == .exit, process.terminationStatus == 0,
                   let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
             else { throw Failure.cropBoxFailed("qpdf could not describe the merged file") }
             return parsed
@@ -1704,7 +1707,7 @@ enum JBIG2 {
         apply.arguments = [file.path, "--update-from-json=\(patchURL.path)", patched.path]
         apply.standardOutput = FileHandle.nullDevice
         let errorText = try PDFChildBudget.capture(apply, stderr: true, budget: budget, register: register).err
-        guard apply.terminationStatus == 0 || apply.terminationStatus == 3,
+        guard apply.terminationReason == .exit, apply.terminationStatus == 0,
               FileManager.default.fileExists(atPath: patched.path) else {
             let message = String(decoding: errorText, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1719,7 +1722,7 @@ enum JBIG2 {
         check.arguments = [patched.path, "--json=2", "--json-stream-data=none", "--json-key=pages"]
         check.standardError = FileHandle.nullDevice
         let checkData = try PDFChildBudget.capture(check, stdout: true, budget: budget, register: register).out
-        guard check.terminationStatus == 0 || check.terminationStatus == 3,
+        guard check.terminationReason == .exit, check.terminationStatus == 0,
               let after = try? JSONSerialization.jsonObject(with: checkData) as? [String: Any],
               fingerprint(after) == fingerprint(before) else {
             throw Failure.cropBoxFailed(
@@ -1762,7 +1765,7 @@ enum JBIG2 {
                 + keys.map { "--json-key=\($0)" }
             process.standardError = FileHandle.nullDevice
             let data = try PDFChildBudget.capture(process, stdout: true, budget: budget, register: register).out
-            guard process.terminationStatus == 0 || process.terminationStatus == 3,
+            guard process.terminationReason == .exit, process.terminationStatus == 0,
                   let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
             else { throw Failure.outlineFailed("qpdf could not describe the file") }
             return parsed
@@ -1848,7 +1851,7 @@ enum JBIG2 {
         apply.arguments = [file.path, "--update-from-json=\(patchURL.path)", patched.path]
         apply.standardOutput = FileHandle.nullDevice
         let errorText = try PDFChildBudget.capture(apply, stderr: true, budget: budget, register: register).err
-        guard apply.terminationStatus == 0 || apply.terminationStatus == 3,
+        guard apply.terminationReason == .exit, apply.terminationStatus == 0,
               FileManager.default.fileExists(atPath: patched.path) else {
             let message = String(decoding: errorText, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1948,7 +1951,7 @@ enum JBIG2 {
                 + keys.map { "--json-key=\($0)" } + objects.map { "--json-object=\($0)" }
             process.standardError = FileHandle.nullDevice
             let data = try PDFChildBudget.capture(process, stdout: true, budget: budget, register: register).out
-            guard process.terminationStatus == 0 || process.terminationStatus == 3,
+            guard process.terminationReason == .exit, process.terminationStatus == 0,
                   let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
             else { throw Failure.documentInfoFailed("qpdf could not describe the file") }
             return parsed
@@ -2085,7 +2088,7 @@ enum JBIG2 {
         apply.arguments = [file.path, "--update-from-json=\(patchURL.path)", patched.path]
         apply.standardOutput = FileHandle.nullDevice
         let errorText = try PDFChildBudget.capture(apply, stderr: true, budget: budget, register: register).err
-        guard apply.terminationStatus == 0 || apply.terminationStatus == 3,
+        guard apply.terminationReason == .exit, apply.terminationStatus == 0,
               FileManager.default.fileExists(atPath: patched.path) else {
             let message = String(decoding: errorText, as: UTF8.self)
                 .trimmingCharacters(in: .whitespacesAndNewlines)

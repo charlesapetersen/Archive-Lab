@@ -26881,3 +26881,16 @@ Gemini Neon (High) reviewed the 14 Processor source commits after `2e02cefb2` (a
   - **Fix shipped this pass:** `triage_clickthroughs.py` falsely matched Greek `el-zenodo-17909605-cod-dresden-a151` to Tibetan `N103` (`divergent-tibetan-newspapers-1951-1965`) on generic tokens `[ground, truth, zenodo]` because (a) repository/dataset stopwords were missing and (b) newer JSONs using split `language`/`script` keys (instead of `language_script`) bypassed `_languages_compatible`. Added `_lead_language_label()` across all 3 sites, expanded `STOPWORDS` with generic dataset/repository terms, removed stale `"frozen_stratum": "N103"` from `el-zenodo-17909605-cod-dresden-a151.json`, and added unit test `test_zenodo_ground_truth_and_split_language_schema_no_false_positive` (`test_triage_clickthroughs`: 7/7 OK).
   - **Top remaining bottlenecks for next pass:** (1) `freeze_stratum.py` interpreter/dep guidance + stop wrapping `freeze_stratum.py`/`churro_audit_stream.py` in `heavy-run.py` (75% failure rate from interpreter retries, 3.5 GB peak RSS on `freeze_stratum`); (2) drain the 59 already-downloaded click-through folders + reconcile 34 orphan cache dirs ahead of open-web hunting, and mine under-represented active-login portals (PARADISEC, AILLA, CrossAsia, Academia.edu, ResearchGate). No bench cache scratch created; nothing kept.
   <!-- /W52.bench-strata-efficiency-20261226 -->
+- [x] **W52.vok-qpdf-exit3-verify — Verify S-469: VisionOCRKit accepts `qpdf` exit 3 without checking pictures [S · Tier-2]** · §General suite-wide pre-Closed-Beta hardening · (lane: processor-ocr) (uses: light) (agent: !claude) · SHIPPED 2026-12-26
+  Confirmed failing-first with `QPDFWarningExitTests` (scratch PDF matching S-462's `QPDFWarningFixture.imageEnd`, where
+  `endstream` runs into `endobj`): all 8 paths (`JBIG2.splice`, `JBIG2.textlessCopy`, `JBIG2.overlay`, `JBIG2.setCropBoxes`,
+  `JBIG2.setOutline`, `JBIG2.carryDocumentInfo`, `Annotations.transplant`, `SearchableWriter.insertTextPages`) silently
+  succeeded on qpdf exit 3 while dropping the entire checkerboard picture (`20031 -> 83` dark pixels; `20031 -> 0` for
+  `textlessCopy`). Fixed all 13 `qpdf` exit-3 guards across `Annotations.swift`, `JBIG2.swift`, and `SearchableWriter.swift`
+  to require `process.terminationReason == .exit, process.terminationStatus == 0`, matching S-462's `SearchableArchival.run`.
+  Verified: `QPDFWarningExitTests` (8/8 PASS), `CompressedDocumentTests` (7/7 PASS), `ModelDownloadsRecoveryTests` (5/5 PASS),
+  `ScriptTextLayerTests` (2 passed, 1 skipped, 0 failed). `ChecksTests.testVisionOCRSuite` failed on an unrelated Xcode 27.3
+  `SwiftUIMacros` plugin error when building `App/ContentView.swift`. Tier-2 review: `Agent Manager/bin/review-diff` returned
+  exit 75 (cross-family unavailable); same-family adversarial review subagent (`research`) returned PASS and caught a stale
+  docstring on `JBIG2.sourceImages`, updated in the same commit. No bench cache scratch created; nothing kept.
+  <!-- /W52.vok-qpdf-exit3-verify -->

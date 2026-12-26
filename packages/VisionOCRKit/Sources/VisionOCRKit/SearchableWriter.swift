@@ -2244,8 +2244,9 @@ extension SearchableWriter {
         try process.run()
         register(process)
         process.waitUntilExit()
-        // 3 is qpdf's warning, which a file it wrote whole still earns.
-        guard process.terminationStatus == 0 || process.terminationStatus == 3 else {
+        // Exit 3 ("succeeded with warnings") fails too: qpdf can write a damaged image
+        // stream as empty without changing text or page counts (S-462 / S-469).
+        guard process.terminationReason == .exit, process.terminationStatus == 0 else {
             throw Failure.textPages("qpdf exited with code \(process.terminationStatus)")
         }
         let added = counts.reduce(0, +)

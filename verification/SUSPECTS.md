@@ -5597,6 +5597,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/VisionOCRKit/Sources/VisionOCRKit/` — `JBIG2.swift`, `Annotations.swift`, `SearchableWriter.swift` (search `terminationStatus == 3`).
 - **Would confirm it:** a scratch PDF whose image `endstream` runs into `endobj` goes through one of these paths and publishes with the picture blank.
 - **Would clear it:** every such path refuses exit 3, verifies the rendering, or can only receive PDFs the app itself has just written.
-- **Status:** `open` — queued as `W52.vok-qpdf-exit3-verify` `(agent: !claude)`.
+- **Status:** `cleared` — confirmed and fixed by `W52.vok-qpdf-exit3-verify` (2026-12-26). Regressions: `QPDFWarningExitTests` in `packages/VisionOCRKit/PackageTests/VisionOCRKitTests/`.
 - **History:**
   - 2026-12-26 W50.beta5-h-s462-qpdf-exit3-warnings (Claude Sonnet 5.6) — raised; not reproduced.
+  - 2026-12-26 W52.vok-qpdf-exit3-verify (Gemini Helium) — reproduced failing-first on all 8 paths (`20031 -> 83` dark pixels, `20031 -> 0` for `textlessCopy`); updated all 13 `qpdf` guards in `Annotations.swift`, `JBIG2.swift`, and `SearchableWriter.swift` to require exit 0 (`terminationReason == .exit`). Same-family Tier-2 adversarial review (cross-family unavailable, exit 75) returned PASS after updating the stale `JBIG2.sourceImages` docstring.
