@@ -508,6 +508,7 @@
     "n440_fr_dessaulles_1863_microfiche.py": "d9976f4eb4a1773b202c55d8f5c6be9f1a8bd5ece10b8ad1b0e9cb71dc825d47",
     "n441_uk_yegorov_1924_tables.py": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17",
     "n442_sv_berzelius_bref_8_microfilm.py": "2c1681dfb3af069eacc1fb40a9d542e4f943f3c7e4eccf420cccd44e1f01c22f",
+    "n444_it_lombroso_1887_microfilm.py": "3da8646a61828caaf98eb8a2ef4bd02bc5ee98b8719b4c9692093f88489869be",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -5531,6 +5532,16 @@
       "publisher": "Swedish Wikisource ProofreadPage q=4 (CC BY-SA 4.0; scans: BnF Gallica microfilm ark:/12148/bpt6k90108v via Wikimedia Commons, Public Domain)",
       "review_evidence": "All 12 pages visually inspected via contact sheet (unclipped, upright, authentic speckled microfilm edge bar, binarization specks, and light-to-moderate ink spread) plus 1:1 text zoom crop on DjVu p. 6. Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 038d8c9ba4ea8f1823d7bf6d70870dd098d200c7f33d54f2c1a03a9cf441848d). Clean CHURRO-DS cbeaba69 audit (N442-churro-audit.json, 107 shards / 99,491 rows / 822 Swedish records, 190.91 MB peak RSS): 0 metadata/passage/exact/held-out/intradraw/manifest matches (28,080 held-out perceptual pairs checked).",
       "sha256": "b490da08d7a8c3618c4a1fb0847dc5389123ab3ec9021d5369f07b7105641a14",
+      "url_field": "reference_url"
+    },
+    "N444": {
+      "gt_origin": "external-human-verified",
+      "host": "it.wikisource.org",
+      "notes": "12 visually inspected Italian pages from BnF Gallica microfilm (DjVu pp. 25, 26, 35, 45, 55, 65, 85, 95, 105, 115, 135, 150; printed pp. 10, 11, 20, 30, 40, 50, 70, 80, 90, 100, 120, 135; 18,874 chars) from Cesare Lombroso, Tre tribuni studiati da un alienista (Roma, Torino, Firenze: Fratelli Bocca, 1887; BnF Gallica microfilm ark:/12148/bpt6k766920; raw DjVu 4,634,594 B, SHA-256 ff95e7e801b420f468ba591e1febb6fc06227a744a80ffed3ecae13f700eb703). Authentic Cat 2 Gallica microfilm degradation: black reel-edge gutter bars, horizontal scan/microfilm line artifacts, severe serif dropout and ink washout (especially on italics), speckling, and ink bleed. Reference extracted verbatim from pinned it.wikisource.org ProofreadPage q=4 Validated revisions (CC BY-SA 4.0); no wording amended against the scan (19c Italian orthography preserved, split-word fragments kept verbatim via {{Pt}}). Clean CHURRO-DS cbeaba69 audit (0 hits across 480 Italian records / 28,080 held-out perceptual pairs).",
+      "publisher": "Italian Wikisource ProofreadPage q=4 (CC BY-SA 4.0; scans: BnF Gallica microfilm ark:/12148/bpt6k766920 via Wikimedia Commons, Public Domain)",
+      "review_evidence": "All 12 pages visually inspected individually (unclipped, upright, authentic black reel-edge gutter bars, horizontal scan lines, severe serif dropout/washout, speckling, and ink bleed). Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 1704140c0d975adc6c4ad944dc8faef4726535a2838556f110b82e9539fa645d). Clean CHURRO-DS cbeaba69 audit (N444-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, 83.67 MB peak RSS): 0 metadata/passage/exact/held-out/intradraw/manifest matches (28,080 held-out perceptual pairs checked).",
+      "script_sha256": "3da8646a61828caaf98eb8a2ef4bd02bc5ee98b8719b4c9692093f88489869be",
+      "sha256": "70583b923a4a2a6a8dac190770a6a91971a7ddacb5b51dc022a1f9beba9de6c3",
       "url_field": "reference_url"
     },
     "N45": {
