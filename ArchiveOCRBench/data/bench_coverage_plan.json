@@ -1525,8 +1525,10 @@
             "format_note": "medieval charters",
             "script": "Latn",
             "period": "1220–1380",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N392"
+            ],
+            "status_hint": "covered",
             "lead": "ENC / HIMANIS / Telma / HTR-United",
             "notes": "",
             "live_tries": [
@@ -21833,6 +21835,13 @@
       "language_name": "French",
       "slot_id": "fr-hw-quebec-colonial-17c-19c",
       "note": "12p (6,571 chars) 1797 French Caribbean colonial cursive manuscript (Mémoire sur St Domingue par H. (?) M. Michel, BnF Gallica ark:/12148/bpt6k9103270b / Zenodo 13784411 CC0 PageXML). domingue/42 (CHURRO test) excluded; train-only overlap disclosed (exclude CHURRO-3B)."
+    },
+    "N392": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-hw-old-french-chancery-13c-14c",
+      "note": "12p 13c Old French seigneurial cartulary — Cartulaire de la seigneurie de Nesle (1269-1282, Chantilly MS GB Reg. 12 / 14 F 22, HOME-Alcar CC-BY-4.0 + IRHT BVMM IIIF)."
     }
   },
   "updated_date": "2026-12-25",
