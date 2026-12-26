@@ -1,0 +1,212 @@
+{
+  "stratum": "N419",
+  "draw_sha256": "a217539c38e6dd3ba36c6e075725ac584924fbfe431aa420447bec9716a6df65",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 691,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 3,
+  "text_identifier_samples": [
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/liszt_voelkerrecht_1898_page_118"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/liszt_voelkerrecht_1898_page_217"
+    ],
+    [
+      "train-00059-of-00101",
+      "finlam",
+      "finlam/train_588"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 4,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 16,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "N418-p229",
+      "borderline",
+      3,
+      79,
+      0.3921
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "N418-p227",
+      "borderline",
+      3,
+      84,
+      0.368
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "N418-p228",
+      "borderline",
+      4,
+      112,
+      0.3654
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "N418-p228",
+      "borderline",
+      3,
+      68,
+      0.3604
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      131,
+      "N418-p227",
+      "borderline",
+      5,
+      118,
+      0.3585
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "N418-p230",
+      "borderline",
+      6,
+      83,
+      0.3554
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      131,
+      "N418-p228",
+      "borderline",
+      5,
+      112,
+      0.3483
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "N418-p228",
+      "borderline",
+      6,
+      101,
+      0.3483
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "N418-p229",
+      "borderline",
+      4,
+      115,
+      0.3345
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "N418-p229",
+      "borderline",
+      4,
+      114,
+      0.3312
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "N418-p227",
+      "borderline",
+      6,
+      121,
+      0.3214
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "N418-p227",
+      "borderline",
+      4,
+      120,
+      0.3051
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      128,
+      "N418-p227",
+      "borderline",
+      6,
+      117,
+      0.2846
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      128,
+      "N418-p228",
+      "borderline",
+      4,
+      109,
+      0.2758
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      128,
+      "N418-p229",
+      "borderline",
+      6,
+      110,
+      0.2694
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "N418-p228",
+      "borderline",
+      5,
+      109,
+      0.2367
+    ]
+  ],
+  "peak_rss_mb": 71.91,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "armenian_language_records": 0,
+  "script_regex_records": 7
+}

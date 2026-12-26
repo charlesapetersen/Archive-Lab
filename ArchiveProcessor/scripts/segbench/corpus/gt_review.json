@@ -594,7 +594,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n418_it_newberry_chancery.py": "4db3cc988af4fc217e250126c5bc5f4629927a7828c5d0fd79f2e7db92e91268"
+    "n418_it_newberry_chancery.py": "4db3cc988af4fc217e250126c5bc5f4629927a7828c5d0fd79f2e7db92e91268",
+    "n419_hy_panarmenian_1912_1920_tables.py": "09652757c834e89a8d156a645d4d9ca51c6032ee9ba82598c1c76a83d885500a"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5753,6 +5754,16 @@
       "sha256": "e3df4d594e623dc691f4b7f2aa259a37cd86fda8438a2645c34daae46cdba189",
       "url_field": "item_url",
       "script_sha256": "4db3cc988af4fc217e250126c5bc5f4629927a7828c5d0fd79f2e7db92e91268"
+    },
+    "N419": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "hy.wikisource.org",
+      "notes": "Public domain (PD-old-70 tag on Wikimedia Commons; National Library of Armenia scan, supported by Wikimedia Armenia 2018) archival documents of the Armenian National Bureau and National Congresses (1912-1920), published as National Archives of Armenia, Համահայկական խորհրդակցություններ (1912–1920 թթ.) (Yerevan, 2004; Wikimedia Commons File:Հակահայկական խորհրդատվություններ (1912-1920թ․թ․).djvu, uploader filename typo, 778 pp., 50,029,335 B, SHA-1 32e9bd0b895614a344b42e7187c9cc8f2c652582, publish_image=false). Armenian Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped tabular pages (DjVu pp. 69, 97, 224, 226, 227, 228, 229, 230, 231, 232, 287, 496; 13 tables, 315 rows, 1,332 cells, 21,891 chars, 424 lines). Includes structured tables.json sidecar (SHA-256: 6c323c6fe2208fe4f0a0431b276a7f4f5dd97d785f21fc38d30511803cee6647) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Armn cluster).",
+      "publisher": "National Archives of Armenia, Yerevan, 2004 (1912-1920 primary documents; PD-old-70 on Commons; q=3 on Armenian Wikisource)",
+      "review_evidence": "Twelve visually inspected Armenian tabular & ledger pages (DjVu pp. 69, 97, 224, 226-232, 287, 496; 13 tables, 315 rows, 1,332 cells, 21,891 chars, 424 lines; hy.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted; three visually verified scan-vs-wikisource corrections applied and documented (p.69 '19150.' -> '1915Թ.'; p.97 date '15' -> '16'; p.287 'Տանոթ.-' -> 'Ծանոթ.-' and 'թաղկացած' -> 'բաղկացած'). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Armenian records, 7 Armenian-script-regex records, fast index, 71.91 MB peak RSS): 0 metadata hits, 3 unrelated European/Finnish text hits, 0/691 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (16 unrelated borderline), 0/66 intradraw matches (4 expected same-book layout borderline), 0 manifest duplicates.",
+      "script_sha256": "09652757c834e89a8d156a645d4d9ca51c6032ee9ba82598c1c76a83d885500a",
+      "sha256": "a217539c38e6dd3ba36c6e075725ac584924fbfe431aa420447bec9716a6df65",
+      "url_field": "reference_url"
     }
   }
 }
