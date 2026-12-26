@@ -7,13 +7,13 @@
   "access": "library-database",
   "blocker": "Resolved 2026-12-25 via Brill Stanford EZproxy full-book PDF download.",
   "what_to_download": "Downloaded 9789004742543-73050.pdf (5.7 MB, 214 pp., 55 img pp., 496,731 chars) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/t4-brill-flori-jesuit-accounting-1636/.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-session-cat3-cat7-sweep",
   "added_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25 via Brill Stanford EZproxy: 5.7 MB, 214 pp., 55 pages with accounting ledger/table images, 496,731 chars.",
+  "notes": "Downloaded 2026-12-25 via Brill Stanford EZproxy: 5.7 MB, 214 pp., 55 pages with accounting ledger/table images, 496,731 chars. Dropped 2026-12-25 by W52.bench-expand-acquire-3 (lease 463de0724c10): pdfimages -list shows 292 of 301 embedded images are tiny inline currency/abbreviation glyphs (60x26, 36x42, 21x14 px). Only 6 facsimile plates exist (PDF pp. 191-196: ledger/balance sheets, 1347-1890x1022-1097 @ 248-269 ppi; below the 10-page floor), plus front/back covers (pp. 1, 214) and 1 small figure (p. 30, 543x761 @ 150 ppi). The book text is an English translation with no paired original-Italian transcription of the 6 plates.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 1 files (5.7 MB), 214 PDF pp. (55 pp. w/ 301 imgs), 0 img files, 408,548 text chars [Latin 100% (381,988)]."
+    "summary": "Dropped on inspection: only 6 facsimile ledger plates (pp. 191-196, below 10p floor) and no paired Italian GT (book is English translation; 292/301 embedded images are tiny 60x26/36x42/21x14px inline glyphs)."
   }
 }
