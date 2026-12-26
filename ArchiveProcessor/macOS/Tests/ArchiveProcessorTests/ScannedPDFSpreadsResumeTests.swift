@@ -212,7 +212,19 @@ final class ScannedPDFSpreadsResumeTests: XCTestCase {
         }
 
         // Through the engine: four pages published, all four read (the halves are drawn again, so they have no text),
-        // the split reported, and nothing left behind.
+        // the split reported, and this run leaves no split folder behind (ignoring any left by other runs).
+        let tempDir = FileManager.default.temporaryDirectory
+        let plantedLeftover = tempDir.appendingPathComponent(
+            ScannedPDFSpreads.workPrefix + "planted-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: plantedLeftover, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: plantedLeftover) }
+        func splitWorkFolders() throws -> Set<String> {
+            Set(try FileManager.default.contentsOfDirectory(atPath: tempDir.path)
+                .filter { $0.hasPrefix(ScannedPDFSpreads.workPrefix) })
+        }
+        let splitBefore = try splitWorkFolders()
+        XCTAssertTrue(splitBefore.contains(plantedLeftover.lastPathComponent))
+
         let calls = Calls()
         let outcome = await ScannedPDFEngine.run(try request(source, settings(), spreads: ltr, journal: false),
                                                  control: RunControl(), reader: reader(calls))
@@ -221,9 +233,10 @@ final class ScannedPDFSpreadsResumeTests: XCTestCase {
         XCTAssertEqual(Set(calls.all), [1, 2, 3, 4])
         XCTAssertTrue(outcome.notes.contains { $0.contains("Page 2 was a facing-page spread") }, "\(outcome.notes)")
         XCTAssertGreaterThanOrEqual(try XCTUnwrap(PDFDocument(url: try XCTUnwrap(outcome.output))).pageCount, 4)
-        let splitLeftovers = try FileManager.default.contentsOfDirectory(atPath: NSTemporaryDirectory())
-            .filter { $0.hasPrefix("ScannedPDFSplit_NoBackup-") }
-        XCTAssertTrue(splitLeftovers.isEmpty, "\(splitLeftovers)")
+        let splitAfter = try splitWorkFolders()
+        let addedLeftovers = splitAfter.subtracting(splitBefore)
+        XCTAssertTrue(addedLeftovers.isEmpty, "\(addedLeftovers)")
+        XCTAssertTrue(splitAfter.contains(plantedLeftover.lastPathComponent))
     }
 
     /// W49.proc-s346-verify (S-346): an unsplit page whose box Quartz reads a hair differently once qpdf respells it
