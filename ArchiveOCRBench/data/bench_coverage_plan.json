@@ -1998,6 +1998,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (Atlante dell'Inquisizione 24215820 metadata/map only) & HF for Spanish colonial/Inquisition/protocolos full-page HTR sets."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Streamed 16 pure-handwriting TIFF+PAGE-XML pages from b001/ of Oficio de Hipotecas de Girona (Zenodo 1322666, 1769 Castilian Spanish notarial deeds) and staged 12 clean non-stamped pages (484 lines, 22,471 chars) as candidate N406; pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows) REJECTED it — entire collection notarial/170025120000003 is inside CHURRO-DS (dev: 6, test: 5 incl. 0052, train-00034-of-00101: all 12 staged pages 0021-0059; 3 passage hits). Deleted staged files immediately. Also screened gabebulacio/notarial-htr (Ancasti 1794-1799 pipeline, no bundled GT), MU-Data-Science/KGSAR & UMKC-BigDataLab/DeepLearningSpanishAmerican (word/char OCR + KG only, no full-page GT), Millares Carlo IA album (text-only Tomo I, plates restricted), and UNED 1997 Laminas (copyrighted textbook).",
+                "reopen": "Locate a 16c-18c Spanish/colonial protocolos notariales or actas de cabildo dataset (>=10p, open licence, full-page human GT) outside CHURRO-DS (do NOT retry Zenodo 1322666 / OHG 170025120000003)."
+              }
             ]
           },
           {
