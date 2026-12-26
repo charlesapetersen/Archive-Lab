@@ -2125,6 +2125,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (Atlante dell'Inquisizione 24215820 metadata/map only) & HF for Spanish colonial/Inquisition/protocolos full-page HTR sets."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3 empty pass: archivodellibertador.gob.ve (HTTP 200, ~12.5k docs) is text-only transcriptions with no manuscript images; Memoria Chilena PDFs (MC0027397 9p O'Higgins-San Martin 1818, MC0054451 2p, MC0067632 2p) are scan-only with no text layer; IA autografosindit00moregoog (1907, 304p) has 0 facsimile plates (printed transcriptions only); Humanitalis/historical-spanish-handwriting-1.56M is 16c-17c commercial sample (50 cropped lines); HTR_Araucania_XIX is 1850-1881 Chilean typewritten/MS without public images; jasolni/tenerife-botanical-garden-htr is pre-1808 (up to 1806), no images, no license; cervantesvirtual.com and Zenodo API returned HTTP 403 to urllib; biblio.juridicas.unam.mx had expired TLS cert.",
+                "reopen": "Open >=10p paired facsimile+diplomatic-transcription set for 1808-1835 Spanish American Independence letters (e.g., UNAM IIJ Autógrafos de Morelos / Lemoine Congreso de Chilpancingo PDF via verified URL, Cervantes Virtual BNV Bolívar/Sucre MSS via browser/fetch-job, or LOC Iturbide Papers with diplomatic transcriptions)."
+              }
             ]
           }
         ],
