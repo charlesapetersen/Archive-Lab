@@ -5430,6 +5430,18 @@
       "sha256": "63f5a0b76f0693dd890f3a462083b2feedf84d056d60fd074e6c7f7fd1bb2572",
       "url_field": "reference_url"
     },
+    "N433": {
+      "extraction_script": "scratch/stage_n433.py",
+      "extraction_script_sha256": "76da563270356a407ffa91001845f00e68a14ff528d8c3a00368c406fe1d7587",
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "notes": "12 full-page 16th-century Mount Athos post-Byzantine vernacular Greek manuscript scans (Stavronikita Monastery Codex No. 79 / ΧΦ79, fols. 6v, 7v, 11r, 11v, 12v, 13r, 14r, 14v, 15r, 16v, 17v, 19v; 240 lines, 8,140 chars). Visually verified expansion of <+> -> καί and the 5 bracketed suffix codes ([1]→ας, [7]→ων, [10]→ῶν, [17]→αν, [28]→ουν) on PNG scans; nomina sacra kept diplomatic. Upstream CHURRO-DS dataset 'stavronikita' (12/12 pages present in cbeaba69: 11 train, 1 test); exclude CHURRO-3B and Stavronikita-trained HTR models when scoring.",
+      "publisher": "Democritus University of Thrace (Ioannis Pratikakis, Aleksandros Papazoglou, Symeon Symeonidis, Lazaros Tsochatzidis), Zenodo 10.5281/zenodo.5578136 (CC BY 4.0)",
+      "review_evidence": "Twelve full-page RGB PNG scans from Zenodo 5578136 (stavronikita79.zip, CC BY 4.0; Stavronikita Monastery Codex No. 79 / ΧΦ79, Mount Athos, 16th c., fols. 6v, 7v, 11r, 11v, 12v, 13r, 14r, 14v, 15r, 16v, 17v, 19v; 240 lines, 8,140 chars). Visually inspected PNG scans 1r, 2r, 11v, 14r, 14v, and 19v to confirm image quality, non-scriptural vernacular Greek monastic instruction genre, and exact abbreviation expansions (<+>→καί, [1]→ας, [7]→ων, [10]→ῶν, [17]→αν, [28]→ουν); zero remaining bracket/angle markup codes; nomina sacra kept diplomatic. CHURRO-DS cbeaba69 upstream deposit overlap acknowledged: 40/40 stavronikita79.zip pages appear in stavronikita (39 train, 1 test; N433_p04/fol. 11v is a 1.0 perceptual match in test-00001-of-00003.parquet); exclude CHURRO-3B and Stavronikita-trained HTR models when scoring.",
+      "script_sha256": "76da563270356a407ffa91001845f00e68a14ff528d8c3a00368c406fe1d7587",
+      "sha256": "1877b6c5ef570d1292ec58f88e3e1bf4a15e758f054d8ccfdc18f41be3afaf79",
+      "url_field": "reference_url"
+    },
     "N44": {
       "gt_origin": "external-human-verified",
       "host": "ar.wikisource.org",

@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 606,
+    "strata_total": 607,
     "tier1_strata": 374,
-    "clusters_total": 1803,
-    "pages_total": 13348,
+    "clusters_total": 1804,
+    "pages_total": 13360,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -190,19 +190,19 @@
       "5_pre_modern_paleography": 469,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 553,
+      "excluded_atlas_only": 554,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
       "eligible": 978,
-      "excluded": 553,
+      "excluded": 554,
       "pending": 272
     },
     "by_convention_flags_status": {
-      "pending_audit": 1803
+      "pending_audit": 1804
     },
     "by_difficulty_rating": {
-      "pending": 1803
+      "pending": 1804
     }
   },
   "strata": {
@@ -6094,6 +6094,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N432:cs-wikisource-kaminsky-1890"
+      ]
+    },
+    "N433": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N433:stavronikita-79-grk-16c"
       ]
     },
     "N44": {
@@ -56433,6 +56442,39 @@
       "lang_script_family": "ces_Latn",
       "fineweb2_pairs": [
         "ces_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N433:stavronikita-79-grk-16c": {
+      "source_cluster_id": "N433:stavronikita-79-grk-16c",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N433",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
       ],
       "fineweb2_below_100m": false
     },

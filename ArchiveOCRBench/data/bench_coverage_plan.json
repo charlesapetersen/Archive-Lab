@@ -39924,6 +39924,18 @@
       "language_id": "cs",
       "language_name": "Czech",
       "slot_id": "cs-type-19c-book"
+    },
+    "N433": {
+      "tier": "1.a",
+      "subgroup": "tier1_language_depth",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-postbyz-16c-18c",
+      "script": "Grek",
+      "region": "Europe",
+      "country": "Greece",
+      "modality": "handwriting",
+      "note": "Revives retired Tier 1.a Greek slot el-hw-postbyz-16c-18c. 12 full-page color scans of Stavronikita Monastery Codex No. 79 (ΧΦ79, Mount Athos, 16th c.; 240 lines, 8,140 chars, Zenodo 5578136 CC BY 4.0). Visually verified <+>→καί and 5 bracketed suffix codes ([1]→ας, [7]→ων, [10]→ῶν, [17]→αν, [28]→ουν). CHURRO-DS cbeaba69 upstream deposit overlap acknowledged (40/40 zip pages in stavronikita); exclude CHURRO-3B."
     }
   },
   "updated_date": "2026-12-26",
@@ -40408,7 +40420,10 @@
           "reason": "[Live-Deep: Wikisource Live] Covered by 53-subdomain + wikisource.org ProofreadPage sweep (17 q3/q4 books downloaded); no extra >=10p q3/q4 Index for 'el'.",
           "reopen": "Re-check on future releases or new edition discoveries."
         }
-      ]
+      ],
+      "fulfilled_by": "N433",
+      "fulfilled_date": "2026-12-26",
+      "fulfilled_note": "Revived and fulfilled by N433 (Stavronikita Monastery Codex No. 79 / ΧΦ79, 12 full-page color scans, 240 lines, 8,140 chars, Zenodo 5578136 CC BY 4.0; CHURRO-DS stavronikita upstream overlap acknowledged, exclude CHURRO-3B)."
     },
     {
       "id": "el-hw-byz-documentary-charters",
