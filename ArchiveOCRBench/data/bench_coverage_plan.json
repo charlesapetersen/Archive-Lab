@@ -1568,6 +1568,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEADS LOGGED): found & logged CC-BY-4.0 HIMANIS Guerin (Zenodo 5535306, 4.87 GB, medieval French royal chancery) and CC-BY-4.0 HTR models for Latin & French Medieval Documents (Zenodo 7401833, 600 MB)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Candidate 18c Parisian notarial register staged as N393 tripped private-val-guard (titles=1) and was reverted cleanly without inspecting or bypassing the denylist; two other screened datasets were already frozen (L58), scripture, or 19c.",
+                "reopen": "Locate a distinct non-scriptural 16c-18c French notarial/terrier/parish dataset (>=10p) not already frozen in L58 and clear of private-val-guard."
+              }
             ]
           },
           {
