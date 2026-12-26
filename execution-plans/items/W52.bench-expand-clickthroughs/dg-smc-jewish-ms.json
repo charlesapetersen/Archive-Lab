@@ -5,13 +5,13 @@
   "title": "Jewish Manuscript Cultures - New Perspectives (De Gruyter OA SMC, 10.1515/9783110546422)",
   "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110546422/html",
   "access": "stanford-oa-smc",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-phase-abc",
   "added_date": "2026-12-26",
-  "notes": "11.6 MB born-digital PDF screened: 494 pp, 106 img pp (145 imgs), 11,723 Hebrew Unicode chars. Check paired plate+Hebrew pages.",
+  "notes": "11.6 MB born-digital PDF screened: 494 pp, 106 img pp (145 imgs), 11,723 Hebrew Unicode chars. Check paired plate+Hebrew pages. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease eb8d57b61499): no >=10 full-page paired Hebrew manuscript plates+GT. Inspected all 494 pp. via pdftotext/pdfimages: 11 pages combine Hebrew Unicode chars with a >=300px image. Gottfried Reeg's chapter (pp. 391-418) has 26 cropped manuscript snippets from Hamburg Cod. hebr. 18 and 53 (censored passages), mostly 1-4 lines (heights 42-281px; only 4 images >=300px tall: pp. 393, 394, 412, 415) with editorial erasure/replacement markup rather than full-page verbatim transcriptions. Target key he-hw-italian-renaissance does not exist in bench_coverage_plan.json.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 1 files (11.6 MB), 494 PDF pp. (106 pp. w/ 145 imgs), 0 img files, 889,162 text chars [Latin 98% (785,548), Hebrew 1% (11,723), Modifier 0% (410)]."
+    "summary": "Dropped on inspection: Reeg chapter (pp. 391-418) contains 26 small 1-4 line censor-markup snippets (only 4 >=300px tall), not >=10 full-page paired MS plates+GT."
   }
 }
