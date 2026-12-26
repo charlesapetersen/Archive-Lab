@@ -5,7 +5,7 @@
   "title": "Historical Newspapers Ground Truth (Zenodo 2583866, CC0)",
   "url": "https://zenodo.org/records/2583866",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Zenodo"
   },
-  "notes": "img_full.zip (50 full-page TIFF, testzip=None) + ocr_full.zip (50 ALTO XML, testzip=None). Verify human-corrected GT vs machine OCR before freezing!",
+  "notes": "img_full.zip (50 full-page TIFF, testzip=None) + ocr_full.zip (50 ALTO XML, testzip=None). Verify human-corrected GT vs machine OCR before freezing! Dropped 2026-12-26 by W52.bench-expand-acquire-4 (lease a5f167f97df6): both ocr_full.zip AND Zenodo 2583866's gt_page.zip (fetched 795 KB via fetch-job to verify) are uncorrected machine OCR, not human ground truth. ocr_full.zip has softwareName='ABBYY FineReader Engine 11' (2014-06-16). All 50/50 files in gt_page.zip have Metadata/Creator='FineReader Engine 10' with 42/50 pages containing U+FFFD replacement chars, 48/50 containing Private Use Area ligatures (E000-F8FF), and severe uncorrected OCR errors against the 300 DPI bitonal Fraktur scans (e.g. 00675515 'Ctü'/'Pater'/'handelshere'; 00675685 'aulhen-tische'/'Entergang'/'DorlV Loinade'/'selhen'; 00675755 'Berſüguagen'/'Zwangſueung'/'kriege. Rohſtoff'). Not usable as benchmark GT.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Bundled archive ready for extraction (2 zip, 0 nested zip, 33.4 MB)."
+    "summary": "Dropped on inspection: no human GT — ocr_full.zip is ABBYY FineReader Engine 11 OCR and gt_page.zip (50/50) is uncorrected FineReader Engine 10 OCR (42/50 w/ U+FFFD, 48/50 w/ PUA chars, severe OCR errors)."
   }
 }
