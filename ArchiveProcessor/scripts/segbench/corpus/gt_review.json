@@ -5158,12 +5158,41 @@
       "sha256": "ed2f722a402663ae561ae6187537f89ddc8e9c5bd8b51e19d3a3d1dfc09a3a65",
       "url_field": "reference_url"
     },
+    "N409": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "it.wikisource.org",
+      "notes": "Closes Tier 1.a Italian slot it-type-incunabula-15c. 12 visually inspected, spotless, zero-marginalia, single-column pure-prose pages (13,206 chars) from Marsilio Ficino, Consiglio contro la pestilenza (Firenze: San Jacopo di Ripoli, August 1481; BEIC IE4599373, Public Domain DjVu on Wikimedia Commons, 28,479,398 B, SHA-1 6df65f252587058558b5d5db0f93fdbfe340f26c, SHA-256 93ae122744879749ac8ba6881842bfd309f9fd516d98a3bf638b822c8619a3dc; publish_image=false). Normalized-diplomatic 15c Florentine Italian transcription from it.wikisource double-proofread pagequality level=4 (CC BY-SA 4.0); original 1481 spelling, u/v usage, \"&\", and punctuation preserved; long-s (ſ) standardized to s; bracketed abbreviation expansions unwrapped; signature marks inside <noinclude> excluded consistently; NFC-normalized. One pixel-verified micro-fix applied (p079: infieme->insieme). Byte-for-byte reproducible (stage1 == stage2).",
+      "publisher": "San Jacopo di Ripoli, Florence, 1481 (BEIC IE4599373 / Public Domain Wikimedia Commons DjVu; proofread level=4 on Italian Wikisource)",
+      "review_evidence": "All 12 rendered PNGs visually inspected (excluded p012 and p107 for handwritten marginalia; excluded p035 for drawn manicule). Zero leaked wiki/XML/HTML markup; NFC-normalized; byte-for-byte reproducible staging. Pinned CHURRO-DS cbeaba69 audit (N409-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, fast index, 78.48 MB peak RSS): 0 metadata hits, 0/510 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (14 borderline), 0 manifest duplicates.",
+      "script_sha256": "1d09f840fcd54bb61e4d596d3141f92dea8d579fde2814fefabe9cf80829d3db",
+      "sha256": "8ecb95504960d2602688087ebe3010d89156f9cfaafd8bef2ccebe63944f6a6a",
+      "url_field": "reference_url"
+    },
     "N41": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
       "publisher": "Beta maṣāḥǝft",
       "review_evidence": "40 handwritten Amharic folio sides (2r-93v) of BnF Éthiopien 616 / Griaule 308 (The History of the Land of Gondar, copied in Gondar on 5 September 1932 by ʾalaqā Yohannes of Lǝdatā) paired with the named scholarly TEI edition in Beta maṣāḥǝft (Denis Nosnitsin et al., CC BY-SA 4.0, pinned commit 8fdcf955f9ba). Folios with inline editorial tags or non-Ethiopic markup and the concluding regnal-year list (94r-94v) are excluded.",
       "sha256": "da66d86be8e9e406da911e017db6cbbc2fc641bb3e7f840d73572d89078d905d",
+      "url_field": "reference_url"
+    },
+    "N410": {
+      "gt_origin": "external-human-verified",
+      "host": "it.wikisource.org",
+      "publisher": "Italian Wikisource (ProofreadPage quality level 4 / double-validated diplomatic s1 layer, CC BY-SA 4.0) paired with Biblioteca Casanatense, Roma scan via Wikimedia Commons (Public domain)",
+      "publisher_work": "https://it.wikisource.org/wiki/Indice:Tiberi_-_Nuova%2C_e_vera_relazione_del_terribile%2C_e_spaventoso_terremoto_successo_nella_citt%C3%A0_della_Matrice%2C_Roma%2C_1639.djvu",
+      "review_evidence": "10 clean, zero-uncertainty double-validated (ProofreadPage quality level 4; human validators Silvio Gallio, Xavier121, Accurimbono, Stefano mariucci) diplomatic pages (p01–p10; 1234-1262x1879-2056 px, 11,460 chars, 85 lines) from Carlo Tiberi, Nuova, e vera relazione del terribile, e spaventoso terremoto successo nella città della Matrice (Roma: Domenico Marciani, 1639; Biblioteca Casanatense, Roma; Wikimedia Commons Public Domain DjVu, SHA-1 c33870165acd745046251aa182cbcedae7a677b1, SHA-256 11ac9ef997cc52485d9c634cfea9a67f2b82dcbff46583308c6303ca34ab912f; publish_image=false conservatively). Extracts strictly <section begin='s1'> diplomatic layer (discarding modernized critical s2 layer), preserving 1639 Roman print orthography (long-s ſ, historical u/v, nasal tildes ã/ẽ/õ/ũ, &); normalizes 6 editor-substituted italic U+0283 (ʃ) to U+017F (ſ); NFC-normalized; explicit template allowlist. Excluded p11 (large ink blot; Wikisource {{??|anch’}} uncertainty marker) and p12 (ink holes obscuring danno/fanno). Visual contact-sheet and full-page inspection verified p01, p02, p09, p11, p12; note bottom line of p01 (CON LICENZA DE' SUPERIORI) is partially cropped at the scan edge. Full pinned CHURRO-DS cbeaba69 audit (N410-churro-audit.json; 107 shards / 99,491 rows / 480 Italian records): 0 metadata hits, 0/446 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/23,400 held-out dev/test perceptual matches (0 borderline), 0/45 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "d781a2f1be97ccdc2fd8de59ecfcc824b11194487ede069dd3ee41e5662ab797",
+      "url_field": "reference_url"
+    },
+    "N411": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ta.wikisource.org",
+      "notes": "CC0 1.0 (Tamil Virtual Academy declaration on Wikimedia Commons) 1997 Sivagangai printed Tamil archival tables and registers (Dr. S. M. Kamal, சீர்மிகு சிவகங்கைச் சீமை / Seermigu Sivagangai Seemai, 359 pp., 41,988,994 B, SHA-1 f4d9b5956a975c1f97105ecdd3d272771b49ddef, SHA-256 75d2443ab69b4ca77050cfad16363d103e91cf06d5065ff83a018706e9bf50b9, publish_image=false). Tamil Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines). Includes structured tables.json sidecar (SHA-256: 33ac315f122b90880cdac235a7e8c2c033a03754ae912dcc123e83623d8dafbf) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Taml cluster).",
+      "publisher": "Pasumpon District Art, Literary & Historical Research Centre, Sivagangai, 1997 (CC0 1.0 Tamil Virtual Academy; q=3 on Tamil Wikisource)",
+      "review_evidence": "Twelve visually inspected 1997 Tamil Seermigu Sivagangai Seemai pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines; ta.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted; two visually verified scan-vs-wikisource corrections applied and documented (p.291 row 62 ditto -> திருவாடானை வட்டம்; p.306 row 23 duplicate word removed -> நயினார்கோவில்). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Tamil records, 3 Tamil-script-regex records, fast index, 70.94 MB peak RSS): 0 metadata hits, 24 unrelated European/Finnish text hits (substring 'kamal'), 0/300 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (5 expected same-book layout borderline), 0 manifest duplicates.",
+      "script_sha256": "b545c803674a834c22c30e0c8e2fde3fc5d9b6927a935d1f5a0e7393559c3942",
+      "sha256": "65453424442754222c1addf04da096ddd74c2a05396ddd58f24498d5028e2a8e",
       "url_field": "reference_url"
     },
     "N42": {
@@ -5649,26 +5678,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N409": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "it.wikisource.org",
-      "notes": "Closes Tier 1.a Italian slot it-type-incunabula-15c. 12 visually inspected, spotless, zero-marginalia, single-column pure-prose pages (13,206 chars) from Marsilio Ficino, Consiglio contro la pestilenza (Firenze: San Jacopo di Ripoli, August 1481; BEIC IE4599373, Public Domain DjVu on Wikimedia Commons, 28,479,398 B, SHA-1 6df65f252587058558b5d5db0f93fdbfe340f26c, SHA-256 93ae122744879749ac8ba6881842bfd309f9fd516d98a3bf638b822c8619a3dc; publish_image=false). Normalized-diplomatic 15c Florentine Italian transcription from it.wikisource double-proofread pagequality level=4 (CC BY-SA 4.0); original 1481 spelling, u/v usage, \"&\", and punctuation preserved; long-s (ſ) standardized to s; bracketed abbreviation expansions unwrapped; signature marks inside <noinclude> excluded consistently; NFC-normalized. One pixel-verified micro-fix applied (p079: infieme->insieme). Byte-for-byte reproducible (stage1 == stage2).",
-      "publisher": "San Jacopo di Ripoli, Florence, 1481 (BEIC IE4599373 / Public Domain Wikimedia Commons DjVu; proofread level=4 on Italian Wikisource)",
-      "review_evidence": "All 12 rendered PNGs visually inspected (excluded p012 and p107 for handwritten marginalia; excluded p035 for drawn manicule). Zero leaked wiki/XML/HTML markup; NFC-normalized; byte-for-byte reproducible staging. Pinned CHURRO-DS cbeaba69 audit (N409-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, fast index, 78.48 MB peak RSS): 0 metadata hits, 0/510 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (14 borderline), 0 manifest duplicates.",
-      "script_sha256": "1d09f840fcd54bb61e4d596d3141f92dea8d579fde2814fefabe9cf80829d3db",
-      "sha256": "8ecb95504960d2602688087ebe3010d89156f9cfaafd8bef2ccebe63944f6a6a",
-      "url_field": "reference_url"
-    },
-    "N411": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ta.wikisource.org",
-      "notes": "CC0 1.0 (Tamil Virtual Academy declaration on Wikimedia Commons) 1997 Sivagangai printed Tamil archival tables and registers (Dr. S. M. Kamal, சீர்மிகு சிவகங்கைச் சீமை / Seermigu Sivagangai Seemai, 359 pp., 41,988,994 B, SHA-1 f4d9b5956a975c1f97105ecdd3d272771b49ddef, SHA-256 75d2443ab69b4ca77050cfad16363d103e91cf06d5065ff83a018706e9bf50b9, publish_image=false). Tamil Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines). Includes structured tables.json sidecar (SHA-256: 33ac315f122b90880cdac235a7e8c2c033a03754ae912dcc123e83623d8dafbf) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Taml cluster).",
-      "publisher": "Pasumpon District Art, Literary & Historical Research Centre, Sivagangai, 1997 (CC0 1.0 Tamil Virtual Academy; q=3 on Tamil Wikisource)",
-      "review_evidence": "Twelve visually inspected 1997 Tamil Seermigu Sivagangai Seemai pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines; ta.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted; two visually verified scan-vs-wikisource corrections applied and documented (p.291 row 62 ditto -> திருவாடானை வட்டம்; p.306 row 23 duplicate word removed -> நயினார்கோவில்). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Tamil records, 3 Tamil-script-regex records, fast index, 70.94 MB peak RSS): 0 metadata hits, 24 unrelated European/Finnish text hits (substring 'kamal'), 0/300 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (5 expected same-book layout borderline), 0 manifest duplicates.",
-      "script_sha256": "b545c803674a834c22c30e0c8e2fde3fc5d9b6927a935d1f5a0e7393559c3942",
-      "sha256": "65453424442754222c1addf04da096ddd74c2a05396ddd58f24498d5028e2a8e",
       "url_field": "reference_url"
     }
   }

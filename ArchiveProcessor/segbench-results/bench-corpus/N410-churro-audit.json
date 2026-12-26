@@ -1,0 +1,151 @@
+{
+  "stratum": "N410",
+  "draw_sha256": "d781a2f1be97ccdc2fd8de59ecfcc824b11194487ede069dd3ee41e5662ab797",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 446,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 121,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "boccace",
+      "boccace/Inc59_009"
+    ],
+    [
+      "test-00002-of-00003",
+      "impact",
+      "impact/00672787"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663585"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/354529_page_2"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/509379_page_7"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/523541_page_10"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_259"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_448"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1782_page_180"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon07_1913_page_294"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_brandenburg01_1862_page_213"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/glueck_pandecten02_1791_page_306"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/grimm_odenwald_1843_page_1"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_34"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_409"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/klopstock_oden_1771_page_8"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/lohenstein_feldherr01_1689_page_7"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/lohenstein_feldherr03_1690_page_4"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/lohenstein_feldherr03_1690_page_3"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moerike_mozart_1910_page_1"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 61.06,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "italian_language_records": 480
+}
