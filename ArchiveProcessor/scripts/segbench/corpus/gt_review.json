@@ -459,6 +459,7 @@
     "n390_fr_archival_typescripts_1946.py": "45afa8d2552cc28e5ca701c9f961c4e8cbbef4c6d2578e5a5fa1e4da4e062f5b",
     "n391_mr_mahabaleshwar_1902_tables.py": "821f435a29a02adc54a68840e1c6b2fee4c8be7b3a08237305b48c00d84493c6",
     "n392_fr_nesle_cartulary_13c.py": "0a8734e775c6cdb765d951401348c1df830f41280d9b435a7a01b8fae677159c",
+    "n394_fr_revolutionary_mauritius_insinuations.py": "46aec1e54ff566b68f94688696665e10766879c77a53172925cf9ee129c39f25",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
     "n40_rasam.py": "a3c8032e8727fd260c68fe4d245a97f39b4ef6fa22da25e23be9aecb2e97abcb",
     "n41_amharic_gondar.py": "868c0917c9a0fc368fff25fd172749c48961f9d2d131842b9f5e4f383a9c0484",
@@ -5006,6 +5007,14 @@
       "note": "12 non-adjacent, bracket-free, pure Old French two-page parchment spreads (11 seigneurial charters + dated 1271 censier opening; 24,357 chars) of Cartulaire de la seigneurie de Nesle (1269-1282, Chantilly MS GB Reg. 12 / 14 F 22). Semi-diplomatic scholarly edition aligned line-by-line to manuscript images in HOME-Alcar ALTO-XML; soft line-break hyphens joined; NFC-normalized. Visually verified p020, p054, p085, p096, p100, p112. Exclude Teklia/pylaia-himanis (trained on HOME-Alcar).",
       "publisher": "HOME-Alcar (Zenodo 5600884, CC-BY-4.0) / TELMA (Helary & Jacobs, IRHT, 2006) / IRHT BVMM IIIF",
       "sha256": "6c31ecab8c2b221b55bbccbaedbacf23fce412ba4093d596609614a27f34c02a",
+      "url_field": "reference_url"
+    },
+    "N394": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "note": "12 full pages of 1792–1794 French Revolutionary-era administrative registres d'insinuations (JK10_4 p1 + 11 pages of JK11_1, Île de France / Mauritius) from FoNDUE-HTR/FONDUE-FR-MSS-18 @ e07c45a6 (CC-BY 4.0 annotations; images belong to National Archives of Mauritius, publish_image=false). CHURRO-DS cbeaba69 train-only overlap (train-00055-of-00101; 0 dev, 0 test) — exclude CHURRO-3B and FONDUE-FR-MSS-18-trained models.",
+      "publisher": "FoNDUE-HTR / University of Geneva (L. Chappuis; National Archives of Mauritius)",
+      "sha256": "755280bd787d4ac463625889a470a9447e24cce975cb3295bdaf0567b8857fc4",
       "url_field": "reference_url"
     },
     "N395": {

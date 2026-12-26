@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 569,
-    "tier1_strata": 359,
-    "clusters_total": 1741,
-    "pages_total": 12908,
+    "strata_total": 570,
+    "tier1_strata": 360,
+    "clusters_total": 1743,
+    "pages_total": 12920,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -183,7 +183,7 @@
       "he|Hebr"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 167,
+      "1_historical_print_complex_layout": 169,
       "2_degraded_microfilm": 48,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 188,
@@ -194,15 +194,15 @@
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
-      "eligible": 954,
+      "eligible": 956,
       "excluded": 520,
       "pending": 267
     },
     "by_convention_flags_status": {
-      "pending_audit": 1741
+      "pending_audit": 1743
     },
     "by_difficulty_rating": {
-      "pending": 1741
+      "pending": 1743
     }
   },
   "strata": {
@@ -5671,6 +5671,16 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N392:fr-nesle-cartulary-13c"
+      ]
+    },
+    "N394": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "N394:national-archives-of-mauritius-ma-20d037",
+        "N394:national-archives-of-mauritius-ma-a598a4"
       ]
     },
     "N395": {
@@ -52941,6 +52951,72 @@
       "unmapped_language_scripts": [
         "Old French|Latn"
       ]
+    },
+    "N394:national-archives-of-mauritius-ma-20d037": {
+      "source_cluster_id": "N394:national-archives-of-mauritius-ma-20d037",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1792–1794 French Revolutionary administrative registers (an II))."
+      },
+      "stratum": "N394",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N394:national-archives-of-mauritius-ma-a598a4": {
+      "source_cluster_id": "N394:national-archives-of-mauritius-ma-a598a4",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1792–1794 French Revolutionary administrative registers (an II))."
+      },
+      "stratum": "N394",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N395:fr-st-domingue-michel-1797": {
       "source_cluster_id": "N395:fr-st-domingue-michel-1797",
