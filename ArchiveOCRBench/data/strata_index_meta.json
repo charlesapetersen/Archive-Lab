@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 551,
+    "strata_total": 552,
     "tier1_strata": 351,
-    "clusters_total": 1712,
-    "pages_total": 12693,
+    "clusters_total": 1723,
+    "pages_total": 12704,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -188,19 +188,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 500,
+      "excluded_atlas_only": 511,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 500,
+      "excluded": 511,
       "pending": 262
     },
     "by_convention_flags_status": {
-      "pending_audit": 1712
+      "pending_audit": 1723
     },
     "by_difficulty_rating": {
-      "pending": 1712
+      "pending": 1723
     }
   },
   "strata": {
@@ -5487,6 +5487,25 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N375:ar-tuhfa-1869-tables"
+      ]
+    },
+    "N376": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 11,
+      "source_cluster_ids": [
+        "N376:nlf-newseye-keski-suomi-issn-1457-e9d9e7",
+        "N376:nlf-newseye-nlf-0783-2060-1910-fi-1b268e",
+        "N376:nlf-newseye-nlf-fk00042-1900-finn-f13adc",
+        "N376:nlf-newseye-nlf-fk00935-1864-finn-aac487",
+        "N376:nlf-newseye-nlf-fk01442-1836-finn-23cdd0",
+        "N376:nlf-newseye-nlf-fk02731-1861-finn-b42703",
+        "N376:nlf-newseye-nlf-fk03945-1874-finn-7d4619",
+        "N376:nlf-newseye-pohjalainen-issn-1458-66bc7e",
+        "N376:nlf-newseye-puutarha-issn-0355-0621",
+        "N376:nlf-newseye-suometar-issn-1457-47-9d416d",
+        "N376:nlf-newseye-uusi-suometar-issn-14-486163"
       ]
     },
     "N38": {
@@ -51772,6 +51791,369 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-keski-suomi-issn-1457-e9d9e7": {
+      "source_cluster_id": "N376:nlf-newseye-keski-suomi-issn-1457-e9d9e7",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-0783-2060-1910-fi-1b268e": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-0783-2060-1910-fi-1b268e",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-fk00042-1900-finn-f13adc": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-fk00042-1900-finn-f13adc",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-fk00935-1864-finn-aac487": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-fk00935-1864-finn-aac487",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-fk01442-1836-finn-23cdd0": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-fk01442-1836-finn-23cdd0",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-fk02731-1861-finn-b42703": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-fk02731-1861-finn-b42703",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-nlf-fk03945-1874-finn-7d4619": {
+      "source_cluster_id": "N376:nlf-newseye-nlf-fk03945-1874-finn-7d4619",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-pohjalainen-issn-1458-66bc7e": {
+      "source_cluster_id": "N376:nlf-newseye-pohjalainen-issn-1458-66bc7e",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-puutarha-issn-0355-0621": {
+      "source_cluster_id": "N376:nlf-newseye-puutarha-issn-0355-0621",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-suometar-issn-1457-47-9d416d": {
+      "source_cluster_id": "N376:nlf-newseye-suometar-issn-1457-47-9d416d",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N376:nlf-newseye-uusi-suometar-issn-14-486163": {
+      "source_cluster_id": "N376:nlf-newseye-uusi-suometar-issn-14-486163",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N376",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "fin_Latn",
+      "fineweb2_pairs": [
+        "fin_Latn"
       ],
       "fineweb2_below_100m": false
     },
