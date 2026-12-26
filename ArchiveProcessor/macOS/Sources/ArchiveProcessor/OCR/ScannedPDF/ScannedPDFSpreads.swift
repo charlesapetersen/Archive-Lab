@@ -219,7 +219,9 @@ enum ScannedPDFSpreads {
         } catch {
             throw Failure.check(error.localizedDescription)
         }
-        // Exit 3 is qpdf's "written with warnings"; the read-back below judges the result.
+        // Exit 3 is qpdf's "written with warnings": damaged scans often lose nothing, so the read-back judges, by
+        // picture as well, since qpdf can write a damaged picture as empty (S-462).
+        let warned = process.terminationStatus == 3
         guard process.terminationReason == .exit, [0, 3].contains(process.terminationStatus) else {
             let text = String(decoding: message, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
             throw Failure.check("qpdf: " + (text.isEmpty ? "exit \(process.terminationStatus)" : String(text.prefix(300))))
@@ -255,6 +257,9 @@ enum ScannedPDFSpreads {
                           new.annotations.count == old.annotations.count else {
                         throw Failure.check("page \(index + 1) did not carry over as it was")
                     }
+                    if warned, !looksSame(old, new) {
+                        throw Failure.check("page \(index + 1) lost part of its picture; the file is damaged")
+                    }
                     at += 1
                 }
             }
@@ -270,8 +275,8 @@ enum ScannedPDFSpreads {
 
     /// The page's own content upright (its turn applied) on white, in colour, at `dpi`, the long edge held to 12,000
     /// pixels. Drawn as the rebuild draws (`CGContext.drawPDFPage`), so highlights, notes, links and form fields are not
-    /// burnt into the pixels.
-    static func draw(_ page: PDFPage, dpi: Double) -> CGImage? {
+    /// burnt into the pixels unless `annotations` asks.
+    static func draw(_ page: PDFPage, dpi: Double, annotations: Bool = false) -> CGImage? {
         let visible = visibleSize(of: page)
         let visW = visible.width, visH = visible.height
         guard visW > 0, visH > 0, let cgPage = page.pageRef else { return nil }
@@ -283,10 +288,22 @@ enum ScannedPDFSpreads {
         context.setFillColor(CGColor.white)
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         context.scaleBy(x: CGFloat(width) / visW, y: CGFloat(height) / visH)
-        context.concatenate(cgPage.getDrawingTransform(.mediaBox, rect: CGRect(origin: .zero, size: visible),
-                                                       rotate: 0, preserveAspectRatio: true))
-        context.drawPDFPage(cgPage)
+        if annotations {
+            page.draw(with: .mediaBox, to: context)
+        } else {
+            context.concatenate(cgPage.getDrawingTransform(.mediaBox, rect: CGRect(origin: .zero, size: visible),
+                                                           rotate: 0, preserveAspectRatio: true))
+            context.drawPDFPage(cgPage)
+        }
         return context.makeImage()
+    }
+
+    /// Whether two pages, annotations included, draw alike: no channel of any pixel more than 32 levels apart.
+    private static func looksSame(_ old: PDFPage, _ new: PDFPage) -> Bool {
+        guard let a = draw(old, dpi: 100, annotations: true)?.dataProvider?.data as Data?,
+              let b = draw(new, dpi: 100, annotations: true)?.dataProvider?.data as Data?,
+              a.count == b.count else { return false }
+        return a == b || !zip(a, b).contains { abs(Int($0) - Int($1)) > 32 }
     }
 
     /// `image` as a JPEG-backed image, so the PDF stores the JPEG bytes as they are rather than raw pixels.

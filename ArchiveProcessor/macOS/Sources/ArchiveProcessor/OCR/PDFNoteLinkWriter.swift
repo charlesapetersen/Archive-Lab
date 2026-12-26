@@ -197,7 +197,7 @@ enum PDFNoteLinkWriter {
         }
         guard let verification else { return base }
         try SearchableArchival.run(qpdf, [base.path, "--update-from-json=" + patch.path, "--stream-data=preserve",
-                                         "--newline-before-endstream", out.path], budget: budget, allowWarnings: false)
+                                         "--newline-before-endstream", out.path], budget: budget)
 
         try budget.check()
         guard let made = CGPDFDocument(out as CFURL) else { throw Failure.unreadable }
@@ -349,7 +349,7 @@ enum PDFNoteLinkWriter {
 
     private static func read(_ qpdf: URL, _ pdf: URL, _ budget: PDFChildBudget) throws -> ObjectGraph {
         try ObjectGraph(SearchableArchival.run(qpdf, ["--json=2", "--json-key=pages", "--json-key=qpdf", pdf.path],
-                                               budget: budget, allowWarnings: false))
+                                               budget: budget))
     }
 
     private static func clickable(_ marker: CGRect, within bounds: CGRect) -> CGRect {

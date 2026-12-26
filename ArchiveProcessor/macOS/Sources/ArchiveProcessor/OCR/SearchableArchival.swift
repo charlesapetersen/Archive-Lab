@@ -68,7 +68,7 @@ enum SearchableArchival {
         let bytes = try body { arguments, pages in
             let active = budget ?? PDFChildBudget(seconds: PDFChildBudget.secondsPerPage * Double(pages))
             budget = active
-            return try run(qpdf, arguments, budget: active, allowWarnings: false)
+            return try run(qpdf, arguments, budget: active)
         }
         try budget?.check()
         return bytes
@@ -273,9 +273,9 @@ enum SearchableArchival {
     }
 
     /// The catalog's object, its dictionary and the highest object number, from qpdf's own JSON.
-    private static func jsonShape(_ qpdf: URL, _ pdf: URL, budget: PDFChildBudget, allowWarnings: Bool = true)
+    private static func jsonShape(_ qpdf: URL, _ pdf: URL, budget: PDFChildBudget)
         throws -> (root: String, catalog: [String: Any], maxObject: Int) {
-        let json = try run(qpdf, ["--json=2", "--json-key=qpdf", pdf.path], budget: budget, allowWarnings: allowWarnings)
+        let json = try run(qpdf, ["--json=2", "--json-key=qpdf", pdf.path], budget: budget)
         guard let top = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
               let q = top["qpdf"] as? [Any], q.count == 2,
               let header = q[0] as? [String: Any], let maxObject = header["maxobjectid"] as? Int,
@@ -288,15 +288,15 @@ enum SearchableArchival {
         return (root, catalog, maxObject)
     }
 
-    /// Runs qpdf; its output. Exit 3 is qpdf's "succeeded with warnings", which the read-back then judges.
+    /// Runs qpdf; its output. Exit 3 ("succeeded with warnings") fails too: qpdf can write a damaged picture as empty,
+    /// which no text or page-box read-back sees (S-462).
     @discardableResult
-    static func run(_ qpdf: URL, _ arguments: [String], budget: PDFChildBudget, allowWarnings: Bool = true) throws -> Data {
+    static func run(_ qpdf: URL, _ arguments: [String], budget: PDFChildBudget) throws -> Data {
         let process = Process()
         process.executableURL = qpdf
         process.arguments = arguments
         let (data, message) = try budget.capture(process)
-        guard process.terminationReason == .exit,
-              process.terminationStatus == 0 || (allowWarnings && process.terminationStatus == 3) else {
+        guard process.terminationReason == .exit, process.terminationStatus == 0 else {
             let text = String(decoding: message, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
             throw Failure.qpdf(text.isEmpty ? "exit \(process.terminationStatus)" : String(text.prefix(300)))
         }

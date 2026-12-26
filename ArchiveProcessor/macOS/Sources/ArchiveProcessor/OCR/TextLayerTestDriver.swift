@@ -42,6 +42,20 @@ enum TextLayerTestDriver {
         }
     }
 
+    /// S-462: a source qpdf can only copy by dropping its picture is refused, and nothing is written.
+    private static func qpdfWarningChecks(in dir: URL) {
+        do {
+            let source = try QPDFWarningFixture.write(.imageEnd, spread: false, in: dir)
+            let bytes: Data? = try? SearchableArchival.data([source], pageHeaders: [nil])
+            check("9 S-462 a picture qpdf would drop is refused (bytes)", bytes == nil)
+            let out = dir.appendingPathComponent("qpdf-warning.pdf")
+            let written: NoteLinkReport? = try? SearchableArchival.write([source], pageHeaders: [nil], to: out,
+                                                                         budget: PDFChildBudget())
+            check("9 S-462 a picture qpdf would drop is refused (file)",
+                  written == nil && !FileManager.default.fileExists(atPath: out.path))
+        } catch { check("9 S-462 damaged fixture written", false, "\(error)") }
+    }
+
     static let memo = ["MEMORANDUM", "To: The Secretary of the Treasury", "From: Budget Office, Room 214",
                        "Subject: Fiscal year 1958 estimates", "The attached tables show the revised figures",
                        "for the second quarter, as agreed on March 3."]
@@ -91,6 +105,7 @@ enum TextLayerTestDriver {
             return
         }
         await childProcessChecks(dir, jpeg: jpeg)
+        qpdfWarningChecks(in: dir)
 
         // 2. Placed print, three ways onto the page.
         for (name, url, turn) in [("jpeg", jpeg, 0), ("png", png, 0), ("turned", png, 90)] {

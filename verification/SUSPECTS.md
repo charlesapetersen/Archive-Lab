@@ -5516,9 +5516,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/SearchableArchival.swift:135,159,168-214,276-304`; `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFSpreads.swift:223-226,249-256`.
 - **Would confirm it:** pass a 1-page searchable PDF with a corrupted image stream length/dictionary (so `qpdf` warns and exits 3 while dropping the image) through `SearchableArchival.data` or `ScannedPDFSpreads.writeSplitCopy`; assert it succeeds silently with a blank rendered page.
 - **Would clear it:** refuse or surface `qpdf` exit 3 warnings (passing `allowWarnings: false` or logging/failing on stream-repair warnings) and verify image/content integrity on read-back where warnings are permitted.
-- **Status:** `open` — queued as `W50.beta5-h-s462-qpdf-exit3-warnings` `(agent: !gemini)` (S2).
+- **Status:** `fixed` — `W50.beta5-h-s462-qpdf-exit3-warnings` (2026-12-26).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+  - 2026-12-26 W50.beta5-h-s462-qpdf-exit3-warnings (Claude Sonnet 5.6) — reproduced on scratch PDFs (image dropped by qpdf, drawn by Quartz), failing tests first, fixed; Gemini review PASS.
 
 ### S-463 · `SearchableArchival.prepare(..., replacing:)` uses `--empty --pages`, silently stripping document-level catalog entries
 
@@ -5585,3 +5586,14 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Status:** `open` — queued as `W50.beta5-h-s468-frontmatter-other-block-values` `(agent: !claude)`.
 - **History:**
   - 2026-12-26 W50.beta5-h-s459-frontmatter-block-blank-lines (Claude Sonnet 5.6) — raised.
+
+### S-469 · VisionOCRKit accepts `qpdf` exit 3 without checking pictures
+
+- **Raised:** 2026-12-26 · W50.beta5-h-s462-qpdf-exit3-warnings · Claude Sonnet 5.6 (code reading).
+- **Suspected behaviour:** The `qpdf` calls in VisionOCRKit treat exit 3 as success. qpdf can write a damaged image stream as empty on such a run (shown for S-462), so a published PDF may lose a picture while its text reads back.
+- **Where:** `packages/VisionOCRKit/Sources/VisionOCRKit/` — `JBIG2.swift`, `Annotations.swift`, `SearchableWriter.swift` (search `terminationStatus == 3`).
+- **Would confirm it:** a scratch PDF whose image `endstream` runs into `endobj` goes through one of these paths and publishes with the picture blank.
+- **Would clear it:** every such path refuses exit 3, verifies the rendering, or can only receive PDFs the app itself has just written.
+- **Status:** `open` — queued as `W52.vok-qpdf-exit3-verify` `(agent: !claude)`.
+- **History:**
+  - 2026-12-26 W50.beta5-h-s462-qpdf-exit3-warnings (Claude Sonnet 5.6) — raised; not reproduced.
