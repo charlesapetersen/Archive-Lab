@@ -1175,6 +1175,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEAD LOGGED): found & logged CC-BY-4.0 read_dataset_german_konzilsprotokolle (Zenodo 215383, 5.86 GB, Swiss/German council minutes HTR GT for de-hw-swiss-chancery-15c-18c); checked MHG Reference Corpus 13982324 (text-only)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Searched HF (dh-unibe, staatsarchiv-zh, kurrent, matriken, parish, standesamt, grundbuch), Zenodo REST API (exact phrases Kirchenbuch/Kirchenbuecher/Taufregister/Sterberegister/Heiratsregister/Standesamt/Zivilstandsregister/parish register), HTR-United, GitHub, and CompGen/DES. No open >=10p 1700-1900 German parish register (Kirchenbuch) or bound civil vital-record ledger with human-verified page-aligned Unicode GT found (CompGen DES lacks bulk XML/CSV downloads for privacy; staatsarchiv-zh XIX council minutes are auto-aligned non-parish minutes). Logged dh-unibe/image-text_historisches-grundbuch-basel_xix-xx_train (MIT, 19c-20c Basel Grundbuch card index with stamps) as an off-list find instead of forcing a weak period/format fit.",
+                "reopen": "Open-licensed (CC0/CC-BY/MIT) >=10p 1700-1900 German parish register (Kirchenbuch, Tauf-/Ehe-/Sterberegister) or bound civil vital-record ledger (Standesamt/Zivilstandsregister) pairing legible page scans with human-verified page-aligned Unicode/PageXML transcriptions."
+              }
             ]
           },
           {
