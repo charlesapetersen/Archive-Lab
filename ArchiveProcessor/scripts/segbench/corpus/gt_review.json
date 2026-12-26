@@ -460,6 +460,7 @@
     "n391_mr_mahabaleshwar_1902_tables.py": "821f435a29a02adc54a68840e1c6b2fee4c8be7b3a08237305b48c00d84493c6",
     "n392_fr_nesle_cartulary_13c.py": "0a8734e775c6cdb765d951401348c1df830f41280d9b435a7a01b8fae677159c",
     "n394_fr_revolutionary_mauritius_insinuations.py": "46aec1e54ff566b68f94688696665e10766879c77a53172925cf9ee129c39f25",
+    "n397_bbaw_enhg_water_damaged.py": "0c3d0500ab3433b1c2e4f588d800a9e1e6f5316a6e2a19713bdf326f7d715deb",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
     "n40_rasam.py": "a3c8032e8727fd260c68fe4d245a97f39b4ef6fa22da25e23be9aecb2e97abcb",
     "n41_amharic_gondar.py": "868c0917c9a0fc368fff25fd172749c48961f9d2d131842b9f5e4f383a9c0484",
@@ -5025,6 +5026,16 @@
       "publisher": "CrossLang (Belgium) / AI4Culture Europeana Zenodo 13784411 (CC0) + Europeana Transcribathon story=12733 / BnF Gallica ark:/12148/bpt6k9103270b",
       "sha256": "51d2d0c87f170dafe4f6e03c8c9e0839d7e45686780b57cd378cf29e9b96806d",
       "url_field": "reference_url"
+    },
+    "N397": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "notes": "CC BY 4.0 Henriette Flohr & Jan Kunzek (2026), BBAW / Regesta Imperii: Diplomatic HTR ground truth dataset for water damaged text lines (ENHG, 15th century), Bayerisches Hauptstaatsarchiv, Auswärtige Staaten, Literalien, Österreich 463 (1480s, Bavarian/ENHG; Zenodo 10.5281/zenodo.21438740, published 2026-07-19, publish_image=false). 12 visually inspected folio pages (209r, 200r, 205v, 203r, 199r, 206r, 204v, 210r, 208r, 209v, 211r, 204r; 503 lines, 194 explicitly tagged water-damaged lines, 24,757 chars, only 17 unreadable '#' chars = 0.07%) for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2.",
+      "publisher": "Berlin-Brandenburg Academy of Sciences and Humanities (BBAW) / Regesta Imperii (Zenodo 21438740, CC BY 4.0)",
+      "review_evidence": "All 12 pages visually inspected on contact sheet (diagonal water-damage staining and washed-out/faded ink across upper portion of each folio; crisp 1480s Bavarian ENHG chancery cursive below). Baseline Y-coordinate reading order verified on Oe463_209r and Oe463_203r (folio numbers sorted to bottom rather than region 0). Deterministic extractor n397_bbaw_enhg_water_damaged.py (NFC-normalized, simplified allographetic diplomatic conventions preserved). Clean pinned CHURRO-DS cbeaba69 audit (N397-churro-audit.json, 107 shards / 99,491 rows / 23,382 German records, 80.14 MB peak RSS): 0 metadata hits, 0/979 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out dev/test perceptual matches (0 borderline), 0/66 intradraw matches (1 borderline from shared diagonal water-stain silhouette), 0 manifest duplicates.",
+      "script_sha256": "0c3d0500ab3433b1c2e4f588d800a9e1e6f5316a6e2a19713bdf326f7d715deb",
+      "sha256": "33643ce47d42025268561de44da9a2aa266421e7c52b4dcbaf16e68b6e977dac",
+      "url_field": "item_url"
     },
     "N40": {
       "gt_origin": "external-human-verified",

@@ -1,0 +1,151 @@
+{
+  "stratum": "N397",
+  "draw_sha256": "1764456d0ead9bf8bebae48c12234dbda73ec27300074785a18753deb8ba94dd",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 979,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 83,
+  "text_identifier_samples": [
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_151"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_161"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_61"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/brunn_griechen0201_1856_page_9"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/burckhardt_rechtsgemeinschaft_1927_page_6"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/burckhardt_rechtsgemeinschaft_1927_page_10"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/burckhardt_rechtsgemeinschaft_1927_page_5"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/droysen_historik_1868_page_8"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/eytelwein_faschinenwerke_1800_page_10"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/eytelwein_faschinenwerke_1800_page_8"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_101"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_107"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_119"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_130"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_133"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_137"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_231"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_250"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_5"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/forster_niederrhein01_1791_page_73"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 80.14,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "german_language_records": 23382
+}
