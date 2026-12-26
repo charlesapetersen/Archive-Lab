@@ -1497,10 +1497,12 @@
             "format_note": "typescript/mimeo",
             "script": "Latn",
             "period": "1935–1975",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N390"
+            ],
+            "status_hint": "covered",
             "lead": "Archives nationales / Musée de la Résistance",
-            "notes": "",
+            "notes": "Filled by N390 (12 pages, 21,573 chars, 1946): 11 proofread (q=3) onion-skin carbon-copy pages from Jean Britsch's Ministère de l'Armement report on German occupation damages to French aviation + 1 double-validated (q=4) Air France CONFIDENTIELLE letterhead typescript (10 août 1946). Wikimedia Commons / fr.wikisource, Public Domain, publish_image=false.",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21799,6 +21801,13 @@
       "country": "Sweden",
       "modality": "type",
       "note": "Degraded 19th-century Swedish broadsheet newspapers (12p, 12 distinct secular titles, 1871–1897; 1,078 segments, 351,357 chars, 9,751 lines) from Språkbanken / KB Svenska tidningar 1871–1906 (DOI 10.23695/6kg4-8h62, CC-BY-4.0, double-keyed manual human GT; visible bleed-through, yellowing, foxing, edge staining, low contrast). Replaces rejected Zenodo 4599624 newseye-swe (4/12 held-out CHURRO test matches). CHURRO-DS cbeaba69 clean (0 metadata/passage/exact/held-out hits)."
+    },
+    "N390": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-type-20c-typescript",
+      "note": "12p 1946 French archival typescripts: 11 proofread (q=3) onion-skin carbon-copy pages (Jean Britsch, Ministère de l'Armement report on German occupation damages to aviation) + 1 double-validated (q=4) Air France CONFIDENTIELLE letterhead letter (Wikimedia Commons / fr.wikisource, Public Domain, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
