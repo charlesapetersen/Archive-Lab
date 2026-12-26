@@ -5,7 +5,7 @@
   "title": "HHD-Ethiopic Historical Handwritten Dataset (Zenodo 7978722, CC-BY-4.0)",
   "url": "https://zenodo.org/records/7978722",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,5 +15,10 @@
     "ill_page_range": null,
     "provider": "Zenodo"
   },
-  "notes": "hhd_ethiopic.zip verified (testzip=None, 79,684 PNG + GT.TXT line crops across train.zip/test.zip — line-crop dataset, check if full-page reconstruction possible)."
+  "notes": "hhd_ethiopic.zip verified (testzip=None, 79,684 PNG + GT.TXT line crops across train.zip/test.zip — line-crop dataset, check if full-page reconstruction possible). Dropped 2026-12-25 by W52.bench-expand-acquire-1 (lease 5fa280cec42b): confirmed inside hhd-Ethiopic/test.zip (44,631 entries: 22,310 line-crop PNGs, 22,312 .gt.txt files, 2 CSVs) that there are zero full-page images, zero PAGE-XML files, and no page-reconstruction coordinates; already dead-ended twice in dead-ends.jsonl (2026-12-17, 2026-12-18).",
+  "triage": {
+    "bucket": "drop",
+    "checked_date": "2026-12-25",
+    "summary": "Line-crop dataset only (no full-page scans, no PAGE-XML, no page coordinates; already dead-ended 2026-12-17 and 2026-12-18)."
+  }
 }
