@@ -7,13 +7,13 @@
   "access": "library-database",
   "blocker": "Resolved 2026-12-25 via 20-sweep Cat 3/Cat 7 acquisition pass.",
   "what_to_download": "Downloaded into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/cat3-brill-sixty-five-papyri/.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-session-cat3-cat7-20-sweeps",
   "added_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25: 9.4 MB, 432 pp., 77 img pp., 17,595 Greek + 848 Coptic chars.",
+  "notes": "Downloaded 2026-12-25: 9.4 MB, 432 pp., 77 img pp., 17,595 Greek + 848 Coptic chars. Dropped 2026-12-25 by W52.bench-expand-acquire-5: 9789047443360-15106.pdf (P.L.Bat. 33, Brill 2008, all rights reserved) embeds body Greek/Coptic transcriptions with broken ToUnicode CMaps (KadmosU / NewAthenaUnicode uni=no; pdftotext drops letters to spaces/symbols on body pages such as p.112). All 29 pages with >=150 valid Greek/Coptic Unicode chars are the back-of-book Indexes (pp. 398-429), not paired transcriptions. papyri.info is behind an Anubis PoW gate.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 1 files (9.4 MB), 432 PDF pp. (77 pp. w/ 88 imgs), 0 img files, 823,715 text chars [Latin 97% (625,330), Greek 3% (17,506), Coptic 0% (930)]."
+    "summary": "Dropped on inspection: body Greek/Coptic transcriptions use uni=no legacy KadmosU/NewAthenaUnicode fonts (unextractable Unicode); all 29 pages with >=150 Greek/Coptic chars are back-of-book Indexes (pp. 398-429). papyri.info is behind Anubis PoW."
   }
 }
