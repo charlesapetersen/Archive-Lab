@@ -26839,3 +26839,11 @@ Gemini Neon (High) reviewed the 14 Processor source commits after `2e02cefb2` (a
   lists and inline `zotero:` values survive. No migration written because there is nothing to migrate. Verified: Notes unit bundle
   green; cross-family review (Gemini) found two more drops, both fixed with tests.
   <!-- /W50.beta5-h-s458-frontmatter-zotero-roundtrip -->
+- [x] **W50.beta5-h-s459-frontmatter-block-blank-lines — Verify & fix S-459: blank line inside block-form `tags:` or `additional_dates:` truncates subsequent entries** · §Archive Suite 1.0 release readiness — W50.rc (owner, 2026-11-28) · [S · Tier-2] SHIPPED 2026-12-26
+  Reproduced first: three new `FrontMatterCodecTests` failed on unpatched code. Blank lines and unindented `#` comments no longer end
+  either list when more of it follows; unindented `- ` tag markers are read; a deeper `- ` stays inside its `additional_dates` entry.
+  No migration written because there is nothing to migrate. Verified: Notes unit bundle and `ArchiveNotesCore` package tests green.
+  Cross-family review unavailable (exit 75); a same-family review found the deeper-marker case, fixed with a test. Accepted: an
+  unindented comment with no space before a colon (`#old:`) inside a list is dropped on save, like other comments there.
+  Related block values are `W50.beta5-h-s468-frontmatter-other-block-values`.
+  <!-- /W50.beta5-h-s459-frontmatter-block-blank-lines -->

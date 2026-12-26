@@ -727,4 +727,42 @@ final class FrontMatterCodecTests: XCTestCase {
         XCTAssertEqual(item.zotero[1].library, .group(42))
         XCTAssertEqual(item.zotero[1].kind, .attachment)
     }
+
+    // MARK: - Blank lines inside block lists (S-459)
+
+    private func blockListNote(_ block: String) -> String {
+        "---\nschema: 1\nid: 00000000-0000-0000-0000-00000000000d\nkind: note\ntitle: t\n\(block)\n"
+            + "roundup: false\ncreated: 2026-01-01T00:00:00Z\nmodified: 2026-01-01T00:00:00Z\n---\n"
+    }
+
+    func testBlankLinesInBlockTagsKeepEveryTag() throws {
+        for block in ["tags:\n  - a\n\n  - b\n\n\n  - c", "tags:\n\n  - a\n   \n  - b\n\n  - c",
+                      "tags:\n- a\n\n- b\n# aside\n- c"] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            XCTAssertEqual(item.tags, ["a", "b", "c"], block)
+            XCTAssertEqual(try FrontMatterCodec.decode(FrontMatterCodec.encode(item)).tags, item.tags, block)
+        }
+    }
+
+    func testBlankLinesInAdditionalDatesKeepEveryEntry() throws {
+        let first = "  - date: 1958-03\n    precision: month"
+        let second = "  - date: 1959\n    precision: year"
+        for block in ["additional_dates:\n\(first)\n\n\(second)",
+                      "additional_dates:\n\n  - date: 1958-03\n\n    precision: month\n# aside\n\n\(second)"] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            XCTAssertEqual(item.additionalDates.map(\.date), ["1958-03", "1959"], block)
+            XCTAssertTrue(item.unparsedAdditionalDates.isEmpty, block)
+        }
+    }
+
+    func testBlankLinesInUnreadableAdditionalDatesSurviveASave() throws {
+        let kept = "  - role: received\n    date: 1960\n    note: |\n      one\n\n      - two"
+        for block in ["additional_dates:\n\(kept)\n\n  - date: 1959\n    precision: year",
+                      "additional_dates: [\n  {role: received},\n\n  {role: filed}\n  ]"] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            let saved = FrontMatterCodec.encode(item)
+            XCTAssertTrue(saved.contains(block.hasPrefix("additional_dates: [") ? block : kept), saved)
+            XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(saved)), saved, block)
+        }
+    }
 }

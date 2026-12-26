@@ -435,7 +435,7 @@ public enum FrontMatterCodec {
         if value.isEmpty {
             var items: [String] = []
             var j = idx + 1
-            while j < lines.count && isIndented(lines[j]) {
+            while blockContinues(lines, at: j) {
                 let trimmed = lines[j].trimmingCharacters(in: .whitespaces)
                 if trimmed.hasPrefix("- ") {
                     items.append(unquoteScalar(String(trimmed.dropFirst(2))))
@@ -523,7 +523,7 @@ public enum FrontMatterCodec {
         var j = idx + 1
         if !value.isEmpty, !value.hasPrefix("#") {
             var raw = [lines[idx]]
-            while j < lines.count && isIndented(lines[j]) { raw.append(lines[j]); j += 1 }
+            while blockContinues(lines, at: j, unindentedEntries: false) { raw.append(lines[j]); j += 1 }
             if value != "[]" || raw.count > 1 {
                 fields.unparsedAdditionalDates.append(UnknownKey(key: inlineAdditionalDatesKey, rawLines: raw))
             }
@@ -533,9 +533,12 @@ public enum FrontMatterCodec {
         var entryLines: [String] = []
         var entry: [String: String] = [:]
         var entryHasUnknownKey = false
+        var entryIndent: Int?
 
         func flushEntry() {
             defer { entryLines = []; entry = [:]; entryHasUnknownKey = false }
+            // A gap before the next entry is not part of this one, and would not survive a second save.
+            while let last = entryLines.last, isBlankOrComment(last) { entryLines.removeLast() }
             guard !entryLines.isEmpty else { return }
             let isSentWith = entry["role"] == DateRole.sentWith.rawValue
             if !entryHasUnknownKey, let date = entry["date"],
@@ -563,13 +566,19 @@ public enum FrontMatterCodec {
         }
 
         // YAML also permits the list markers at the same indentation as the key.
-        while j < lines.count && (isIndented(lines[j]) || isListEntryOpener(lines[j])) {
+        while blockContinues(lines, at: j) {
             let trimmed = lines[j].trimmingCharacters(in: .whitespaces)
-            if isListEntryOpener(lines[j]) {
+            // A deeper `- ` is text or a list inside the current entry.
+            let indent = leadingWhitespace(lines[j])
+            if isListEntryOpener(lines[j]), indent <= entryIndent ?? indent {
+                entryIndent = entryIndent ?? indent
                 flushEntry()
                 entryLines = [lines[j]]
                 if trimmed.count > 2 { take(String(trimmed.dropFirst(2))) }
-            } else if !trimmed.isEmpty {
+            } else if trimmed.isEmpty || lines[j].hasPrefix("#") {
+                // Kept for a verbatim entry's block text, but says nothing about the date.
+                if !entryLines.isEmpty { entryLines.append(lines[j]) }
+            } else {
                 // A continuation line before any `- ` opener still belongs to the key: keep it.
                 if entryLines.isEmpty { entryHasUnknownKey = true }
                 entryLines.append(lines[j])
@@ -706,6 +715,17 @@ public enum FrontMatterCodec {
     private static func isListEntryOpener(_ line: String) -> Bool {
         let trimmed = line.trimmingCharacters(in: .whitespaces)
         return trimmed.hasPrefix("- ") || trimmed == "-"
+    }
+
+    private static func isBlankOrComment(_ line: String) -> Bool {
+        line.hasPrefix("#") || line.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    /// Whether a block value goes on at `j`. Blank lines and unindented comments do not end it when more
+    /// of it follows them (S-459).
+    private static func blockContinues(_ lines: [String], at j: Int, unindentedEntries: Bool = true) -> Bool {
+        guard j < lines.count, let next = lines[j...].first(where: { !isBlankOrComment($0) }) else { return false }
+        return isIndented(next) || (unindentedEntries && isListEntryOpener(next))
     }
 
     private static func isIndented(_ line: String) -> Bool {

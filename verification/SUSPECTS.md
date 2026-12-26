@@ -5481,9 +5481,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:418,535` (`parseList`, `parseAdditionalDates`).
 - **Would confirm it:** decode front matter with two `additional_dates:` (or block-form `tags:`) entries separated by a blank line and assert count is 2 — currently returns 1.
 - **Would clear it:** skip blank lines that are followed by indented/list-opener continuation lines in both parsers.
-- **Status:** `open` — queued as `W50.beta5-h-s459-frontmatter-block-blank-lines` `(agent: !gemini)` (S2).
+- **Status:** `cleared` — fixed by `W50.beta5-h-s459-frontmatter-block-blank-lines` (2026-12-26). Regressions: `FrontMatterCodecTests`.
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+  - 2026-12-26 · Claude Sonnet 5.6 reproduced (raised by Gemini), fixed; same-family adversarial review (cross-family unavailable).
 
 ### S-460 · `SegmentPDFExport.applyReviewedFields` silently drops inherited `documentDate.uncertain = true`
 
@@ -5573,3 +5574,14 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Status:** `open` — queued as `W50.beta5-h-s467-capture-log-sanitizer-backstop` `(agent: !gemini)` (S2).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised (S2; verified directly at `d3a7a9128`).
+
+### S-468 · Other front-matter block values are cut at a blank or unindented line and the rest is dropped on save
+
+- **Raised:** 2026-12-26 · `W50.beta5-h-s459-frontmatter-block-blank-lines` · Claude Sonnet 5.6, by code reading.
+- **Suspected behaviour:** In `parseFrontMatter`, an unknown key keeps only lines that are empty or indented, so an unindented list (`aliases:` then `- a`) loses its entries. `related:` and `display_calendar:` stop at an empty line. A `tags:` value that is only a comment (`tags:  # x`) is read as the tag and the block below is skipped.
+- **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift` (`parseFrontMatter`, `parseList`).
+- **Would confirm it:** decode, encode and compare each of those four shapes; lines missing from the output confirm it.
+- **Would clear it:** keep each value whole (`blockContinues`), and treat a comment-only value as empty.
+- **Status:** `open` — queued as `W50.beta5-h-s468-frontmatter-other-block-values` `(agent: !claude)`.
+- **History:**
+  - 2026-12-26 W50.beta5-h-s459-frontmatter-block-blank-lines (Claude Sonnet 5.6) — raised.
