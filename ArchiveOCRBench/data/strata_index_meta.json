@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 599,
+    "strata_total": 602,
     "tier1_strata": 372,
-    "clusters_total": 1796,
-    "pages_total": 13266,
+    "clusters_total": 1799,
+    "pages_total": 13302,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -190,19 +190,19 @@
       "5_pre_modern_paleography": 474,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 547,
+      "excluded_atlas_only": 550,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
       "eligible": 977,
-      "excluded": 547,
+      "excluded": 550,
       "pending": 272
     },
     "by_convention_flags_status": {
-      "pending_audit": 1796
+      "pending_audit": 1799
     },
     "by_difficulty_rating": {
-      "pending": 1796
+      "pending": 1799
     }
   },
   "strata": {
@@ -6031,6 +6031,33 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N425:ja-onishi-1905-tables"
+      ]
+    },
+    "N426": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N426:stgallen-echartae-8c"
+      ]
+    },
+    "N427": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N427:wikisource-la-kircher-1679"
+      ]
+    },
+    "N428": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N428:ia-antiphonaryofban01cath-warren-1893"
       ]
     },
     "N44": {
@@ -56139,6 +56166,105 @@
       "lang_script_family": "jpn_Jpan",
       "fineweb2_pairs": [
         "jpn_Jpan"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N426:stgallen-echartae-8c": {
+      "source_cluster_id": "N426:stgallen-echartae-8c",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N426",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N427:wikisource-la-kircher-1679": {
+      "source_cluster_id": "N427:wikisource-la-kircher-1679",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N427",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N428:ia-antiphonaryofban01cath-warren-1893": {
+      "source_cluster_id": "N428:ia-antiphonaryofban01cath-warren-1893",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N428",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
       ],
       "fineweb2_below_100m": false
     },
