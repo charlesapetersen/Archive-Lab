@@ -26832,3 +26832,10 @@ Gemini Neon (High) reviewed the 14 Processor source commits after `2e02cefb2` (a
   timing miss in `DocumentWindowTagTests` (load 35+), which passed on rerun at load 10. Scope: combined
   documents whose dates differ still carry no inherited date field (existing warning), so no flag either.
   <!-- /W50.beta5-h-s460-export-date-uncertain -->
+- [x] **W50.beta5-h-s458-frontmatter-zotero-roundtrip — Verify & fix S-458: `FrontMatterCodec.parseZoteroBlock` silent drops** · §Archive Suite 1.0 release readiness — W50.rc (owner, 2026-11-28) · [S · Tier-2] SHIPPED 2026-12-26
+  Reproduced first: five new `FrontMatterCodecTests` failed on unpatched code. Readable entries behave as before; an entry the app
+  cannot represent (missing key, unknown `kind`/`library`/`fetchedAt`, block scalar on a known key) is now kept verbatim in
+  `Item.unparsedZotero` (written after the readable ones). Unknown keys on the opener line, nested values, blank lines, unindented
+  lists and inline `zotero:` values survive. No migration written because there is nothing to migrate. Verified: Notes unit bundle
+  green; cross-family review (Gemini) found two more drops, both fixed with tests.
+  <!-- /W50.beta5-h-s458-frontmatter-zotero-roundtrip -->

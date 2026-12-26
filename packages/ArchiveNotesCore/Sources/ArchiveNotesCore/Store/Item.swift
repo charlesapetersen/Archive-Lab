@@ -87,6 +87,8 @@ public struct Item: Sendable, Equatable, Identifiable {
     /// `additional_dates` entries this build does not understand (another role, a second `sent_with`,
     /// an invalid value), kept verbatim so a save never silently drops owner-written YAML.
     public var unparsedAdditionalDates: [UnknownKey] = []
+    /// `zotero` entries this build cannot represent (a missing key, an unrecognized value), kept verbatim.
+    public var unparsedZotero: [UnknownKey] = []
     /// W24.cal1-toggle: the calendar this item's day-precision dates are SHOWN in (front-matter
     /// `display_calendar`). Display only — `date` and `sentWith` stay the stored ISO 8601 values whatever
     /// this says — and ignored unless Settings ▸ "Show dates in other calendars" is on. nil = as stored.
@@ -144,7 +146,8 @@ public struct Item: Sendable, Equatable, Identifiable {
                 created: Date, modified: Date, schema: Int, blocks: [Block], unknownFrontMatter: [UnknownKey],
                 trailingBodyRaw: String? = nil, sentWith: ArchiveDate? = nil, sentWithUncertain: Bool = false,
                 additionalDates: [DateValue] = [], unparsedAdditionalDates: [UnknownKey] = [],
-                displayCalendar: DisplayCalendar? = nil, related: [UUID] = []) {
+                displayCalendar: DisplayCalendar? = nil, related: [UUID] = [],
+                unparsedZotero: [UnknownKey] = []) {
         self.id = id
         self.kind = kind
         self.title = title
@@ -167,6 +170,7 @@ public struct Item: Sendable, Equatable, Identifiable {
         self.unparsedAdditionalDates = unparsedAdditionalDates
         self.displayCalendar = displayCalendar
         self.related = related
+        self.unparsedZotero = unparsedZotero
     }
 }
 

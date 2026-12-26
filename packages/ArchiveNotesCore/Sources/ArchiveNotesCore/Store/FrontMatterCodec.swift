@@ -46,7 +46,8 @@ public enum FrontMatterCodec {
             additionalDates: fields.additionalDates,
             unparsedAdditionalDates: fields.unparsedAdditionalDates,
             displayCalendar: fields.displayCalendar,
-            related: distinctRelatedIDs(fields.related)
+            related: distinctRelatedIDs(fields.related),
+            unparsedZotero: fields.unparsedZotero
         )
     }
 
@@ -126,20 +127,31 @@ public enum FrontMatterCodec {
 
         lines.append("roundup: \(item.roundup)")
 
-        if !item.zotero.isEmpty {
+        if !item.zotero.isEmpty || !item.unparsedZotero.isEmpty {
             lines.append("zotero:")
+            // As for `additional_dates`: lines with no opener go first, and written entries take the
+            // indentation of the verbatim ones so they share one block sequence.
+            let verbatim = item.unparsedZotero.filter { isListEntryOpener($0.rawLines.first ?? "") }
+            let indent = verbatim.first?.rawLines.first.map { String($0.prefix(while: \.isWhitespace)) } ?? "  "
+            let field = indent + "  "
+            for u in item.unparsedZotero where !isListEntryOpener(u.rawLines.first ?? "") {
+                lines.append(contentsOf: u.rawLines)
+            }
             for ref in item.zotero {
-                lines.append("  - selectLink: \(quoteScalar(ref.selectLink))")
-                lines.append("    itemKey: \(quoteScalar(ref.itemKey))")
-                lines.append("    library: \(quoteScalar(ref.library.frontMatterValue))")
-                lines.append("    kind: \(ref.kind.rawValue)")
-                if let pk = ref.parentKey { lines.append("    parentKey: \(quoteScalar(pk))") }
-                if let c = ref.citation   { lines.append("    citation: \(quoteScalar(c))") }
-                if let fa = ref.fetchedAt { lines.append("    fetchedAt: \(formatISO(fa))") }
+                lines.append("\(indent)- selectLink: \(quoteScalar(ref.selectLink))")
+                lines.append("\(field)itemKey: \(quoteScalar(ref.itemKey))")
+                lines.append("\(field)library: \(quoteScalar(ref.library.frontMatterValue))")
+                lines.append("\(field)kind: \(ref.kind.rawValue)")
+                if let pk = ref.parentKey { lines.append("\(field)parentKey: \(quoteScalar(pk))") }
+                if let c = ref.citation   { lines.append("\(field)citation: \(quoteScalar(c))") }
+                if let fa = ref.fetchedAt { lines.append("\(field)fetchedAt: \(formatISO(fa))") }
                 for u in ref.unknown {
-                    for raw in u.rawLines { lines.append(raw) }
+                    for raw in u.rawLines {
+                        lines.append(reindent(raw, from: zoteroFieldColumn, to: field.count))
+                    }
                 }
             }
+            for u in verbatim { lines.append(contentsOf: u.rawLines) }
         }
 
         lines.append("created: \(formatISO(item.created))")
@@ -246,6 +258,7 @@ public enum FrontMatterCodec {
         var related: [UUID] = []
         var roundup: Bool = false
         var zotero: [ZoteroRef] = []
+        var unparsedZotero: [UnknownKey] = []
         var created: Date?
         var modified: Date?
         var unknownKeys: [UnknownKey] = []
@@ -370,9 +383,16 @@ public enum FrontMatterCodec {
                 i += 1
 
             case "zotero":
-                let (refs, consumed) = parseZoteroBlock(lines, from: i + 1)
-                fields.zotero = refs
-                i += consumed + 1
+                if !valuePart.isEmpty, !valuePart.hasPrefix("#") {
+                    var end = i + 1
+                    while end < lines.count && (lines[end].isEmpty || isIndented(lines[end])) { end += 1 }
+                    if valuePart != "[]" || end > i + 1 {
+                        fields.unknownKeys.append(UnknownKey(key: key, rawLines: Array(lines[i..<end])))
+                    }
+                    i = end
+                } else {
+                    i += parseZoteroBlock(lines, from: i + 1, into: &fields) + 1
+                }
 
             case "created":
                 fields.created = parseISO(unquoteScalar(valuePart))
@@ -567,53 +587,117 @@ public enum FrontMatterCodec {
         "selectLink", "itemKey", "library", "kind", "parentKey", "citation", "fetchedAt"
     ]
 
-    private static func parseZoteroBlock(_ lines: [String], from start: Int) -> ([ZoteroRef], Int) {
-        var refs: [ZoteroRef] = []
-        var j = start
-        var current: [String: String] = [:]
-        var currentUnknown: [UnknownKey] = []
+    /// The column `ZoteroRef.unknown` lines are stored at, whatever the file's indentation was.
+    private static let zoteroFieldColumn = 4
 
-        func flushCurrent() {
-            guard let sl = current["selectLink"],
-                  let ik = current["itemKey"],
-                  let lib = current["library"] else { return }
-            let kind = ZoteroRefKind(rawValue: current["kind"] ?? "item") ?? .item
-            refs.append(ZoteroRef(
-                selectLink: sl, itemKey: ik,
-                library: ZoteroLibrary.from(frontMatter: lib), kind: kind,
-                parentKey: current["parentKey"],
-                citation: current["citation"],
-                fetchedAt: current["fetchedAt"].flatMap(parseISO),
-                unknown: currentUnknown
-            ))
+    /// Parse the `zotero:` block list starting at line `start`; returns the lines consumed. An entry this
+    /// build cannot represent exactly is kept verbatim (S-458).
+    private static func parseZoteroBlock(_ lines: [String], from start: Int,
+                                         into fields: inout ParsedFields) -> Int {
+        var entry: [String] = []
+        var entryIndent: Int?
+
+        func flushEntry() {
+            defer { entry = [] }
+            guard entry.contains(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) else { return }
+            if let ref = zoteroRef(from: entry) {
+                fields.zotero.append(ref)
+            } else {
+                fields.unparsedZotero.append(UnknownKey(key: "zotero", rawLines: entry))
+            }
         }
 
-        while j < lines.count && isIndented(lines[j]) {
-            let trimmed = lines[j].trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("- ") {
-                if !current.isEmpty { flushCurrent() }
-                current = [:]
-                currentUnknown = []
-                let pair = String(trimmed.dropFirst(2))
-                if let (k, v) = parseKV(pair) {
-                    if knownZoteroKeys.contains(k) {
-                        current[k] = v
-                    } else {
-                        currentUnknown.append(UnknownKey(key: k, rawLines: [lines[j]]))
-                    }
-                }
-            } else if let (k, v) = parseKV(trimmed) {
-                if knownZoteroKeys.contains(k) {
-                    current[k] = v
-                } else {
-                    currentUnknown.append(UnknownKey(key: k, rawLines: [lines[j]]))
+        var j = start
+        // Blank lines, comments and unindented `- ` markers do not end the block.
+        while j < lines.count {
+            let line = lines[j]
+            guard line.trimmingCharacters(in: .whitespaces).isEmpty || line.hasPrefix("#")
+                    || isIndented(line) || isListEntryOpener(line) else { break }
+            if isListEntryOpener(line) {
+                // A deeper `- ` is a list inside the current entry, not the next entry.
+                let indent = leadingWhitespace(line)
+                if indent <= entryIndent ?? indent {
+                    flushEntry()
+                    entryIndent = entryIndent ?? indent
                 }
             }
+            entry.append(line)
             j += 1
         }
-        if !current.isEmpty { flushCurrent() }
+        flushEntry()
+        return j - start
+    }
 
-        return (refs, j - start)
+    /// The reference one list entry describes, or nil when reading it would lose something it says.
+    private static func zoteroRef(from entry: [String]) -> ZoteroRef? {
+        guard let marker = entry.first, isListEntryOpener(marker) else { return nil }
+        let content = marker.dropFirst(leadingWhitespace(marker) + 1).drop(while: \.isWhitespace)
+        var body = Array(entry.dropFirst())
+        let column: Int
+        if content.isEmpty {
+            guard let next = body.first(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) else {
+                return nil
+            }
+            column = leadingWhitespace(next)
+        } else {
+            column = marker.count - content.count
+            body.insert(String(repeating: " ", count: column) + content, at: 0)
+        }
+
+        var values: [String: String] = [:]
+        var unknown: [UnknownKey] = []
+        // Index of the unknown key that deeper and blank lines continue; a known key takes none.
+        var continued: Int?
+        for line in body {
+            let trimmed = line.trimmingCharacters(in: .whitespaces)
+            let shifted = reindent(line, from: column, to: zoteroFieldColumn)
+            let indent = leadingWhitespace(line)
+            let continues = trimmed.isEmpty || indent > column
+                || (indent == column && isListEntryOpener(line))
+            if let index = continued, continues {
+                unknown[index] = UnknownKey(key: unknown[index].key, rawLines: unknown[index].rawLines + [shifted])
+            } else if trimmed.isEmpty {
+                continue
+            } else if !continues, trimmed.hasPrefix("#") {
+                continued = nil
+                let comment = String(repeating: " ", count: zoteroFieldColumn) + trimmed
+                unknown.append(UnknownKey(key: "#", rawLines: [comment]))
+            } else {
+                guard !continues, indent == column, let (k, v) = parseKV(trimmed) else { return nil }
+                if knownZoteroKeys.contains(k), values[k] == nil {
+                    // A block scalar's text is on the following lines, which a known key cannot hold.
+                    let raw = trimmed.drop(while: { $0 != ":" }).dropFirst().drop(while: \.isWhitespace)
+                    if raw.hasPrefix("|") || raw.hasPrefix(">") { return nil }
+                    values[k] = v
+                    continued = nil
+                } else {
+                    unknown.append(UnknownKey(key: k, rawLines: [shifted]))
+                    continued = unknown.count - 1
+                }
+            }
+        }
+
+        guard let selectLink = values["selectLink"], let itemKey = values["itemKey"],
+              let library = values["library"],
+              library.caseInsensitiveCompare("library") == .orderedSame || Int(library) != nil,
+              let kind = ZoteroRefKind(rawValue: values["kind"] ?? "item") else { return nil }
+        let fetchedAt = values["fetchedAt"].flatMap(parseISO)
+        if values["fetchedAt"] != nil, fetchedAt == nil { return nil }
+        return ZoteroRef(selectLink: selectLink, itemKey: itemKey,
+                         library: ZoteroLibrary.from(frontMatter: library), kind: kind,
+                         parentKey: values["parentKey"], citation: values["citation"],
+                         fetchedAt: fetchedAt, unknown: unknown)
+    }
+
+    private static func leadingWhitespace(_ line: String) -> Int {
+        line.prefix(while: \.isWhitespace).count
+    }
+
+    /// Move a line from one field column to another, keeping its indentation relative to the field.
+    private static func reindent(_ line: String, from: Int, to: Int) -> String {
+        let indent = leadingWhitespace(line)
+        guard from != to, indent < line.count else { return line }
+        return String(repeating: " ", count: max(to, indent - from + to)) + line.dropFirst(indent)
     }
 
     // MARK: - Helpers

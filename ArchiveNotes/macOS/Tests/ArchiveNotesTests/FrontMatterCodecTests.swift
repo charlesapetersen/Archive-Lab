@@ -56,6 +56,81 @@ final class FrontMatterCodecTests: XCTestCase {
         }
     }
 
+    // MARK: - Zotero block preservation (S-458)
+
+    private let zoteroEntry = """
+          - selectLink: zotero://select/library/items/ABCD1234
+            itemKey: ABCD1234
+            library: library
+            kind: item
+        """
+
+    /// Decodes a note with this `zotero:` block, saves it twice, and returns the two decoded items.
+    private func roundTripZotero(_ block: String, value: String = "",
+                                 file: StaticString = #filePath, line: UInt = #line) throws -> (Item, String) {
+        let input = minimalFixture.replacingOccurrences(of: "\nroundup:",
+            with: "\nzotero:\(value)\(block.isEmpty ? "" : "\n")\(block)\nroundup:")
+        let first = try FrontMatterCodec.decode(input)
+        let saved = FrontMatterCodec.encode(first)
+        let second = try FrontMatterCodec.decode(saved)
+        XCTAssertEqual(second, first, saved, file: file, line: line)
+        XCTAssertEqual(FrontMatterCodec.encode(second), saved, file: file, line: line)
+        return (second, saved)
+    }
+
+    func testZoteroUnknownKeyOnOpenerLineSurvivesTwoSaves() throws {
+        let block = "  - futureKey: foo\n" + zoteroEntry.replacingOccurrences(of: "  - ", with: "    ")
+        let (item, saved) = try roundTripZotero(block)
+        XCTAssertEqual(item.zotero.map(\.itemKey), ["ABCD1234"])
+        XCTAssertEqual(item.zotero.first?.unknown.map(\.key), ["futureKey"])
+        XCTAssertTrue(saved.contains("\n    futureKey: foo\n"), saved)
+    }
+
+    func testZoteroBlankLineBetweenEntriesKeepsBoth() throws {
+        let second = zoteroEntry.replacingOccurrences(of: "ABCD1234", with: "WXYZ5678")
+        let (item, _) = try roundTripZotero(zoteroEntry + "\n\n" + second)
+        XCTAssertEqual(item.zotero.map(\.itemKey), ["ABCD1234", "WXYZ5678"])
+    }
+
+    func testZoteroEntriesThisBuildCannotReadAreKeptVerbatim() throws {
+        let unreadable = [
+            "  - selectLink: zotero://select/library/items/PART0001\n    citation: \"Partial entry\"",
+            "  - futureKey: only",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: library\n    kind: annotation",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: shared\n    kind: item",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: library\n    fetchedAt: yesterday",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: library\n    citation: |\n      Two\n      lines",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: library\n    citation: |\n      # Heading",
+            "  - selectLink: zotero://x\n    itemKey: K\n    library: library\n    citation: >-",
+        ]
+        for entry in unreadable {
+            for block in [entry + "\n" + zoteroEntry, zoteroEntry + "\n" + entry, entry] {
+                let (_, saved) = try roundTripZotero(block)
+                XCTAssertTrue(saved.contains("\n\(entry)\n"), "\(block)\n---\n\(saved)")
+            }
+        }
+    }
+
+    func testZoteroNestedUnknownValueSurvives() throws {
+        let nested = "    extra:\n      - first\n      - second: 2"
+        let (item, saved) = try roundTripZotero(zoteroEntry + "\n" + nested)
+        XCTAssertEqual(item.zotero.count, 1)
+        XCTAssertTrue(saved.contains("\n\(nested)\n"), saved)
+    }
+
+    func testZoteroUnindentedListAndInlineValueAreNotDropped() throws {
+        let unindented = zoteroEntry.split(separator: "\n").map { String($0.dropFirst(2)) }.joined(separator: "\n")
+        XCTAssertEqual(try roundTripZotero(unindented).0.zotero.map(\.itemKey), ["ABCD1234"])
+
+        let inline = " [{selectLink: zotero://x}]"
+        let (_, saved) = try roundTripZotero("", value: inline)
+        XCTAssertTrue(saved.contains("\nzotero:\(inline)\n"), saved)
+
+        let scalar = " |\n  line 1\n\n  line: 2"
+        let kept = try roundTripZotero("", value: scalar).1
+        XCTAssertTrue(kept.contains("\nzotero:\(scalar)\n"), kept)
+    }
+
     // MARK: - Fixtures
 
     /// The canonical §5 example (note with zotero + two blocks).

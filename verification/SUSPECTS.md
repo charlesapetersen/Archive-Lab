@@ -5469,9 +5469,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:129-143,559-606` (`encode`, `parseZoteroBlock`).
 - **Would confirm it:** round-trip twice a Zotero block whose opener line is `  - futureKey: foo` (with valid `selectLink`/`itemKey`/`library` below) and assert `futureKey: foo` survives — currently dropped on the second round-trip. Also test a blank line between two Zotero entries.
 - **Would clear it:** strip `- ` opener prefix when storing first-line unknown keys, allow blank lines inside `zotero:`, and preserve partial/unrecognized entries verbatim.
-- **Status:** `open` — queued as `W50.beta5-h-s458-frontmatter-zotero-roundtrip` `(agent: !gemini)` (S2).
+- **Status:** `cleared` — fixed by `W50.beta5-h-s458-frontmatter-zotero-roundtrip` (2026-12-26). Regressions: `FrontMatterCodecTests`.
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+  - 2026-12-26 · Claude Sonnet 5.6 reproduced (raised by Gemini), fixed; Gemini reviewed the diff.
 
 ### S-459 · Blank line inside block-form `tags:` or `additional_dates:` silently drops all subsequent entries
 
