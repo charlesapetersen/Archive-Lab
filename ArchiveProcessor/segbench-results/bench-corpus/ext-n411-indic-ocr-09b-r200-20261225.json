@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-n411-indic-ocr-09b-r200-20261225.md",
+  "pack_name": "n411-indic-ocr-09b-r200-20261225b",
+  "candidate": "indic-ocr-09b",
+  "model": "altslate/indic-ocr-0.9b",
+  "revision": "a163620cbcf9e97a8cbc07f84e4b8ee50c82b401",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "0e569cca624bb8aef92a5f93835a0b9ef02cb42a8486235a6fd1f2314b7963ab",
+  "timing": {
+    "pages": 12,
+    "load_seconds": 157.0,
+    "wall_seconds": 16.7,
+    "counts": {
+      "ok": 12,
+      "cap": 0,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N411",
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "setting": "vllm-ocr-ext, bf16/fp16 auto, N411 specialist r200",
+      "pages": 12,
+      "with_text": 12,
+      "nes": 0.6635993008758159,
+      "word_f1": 0.8825043244374083,
+      "chars_read": 10534,
+      "truth_chars": 11223,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.5281425803619934,
+        0.7890368711009138
+      ],
+      "word_f1_ci95": [
+        0.8517556417743845,
+        0.9046058444985469
+      ],
+      "median_nes": 0.7626339969372129,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.6635993008758159,
+      "non_cap_word_f1": 0.8825043244374083,
+      "wall_seconds": 25.84,
+      "report": "bench-corpus/ext-n411-indic-ocr-09b-r200-20261225.md"
+    }
+  ]
+}
