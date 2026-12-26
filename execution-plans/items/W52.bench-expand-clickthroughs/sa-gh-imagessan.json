@@ -5,13 +5,13 @@
   "title": "Shreeshrii/imagessan — Full-page Devanagari Sanskrit scans + human GT",
   "url": "https://github.com/Shreeshrii/imagessan",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-phase-abc",
   "added_date": "2026-12-26",
-  "notes": "Cloned repo: 321 full-page PNG (2205x3466) + 324 Devanagari Unicode GT TXT files (verified clean Unicode). Screen Check 1 non-scriptural before freezing.",
+  "notes": "Cloned repo: 321 full-page PNG (2205x3466) + 324 Devanagari Unicode GT TXT files. Dropped 2026-12-26 by W52.bench-expand-acquire-3 (lease daebf01a8d56): Tesseract OCR test repo dominated by synthetic font renders (fontsamples/ 567 files, alphabetsamples/ 40 files) and born-digital Shreelipi DTP font rasterizations of a devotional Hanuman stotra (shreelipi/ 15p, not historical scans); remaining subdirs (oldstyle/ 4p, multipage/scanned.tulasi.exp0.tif 8 frames, vedic/ 1p) are all below the 10p floor. Targets non-existent slot sa-type-19c-20c; Devanagari book print slots (N6, N180) are already covered.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 675 files (34.9 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 322 img files, 264,486 text chars [Devanagari 88% (138,722), Latin 12% (19,364)]."
+    "summary": "Dropped on inspection: synthetic Tesseract font-test repo (fontsamples/alphabetsamples) + born-digital Shreelipi DTP devotional stotra (15p); remaining subsets <10p; Devanagari book print already covered (N6, N180)."
   }
 }
