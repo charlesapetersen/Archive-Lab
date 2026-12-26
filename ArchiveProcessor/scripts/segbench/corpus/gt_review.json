@@ -601,7 +601,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n425_ja_onishi_1905_tables.py": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0"
+    "n425_ja_onishi_1905_tables.py": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
+    "n427_la_kircher_1679_wikisource.py": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5827,6 +5828,16 @@
       "script_sha256": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
       "sha256": "e20c5a0f009773947c2945d5cc7d0d877de71e06e64670217afc848436dec97c",
       "url_field": "item_url"
+    },
+    "N427": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "la.wikisource.org",
+      "notes": "Public domain scan (Wikimedia Commons File:Athanasius Kircher - Turris Babel - 1679.djvu, 290 pp., 23,950,172 B, SHA-1 a818fec7bfb673e5a991d9d60ef31d4d1f4ec68a, publish_image=false). Latin Wikisource ProofreadPage human-proofread (12/12 quality=3) across 12 visually inspected, unclipped ultra-high-res RGB folio PNGs (2965-3069x5292-5324 px; DjVu pp. 60, 70, 100, 102, 120, 130, 132, 160, 162, 175, 177, 192; printed pp. 36, 44, 62, 64, 78, 86, 88, 108, 110, 121, 123, 138; 39,520 chars, 102 lines). Reference normalizes long-s to modern s; bottom catchwords and signature marks omitted.",
+      "publisher": "Ex Officina Janssonio-Waesbergiana, Amsterdam, 1679 (PD on Commons; q=3 on Latin Wikisource)",
+      "review_evidence": "Twelve visually inspected 17c Neo-Latin two-column folio pages (2965-3069x5292-5324 RGB PNGs; 12/12 q=3; 39,520 chars, 102 lines) from Athanasius Kircher, Turris Babel (1679). Zero leaked wiki/template/HTML markup; genuine Greek quote (ἀδυναμία on p. 36), ligatures (æ, œ), diacritics, marginal left/right sidenotes, running heads, and verse block quotes preserved. Two builds byte-identical. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 165.28 MB peak RSS): 0 metadata hits, 100 unrelated text hits, 0/1,610 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
+      "script_sha256": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2",
+      "sha256": "274ac84ce438ca602b15bf4717364400ad394e8f9f63093be0cf9f72ccd5b284",
+      "url_field": "reference_url"
     }
   }
 }

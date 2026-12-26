@@ -1,0 +1,151 @@
+{
+  "stratum": "N427",
+  "draw_sha256": "2cb669a868c102aa5fc592ee4d0a271464b4cccfd2bc0eb447f7634c1591dcb1",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1610,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 100,
+  "text_identifier_samples": [
+    [
+      "test-00001-of-00003",
+      "impact",
+      "impact/00433603"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663523"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_beytraege02_1811_page_91"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/crosner_sermon2_1531_page_6"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_183"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_181"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_190"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_482"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_522"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_948"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_97"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_176"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mueller_kunst_1830_page_179"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg72_1871_page_3"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/wolff_anfangsgruende04_1710_page_4"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00680327"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0377"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0419"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0431"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0445"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 165.28,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "latin_language_records": 6754
+}
