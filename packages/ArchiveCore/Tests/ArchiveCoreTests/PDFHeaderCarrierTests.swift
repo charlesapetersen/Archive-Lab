@@ -237,6 +237,17 @@ final class PDFHeaderCarrierTests: XCTestCase {
         }
     }
 
+    /// W49.proc-s448-verify: the reading can also be the image page's own text layer. One that starts like a header is
+    /// not a header there when the roles are in the XMP, so the pair stays a pair.
+    func testAnImagePageWhoseTextLayerStartsLikeAHeaderIsStillAPair() throws {
+        let reading = "Extracted text.\nHotel Bristol"
+        let url = try writePDF([reading, reading], carried: [nil, header], roles: [.image, .text])
+        defer { try? FileManager.default.removeItem(at: url) }
+        let targets = try XCTUnwrap(ImproveOCRPageLayout.targets(in: XCTUnwrap(PDFDocument(url: url))))
+        XCTAssertEqual(targets.map(\.imageIndex), [0])
+        XCTAssertEqual(targets.map(\.textIndex), [1])
+    }
+
     func testReplacingXMPHeadersAndRolesPreservesCatalogueIdentity() throws {
         let id = CataloguePDFIdentity(fileID: UUID(), contentRevision: UUID())
         let base = try XCTUnwrap(PDFHeaderCarrier.adding(pages: [nil, header], roles: [.image, .text], to: Data(quartz.utf8)))

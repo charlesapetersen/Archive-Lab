@@ -3,8 +3,9 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 
-def write_pair(path, lines, headers=None):
-    """A blank image page, then a text page drawing `lines`. `headers` is the XMP `pageHeaders` list, None for none."""
+def write_pair(path, lines, headers=None, roles=('image', 'text')):
+    """A blank image page, then a text page drawing `lines`. `headers` is the XMP `pageHeaders` list, None for none,
+    and `roles` the `pageRoles` list beside it, None for none."""
     draw = 'BT /F1 12 Tf 72 720 Td 14 TL\n'
     for line in lines:
         text = line.replace('\\', r'\\').replace('(', r'\(').replace(')', r'\)')
@@ -19,10 +20,12 @@ def write_pair(path, lines, headers=None):
                b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>']
     if headers is not None:
         items = ''.join(f'<rdf:li>{escape(h)}</rdf:li>' for h in headers)
+        role_list = '' if roles is None else ('<archivesuite:pageRoles><rdf:Seq>' + ''.join(
+            f'<rdf:li>{escape(r)}</rdf:li>' for r in roles) + '</rdf:Seq></archivesuite:pageRoles>')
         xmp = ('<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/">'
                '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
                'xmlns:archivesuite="https://github.com/charlesapetersen/Archive-Suite/ns/pdf/1.0/">'
-               f'<archivesuite:pageHeaders><rdf:Seq>{items}</rdf:Seq></archivesuite:pageHeaders></rdf:Description>'
+               f'<archivesuite:pageHeaders><rdf:Seq>{items}</rdf:Seq></archivesuite:pageHeaders>{role_list}</rdf:Description>'
                '</rdf:RDF></x:xmpmeta><?xpacket end="w"?>').encode()
         objects.append(b'<< /Type /Metadata /Subtype /XML /Length %d >>\nstream\n' % len(xmp) + xmp + b'\nendstream')
     out, offsets = b'%PDF-1.6\n', []

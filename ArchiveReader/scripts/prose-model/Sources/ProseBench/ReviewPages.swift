@@ -56,16 +56,18 @@ private func reviewPage(path: String, doc: PDFDocument, index: Int, source: Int,
 
     // For the printed OCR pane, reproduce a selection of the transcription body where the header
     // parser's body matches a continuous range. Do not pass the metadata through as source prose.
-    // A page whose header is in the XMP (no header lines on the page) is the body whole.
+    // A page whose header is in the XMP is the body whole.
+    let pageText = (page.string ?? "") as NSString
     let selection: PDFSelection
-    if role == .text, let parsed = PDFHeaderParser.parse(in: doc, at: index), parsed.header == nil || parsed.headerLineCount > 0 {
-        let body = parsed.body.trimmingCharacters(in: .whitespacesAndNewlines)
-        let raw = (page.string ?? "") as NSString
-        let range = raw.range(of: body, options: [.literal, .backwards])
-        guard parsed.header != nil, body != (raw as String).trimmingCharacters(in: .whitespacesAndNewlines),
-              !body.isEmpty, range.location != NSNotFound,
-              let selected = page.selection(for: range) else { return nil }
-        selection = selected
+    if role == .text {
+        guard let parsed = PDFHeaderParser.parse(in: doc, at: index), parsed.header != nil, !parsed.body.isEmpty else { return nil }
+        if parsed.body == pageText.trimmingCharacters(in: .whitespacesAndNewlines) {
+            selection = whole
+        } else {
+            let range = pageText.range(of: parsed.body, options: [.literal, .backwards])
+            guard range.location != NSNotFound, let selected = page.selection(for: range) else { return nil }
+            selection = selected
+        }
     } else {
         selection = whole
     }

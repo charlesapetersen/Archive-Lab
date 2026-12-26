@@ -1397,7 +1397,8 @@ enum TextLayerTestDriver {
         }
         archivalChecks(route, url)
         let page2 = PDFHeaderParser.parse(in: pdf, at: 1)
-        check("S-108 \(route) keeps an image-and-text pair", page2?.header?.provenance != nil && page2?.body.isEmpty == false)
+        check("S-108 \(route) keeps an image-and-text pair", PDFPageRole.roles(of: pdf) == [.image, .text]
+              && page2?.header?.provenance != nil && page2?.body.isEmpty == false)
         let image = jpegStreams(scan).max { $0.count < $1.count }
         let bytes = image?.count ?? 0
         lines.append("S-108 \(route) embedded JPEG: \(bytes) bytes")

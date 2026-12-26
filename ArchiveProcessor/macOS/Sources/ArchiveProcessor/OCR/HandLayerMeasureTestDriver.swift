@@ -117,6 +117,7 @@ enum HandLayerMeasureTestDriver {
                          + "\(onImage.count)\t" + String(format: "%.2f", found)
                          + (layer.reason.map { "\t\($0)" } ?? ""))
             check("\(name): two pages, the text page second", doc.pageCount == 2
+                  && PDFPageRole.roles(of: doc) == [.image, .text]
                   && PDFHeaderParser.parse(in: doc, at: 1)?.header?.provenance != nil)
             check("\(name): the placer ran", layer.handConfidence != nil, layer.reason ?? "")
             let passes = (layer.handConfidence ?? 0) >= HandPlacer.gate

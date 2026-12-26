@@ -18,7 +18,7 @@ from page2_fixture import write_pair  # noqa: E402
 HEADER = ['Extracted text.', 'IMG_1.jpg', 'Gemini · Flash · 1 May 2026', 'Classification: Document Start']
 CARRIED = ['', '\n'.join(HEADER)]
 BODY = ['Dear Sir,', 'the letter body']
-# name: (page 2's lines, the XMP list, whether page 2 is a good one)
+# name: (page 2's lines, the XMP list, whether page 2 is a good one[, the XMP roles])
 CASES = {
     'carried': (BODY, CARRIED, True),
     'carried, the reading starts like a header': (['Extracted text.'] + BODY, CARRIED, True),
@@ -29,6 +29,10 @@ CASES = {
     'a list that does not fit, no inline': (BODY, CARRIED[1:], False),
     'carried, no body': ([], CARRIED, False),
     'inline, no body': (HEADER, None, False),
+    'carried, no provenance line': (BODY, ['', 'Extracted text.\nIMG_1.jpg'], False),
+    'no header, the reading starts like one': (['Extracted text.'] + BODY, None, False),
+    'carried, no roles': (BODY, CARRIED, False, None),
+    'carried, the wrong role': (BODY, CARRIED, False, ('image', 'searchable')),
 }
 
 
@@ -45,9 +49,9 @@ class Page2Header(unittest.TestCase):
         return J.check_page2(header, body, source, classification, fails, 'x'), fails
 
     def test_journey_check(self):
-        for name, (lines, headers, good) in CASES.items():
+        for name, (lines, headers, good, *roles) in CASES.items():
             with self.subTest(name):
-                write_pair(self.pdf, lines, headers)
+                write_pair(self.pdf, lines, headers, *roles)
                 prov, fails = self.journey('IMG_1.jpg', 'document_start')
                 self.assertEqual(not fails, good, fails)
                 if good:
@@ -62,9 +66,9 @@ class Page2Header(unittest.TestCase):
         with open(os.path.join(self.root, 'manifest.tsv'), 'w', encoding='utf-8') as f:
             f.write('# provider scratch\nIMG_1.pdf\tdocument_start\tsucceeded\n')
         catalogue = ({'fileID': 'f', 'fileFields': {}}, {'id': 'd', 'ownerFileID': 'f', 'fields': {}})
-        for name, (lines, headers, good) in CASES.items():
+        for name, (lines, headers, good, *roles) in CASES.items():
             with self.subTest(name):
-                write_pair(self.pdf, lines, headers)
+                write_pair(self.pdf, lines, headers, *roles)
                 out = io.StringIO()
                 with mock.patch.object(T, 'read_catalogue', lambda _: catalogue), \
                         mock.patch.object(sys, 'argv', ['tier2_assert.py', self.root, 'none']), \

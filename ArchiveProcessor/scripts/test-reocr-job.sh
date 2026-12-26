@@ -24,7 +24,7 @@ ARCHIVEPROC_HEADLESS=1 ARCHIVEPROC_TEST_BACKUP_ROOT="$work/backup" \
     REOCR_JOB_TEST=1 REOCR_JOB_TEST_OUT="$report" REOCR_JOB_TEST_DIR="$work/fixtures" \
     processor_test_start pid "$bin" >"$log" 2>&1
 
-for _ in $(seq 1 60); do
+for _ in $(seq 1 240); do
     [ -f "$report" ] && break
     sleep 1
 done

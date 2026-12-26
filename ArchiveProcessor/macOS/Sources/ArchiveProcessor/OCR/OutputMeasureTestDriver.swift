@@ -131,9 +131,11 @@ enum OutputMeasureTestDriver {
             for form in forms {
                 let out = output.appendingPathComponent("\(name).\(form.name).pdf")
                 let start = Date()
+                // The searchable form keeps the text page of a page whose writing it cannot identify, so name the kind.
+                let kind: OCRPageKind? = form.name == "searchable" ? .typewritten : nil
                 let written = await Task.detached { () -> PDFGenerator.Output? in
                     try? PDFGenerator().generateOutput(imageURL: image, result: result, model: model, outputURL: out,
-                                                       originalFileName: image.lastPathComponent, pdfImageMB: 2.0,
+                                                       originalFileName: image.lastPathComponent, pdfImageMB: 2.0, pageKind: kind,
                                                        textLayer: form.options)
                 }.value
                 let seconds = Date().timeIntervalSince(start)
@@ -157,6 +159,7 @@ enum OutputMeasureTestDriver {
                     searchable.append(out)
                 } else {
                     check("\(name) \(form.name): two pages, the text page second", doc.pageCount == 2
+                          && PDFPageRole.roles(of: doc) == [.image, .text]
                           && PDFHeaderParser.parse(in: doc, at: 1)?.header?.provenance != nil)
                     let placed = written.layer.route != .textPage
                     check("\(name) \(form.name): the image page's text is selectable where placed", placed == !imageText.isEmpty,

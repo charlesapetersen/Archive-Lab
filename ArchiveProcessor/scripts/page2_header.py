@@ -1,7 +1,7 @@
 """Page 2's provenance header, read from disk (SPEC/tag-format.md §"Page-2 header").
 
 Since W52.pdf-drop-burned-in-header the header is in the PDF's XMP (`archivesuite:pageHeaders`, one entry for each
-page) and page 2 is the reading alone. Older files, and files whose list does not fit their pages, have it inline at
+page; `pageRoles` beside it says which is the text page) and page 2 is the reading alone. Older files, and files whose list does not fit their pages, have it inline at
 the top of page 2. Standard library only.
 """
 import re
@@ -16,9 +16,16 @@ FIELD = re.compile(r'^(Classification|Kind|Document date|Sent with|Date evidence
                    r'Title|Byline|Publication|Publication date|Recipient place)( \(lower confidence\))?: ')
 
 
+def provenance_end(lines):
+    """How many lines run from the sentinel through the provenance line; 0 when `lines` does not start a header."""
+    if not lines or lines[0].strip() != SENTINEL:
+        return 0
+    return next((i + 1 for i in range(1, min(4, len(lines))) if PROVENANCE.match(lines[i].strip())), 0)
+
+
 def carried_header(xmp, page_count, index=1):
     """Page `index`'s header block in the XMP packet, or None: no packet, no list, a list that does not fit the
-    pages, or an entry that is not a header."""
+    pages, an entry with no sentinel or no provenance line, or a page whose role is not `text`."""
     if isinstance(xmp, bytes):
         xmp = xmp.decode('utf-8', errors='replace')
     start, end = (xmp or '').find('<x:xmpmeta'), (xmp or '').rfind('</x:xmpmeta>')
@@ -28,11 +35,11 @@ def carried_header(xmp, page_count, index=1):
         root = ET.fromstring(xmp[start:end + len('</x:xmpmeta>')])
     except ET.ParseError:
         return None
-    items = [li.text or '' for li in root.findall('.//as:pageHeaders/rdf:Seq/rdf:li', NS)]
-    if len(items) != page_count or index >= len(items):
+    lists = (root.find(f'.//as:{name}/rdf:Seq', NS) for name in ('pageHeaders', 'pageRoles'))
+    items, roles = ([] if seq is None else [li.text or '' for li in seq] for seq in lists)
+    if len(items) != page_count or len(roles) != page_count or not 0 <= index < page_count or roles[index] != 'text':
         return None
-    lines = items[index].splitlines()
-    return items[index] if lines and lines[0].strip() == SENTINEL else None
+    return items[index] if provenance_end(items[index].splitlines()) else None
 
 
 def reader_header(reader, index=1):
@@ -48,9 +55,9 @@ def split_page2(text, carried=None):
     if carried is not None:
         return carried, text.strip()
     lines = [ln.strip() for ln in text.strip().splitlines()]
-    if not lines or lines[0] != SENTINEL:
+    end = provenance_end(lines)
+    if not end:
         return None, text.strip()
-    end = next((i + 1 for i in range(1, min(4, len(lines))) if PROVENANCE.match(lines[i])), 1)
-    while 1 < end < len(lines) and FIELD.match(lines[end]):
+    while end < len(lines) and FIELD.match(lines[end]):
         end += 1
     return '\n'.join(lines[:end]), '\n'.join(lines[end:]).strip()

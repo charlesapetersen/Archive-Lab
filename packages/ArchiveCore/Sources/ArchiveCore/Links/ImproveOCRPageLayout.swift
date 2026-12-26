@@ -30,7 +30,9 @@ public enum ImproveOCRPageLayout {
         for index in 0..<count {
             guard let page = document.page(at: index) else { return nil }
             let carriedHeader = carried?[index].flatMap { PDFHeaderParser.parse($0).header }
-            headers.append(carriedHeader ?? PDFHeaderParser.parse(page).header)
+            // An image page named in the XMP can hold the reading as its text layer, which is never an inline header.
+            let inline = explicitRoles?[index] == .image ? nil : PDFHeaderParser.parse(page).header
+            headers.append(carriedHeader ?? inline)
         }
 
         let classifications: Set<String> = ["Box", "Folder", "Document Start", "Continuation"]
