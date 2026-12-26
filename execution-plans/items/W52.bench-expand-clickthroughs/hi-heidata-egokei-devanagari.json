@@ -5,13 +5,13 @@
   "title": "Ground truth data for printed Devanagari 1880–1953 (heiDATA 10.11588/data/EGOKEI)",
   "url": "https://heidata.uni-heidelberg.de/dataset.xhtml?persistentId=doi:10.11588/data/EGOKEI",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
-  "notes": "Downloaded & verified 2 sample zips from heiDATA 10.11588/data/EGOKEI (diksita1895: 3 JPG + 5 XML; jacobi1897: 9 JPG + 11 XML; both testzip=None). 17 more zips available in dataset.",
+  "notes": "Downloaded & verified 2 sample zips from heiDATA 10.11588/data/EGOKEI (diksita1895: 3 JPG + 5 XML; jacobi1897: 9 JPG + 11 XML; both testzip=None). 17 more zips available in dataset. Dropped 2026-12-26 by W52.bench-expand-acquire-3 (lease e763a2f14626): heiDATA 10.11588/data/EGOKEI is already the exact source dataset of frozen N6 (40 pages across 14 printed Devanagari books in manifest.jsonl, covering sa-hi-type-1900) and is inside CHURRO-DS (devanagari/diksita1895_00c appears in N391-churro-audit.json). Both zips are printed books (diksita1895: 1894 Naval Kishore Press Lucknow biography; jacobi1897: 1897 printed essay on Jainism vs Buddhism), not a 20c newspaper/periodical (sa-hi-type-hindi-news; sa-hi-type-20c-news is not a valid slot ID in bench_coverage_plan.json).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Bundled archive ready for extraction (2 zip, 0 nested zip, 11.3 MB)."
+    "summary": "Dropped on inspection: heiDATA 10.11588/data/EGOKEI duplicates frozen N6 (40p, sa-hi-type-1900), overlaps CHURRO-DS (devanagari/diksita1895_00c), and contains printed books rather than newspapers/periodicals."
   }
 }
