@@ -1032,6 +1032,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEAD LOGGED): found & logged CC-BY-4.0 read_dataset_german_konzilsprotokolle (Zenodo 215383, 5.86 GB, Swiss/German council minutes HTR GT for de-hw-swiss-chancery-15c-18c); checked MHG Reference Corpus 13982324 (text-only)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Screened source_harvest.py, Zenodo API (type=dataset), HTR-United (142 YAMLs), GitHub/HF APIs, de.wikisource.org (ns=102), Commons, IA (LeipzigerChronik1989teil1 auto-OCR only), jugendopposition.de (© RHG), SLUB politischer-samisdat-der-ddr OAI-PMH (first 10: 8 CNE/1.0, 2 InC/1.0; sample FULLTEXT XML is single dummy-region auto-OCR), FoNDUE UZH (Wölfflin art archive), CATMuS/modern (only 19c Wölfflin DE typewritten), Zenodo 11038498/13646474 (pre-1945), and FloChiff/ehri-dataset (already E20, 1938-1945). No open-licensed >=10p 1945-1989 German mimeo/carbon/samizdat human GT found.",
+                "reopen": "Parlamentarischer Rat 1948-1949 / Bundestag amtliche Werke (§ 5 UrhG) with scans; dodis.ch / opendata.swiss / Austrian postwar CC government typescripts; Transkribus public datasets hub / e-manuscripta.ch; SLUB/ABL human-edited open-licensed sub-collections."
+              }
             ]
           },
           {
