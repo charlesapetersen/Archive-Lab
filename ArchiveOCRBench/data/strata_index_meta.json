@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 561,
-    "tier1_strata": 354,
-    "clusters_total": 1732,
-    "pages_total": 12812,
+    "strata_total": 563,
+    "tier1_strata": 355,
+    "clusters_total": 1734,
+    "pages_total": 12836,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -182,26 +182,26 @@
       "he|Hebr"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 166,
+      "1_historical_print_complex_layout": 167,
       "2_degraded_microfilm": 45,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 517,
+      "excluded_atlas_only": 518,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
-      "eligible": 952,
-      "excluded": 517,
+      "eligible": 953,
+      "excluded": 518,
       "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1732
+      "pending_audit": 1734
     },
     "by_difficulty_rating": {
-      "pending": 1732
+      "pending": 1734
     }
   },
   "strata": {
@@ -5597,6 +5597,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N385:fr-vieux-cordelier-n5-1794"
+      ]
+    },
+    "N386": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N386:bn-dharapat-1868-tables"
+      ]
+    },
+    "N387": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N387:fr-paul-virginie-didot-1806"
       ]
     },
     "N39": {
@@ -52561,6 +52579,72 @@
         "reason": "Historical print or complex layout (1793-12-25 (5 Nivôse an II) French Revolutionary pamphlet)."
       },
       "stratum": "N385",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N386:bn-dharapat-1868-tables": {
+      "source_cluster_id": "N386:bn-dharapat-1868-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N386",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Beng",
+      "lang_script_family": "ben_Beng",
+      "fineweb2_pairs": [
+        "ben_Beng"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N387:fr-paul-virginie-didot-1806": {
+      "source_cluster_id": "N387:fr-paul-virginie-didot-1806",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (Early 19c French Didot-type literary edition (Paris: P. Didot l'Aîné, 1806))."
+      },
+      "stratum": "N387",
       "gt_tier": "Tier 1",
       "page_count": 12,
       "script_family": "Latn",
