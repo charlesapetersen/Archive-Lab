@@ -42,10 +42,47 @@ enum TextLayerTestDriver {
         }
     }
 
+    /// S-462: a scratch single-page PDF whose image `endstream` runs into `endobj` so Quartz draws it while qpdf
+    /// exits 3 and writes an empty stream.
+    private static func damagedImageEndPDF(in folder: URL) throws -> URL {
+        let image = Data((0..<64 * 64).map { UInt8(($0 % 64 / 8 + $0 / 64 / 8) % 2 == 1 ? 0 : 255) })
+        func stream(_ dict: String, _ body: Data) -> Data {
+            Data("<<\(dict)/Length \(body.count)>>\nstream\n".utf8) + body + Data("\nendstream".utf8)
+        }
+        let objects: [Data] = [
+            Data("<</Type/Catalog/Pages 2 0 R>>".utf8),
+            Data("<</Type/Pages/Kids[3 0 R]/Count 1>>".utf8),
+            Data("""
+                <</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</XObject<</Im0 6 0 R>>\
+                /Font<</F1 5 0 R>>>>>>
+                """.utf8),
+            stream("", Data("q 200 0 0 200 0 0 cm /Im0 Do Q BT /F1 12 Tf 10 10 Td (hello) Tj ET".utf8)),
+            Data("<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>".utf8),
+            stream("/Type/XObject/Subtype/Image/Width 64/Height 64/ColorSpace/DeviceGray/BitsPerComponent 8", image),
+        ]
+        var rawBytes = Data("%PDF-1.6\n".utf8)
+        var offsets: [Int] = []
+        for (index, object) in objects.enumerated() {
+            offsets.append(rawBytes.count)
+            rawBytes += Data("\(index + 1) 0 obj\n".utf8) + object + Data("\nendobj\n".utf8)
+        }
+        let xref = rawBytes.count
+        rawBytes += Data("xref\n0 \(objects.count + 1)\n0000000000 65535 f \n".utf8)
+        for offset in offsets { rawBytes += Data(String(format: "%010d 00000 n \n", offset).utf8) }
+        rawBytes += Data("trailer\n<</Size \(objects.count + 1)/Root 1 0 R>>\nstartxref\n\(xref)\n%%EOF\n".utf8)
+        guard let end = rawBytes.range(of: Data("\nendstream\nendobj\n".utf8), options: .backwards) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        rawBytes.replaceSubrange(end, with: Data("\nendstreamndobj\n".utf8))
+        let url = folder.appendingPathComponent("damaged-\(UUID().uuidString).pdf")
+        try rawBytes.write(to: url)
+        return url
+    }
+
     /// S-462: a source qpdf can only copy by dropping its picture is refused, and nothing is written.
     private static func qpdfWarningChecks(in dir: URL) {
         do {
-            let source = try QPDFWarningFixture.write(.imageEnd, spread: false, in: dir)
+            let source = try damagedImageEndPDF(in: dir)
             let bytes: Data? = try? SearchableArchival.data([source], pageHeaders: [nil])
             check("9 S-462 a picture qpdf would drop is refused (bytes)", bytes == nil)
             let out = dir.appendingPathComponent("qpdf-warning.pdf")

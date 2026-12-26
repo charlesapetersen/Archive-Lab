@@ -40,6 +40,9 @@ ALLOW=(
   # The DEBUG note-link comparison generates both PDFs in its private temporary test folder.
   "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/TextLayerNoteLinkTests.swift${SEP}try PDFGenerator.writeArchival(photoPDF, to: cold, linkPrintedNotes: true)"
   "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/TextLayerNoteLinkTests.swift${SEP}try PDFGenerator.writeArchival(photoPDF, to: cached, linkPrintedNotes: true, imageRead: imageLines)"
+  # W50.beta5-h-s462-qpdf-exit3-warnings: the DEBUG text-layer test verifies SearchableArchival.write
+  # refuses a damaged scratch input and writes nothing under its UUID-named temporary folder.
+  "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/TextLayerTestDriver.swift${SEP}let written: NoteLinkReport? = try? SearchableArchival.write([source], pageHeaders: [nil], to: out,"
   # W49.storage-processor: the DEBUG recovery driver stages a synthetic PDF carrying the companion's
   # catalogue identity. All calls write under its UUID-named test directory with isolated backup enabled.
   "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/Capture/LiveCaptureRecoveryFinalizeTests.swift${SEP}_ = try? PDFGenerator.writeArchival(document, to: pdf, catalogueIdentity: identity)"
