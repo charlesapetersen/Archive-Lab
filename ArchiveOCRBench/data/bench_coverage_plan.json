@@ -1834,10 +1834,12 @@
             "format_note": "incunable",
             "script": "Latn",
             "period": "1475–1550",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N400"
+            ],
+            "status_hint": "covered",
             "lead": "BNE / BVMC / HTR-United",
-            "notes": "",
+            "notes": "Filled by N400 (12 high-resolution verso+recto openings from 12 distinct 15c Spanish Gothic/rotunda incunabula, 1472-1500, Seville/Zaragoza/Burgos/Toledo/Pamplona workshops; 1,562 lines, 62,276 chars, via HSMS Spanish Gothic Incunabula Validation v1, Zenodo 10.5281/zenodo.14171448, CC-BY-NC-4.0, publish_image=false, external-human-unreviewed). HSMS abbreviation-expansion angle brackets (<>) and superscript markers (`) stripped deterministically; original 15c orthography, pilcrows (¶), and Tironian et (&) kept.",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21891,6 +21893,13 @@
       "region": "west_europe_americas",
       "country": "France",
       "modality": "type"
+    },
+    "N400": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "slot_id": "es-type-incunabula-15c-16c",
+      "note": "12 openings (1472-1500) from 12 distinct Spanish Gothic/rotunda incunabula (HSMS Validation v1, Zenodo 14171448, CC-BY-NC-4.0, external-human-unreviewed)."
     }
   },
   "updated_date": "2026-12-25",

@@ -5028,6 +5028,16 @@
       "sha256": "51d2d0c87f170dafe4f6e03c8c9e0839d7e45686780b57cd378cf29e9b96806d",
       "url_field": "reference_url"
     },
+    "N396": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "or.wikisource.org",
+      "notes": "CC0 (Wikimedia Commons) 1928 Cuttack printed Odia 2-column vertical-ruled equivalence/glossary tables (Artatrana Satpathy, ଅପଭ୍ରଂଶବୋଧିନୀ / Apabhramsabodhini, 22nd rev. ed., P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928; Commons file lists 1st ed. 1892-12-10; 41 pp., 2,296,554 B, SHA-1 09efffa955f78d0b870cb95aef7e6b5f3e04cc40, SHA-256 56575d9e725c299ecca8b16d9a531a279505d722086c46c3170cad4732ad45e4, publish_image=false). Odia Wikisource ProofreadPage q=4 (validated — double-proofread by independent contributors) across 12 visually inspected, unclipped pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines). Includes structured tables.json sidecar (SHA-256: 278be7996e5f42c7125a04477f4195980beeb021768cc9cbd5e06bd47f1c6836) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Orya cluster).",
+      "publisher": "P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928 (CC0 on Wikimedia Commons; validated q=4 on Odia Wikisource)",
+      "review_evidence": "Twelve visually inspected 1928 Odia Apabhramsabodhini 2-column equivalence table pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines; or.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers stripped; p.4 intro header promoted above table for row alignment; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Odia records, 1 Odia-script-regex record, fast index, 89.08 MB peak RSS): 0 metadata hits, 0 text hits, 0/203 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (22 expected same-book 2-col layout borderline), 0 manifest duplicates.",
+      "script_sha256": "78816514792bb1efd3c84fe09da6016092d07a4c27fe7464589202106da2c929",
+      "sha256": "3c41fdd41bf1d93a2ee29b2abd069e0ba32275d494ad4036b8f092b858cd04d3",
+      "url_field": "reference_url"
+    },
     "N397": {
       "gt_origin": "external-human-verified",
       "host": "doi.org",
@@ -5038,12 +5048,30 @@
       "sha256": "33643ce47d42025268561de44da9a2aa266421e7c52b4dcbaf16e68b6e977dac",
       "url_field": "item_url"
     },
+    "N399": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "note": "12 brace-free pages (674, 825, 846, 889, 933, 955, 975, 1138, 1159, 1236, 1283, 1400) of the 1898 Annuaire des propriétaires et des propriétés de Paris et du département de la Seine (BnF Gallica PD scans; CC-BY 4.0 ALTO v4 annotations from Juliettejns/cataloguesSegmentationOCR @ e08074c7, Zenodo 10.5281/zenodo.5458350). Dense two-column structured urban real-estate directory (1,300+ lines). Manual Transkribus diplomatic transcription; spot-checked against rendered scan preview_825.jpg. CHURRO-DS cbeaba69 train-only overlap (train-00036-of-00101 fondue-cat; 0 dev, 0 test) — exclude CHURRO-3B and Transkribus HTR+ model trained on the 169-page Nakala deposit (10.34847/nkl.acb724xs). Fills tier4:complex-layout-marginalia and closes off-list find F-bf4fc050.",
+      "publisher": "Paris Time Machine / Adresses et Annuaires (EHESS), HTRCatalogs v4.1 (Juliette Janes, Simon Gabay, Béatrice Joyeux-Prunel; transcribed by Gabriela Elgarrista)",
+      "script_sha256": "310fce77b782578804013d259990b34cf4c6d3d0f3bdf43f5c8a25dc44c1fd8b",
+      "sha256": "f37f91a766a6efea9c93950b56764bde95a198414c769bb197bc22d4cb31b786",
+      "url_field": "reference_url"
+    },
     "N40": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
       "publisher": "RASAM",
       "review_evidence": "40 folio sides of BULAC MS.ARA.609 (Šarḥ al-Durra al-bayḍāʾ, 1734) paired with expert-checked PAGE XML from the peer-reviewed RASAM dataset (ICDAR 2021, DOI 10.1007/978-3-030-86198-8_19, Apache 2.0).",
       "sha256": "eed6a59660610f246654f65a2ce1bb1c0728c009583b78350c83c3e2ec9aa78e",
+      "url_field": "reference_url"
+    },
+    "N400": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "notes": "Closes Tier 1.a Spanish slot es-type-incunabula-15c-16c. 12 visually inspected high-resolution (2880-5039 px wide) verso+recto openings from 12 distinct 15th-century Spanish Gothic/rotunda incunabula (1472-1500; Seville, Zaragoza, Burgos, Toledo, Pamplona) from the HSMS Validation v1 dataset (Spanish_Gothic_Incunabula_HSMS_Validation_v1.zip, MD5 c017fc8954d360608ad280f172be1330, CC-BY-NC-4.0, publish_image=false; 1,562 lines, 62,276 chars). Transkribus status=GT in ReadingOrder order, NFC-normalized; deterministically strips HSMS abbreviation-expansion angle brackets (<>, 1,307 unwrapped, keeping unambiguous expanded letters; incl. 1 stray '>' in DECAMERON_011) and superscript markers (`, 67 stripped); preserves original 15c Spanish orthography (ç, ñ, ss, fazer, non), punctuation, pilcrows (¶), and HSMS-encoded Tironian et (&). Exclude HSMS/Transkribus Spanish Gothic Incunabula PyLaia model_id 45941 and any model trained on Zenodo 14171448.",
+      "publisher": "Universidad de Valladolid / 7PartidasDigital (José Manuel Fradejas Rueda), Zenodo 10.5281/zenodo.14171448 (CC-BY-NC-4.0)",
+      "review_evidence": "All 12 openings visually inspected (4 full-res previews + 2 contact sheets) and verified status=GT in PAGE-XML ReadingOrder order. Excluded low-res Estilo_1498_11 (1500x1026), BMP_Oviedo 026 (2142x1569), Rabbi_Isaac_0012 (2347x1654), and oversized IOC-UNAM_417r (10212x7606). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 12,938 Spanish records, fast index, 0 metadata hits, 0/2,393 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates).",
+      "sha256": "67b80a75ea02c2941c6d6431ea657178879264a2fbd7f75b82d50f6dfd436445",
       "url_field": "reference_url"
     },
     "N41": {
@@ -5537,25 +5565,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N396": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "or.wikisource.org",
-      "notes": "CC0 (Wikimedia Commons) 1928 Cuttack printed Odia 2-column vertical-ruled equivalence/glossary tables (Artatrana Satpathy, ଅପଭ୍ରଂଶବୋଧିନୀ / Apabhramsabodhini, 22nd rev. ed., P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928; Commons file lists 1st ed. 1892-12-10; 41 pp., 2,296,554 B, SHA-1 09efffa955f78d0b870cb95aef7e6b5f3e04cc40, SHA-256 56575d9e725c299ecca8b16d9a531a279505d722086c46c3170cad4732ad45e4, publish_image=false). Odia Wikisource ProofreadPage q=4 (validated — double-proofread by independent contributors) across 12 visually inspected, unclipped pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines). Includes structured tables.json sidecar (SHA-256: 278be7996e5f42c7125a04477f4195980beeb021768cc9cbd5e06bd47f1c6836) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Orya cluster).",
-      "publisher": "P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928 (CC0 on Wikimedia Commons; validated q=4 on Odia Wikisource)",
-      "review_evidence": "Twelve visually inspected 1928 Odia Apabhramsabodhini 2-column equivalence table pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines; or.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers stripped; p.4 intro header promoted above table for row alignment; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Odia records, 1 Odia-script-regex record, fast index, 89.08 MB peak RSS): 0 metadata hits, 0 text hits, 0/203 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (22 expected same-book 2-col layout borderline), 0 manifest duplicates.",
-      "script_sha256": "78816514792bb1efd3c84fe09da6016092d07a4c27fe7464589202106da2c929",
-      "sha256": "3c41fdd41bf1d93a2ee29b2abd069e0ba32275d494ad4036b8f092b858cd04d3",
-      "url_field": "reference_url"
-    },
-    "N399": {
-      "gt_origin": "external-human-verified",
-      "host": "github.com",
-      "note": "12 brace-free pages (674, 825, 846, 889, 933, 955, 975, 1138, 1159, 1236, 1283, 1400) of the 1898 Annuaire des propriétaires et des propriétés de Paris et du département de la Seine (BnF Gallica PD scans; CC-BY 4.0 ALTO v4 annotations from Juliettejns/cataloguesSegmentationOCR @ e08074c7, Zenodo 10.5281/zenodo.5458350). Dense two-column structured urban real-estate directory (1,300+ lines). Manual Transkribus diplomatic transcription; spot-checked against rendered scan preview_825.jpg. CHURRO-DS cbeaba69 train-only overlap (train-00036-of-00101 fondue-cat; 0 dev, 0 test) — exclude CHURRO-3B and Transkribus HTR+ model trained on the 169-page Nakala deposit (10.34847/nkl.acb724xs). Fills tier4:complex-layout-marginalia and closes off-list find F-bf4fc050.",
-      "publisher": "Paris Time Machine / Adresses et Annuaires (EHESS), HTRCatalogs v4.1 (Juliette Janes, Simon Gabay, Béatrice Joyeux-Prunel; transcribed by Gabriela Elgarrista)",
-      "script_sha256": "310fce77b782578804013d259990b34cf4c6d3d0f3bdf43f5c8a25dc44c1fd8b",
-      "sha256": "f37f91a766a6efea9c93950b56764bde95a198414c769bb197bc22d4cb31b786",
       "url_field": "reference_url"
     }
   }
