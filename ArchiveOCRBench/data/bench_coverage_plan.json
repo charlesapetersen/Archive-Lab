@@ -593,8 +593,10 @@
             "format_note": "logbook/ledger",
             "script": "Latn",
             "period": "1750–1900",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N369"
+            ],
+            "status_hint": "covered",
             "lead": "Old Weather / New Bedford Whaling Museum",
             "notes": "",
             "live_tries": [
@@ -610,7 +612,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N369"
           },
           {
             "slot_id": "en-hw-19c-parish-census-forms",
@@ -21549,6 +21552,13 @@
       "language_name": "English",
       "slot_id": "en-hw-irish-english-17c-19c",
       "note": "12 visually verified editor-approved Anglo-Irish correspondence manuscript pages (319 lines, 8,292 chars, 1782–1846) from Maria Edgeworth Letters Project (CC BY 4.0 TEI XML; TAMU IIIF images, publish_image=false)."
+    },
+    "N369": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-maritime-logbooks-18c-19c",
+      "note": "12 zero-bracket narrative daily-event pages (443 lines, 23,849 chars; multi-officer cursive hands under Cmdr. W. Scott Schley) from USS Essex Log Book #1 (Oct 3, 1876 – Mar 31, 1877; IA CC BY-NC-ND 3.0 scans + Maritime Heritage Minnesota 2011 human transcription CC BY-NC-ND 4.0, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",

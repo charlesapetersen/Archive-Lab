@@ -1,0 +1,151 @@
+{
+  "stratum": "N369",
+  "draw_sha256": "3a2a12e25d0b30f6ec61716cd5c29945c804ce449a8f3fc948a17ba5a3068e3f",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 880,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 309,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "laliberte",
+      "laliberte/train_1062"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0102"
+    ],
+    [
+      "test-00000-of-00003",
+      "laliberte",
+      "laliberte/train_1718"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_291"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/ledebur_eisenhuettenkunde_1884_page_1"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674398"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19280925_0_0_a1_p1_1"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_538"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_582"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_587"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_165"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_254"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_266"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_312"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_310"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_344"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_35"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_364"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_362"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_363"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 128.06,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}
