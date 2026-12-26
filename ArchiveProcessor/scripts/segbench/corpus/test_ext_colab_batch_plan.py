@@ -505,6 +505,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             {'stratum': 'N45', 'language': 'Wolof', 'script': 'Arab', 'contamination': ''},
             {'stratum': 'N153', 'language': 'Arabic', 'script': 'Arab', 'contamination': ''},
             {'stratum': 'N176', 'language': 'Eastern Turki (Chagatai)', 'script': 'Arab', 'contamination': ''},
+            {'stratum': 'N229', 'language': 'Korean', 'script': 'Hang', 'contamination': ''},
         ]
         summary, items = ecb.compute_plan(manifest, [], set())
         spec_pairs = {(it['stratum'], it['reader']) for it in items if it['rank'] == ecb.RANK_SPECIALIST}
@@ -512,11 +513,12 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         self.assertNotIn(('N40', 'qari-ocr-v03-2b'), spec_pairs)
         self.assertNotIn(('N45', 'qari-ocr-v03-2b'), spec_pairs)
         self.assertNotIn(('N153', 'qari-ocr-v03-2b'), spec_pairs)
+        self.assertNotIn(('N229', 'bandit-ocr'), spec_pairs)
         self.assertIn(('N176', 'qari-ocr-v03-2b'), spec_pairs)
-        self.assertEqual(summary['pilot_holds'], 4)
+        self.assertEqual(summary['pilot_holds'], 5)
         self.assertEqual(
             summary['pilot_hold_pairs'],
-            ['N153:qari-ocr-v03-2b', 'N38:sinhala-pali-lightonocr-1b', 'N40:qari-ocr-v03-2b', 'N45:qari-ocr-v03-2b'],
+            ['N153:qari-ocr-v03-2b', 'N229:bandit-ocr', 'N38:sinhala-pali-lightonocr-1b', 'N40:qari-ocr-v03-2b', 'N45:qari-ocr-v03-2b'],
         )
 
     def test_surya_ethiopic_specialist_classified_as_specialist(self):

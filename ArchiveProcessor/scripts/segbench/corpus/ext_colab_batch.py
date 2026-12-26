@@ -172,6 +172,10 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'N298',
         'qari-ocr-v03-2b',
     ): '14fcdd (n298-qari-r200-20261225c) pilot 0/3 looped Arabic HTML to 8192-token cap on Malay Jawi cursive manuscript (leiden-or3346-syair-kampung-gelam-1847)',
+    (
+        'N229',
+        'bandit-ocr',
+    ): 'Sherlock 20261224b (57014920) pilot 0/3 answered (1 needed); all 3 pages (ko-aks-eongan__b0001-14,-20,-29) entered repetition loops inside dots JSON output hitting max_tokens=8192 (model_raw_len 8219-8309)',
 }
 
 
