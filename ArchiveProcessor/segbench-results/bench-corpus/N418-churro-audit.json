@@ -1,0 +1,151 @@
+{
+  "stratum": "N418",
+  "draw_sha256": "e3df4d594e623dc691f4b7f2aa259a37cd86fda8438a2645c34daae46cdba189",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 546,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 29,
+  "text_identifier_samples": [
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00422246"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_schwankungen_1838_page_41"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0005"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_343"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00008344"
+    ],
+    [
+      "train-00061-of-00101",
+      "impact",
+      "impact/00465472"
+    ],
+    [
+      "train-00092-of-00101",
+      "sloane",
+      "sloane/0016_EPF108491008v"
+    ],
+    [
+      "train-00092-of-00101",
+      "sloane",
+      "sloane/0071_EPF108491043"
+    ],
+    [
+      "train-00092-of-00101",
+      "sloane",
+      "sloane/0114_EPF108491084"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00420013"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00420022"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422118"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422134"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422139"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422704"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422714"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422760"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423209"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00488214"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00488250"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 95.67,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "italian_language_records": 480
+}
