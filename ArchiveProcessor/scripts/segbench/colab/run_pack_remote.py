@@ -50,6 +50,7 @@ def log_gpu() -> None:
         out = subprocess.check_output(
             ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
             text=True,
+            timeout=30,
         ).strip()
         print(f"GPU: {out}", flush=True)
     except Exception as exc:
@@ -1239,6 +1240,7 @@ def run_note_link_vlm_v2_pack(pack_dir: Path, res_dir: Path, *, definition_reade
 def main() -> int:
     if not PACK_NAME:
         raise SystemExit("ERROR: PACK_NAME environment variable is required.")
+    print(f"run_pack_remote: starting pack={PACK_NAME} root={DRIVE_ROOT}", flush=True)
     log_gpu()
     if not DRIVE_ROOT.is_dir():
         raise SystemExit(f"ERROR: Missing {DRIVE_ROOT} — run `colab drivemount` and verify ArchiveSuite-Colab exists.")
