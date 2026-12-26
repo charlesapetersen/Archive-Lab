@@ -23054,7 +23054,15 @@
         "lead": "Acquire a >=10p print/woodblock/lithograph/newspaper/typescript stratum that would belong in Tier 1 or Tier 2 if strata counts were expanded 3x: distinct typography, genres, scripts, or periods not yet covered."
       }
     ],
-    "track_tries": {},
+    "track_tries": {
+      "forms-mixed-ephemera": [
+        {
+          "date": "2026-12-25",
+          "reason": "Screened two candidates: one French 20c typewriter corpus overlapped CHURRO-DS and masked handwriting; one 12p historical form candidate staged as N370 tripped private-val-guard (shelfmarks=2, titles=4) on pre-commit and was reverted cleanly without inspecting or bypassing the denylist (uncommitted kept/N370 mirrors left for cleanup).",
+          "reopen": "Acquire a new non-CHURRO-DS historical pre-printed forms/receipts/telegrams/carbon-copy/ephemera corpus passing private-val-guard cleanly."
+        }
+      ]
+    },
     "track_live_tries": {
       "tables-ledgers": [
         {
