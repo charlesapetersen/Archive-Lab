@@ -5,20 +5,20 @@
   "title": "Vyl' Tujod 1933 newspaper GT (Zenodo 3232996)",
   "url": "https://zenodo.org/records/3232996",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
-    "confirmed_plates_ge_10": true,
+    "confirmed_plates_ge_10": false,
     "confirmed_original_script": true,
     "text_layer_type": "xml_html",
     "ill_page_range": null,
     "provider": "Zenodo"
   },
-  "notes": "vyl_tujod.zip verified (testzip=None, 1,063 TIF line crops + 969 gt.txt + 10 HTML). Verify if full pages exist.",
+  "notes": "vyl_tujod.zip verified (testzip=None, 1,063 TIF line crops + 969 gt.txt + 10 HTML). Verify if full pages exist. Dropped 2026-12-26 by W52.bench-expand-acquire-2 (lease d90832188a1a): archive contains zero full-page scans (only line-crop TIFs, 2 .hocr files, and 7 small sample thumbnails in samples/), and the 10 HTML/folder batches span only 5 unique newspaper pages (below the 10-page floor): Vyl_tyjod_12_22_65_196_1933-0001 (Komi Latin, 100 tif / 77 gt.txt), kpv_1-7_Vyl_tujod_1939_04_17_0001 (Molodcov Komi, 234 tif / 212 gt.txt), kpv_1-7_Vyl_tujod_1939_04_17_0002 (Molodcov Komi, 166 tif / 163 gt.txt), kpv_1-7_Vyl_tujod_1939_09_10_0001 (Komi Cyrillic, 264 tif / 245 gt.txt), kpv_1-7_Vyl_tujod_1939_09_10_0002 (Komi Cyrillic, 299 tif / 272 gt.txt). 1939_04/0500.html and 1939_09/0400.html are continuation batches of 1939_04_17_0002 and 1939_09_10_0002 respectively, with no corresponding tif/gt.txt folders.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Bundled archive ready for extraction (1 zip, 0 nested zip, 27.2 MB)."
+    "summary": "Dropped on inspection: only 5 unique newspaper pages of line crops (zero full-page scans; 10 HTML files are 100-line batches of 5 pages), below the 10-page floor."
   }
 }
