@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 560,
-    "tier1_strata": 353,
-    "clusters_total": 1731,
-    "pages_total": 12800,
+    "strata_total": 561,
+    "tier1_strata": 354,
+    "clusters_total": 1732,
+    "pages_total": 12812,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -182,7 +182,7 @@
       "he|Hebr"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 165,
+      "1_historical_print_complex_layout": 166,
       "2_degraded_microfilm": 45,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
@@ -193,15 +193,15 @@
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
-      "eligible": 951,
+      "eligible": 952,
       "excluded": 517,
       "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1731
+      "pending_audit": 1732
     },
     "by_difficulty_rating": {
-      "pending": 1731
+      "pending": 1732
     }
   },
   "strata": {
@@ -5588,6 +5588,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N384:fr-beufves-d-anthonne-1502"
+      ]
+    },
+    "N385": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N385:fr-vieux-cordelier-n5-1794"
       ]
     },
     "N39": {
@@ -52520,6 +52529,39 @@
       },
       "stratum": "N384",
       "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N385:fr-vieux-cordelier-n5-1794": {
+      "source_cluster_id": "N385:fr-vieux-cordelier-n5-1794",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1793-12-25 (5 Nivôse an II) French Revolutionary pamphlet)."
+      },
+      "stratum": "N385",
+      "gt_tier": "Tier 1",
       "page_count": 12,
       "script_family": "Latn",
       "lang_script_family": "fra_Latn",
