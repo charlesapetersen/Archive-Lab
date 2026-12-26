@@ -618,7 +618,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n443_ta_kalvettil_1983_tables.py": "8b05fa4179cdf5e6dff0f6fa902e164b9dd6d1cdbfbcf564fab44565416654b9"
+    "n443_ta_kalvettil_1983_tables.py": "8b05fa4179cdf5e6dff0f6fa902e164b9dd6d1cdbfbcf564fab44565416654b9",
+    "n445_te_divyadesa_1997_tables.py": "796e1fe6180d910bc843c516f57bbf2d828c6a8ad6009a846c822dc395dd63ee"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -6020,6 +6021,16 @@
       "review_evidence": "Visual check on rendered cover (p.1), foreword dated 25-4-1983 (p.4), full rotated pages p.54 and p.65 (200 DPI RGB), and top-header verification strip across all 12 pages confirmed authentic 1983 hot-metal letterpress Tamil/Latin tabular register with slight bleed-through and speckle. Zero leaked wiki/XML/HTML markup asserted. Byte-for-byte deterministic staging verified (stage_N443 == stage_N443_check). Clean CHURRO-DS cbeaba69 audit (fast index, 36.52 MB peak RSS): 0 Tamil records, 3 script-regex hits, 0 metadata/text/passage/exact-image/held-out/intra-draw/manifest matches.",
       "script_sha256": "8b05fa4179cdf5e6dff0f6fa902e164b9dd6d1cdbfbcf564fab44565416654b9",
       "sha256": "bd0716b2cf93137232b4aeb865588178c410f55db412e6d995edeab991566cf4",
+      "url_field": "reference_url"
+    },
+    "N445": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "te.wikisource.org",
+      "notes": "1997 Telugu liturgical hymn index / borderless 3-column tabular register: Kidambi Gopala Krishnamacharya Swami (original) & N. V. L. N. Ramanujacharya (Telugu commentary), దివ్యదేశ వైభవ ప్రకాశికా (Divyadesa Vaibhava Prakasika), Ubhaya Vedanta Sabha, Pentapadu (Andhra Pradesh), 1997 (Wikimedia Commons File:DivyaDesaPrakasika.djvu, 422 pp., 3004x4860 native, 36,814,050 B, SHA-1 5503a92bf91a6d9de67d2cb91ce2ac3082718ed3, CC BY-SA 3.0 per Commons attribution, Internet Archive origin, publish_image=false). Telugu Wikisource ProofreadPage q=4 double-human-validated across 12 visually inspected tabular pages (DjVu pp. 351, 353-362, 364; skipping p. 352 due to faded ink on row 6): 58 tables, 294 rows, 882 non-empty cells, 14,355 NFC chars, 382 lines (9,590 Telugu / 66.81%, 377 inline Tamil ழி U+0BB4 U+0BBF for retroflex approximant l in Tirumoḻi/Tiruvāymoḻi titles as printed on the scan, 993 digits). Includes structured tables.json sidecar (SHA-256: bd14ce7b9211aeb966f3ca6bee0189241d479d489c0458864f12a219021c88ec) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Telugu cluster completing 2-cluster Telu cap alongside N403).",
+      "publisher": "Ubhaya Vedanta Sabha, Pentapadu (Andhra Pradesh), 1997; CC BY-SA 3.0 scan on Wikimedia Commons (Internet Archive origin); q=4 validated on Telugu Wikisource",
+      "review_evidence": "Visual check on rendered title pages (p.1, p.2) and all 11 selected body pages inspected (p.351, p.353-p.362; plus p.352 rejected for faded ink on row 6, and p.364 inspected) confirmed crisp, unclipped, watermark-free 1997 Telugu typeset 3-column borderless hymn index tables with hand-drawn stippled section boxes and printed inline Tamil ழி glyphs. Zero leaked wiki/XML/HTML markup asserted. Byte-for-byte deterministic staging verified (stage_N445 == stage_N445_check). Clean CHURRO-DS cbeaba69 audit (fast index, 73.52 MB peak RSS): 0 Telugu records, 4 script-regex hits, 0 metadata/text/passage/exact-image/held-out/intra-draw/manifest matches. Dual-mirrored 26/26 files (4,041,142 B) SHA-256 verified.",
+      "script_sha256": "796e1fe6180d910bc843c516f57bbf2d828c6a8ad6009a846c822dc395dd63ee",
+      "sha256": "4613d1e0af507af7158d10a5e92dd8541be54ec242159c5ec49df0d9be72346f",
       "url_field": "reference_url"
     }
   }
