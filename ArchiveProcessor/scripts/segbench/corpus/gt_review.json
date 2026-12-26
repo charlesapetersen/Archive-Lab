@@ -572,7 +572,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n396_or_apabhramsabodhini_1928_tables.py": "78816514792bb1efd3c84fe09da6016092d07a4c27fe7464589202106da2c929"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5524,6 +5525,16 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N396": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "or.wikisource.org",
+      "notes": "CC0 (Wikimedia Commons) 1928 Cuttack printed Odia 2-column vertical-ruled equivalence/glossary tables (Artatrana Satpathy, ଅପଭ୍ରଂଶବୋଧିନୀ / Apabhramsabodhini, 22nd rev. ed., P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928; Commons file lists 1st ed. 1892-12-10; 41 pp., 2,296,554 B, SHA-1 09efffa955f78d0b870cb95aef7e6b5f3e04cc40, SHA-256 56575d9e725c299ecca8b16d9a531a279505d722086c46c3170cad4732ad45e4, publish_image=false). Odia Wikisource ProofreadPage q=4 (validated — double-proofread by independent contributors) across 12 visually inspected, unclipped pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines). Includes structured tables.json sidecar (SHA-256: 278be7996e5f42c7125a04477f4195980beeb021768cc9cbd5e06bd47f1c6836) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Orya cluster).",
+      "publisher": "P. Book Stall / The Utkal Sahitya Press, Cuttack, 1928 (CC0 on Wikimedia Commons; validated q=4 on Odia Wikisource)",
+      "review_evidence": "Twelve visually inspected 1928 Odia Apabhramsabodhini 2-column equivalence table pages (PDF pp. 4, 5, 6, 7, 10, 12, 16, 20, 26, 31, 35, 38; 12 tables, 311 rows, 615 entries, 10069 chars, 313 lines; or.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers stripped; p.4 intro header promoted above table for row alignment; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Odia records, 1 Odia-script-regex record, fast index, 89.08 MB peak RSS): 0 metadata hits, 0 text hits, 0/203 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (22 expected same-book 2-col layout borderline), 0 manifest duplicates.",
+      "script_sha256": "78816514792bb1efd3c84fe09da6016092d07a4c27fe7464589202106da2c929",
+      "sha256": "3c41fdd41bf1d93a2ee29b2abd069e0ba32275d494ad4036b8f092b858cd04d3",
       "url_field": "reference_url"
     }
   }
