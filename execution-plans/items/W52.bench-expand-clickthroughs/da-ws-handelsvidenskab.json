@@ -5,14 +5,14 @@
   "title": "Almindelig Handelsvidenskab (Wikisource L4)",
   "url": "https://da.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "29.6 MB DjVu (324p) + 25 q4 validated wikitext pp downloaded.",
+  "notes": "29.6 MB DjVu (324p) + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease 177deb7e78f6): misclassified typeface and already-covered slot. Target key da-type-19c-fraktur does not exist in bench_coverage_plan.json; da-type-18c-19c-fraktur is already covered by N185 (Breve fra Helvede, 1866 Fraktur, da.wikisource). Visually inspected source.djvu pp. 1 and 10: Alb. Kaarup 1869 edition is clean single-column Antiqua (Roman serif), NOT Fraktur, and only 1 of 25 validated pages (p. 252) contains a table (no open Danish 19c Antiqua book slot).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Below 10-page floor (max capacity 0): 2 files (29.7 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 0 img files, 45,015 text chars [Latin 100% (40,146)].",
+    "summary": "Dropped on inspection: 1869 Antiqua (not Fraktur), only 1/25 tabular pages (p. 252), no open Danish 19c Antiqua book slot; da-type-18c-19c-fraktur already covered by N185.",
     "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 29.6 MB DjVu (324p) + 25 q4 validated Wikisource wikitext pages.",
     "manual_override": true
   }
