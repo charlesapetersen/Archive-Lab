@@ -1,13 +1,15 @@
 {
   "id": "th-ws-kot-mai-1907",
-  "stratum": "th-type-20c-news",
+  "stratum": "N436",
   "language_script": "Thai (Thai)",
   "title": "Kot Mai 2450-04-15 (1907 legal print, Wikisource L4 validated)",
   "url": "https://th.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "frozen",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
+  "frozen_date": "2026-12-26",
+  "frozen_stratum": "N436",
   "pre_vet": {
     "confirmed_plates_ge_10": true,
     "confirmed_original_script": true,
@@ -15,11 +17,11 @@
     "ill_page_range": null,
     "provider": "Wikisource L3/L4"
   },
-  "notes": "2.7 MB DjVu (82p) + 20 q4 validated wikitext pages saved locally.",
+  "notes": "2.7 MB DjVu (82p) + 20 q4 validated wikitext pages saved locally. Frozen 2026-12-26 as N436 (19 q4-validated two-column body pages of Royal Thai Government Gazette, Vol. 25 Special Issue, 1 June 1908 / R.S. 127; excludes cover p. 1) for Tier 1.b slot th-type-20c-news by W52.bench-expand-acquire-5 (lease f7af373f2791).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "frozen",
     "checked_date": "2026-12-26",
-    "summary": "Below 10-page floor (max capacity 0): 2 files (2.8 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 0 img files, 40,119 text chars [Thai 91% (26,269), Latin 9% (2,612)].",
+    "summary": "Frozen as N436 (19 q4-validated two-column body pages, 34,353 NFC chars, 96.29% Thai, draw_sha256 01c65d6cd33c1eb5e20f96bb029ce5767ac946286b8475ecbec81b415506f0ad).",
     "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 2.7 MB DjVu (82p) + 20 q4 validated Wikisource wikitext pages.",
     "manual_override": true
   }

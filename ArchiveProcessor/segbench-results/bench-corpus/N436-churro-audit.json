@@ -1,0 +1,162 @@
+{
+  "stratum": "N436",
+  "draw_sha256": "01c65d6cd33c1eb5e20f96bb029ce5767ac946286b8475ecbec81b415506f0ad",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1253,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 36,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674547"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675329"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675495"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674589"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576467_0002_23676352"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675400"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/1458-0543_1902_01_24_pr-00004"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675489"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/1458-0543_1915_01_22_pr-00005"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674549"
+    ],
+    [
+      "train-00065-of-00101",
+      "newseye-swe",
+      "newseye-swe/fk02907_1893-02-01_3_5-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/0355-0621_1900-11-01_12_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-073X_1892-05-20_38_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0888_1884-06-07_66_3-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0950_1890-01-21_6_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-2740_1886-09-01_69_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-6576_1892-11-26_140_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8609_1882-03-08_19_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8633_1886-06-19_71_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576445_0001_23676246"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 171,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 44460,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      1121,
+      "p011",
+      "borderline",
+      6,
+      105,
+      0.1397
+    ]
+  ],
+  "peak_rss_mb": 78.5,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "thai_language_records": 0,
+  "script_regex_records": 4
+}

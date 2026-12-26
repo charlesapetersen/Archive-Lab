@@ -501,6 +501,7 @@
     "n431_fr_lectaurep_repertoires.py": "e35522f6181a441532b2ba75abab519e639fff82c68593667b0b1ff4f0415c3c",
     "n432_cs_wikisource_kaminsky.py": "e1c791e7042d5f937759a59e42e381eb86ac65919cb615704e2d52cbd98a43b6",
     "n435_sv_wikisource_handelsordinantie_1614.py": "599d4f4cfb3b9151f2a2277f878e25433aae7bd5587ee811ad8326d3cdfb483e",
+    "n436_th_wikisource_ratchakitcha_1908.py": "f26ce508f6f19d0b176dabddf72f2a00ebbb7b9f35054b9dd9062331471cff0f",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -5449,6 +5450,15 @@
       "publisher": "Swedish Wikisource (sv.wikisource.org ProofreadPage, quality level 4 / Kategori:Validerat) + Wikimedia Commons scan",
       "review_evidence": "13 two-contributor validated (ProofreadPage level 4, Kategori:Validerat) body pages, PDF pages 3-15 of 1614 års Handelsordinantie (Örebro Riksdag, Stockholm 1614). Fixed non-text selection (all 13 body pages, excluding title page p. 1 and blank verso p. 2; 21,611 NFC chars, 422 non-empty lines). Deterministic lossless JPEG + wikitext extraction in n435_sv_wikisource_handelsordinantie_1614.py (zero leftover markup, NFC). source-pairs.jsonl SHA-256 1acae5365d3868989604bbf9993b2e622f8333fbd9ffac32b3d6278f32ab1f4f. Visually checked p003, p010, and p015 against 300 dpi color scans (1842x2317 px); confirmed faithful Early Modern Swedish orthography with standard sv.wikisource commas for printed virgules '/' and modern 's' for long-s.",
       "sha256": "16230d34876a83bddac1f0f1a348f561d94f99761ab48324519a72fbd8081330",
+      "url_field": "reference_url"
+    },
+    "N436": {
+      "gt_origin": "external-human-verified",
+      "host": "th.wikisource.org",
+      "publisher": "Thai Wikisource (th.wikisource.org ProofreadPage, quality level 4 / หมวดหมู่:ตรวจสอบแล้ว) + Wikimedia Commons scan",
+      "publisher_work": "https://commons.wikimedia.org/wiki/File:Kot_Mai_2450-04-15.djvu",
+      "review_evidence": "19 two-contributor validated (ProofreadPage level 4, หมวดหมู่:ตรวจสอบแล้ว) two-column body pages of Royal Thai Government Gazette (ราชกิจจานุเบกษา), Vol. 25 Special Issue, 1 June R.S. 127 / 1908 CE (Siamese Penal Code, กฎหมายลักษณะอาญา ร.ศ. ๑๒๗). Fixed non-text selection (all 19 q4 body pages, excluding cover page 1; 34,353 NFC chars, 96.29% Thai, 286 non-empty lines). Deterministic DjVu rendering + wikitext extraction in n436_th_wikisource_ratchakitcha_1908.py (zero leftover markup, NFC). Visually checked p001, p011, and p028 against scanned images; confirmed faithful 1908 pre-modern Thai orthography (เปน, ปรากฎ, เสพย์, อาฆาฎ, รวางโทษ, ชีวิตร์) and two-column wavy-divider gazette layout.",
+      "sha256": "01c65d6cd33c1eb5e20f96bb029ce5767ac946286b8475ecbec81b415506f0ad",
       "url_field": "reference_url"
     },
     "N44": {
