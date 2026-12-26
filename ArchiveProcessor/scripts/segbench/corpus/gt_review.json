@@ -502,6 +502,7 @@
     "n432_cs_wikisource_kaminsky.py": "e1c791e7042d5f937759a59e42e381eb86ac65919cb615704e2d52cbd98a43b6",
     "n435_sv_wikisource_handelsordinantie_1614.py": "599d4f4cfb3b9151f2a2277f878e25433aae7bd5587ee811ad8326d3cdfb483e",
     "n436_th_wikisource_ratchakitcha_1908.py": "f26ce508f6f19d0b176dabddf72f2a00ebbb7b9f35054b9dd9062331471cff0f",
+    "n438_en_hirschfelder_1878_microfiche.py": "bc0fb1cc3d194538d01d28be08ee837596600a577bf7f08077fce0ac9f6c5b29",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -5459,6 +5460,15 @@
       "publisher_work": "https://commons.wikimedia.org/wiki/File:Kot_Mai_2450-04-15.djvu",
       "review_evidence": "19 two-contributor validated (ProofreadPage level 4, หมวดหมู่:ตรวจสอบแล้ว) two-column body pages of Royal Thai Government Gazette (ราชกิจจานุเบกษา), Vol. 25 Special Issue, 1 June R.S. 127 / 1908 CE (Siamese Penal Code, กฎหมายลักษณะอาญา ร.ศ. ๑๒๗). Fixed non-text selection (all 19 q4 body pages, excluding cover page 1; 34,353 NFC chars, 96.29% Thai, 286 non-empty lines). Deterministic DjVu rendering + wikitext extraction in n436_th_wikisource_ratchakitcha_1908.py (zero leftover markup, NFC). Visually checked p001, p011, and p028 against scanned images; confirmed faithful 1908 pre-modern Thai orthography (เปน, ปรากฎ, เสพย์, อาฆาฎ, รวางโทษ, ชีวิตร์) and two-column wavy-divider gazette layout.",
       "sha256": "01c65d6cd33c1eb5e20f96bb029ce5767ac946286b8475ecbec81b415506f0ad",
+      "url_field": "reference_url"
+    },
+    "N438": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "notes": "12 visually inspected degraded 19th-century Canadian CIHM 05634 microfiche pages (DjVu pp. 11, 12, 13, 15, 19, 20, 25, 28, 38, 40, 42, 44; book pp. 5–38; 22,700 chars, 85 inline Hebrew chars, 7 inline polytonic Greek chars) from Jacob Mair Hirschfelder, A Wife to Her Sister (Toronto: Rowsell & Hutchison, 1878; Public Domain; raw DjVu 2,052,896 B, SHA-256 ac2e2ad533ed8b8f4bea59a37fae8b1e32d3a294cf509743040f3fb9cc866174). Authentic Cat 2 microfiche degradation: black outer frame borders, spine shadow, binding stitch marks, heavy edge mottling/staining, dust specks, broken serifs, and local dropout/washout (notably book pp. 14 & 38). DjVu p. 10 (book p. 4) excluded for clipped final character. Clean CHURRO-DS cbeaba69 audit (0 metadata/passage/exact/held-out/intradraw hits).",
+      "publisher": "English Wikisource ProofreadPage q=4 (CC BY-SA 4.0; scans: CIHM 05634 microfiche via Wikimedia Commons / Internet Archive, Public Domain)",
+      "review_evidence": "All 12 pages visually inspected (unclipped, single-column prose with footnotes, authentic microfiche frame borders, spine shadow, mottling, specks, and local washout on p020/p025/p044; inline RTL Hebrew on 8 pages, polytonic Greek on p015, Latin on p042). 12 pixel-verified micro-fixes applied in n438_en_hirschfelder_1878_microfiche.py for minor typos remaining in Wikisource q=4 wikitext. Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 7b000933e0ef2dd6b139f2222ffedc87618322a7f77de5525ff4bef3406c4e5b). Clean CHURRO-DS cbeaba69 audit (N438-churro-audit.json, 107 shards / 99,491 rows / 5,943 English records, 69.97 MB peak RSS): 0 metadata/text/passage/exact/held-out/intradraw/manifest matches.",
+      "sha256": "ec2b34a9178a6b7bbcd23d2c39fe0265f8393cbb1c8c7886b1064574b4bcf3fd",
       "url_field": "reference_url"
     },
     "N44": {
