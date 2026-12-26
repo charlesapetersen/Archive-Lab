@@ -567,7 +567,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n389_sv_tidningar_1871_1897.py": "d684dd275405c9a1452cb499bed3fd441240855b232e19aba4183df7744f6a42"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5467,6 +5468,16 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N389": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "doi.org",
+      "notes": "CC-BY-4.0 Språkbanken Text / National Library of Sweden (KB) Kubhist reference release: Svenska tidningar 1871–1906 (DOI 10.23695/6kg4-8h62, tarball SHA-256 fa4665d620a17b793503900702c702e942ef04eb6aa23771e4103aaab4fd1000, publish_image=false). Double-keyed manual human transcription across 12 visually inspected degraded historical Swedish broadsheet newspaper pages (page 0002, 12 distinct secular titles, 1871–1897; 1078 segments, 351,357 chars, 9,751 lines) showing visible bleed-through, yellowing, foxing, edge staining, and low-contrast newsprint for ArchiveOCR-Index Cat 2 (tier4:degraded-microfilm). Replaces rejected Zenodo 4599624 newseye-swe (4/12 held-out CHURRO test matches).",
+      "publisher": "Språkbanken Text / National Library of Sweden (KB), Kubhist reference corpus (CC-BY-4.0)",
+      "review_evidence": "Twelve visually inspected degraded Swedish broadsheet pages (contact sheet reviewed; Stockholms Dagblad 1871, Kalmar 1872, Karlshamns Allehanda 1873, Gotlands Tidning 1877, Norrbottenskuriren 1878, Hallandsposten 1879, Sundsvalls Tidning 1883, Faluposten 1884, Sydsvenska Dagbladet 1887, Hvad Nytt 1889, Lunds Weckoblad 1892, Stockholms-Tidningen 1897). Paired typographic tags stripped cleanly with zero leaked markup asserted; diplomatic long-s (ſ) and double-hyphen (=) preserved verbatim; NFC-normalized. Verified via pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 records, 822 Swedish records, fast index, 100.17 MB peak RSS): 0 metadata hits, 0/2,828 passage hits, 0/99,491 exact image SHA-256 hits (incl. source tarball SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates, 17 generic text_identifier_hits (city names such as 'kalmar' in unrelated European/French/German newspapers).",
+      "script_sha256": "d684dd275405c9a1452cb499bed3fd441240855b232e19aba4183df7744f6a42",
+      "sha256": "a530d6281ab47b2c18fa15ff9c9f3df7e341989b6bde4bebe7aaf66a9400ccb9",
       "url_field": "reference_url"
     }
   }

@@ -1,0 +1,136 @@
+{
+  "stratum": "N389",
+  "draw_sha256": "3fc248d8847f4abfd56d165b6ede08c751947e444f6872037961e0b1f49d3c67",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2828,
+  "anchor_len": 48,
+  "anchor_stride": 100,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 17,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675392"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675430"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663707"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663708"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00675688"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0044"
+    ],
+    [
+      "train-00024-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0119"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1918_72_0794"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3227"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3567"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3613"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4576"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7125"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_350"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/18980115_1-0004"
+    ],
+    [
+      "train-00065-of-00101",
+      "newseye-swe",
+      "newseye-swe/1458-0683_1888-09-14_215_2-gt2"
+    ],
+    [
+      "train-00067-of-00101",
+      "impact",
+      "impact/00531086"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 100.17,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 100).",
+  "swedish_language_records": 822
+}
