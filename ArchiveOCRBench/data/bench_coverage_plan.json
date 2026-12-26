@@ -557,10 +557,12 @@
             "format_note": "colonial dispatches",
             "script": "Latn",
             "period": "1760–1900",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N430"
+            ],
+            "status_hint": "covered",
             "lead": "BL India Office / QDL",
-            "notes": "2026-12-25: Handed off BL India Office Records 1789-1854 English HTR ground truth (395p, PAGE-XML/ALTO-XML, doi:10.23636/gfva-yn20) to clickthroughs (bl.iro.bl.uk WAF HTTP 202).",
+            "notes": "Filled by N430 (12p, 340 lines, 13,526 chars; 4 East India Company India Office Records administrative dispatch volumes 1786, 1802, 1836, 1856 across Fort St George/Madras and Bombay Castle; British Library Transkribus PAGE-XML GT by Alex Hailey & Antonia Moon, doi:10.23636/gfva-yn20, OGL v3; clean CHURRO-DS cbeaba69 audit).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -22230,6 +22232,13 @@
       "language_name": "Latin",
       "slot_id": "la-hw-romanesque-11c-12c",
       "note": "10 clean 11th-c. South German Romanesque / late-Caroline Latin monastic bookhand pages (BSB Clm 4460 ff. 24r, 24v, 92r [lines 16-24 cropped], 92v-95v; 242 lines, 12,201 chars). Public Domain Mark 1.0 BSB IIIF bsb00090297 + CC BY-SA 4.0 Capitularia TEI P5 XML. Clean CHURRO-DS cbeaba69 audit."
+    },
+    "N430": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-colonial-india-18c-19c",
+      "note": "12 visually inspected 18c-19c East India Company administrative manuscript folios (340 lines, 13,526 chars) spanning 4 India Office Records volumes (1786, 1802, 1836, 1856; Fort St George / Madras and Bombay Castle; doi:10.23636/gfva-yn20, OGL v3, BL Transkribus PAGE-XML GT). Includes marginalia, verso show-through, and 1856 mixed printed letterhead. Clean CHURRO-DS cbeaba69 audit."
     }
   },
   "updated_date": "2026-12-25",
