@@ -5,13 +5,13 @@
   "title": "HTRomance Medieval Italian HTR Ground Truth (CC-BY-4.0, 155.6 MB)",
   "url": "https://github.com/HTRomance-Project/medieval-italian",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
-  "notes": "Cloned HTRomance-Project/medieval-italian (109.2 MB, 61 JPG + 122 XML, CC-BY-4.0).",
+  "notes": "Cloned HTRomance-Project/medieval-italian (109.2 MB, 61 JPG + 122 XML, CC-BY-4.0). Dropped 2026-12-26 by W52.bench-expand-acquire-4 (lease 7e910ad61b3d): duplicate of already-frozen stratum E21 (e21_htromance_italian.py, 30p in manifest-ext-v1.jsonl across bnf-it-912 [5p], bnf-it-783 [5p], bnf-it-594 [5p], bnf-it-820 [5p], bnf-it-1534 [10p]). The remaining 6/11 MSS (bnf-it-70/79 Dante, bnf-it-481/583 Boccaccio, bnf-it-434 Marco Polo, bnf-it-590 Virgil) were intentionally excluded as heavily mirrored canonical classics, and the 1 remaining bnf-it-912 page (btv1b52501692k_f14) was below the 150-char completeness floor (102 chars). Also contaminated in CHURRO-DS (pinned cbeaba69) as upstream medieval-it (30/30 exact image_byte_sha256 hits).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 226 files (213.7 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 61 img files, 9,843 text chars [Latin 99% (6,231), Modifier 0% (27), Superscript 0% (3)]."
+    "summary": "Dropped as duplicate of frozen stratum E21 (30p across 5 non-canonical MSS already in manifest-ext-v1.jsonl; remaining 6 MSS are excluded canonical classics; 1 skipped bnf-it-912 page <150 chars; CHURRO-DS 30/30 overlap)."
   }
 }
