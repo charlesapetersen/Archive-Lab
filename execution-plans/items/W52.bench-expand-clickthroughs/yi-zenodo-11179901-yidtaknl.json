@@ -4,10 +4,16 @@
   "target_slot": "yi-type-16c-17c-old-yiddish",
   "language": "Yiddish",
   "script": "Hebr",
-  "status": "downloaded",
+  "status": "frozen",
   "url": "https://zenodo.org/records/11179901",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/yi-zenodo-11179901-yidtaknl",
   "license": "cc-by-4.0",
   "discovered_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25 (7.2 MB, 27 files, CC-BY-4.0). 18c-19c Western Yiddish printed/archival community regulations (Takkanot) from Amsterdam; ready for acquisition triage."
+  "notes": "Downloaded 2026-12-25 (7.2 MB, 27 files, CC-BY-4.0). 18c-19c Western Yiddish printed/archival community regulations (Takkanot) from Amsterdam; ready for acquisition triage. [2026-12-25 audit] 13 PDFs + 13 DOCX (18c Western Yiddish Amsterdam statutes). Verify per-PDF image count & Hebrew-script Unicode in DOCX before freezing.",
+  "triage": {
+    "bucket": "already_frozen",
+    "checked_date": "2026-12-25",
+    "summary": "Already frozen as E11 (40 pp. in manifest); manifest E11 (yidtaknl-amsterdam-1737) matches tokens [amsterdam, community, regulations, yidtaknl]."
+  },
+  "frozen_stratum": "E11"
 }

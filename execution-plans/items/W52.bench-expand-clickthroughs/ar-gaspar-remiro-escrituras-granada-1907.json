@@ -17,9 +17,14 @@
   "status": "downloaded",
   "added_by": "W52.bench-expand-acquire-2",
   "added_date": "2026-12-25",
-  "notes": "Hand-off for Tier 1.a gap ar-hw-andalusi-iberian (which already has 2/3 failed tries). Bibliographic record in Revista de Archivos, Bibliotecas y Museos confirms '8o m., 30 pages and 10 facsimiles' of Arabic notarial/municipal deeds from Granada (Nasrid/Mudejar transition). Could not inspect the PDF directly because HathiTrust returned HTTP 403 to fetch-job. On download, verify: (1) all 10 facsimiles are legible photographic plates (not line drawings), (2) the edition prints full original-script Arabic transcriptions (not Spanish summaries only), and (3) pre-1500 vs post-1500 document dates (supplement with Gaspar Remiro 1911's 6 Nasrid plates if fewer than 10 plates are pre-1500). 2026-12-25 live check: hdl.handle.net/2027/harvard.32044019842427 returned 404 and catalog.hathitrust.org/Record/100586940 is gated by a Cloudflare anti-bot challenge ('Just a moment...'); requires owner manual download in browser. Downloaded 2026-12-25 via HathiTrust Stanford login (Record/100551110, id=hvd.hx5bk9, 57 pp., 7.18 MB PDF). Staged ready for ar-hw-andalusi-iberian.",
+  "notes": "Hand-off for Tier 1.a gap ar-hw-andalusi-iberian (which already has 2/3 failed tries). Bibliographic record in Revista de Archivos, Bibliotecas y Museos confirms '8o m., 30 pages and 10 facsimiles' of Arabic notarial/municipal deeds from Granada (Nasrid/Mudejar transition). Could not inspect the PDF directly because HathiTrust returned HTTP 403 to fetch-job. On download, verify: (1) all 10 facsimiles are legible photographic plates (not line drawings), (2) the edition prints full original-script Arabic transcriptions (not Spanish summaries only), and (3) pre-1500 vs post-1500 document dates (supplement with Gaspar Remiro 1911's 6 Nasrid plates if fewer than 10 plates are pre-1500). 2026-12-25 live check: hdl.handle.net/2027/harvard.32044019842427 returned 404 and catalog.hathitrust.org/Record/100586940 is gated by a Cloudflare anti-bot challenge ('Just a moment...'); requires owner manual download in browser. Downloaded 2026-12-25 via HathiTrust Stanford login (Record/100551110, id=hvd.hx5bk9, 57 pp., 7.18 MB PDF). Staged ready for ar-hw-andalusi-iberian. [2026-12-25 audit] HathiTrust PDF has 57 img pp (285 imgs) + 12,408 Arabic chars, BUT Producer is 'HathiTrust Image Server' (raw OCR text layer — NOT human-edited ground truth!). Needs paired born-digital human transcription or drop.",
   "target_slot": "ar-hw-andalusi-iberian",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/ar-gaspar-remiro-escrituras-granada-1907.pdf",
   "pages": 57,
-  "downloaded_date": "2026-12-25"
+  "downloaded_date": "2026-12-25",
+  "triage": {
+    "bucket": "needs_pair",
+    "checked_date": "2026-12-25",
+    "summary": "HathiTrust PDF has 57 img pp (285 imgs) + 12,408 Arabic chars, BUT Producer is 'HathiTrust Image Server' (raw OCR text layer — NOT human-edited ground truth!). Needs paired born-digital human transcription or drop."
+  }
 }

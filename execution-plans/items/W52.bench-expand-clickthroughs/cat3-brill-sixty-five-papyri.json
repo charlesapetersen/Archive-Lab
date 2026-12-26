@@ -12,8 +12,8 @@
   "added_date": "2026-12-25",
   "notes": "Downloaded 2026-12-25: 9.4 MB, 432 pp., 77 img pp., 17,595 Greek + 848 Coptic chars.",
   "triage": {
-    "bucket": "drop",
+    "bucket": "ready",
     "checked_date": "2026-12-25",
-    "summary": "Brill PDF 9789047443360-15106.pdf (P.L. Bat. 33 / P.Worp, 2008, 432 pp.) has broken ToUnicode CMaps for its embedded Greek and Coptic fonts: pdftotext outputs garbled control characters and pypdf outputs /.notdef.gXXXX glyphs, so no usable Unicode ground truth can be extracted directly from the PDF. In addition, the volume is not a ruled tables/ledgers source for tier4:tables-ledgers: it contains mostly individual literary/documentary papyrus fragments, letters, contracts, and ostraca (only Text 12 p.101 Demotic grain accounts at 25% scale and Text 22 p.190 fragmentary Greek register at 370x1136 px), while Greek documentary papyri already have 12+ strata (N57, N84, N93, N96, N97, N99, N101, N105, N135, N137, N315, N316). Note: external EpiDoc Unicode transcriptions exist on papyri.info as P.Worp 1-65 if ever needed with higher-resolution museum images. Dropped 2026-12-25 by W52.bench-expand-acquire-2."
+    "summary": "Scans/plates and target-script text present: 1 files (9.4 MB), 432 PDF pp. (77 pp. w/ 88 imgs), 0 img files, 823,715 text chars [Latin 97% (625,330), Greek 3% (17,506), Coptic 0% (930)]."
   }
 }

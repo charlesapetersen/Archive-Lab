@@ -14,12 +14,17 @@
     "ill_page_range": null,
     "provider": "Brill Online (Stanford EZproxy / SearchWorks 13656514)"
   },
-  "notes": "Live Try 2 (2026-12-24): Native-digital Brill online e-book at Stanford. Downloaded 2026-12-25 via Stanford Brill EZproxy (/downloadpdf/edcollbook/title/34029.pdf, 803 KB, 202 pp.). Staged ready for sw-type-20c-news triage.",
-  "status": "downloaded",
+  "notes": "Live Try 2 (2026-12-24): Native-digital Brill online e-book at Stanford. Downloaded 2026-12-25 via Stanford Brill EZproxy (/downloadpdf/edcollbook/title/34029.pdf, 803 KB, 202 pp.). Staged ready for sw-type-20c-news triage. [2026-12-25 audit] Only 4 image pages (<10-page floor).",
+  "status": "dropped",
   "added_by": "live-session-try2-stanford-online",
   "added_date": "2026-12-24",
   "target_slot": "sw-type-20c-news",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/sw-kresse-uwongozi-2016.pdf",
   "pages": 202,
-  "downloaded_date": "2026-12-25"
+  "downloaded_date": "2026-12-25",
+  "triage": {
+    "bucket": "drop",
+    "checked_date": "2026-12-25",
+    "summary": "Only 4 image pages (<10-page floor)."
+  }
 }

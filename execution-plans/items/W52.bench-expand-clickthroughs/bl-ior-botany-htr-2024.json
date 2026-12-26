@@ -18,8 +18,13 @@
   "status": "downloaded",
   "added_by": "W52.bench-expand-acquire-4",
   "added_date": "2026-12-25",
-  "notes": "Verified via DataCite API (10.23636/gfva-yn20, pubYear 2024): 27 English manuscript documents from the India Office Records (dated 1789-1854, relating to botany), 395 pages, 2,399 regions, 11,554 lines, 67,036 words in multiple hands. Transkribus ground truth exported as PAGE-XML and ALTO-XML at line level with METS and JPEG images. Not in CHURRO-DS upstream inventory. Also check the accompanying data card on arrival for license/provenance and exact East India Company administrative correspondence documents among the 27. Downloaded 2026-12-25 via debug Chrome from bl.iro.bl.uk (928 MB zip, 1,322 files: high-res JPEG folios + ALTO XML + PAGE XML + datacard for 27 India Office Records 1789-1854 English manuscripts). Staged ready for en-hw-colonial-india-18c-19c.",
+  "notes": "Verified via DataCite API (10.23636/gfva-yn20, pubYear 2024): 27 English manuscript documents from the India Office Records (dated 1789-1854, relating to botany), 395 pages, 2,399 regions, 11,554 lines, 67,036 words in multiple hands. Transkribus ground truth exported as PAGE-XML and ALTO-XML at line level with METS and JPEG images. Not in CHURRO-DS upstream inventory. Also check the accompanying data card on arrival for license/provenance and exact East India Company administrative correspondence documents among the 27. Downloaded 2026-12-25 via debug Chrome from bl.iro.bl.uk (928 MB zip, 1,322 files: high-res JPEG folios + ALTO XML + PAGE XML + datacard for 27 India Office Records 1789-1854 English manuscripts). Staged ready for en-hw-colonial-india-18c-19c. [2026-12-25 audit] 395 JPG + 844 PageXML ground-truth pairs inside ior_htr_groundtruth.zip (British Library IOR 18c-19c colonial India English HW). Copied to standard clickthrough cache; ready for freeze (en-hw-colonial-india-18c-19c).",
   "target_slot": "en-hw-colonial-india-18c-19c",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/bl-ior-botany-htr-2024/ior_htr_groundtruth.zip",
-  "downloaded_date": "2026-12-25"
+  "downloaded_date": "2026-12-25",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-25",
+    "summary": "395 JPG + 844 PageXML ground-truth pairs inside ior_htr_groundtruth.zip (British Library IOR 18c-19c colonial India English HW). Copied to standard clickthrough cache; ready for freeze (en-hw-colonial-india-18c-19c)."
+  }
 }

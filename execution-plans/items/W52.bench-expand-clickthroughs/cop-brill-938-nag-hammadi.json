@@ -4,9 +4,14 @@
   "target_slot": "cop-hw-early-codex-4c-6c",
   "language": "Coptic",
   "script": "Copt",
-  "status": "downloaded",
+  "status": "dropped",
   "access_method": "Stanford Brill EZproxy (https://brill-com.stanford.idm.oclc.org/edcollbook/title/938)",
   "local_file": "ArchiveProcessor/segbench-results/clickthrough-downloads/cop-brill-938-nag-hammadi.pdf",
   "discovered_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25 via Stanford Brill EZproxy (17.6 MB). Critical Coptic edition of 4c-5c Nag Hammadi codices; verify facsimile plates vs transcription alignment for cop-hw-early-codex-4c-6c."
+  "notes": "Downloaded 2026-12-25 via Stanford Brill EZproxy (17.6 MB). Critical Coptic edition of 4c-5c Nag Hammadi codices; verify facsimile plates vs transcription alignment for cop-hw-early-codex-4c-6c. [2026-12-25 audit] Adobe Acrobat Paper Capture Plug-in (raw OCR) + 0 Unicode Coptic chars across 242 pp.",
+  "triage": {
+    "bucket": "drop",
+    "checked_date": "2026-12-25",
+    "summary": "Adobe Acrobat Paper Capture Plug-in (raw OCR) + 0 Unicode Coptic chars across 242 pp."
+  }
 }
