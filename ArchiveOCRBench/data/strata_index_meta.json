@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 559,
+    "strata_total": 560,
     "tier1_strata": 353,
-    "clusters_total": 1730,
-    "pages_total": 12788,
+    "clusters_total": 1731,
+    "pages_total": 12800,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -189,19 +189,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 516,
+      "excluded_atlas_only": 517,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
       "eligible": 951,
-      "excluded": 516,
+      "excluded": 517,
       "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1730
+      "pending_audit": 1731
     },
     "by_difficulty_rating": {
-      "pending": 1730
+      "pending": 1731
     }
   },
   "strata": {
@@ -5579,6 +5579,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N383:semper-fair-copies-1856-1863"
+      ]
+    },
+    "N384": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N384:fr-beufves-d-anthonne-1502"
       ]
     },
     "N39": {
@@ -52483,6 +52492,39 @@
       "lang_script_family": "deu_Latn",
       "fineweb2_pairs": [
         "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N384:fr-beufves-d-anthonne-1502": {
+      "source_cluster_id": "N384:fr-beufves-d-anthonne-1502",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N384",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
       ],
       "fineweb2_below_100m": false
     },
