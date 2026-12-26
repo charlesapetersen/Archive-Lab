@@ -655,8 +655,10 @@
             "format_note": "literary draft",
             "script": "Latn",
             "period": "1810–1915",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N372"
+            ],
+            "status_hint": "covered",
             "lead": "Shelley-Godwin / Melville / Whitman Archives",
             "notes": "",
             "live_tries": [
@@ -672,7 +674,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N372"
           },
           {
             "slot_id": "en-hw-19c-20c-medical-scientific",
@@ -21578,6 +21581,18 @@
       "language_name": "German",
       "slot_id": "de-type-incunabula-15c",
       "note": "12 clean single-column prose pages (19,934 chars; Schwabacher/Bastarda type, rubricated initials) from Thomas Lirer, Schwäbische Chronik (Ulm: Konrad Dinckmut, 1486; HAB Wolfenbüttel 153.4 Quod. 2° (1) scans + de.wikisource level=4 human diplomatic transcriptions, publish_image=false)."
+    },
+    "N372": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-19c-literary-drafts",
+      "note": "12 visually inspected, clean early-19c English literary autograph manuscript pages (260 lines, 10,076 chars, 1816–1819) across 4 Bodleian Library notebooks and 2 authors (Mary Shelley's Frankenstein drafts c.56/c.57 & fair copy c.58; Percy Bysshe Shelley's Prometheus Unbound fair copy e.1). SGA TEI XML (CC BY / Apache 2.0); Bodleian IIIF images (CC BY-NC-SA 2.0, publish_image=false).",
+      "strata": [
+        "N372"
+      ],
+      "stratum": "N372",
+      "status_hint": "covered"
     }
   },
   "updated_date": "2026-12-25",

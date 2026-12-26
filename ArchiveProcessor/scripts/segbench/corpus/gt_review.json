@@ -433,6 +433,10 @@
     "n365_en_us_statutes_vol2_1845.py": "ccaf7d16e39ab7e46004e18482523f8ae30f97f9c73e3374283ff26bb71aef37",
     "n367_en_scots_customs_e72.py": "f099dc9eefd93dd6f78c4b37ebd0f805212e2e51012f797317e035fef2ba3917",
     "n368_en_melp_anglo_irish.py": "973d7a92181480b344b099a6db830ba690a9a61c71da294f09628b8f1cdf2f63",
+    "n369_en_uss_essex_logbook_1876.py": "4ef1c5f4b20bd4d25a05a69fbd75b9f8aec1d09d065c937594a1a3ae8100f2e6",
+    "n370_gu_sathina_1911_tables.py": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1",
+    "n371_de_lirer_chronik_1486.py": "7ced6610b2e28a4ef0bd5a6018cecf3ccae6eb36d9941273322c0542c9329340",
+    "n372_en_sga_literary_drafts.py": "d1de587ea0576cb8696a1902e12e2ef20916a6e4247b9f2f07c2df2d9e873b34",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
@@ -547,10 +551,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n369_en_uss_essex_logbook_1876.py": "4ef1c5f4b20bd4d25a05a69fbd75b9f8aec1d09d065c937594a1a3ae8100f2e6",
-    "n370_gu_sathina_1911_tables.py": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1",
-    "n371_de_lirer_chronik_1486.py": "7ced6610b2e28a4ef0bd5a6018cecf3ccae6eb36d9941273322c0542c9329340"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4751,12 +4752,43 @@
       "sha256": "ca52a1405726b2e0852668c70fc05e7d5dd7dbd035c5e0c8dc43b58699a0b33e",
       "url_field": "reference_url"
     },
+    "N369": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "archive.org",
+      "publisher": "Maritime Heritage Minnesota (Ann Merriman & Christopher Olson, 2011; Internet Archive LogBookOfTheUssEssexOctober31876-March3118771Transcription)",
+      "sha256": "7523abd78f08029c585757792b9747225e3b3f2cbb5ac0fd0a868cbd420e3239",
+      "url_field": "reference_url"
+    },
     "N37": {
       "gt_origin": "external-human-unreviewed",
       "host": "ban.wikisource.org",
       "publisher": "Balinese Wikisource contributors",
       "review_evidence": "40 pinned Balinese Wikisource proofread revisions (level 3/4 accepted; not restricted to level 4 Validated) of Gaguritan Balangtamak (DOKBUD G/II/11). Tier 2 under the 2026-12-17 Hybrid rule.",
       "sha256": "6e4286978d51b1bdc2d762d824b9173d04ea70ebbf75b6ea6b67f8ac9e3981c7",
+      "url_field": "reference_url"
+    },
+    "N370": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "gu.wikisource.org",
+      "notes": "Public Domain 1911 Gujarati literary/historical survey (Dahyabhai Pitambardas Derasari, Sathina Sahityanu Digdarshan / સાઠીના સાહિત્યનું દિગ્દર્શન, Gujarat Vernacular Society Diamond Jubilee Series No. 1, Ahmedabad, 1911; Wikimedia Commons PDF, ~1083x1443 RGB @ 200 DPI, SHA-1 fc83cc7732b3e84d9185c0c5a136d50afbe133f7, SHA-256 cda10c238b72cf6da4b288c5c88705ec5cd4d528f45cc057c13ae08803a02105, publish_image=false). Gujarati Wikisource ProofreadPage q=4 (double-human validated) diplomatic transcriptions across all 13 visually inspected, unclipped tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines) covering 2 unruled prosodic/metrical classification tables with rowspan, a 5-page directory of Gujarati printing presses in the Bombay Presidency to 1867, and a 6-page directory of Gujarati newspapers & periodicals to 1867 (90-deg rotated headers, ditto marks, dot leaders). Includes structured tables.json sidecar (SHA-256: 0d31109136edf41a1783c081aee064e4ca7def307c2dea2410e4134e18cae487) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Gujr cluster).",
+      "publisher": "Gujarat Vernacular Society, Ahmedabad, 1911 (Public Domain on Wikimedia Commons; proofread q=4 on Gujarati Wikisource)",
+      "review_evidence": "Thirteen visually inspected 1911 Gujarati printed tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines; gu.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers and formatting templates ({{Rotate text|270|...}}, {{center}}, {{જગ્યા}}, <center>/<big>/<nowiki>) stripped/unwrapped; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Gujarati records, 9 script-regex records, fast index, 56.11 MB peak RSS): 0 metadata hits, 0 text hits, 0/194 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/30,420 held-out perceptual matches (0 borderline), 0/78 intradraw matches, 0 manifest duplicates.",
+      "script_sha256": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1",
+      "sha256": "fad99c88f6cdf1767255dda95dae9cdb8e2968ac6db66caed659bfc4a02c222c",
+      "url_field": "reference_url"
+    },
+    "N371": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "de.wikisource.org",
+      "publisher": "German Wikisource (Index:Schwäbische Chronik, pagequality level=4; scans HAB Wolfenbüttel 153.4 Quod. 2° (1))",
+      "sha256": "638365164bd16256995fd81187e663fa0981b8d8a3a950f61f196a1d540b3081",
+      "url_field": "reference_url"
+    },
+    "N372": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Shelley-Godwin Archive (umd-mith/sg-data, CC BY / Apache 2.0 TEI XML; Bodleian Library IIIF images, CC BY-NC-SA 2.0, private eval only)",
+      "sha256": "c498c5108a64749c66728130e88560662629768ccb98a3fe9c85e462ddc32d79",
       "url_field": "reference_url"
     },
     "N38": {
@@ -5274,30 +5306,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N369": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "archive.org",
-      "publisher": "Maritime Heritage Minnesota (Ann Merriman & Christopher Olson, 2011; Internet Archive LogBookOfTheUssEssexOctober31876-March3118771Transcription)",
-      "sha256": "7523abd78f08029c585757792b9747225e3b3f2cbb5ac0fd0a868cbd420e3239",
-      "url_field": "reference_url"
-    },
-    "N370": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "gu.wikisource.org",
-      "notes": "Public Domain 1911 Gujarati literary/historical survey (Dahyabhai Pitambardas Derasari, Sathina Sahityanu Digdarshan / સાઠીના સાહિત્યનું દિગ્દર્શન, Gujarat Vernacular Society Diamond Jubilee Series No. 1, Ahmedabad, 1911; Wikimedia Commons PDF, ~1083x1443 RGB @ 200 DPI, SHA-1 fc83cc7732b3e84d9185c0c5a136d50afbe133f7, SHA-256 cda10c238b72cf6da4b288c5c88705ec5cd4d528f45cc057c13ae08803a02105, publish_image=false). Gujarati Wikisource ProofreadPage q=4 (double-human validated) diplomatic transcriptions across all 13 visually inspected, unclipped tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines) covering 2 unruled prosodic/metrical classification tables with rowspan, a 5-page directory of Gujarati printing presses in the Bombay Presidency to 1867, and a 6-page directory of Gujarati newspapers & periodicals to 1867 (90-deg rotated headers, ditto marks, dot leaders). Includes structured tables.json sidecar (SHA-256: 0d31109136edf41a1783c081aee064e4ca7def307c2dea2410e4134e18cae487) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Gujr cluster).",
-      "publisher": "Gujarat Vernacular Society, Ahmedabad, 1911 (Public Domain on Wikimedia Commons; proofread q=4 on Gujarati Wikisource)",
-      "review_evidence": "Thirteen visually inspected 1911 Gujarati printed tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines; gu.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers and formatting templates ({{Rotate text|270|...}}, {{center}}, {{જગ્યા}}, <center>/<big>/<nowiki>) stripped/unwrapped; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Gujarati records, 9 script-regex records, fast index, 56.11 MB peak RSS): 0 metadata hits, 0 text hits, 0/194 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/30,420 held-out perceptual matches (0 borderline), 0/78 intradraw matches, 0 manifest duplicates.",
-      "script_sha256": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1",
-      "sha256": "fad99c88f6cdf1767255dda95dae9cdb8e2968ac6db66caed659bfc4a02c222c",
-      "url_field": "reference_url"
-    },
-    "N371": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "de.wikisource.org",
-      "publisher": "German Wikisource (Index:Schwäbische Chronik, pagequality level=4; scans HAB Wolfenbüttel 153.4 Quod. 2° (1))",
-      "sha256": "638365164bd16256995fd81187e663fa0981b8d8a3a950f61f196a1d540b3081",
       "url_field": "reference_url"
     }
   }

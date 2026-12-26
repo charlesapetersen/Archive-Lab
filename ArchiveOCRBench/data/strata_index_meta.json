@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 545,
+    "strata_total": 548,
     "tier1_strata": 351,
-    "clusters_total": 1706,
-    "pages_total": 12620,
+    "clusters_total": 1709,
+    "pages_total": 12657,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -188,19 +188,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 494,
+      "excluded_atlas_only": 497,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 494,
+      "excluded": 497,
       "pending": 262
     },
     "by_convention_flags_status": {
-      "pending_audit": 1706
+      "pending_audit": 1709
     },
     "by_difficulty_rating": {
-      "pending": 1706
+      "pending": 1709
     }
   },
   "strata": {
@@ -5433,6 +5433,33 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N37:gaguritan-balangtamak"
+      ]
+    },
+    "N370": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N370:gu-sathina-1911-tables"
+      ]
+    },
+    "N371": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N371:de-lirer-schwaebische-chronik-1486"
+      ]
+    },
+    "N372": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N372:en-sga-literary-drafts"
       ]
     },
     "N38": {
@@ -51522,6 +51549,105 @@
         "ban_Bali"
       ],
       "fineweb2_below_100m": true
+    },
+    "N370:gu-sathina-1911-tables": {
+      "source_cluster_id": "N370:gu-sathina-1911-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N370",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Gujr",
+      "lang_script_family": "guj_Gujr",
+      "fineweb2_pairs": [
+        "guj_Gujr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N371:de-lirer-schwaebische-chronik-1486": {
+      "source_cluster_id": "N371:de-lirer-schwaebische-chronik-1486",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N371",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N372:en-sga-literary-drafts": {
+      "source_cluster_id": "N372:en-sga-literary-drafts",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N372",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "eng_Latn",
+      "fineweb2_pairs": [
+        "eng_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N38:sinhala-ocr-lk-acts-1010": {
       "source_cluster_id": "N38:sinhala-ocr-lk-acts-1010",
