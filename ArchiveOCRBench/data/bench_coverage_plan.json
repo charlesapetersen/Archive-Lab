@@ -2014,10 +2014,12 @@
             "format_note": "trial dossier",
             "script": "Latn",
             "period": "1500–1815",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N408"
+            ],
+            "status_hint": "covered",
             "lead": "PARES / AGN Mexico / AHN",
-            "notes": "",
+            "notes": "Closed by N408 (2026-12-25): 12 visually inspected folios across 6 distinct 17c–18c Mexican Inquisition trial dossiers (1643–1778; Huntington Library via Reading the Inquisition).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21987,6 +21989,16 @@
       "language_name": "Malayalam",
       "script": "Mlym",
       "note": "Second Malayalam (Mlym) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3; cap <=2 per script family): 12 q=3 human-proofread pages (17 tables, 124 rows, 548 entries, 7712 chars, 142 lines) from Vaikkom Pachumoothathu, Kerala Bhasha Vyakaranam (ME 1052 / 1877 CE, U. Padmanabha Mudaliar Mudravilasa Press, Trivandrum; Public Domain Wikimedia Commons File:CiXIV279.pdf). Ruled & unruled multi-column grammatical declension and verb conjugation tables (portrait and 90-deg rotated landscape matrices, colspan headers). Distinct press, city, author, and genre from N381 (1868 Basel Mission Almanac, Mangalore). CHURRO-DS cbeaba69 clean (0 metadata/text/passage/exact/held-out hits). Includes tables.json sidecar."
+    },
+    "N408": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "primary_slot": "es-hw-inquisition-16c-18c",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "12 visually inspected folios across 6 distinct 17c–18c Mexican Inquisition trial dossiers (1643–1778; Huntington Library via Reading the Inquisition)."
     }
   },
   "updated_date": "2026-12-25",
