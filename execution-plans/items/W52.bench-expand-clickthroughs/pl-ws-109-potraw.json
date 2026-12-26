@@ -5,15 +5,15 @@
   "title": "109 potraw (Wikisource L4)",
   "url": "https://pl.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "2.3 MB DjVu + 25 q4 validated wikitext pp downloaded.",
+  "notes": "2.3 MB DjVu + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-3 (lease 67433b167fb6): Elżbieta Kiewnarska, 109 potraw (Wydawnictwo Polskie, Warszawa 1941), a clean single-column 20c Polish Antiqua printed cookbook. Targets non-existent slot pl-type-19c-20c; pl-type-book-19c is already covered and saturated by L10 (NES 0.963 > 0.94 threshold), pl-type-news (L49) and pl-hw-19c (N285) are covered, and the only open Polish slot is pl-type-16c-18c-blackletter (1540-1780). No tables, microfilm degradation, marginalia, or blackletter.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Below 10-page floor (max capacity 0): 2 files (2.3 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 0 img files, 37,110 text chars [Latin 100% (31,431)].",
-    "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 2.3 MB DjVu (56p) + 25 q4 validated Wikisource wikitext pages.",
+    "summary": "Dropped on inspection: clean 1941 Polish Antiqua cookbook duplicating saturated pl-type-book-19c (L10, NES 0.963); does not fill open pl-type-16c-18c-blackletter.",
+    "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 2.3 MB DjVu (56p) + 25 q4 validated Wikisource wikitext pages, but clean modern Polish print is saturated (L10 = 0.963).",
     "manual_override": true
   }
 }
