@@ -1,10 +1,10 @@
 {
   "tag": "W52.bench-index-eval-sherlock-wave1",
-  "pack": "index-eval-wave1a-20261224",
-  "mac": "artifacts/index-eval-wave1a-20261224",
+  "pack": "index-eval-wave1b-20261225",
+  "mac": "artifacts/index-eval-wave1b-20261225",
   "submit": "support/sherlock/index-eval/submit.sh",
-  "jobs": 3,
-  "gpu_hours": 18,
+  "jobs": 2,
+  "gpu_hours": 24,
   "review": "execution-plans/items/W52.bench-index-eval-sherlock-wave1.md",
   "imports": [
     {
@@ -16,13 +16,13 @@
   ],
   "creates": [
     "$HF_HOME",
-    "$FS_ROOT/index-eval-wave1a-20261224",
-    "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-eval-wave1a-20261224"
+    "$FS_ROOT/index-eval-wave1b-20261225",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-eval-wave1b-20261225"
   ],
-  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-eval-wave1a-20261224",
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-eval-wave1b-20261225",
   "collect": [
-    "$FS_ROOT/index-eval-wave1a-20261224/jobs.tsv",
-    "$FS_ROOT/index-eval-wave1a-20261224/logs"
+    "$FS_ROOT/index-eval-wave1b-20261225/jobs.tsv",
+    "$FS_ROOT/index-eval-wave1b-20261225/logs"
   ],
-  "release": "Wave 1a results collected (7 proven 1-GPU VLMs keyed by image_sha256+prompt_sha256): import into ArchiveProcessor/segbench-results/archiveocr-index/ cache; Wave 1b (4x H100 models) follows once shakeout 56919076 completes"
+  "release": "Wave 1b results collected (3 flagship 4x H100 VLMs keyed by image_sha256+prompt_sha256): import into ArchiveProcessor/segbench-results/archiveocr-index/ cache alongside Wave 1a"
 }

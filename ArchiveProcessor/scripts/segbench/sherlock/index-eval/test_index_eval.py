@@ -123,6 +123,20 @@ class TestIndexEval(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_stage_wave1b_reuses_wave1a_pages_and_dry_runs_h100_4x(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p1a = _make_fake_pack(Path(td))
+            p1b = Path(td) / "index-eval-wave1b-test"
+            info = E.stage_wave1b(p1b, p1a)
+            self.assertEqual(info["pages"], 1)
+            self.assertEqual(info["candidates"], ["gemma-4-31b-it", "qwen3.5-122b-a10b-fp8", "glm-4.6v-fp8"])
+            submit = p1b / "support" / "sherlock" / "index-eval" / "submit.sh"
+            res = subprocess.run(["bash", str(submit), str(p1b), "--dry-run"], capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("h100-4x", res.stderr)
+            self.assertNotIn("l40s-1x", res.stderr)
+            self.assertNotIn("h100-1x", res.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

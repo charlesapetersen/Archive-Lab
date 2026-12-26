@@ -114,6 +114,46 @@ WAVE1A_CANDIDATES: list[dict[str, Any]] = [
     },
 ]
 
+WAVE1B_CANDIDATES: list[dict[str, Any]] = [
+    {
+        "model_id": "gemma-4-31b-it",
+        "group": "h100-4x",
+        "repo_id": "google/gemma-4-31b-it",
+        "tp": 4,
+        "max_model_len": 32768,
+        "max_num_seqs": 16,
+        "gpu_memory_utilization": 0.92,
+        "extra_args": ["--reasoning-parser", "gemma4"],
+        "license": "Apache-2.0",
+    },
+    {
+        "model_id": "qwen3.5-122b-a10b-fp8",
+        "group": "h100-4x",
+        "repo_id": "Qwen/Qwen3.5-122B-A10B-FP8",
+        "tp": 4,
+        "max_model_len": 32768,
+        "max_num_seqs": 32,
+        "gpu_memory_utilization": 0.90,
+        "extra_args": ["--reasoning-parser", "qwen3"],
+        "license": "Apache-2.0",
+    },
+    {
+        "model_id": "glm-4.6v-fp8",
+        "group": "h100-4x",
+        "repo_id": "zai-org/GLM-4.6V-FP8",
+        "tp": 4,
+        "max_model_len": 32768,
+        "max_num_seqs": 16,
+        "gpu_memory_utilization": 0.90,
+        "extra_args": [
+            "--enable-expert-parallel",
+            "--mm-encoder-tp-mode", "data",
+            "--reasoning-parser", "glm45",
+        ],
+        "license": "Custom GLM open license",
+    },
+]
+
 GROUPS = ("l40s-1x", "h100-1x", "h100-4x")
 IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 SERVER = "http://127.0.0.1:18000"
@@ -291,6 +331,45 @@ def stage_wave1a(pack_dir: Path, seed: int = 20261224, pages_per_cluster: int = 
             "category_counts": dict(cat_counts),
             "skipped_missing_clusters": skipped_missing,
             "candidates": [c["model_id"] for c in WAVE1A_CANDIDATES],
+        }
+
+
+def stage_wave1b(pack_dir: Path, from_pack: Path) -> dict[str, Any]:
+    """Stage Wave 1b (4x H100 flagship VLMs) reusing the exact verified pages and prompts from a Wave 1a pack."""
+    if pack_dir.exists():
+        raise FileExistsError(f"Pack already exists: {pack_dir}")
+    src_manifest = check_pack(from_pack)
+    pack_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".index-eval-1b-", dir=pack_dir.parent) as scratch:
+        staging = Path(scratch) / pack_dir.name
+        (staging / "images").mkdir(parents=True)
+        for p in src_manifest["pages"]:
+            clone_file(from_pack / p["image"], staging / p["image"])
+        manifest = {
+            "schema_version": 1,
+            "pack_kind": "archiveocr-index-eval-wave1b",
+            "source_pack": from_pack.name,
+            "seed": src_manifest.get("seed"),
+            "pages_per_cluster": src_manifest.get("pages_per_cluster"),
+            "page_count": src_manifest["page_count"],
+            "category_counts": src_manifest.get("category_counts", {}),
+            "prompts": src_manifest["prompts"],
+            "candidates": WAVE1B_CANDIDATES,
+            "pages": src_manifest["pages"],
+        }
+        (staging / "eval_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        sh_dst = staging / "support" / "sherlock"
+        for rel in ("sh.env", "bin/py", "index-eval/job.sh", "index-eval/submit.sh", "index-eval/index_eval.py"):
+            dst = sh_dst / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(HERE.parent / rel, dst)
+        check_pack(staging)
+        staging.rename(pack_dir)
+        return {
+            "pack_dir": str(pack_dir),
+            "pages": manifest["page_count"],
+            "category_counts": manifest["category_counts"],
+            "candidates": [c["model_id"] for c in WAVE1B_CANDIDATES],
         }
 
 
@@ -534,6 +613,10 @@ def main(argv: list[str] | None = None) -> int:
     sp_stage.add_argument("--seed", type=int, default=20261224)
     sp_stage.add_argument("--pages-per-cluster", type=int, default=10)
 
+    sp_stage1b = sub.add_parser("stage-wave1b")
+    sp_stage1b.add_argument("pack_dir", type=Path)
+    sp_stage1b.add_argument("--from-pack", type=Path, required=True)
+
     sp_check = sub.add_parser("check")
     sp_check.add_argument("pack", type=Path)
 
@@ -552,6 +635,10 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     if args.cmd == "stage":
         info = stage_wave1a(args.pack_dir, seed=args.seed, pages_per_cluster=args.pages_per_cluster)
+        print(json.dumps(info, indent=2))
+        return 0
+    if args.cmd == "stage-wave1b":
+        info = stage_wave1b(args.pack_dir, from_pack=args.from_pack)
         print(json.dumps(info, indent=2))
         return 0
     if args.cmd == "check":
