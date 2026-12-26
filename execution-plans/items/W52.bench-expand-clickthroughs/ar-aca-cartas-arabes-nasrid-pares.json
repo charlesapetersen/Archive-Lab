@@ -1,0 +1,358 @@
+{
+  "id": "ar-aca-cartas-arabes-nasrid-pares",
+  "stratum": "ar-hw-andalusi-iberian",
+  "language_script": "Arabic (Arab — 14c Nasrid Granada chancery letters)",
+  "title": "Archivo de la Corona de Aragón, Colecciones, Cartas árabes (PARES images) + Arabic Papyrology Database text of Alarcón y Santón & García de Linares (1940), Los documentos árabes diplomáticos del Archivo de la Corona de Aragón",
+  "url": "https://pares.mcu.es/ParesBusquedas20/catalogo/description/120536",
+  "access": "waf-clickthrough",
+  "blocker": "PARES returns HTTP 403 to automated requests (pares.mcu.es and pares.cultura.gob.es, rechecked 2026-12-25); a person has to open the viewer and save the images.",
+  "what_to_download": "Open the Cartas árabes series on PARES and save the full-size image of the Arabic side (recto) of these letters, naming each file by its number (e.g. carta-012.jpg): núms. 9, 12, 17, 19, 28, 30, 35, 37, 38, 36, 44, 46, 55, 57, 58, 59, 60, 61, 62, 56, 67, 160, 75. All 23 are wanted; 15 or more is enough to freeze safely, 10 is the floor. Skip the later Romance translations and address sides. If a letter spans several images, save them all and note it. Save to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ar-aca-cartas-arabes-nasrid-pares/. The text side needs no download.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "PARES (images, public domain per the Ministerio de Cultura) + APD, LMU München (text)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-4",
+  "added_date": "2026-12-25",
+  "target_slot": "ar-hw-andalusi-iberian",
+  "known_pares_records": {
+    "30": "https://pares.mcu.es/ParesBusquedas20/catalogo/description/4797893"
+  },
+  "documents": [
+    {
+      "carta": "9",
+      "apd": "Alarcon_Aragon_90a",
+      "year": 1315,
+      "lines": 26,
+      "chars": 1573
+    },
+    {
+      "carta": "12",
+      "apd": "Alarcon_Aragon_125",
+      "year": 1316,
+      "lines": 38,
+      "chars": 2098
+    },
+    {
+      "carta": "17",
+      "apd": "Alarcon_Aragon_170",
+      "year": 1323,
+      "lines": 33,
+      "chars": 1132
+    },
+    {
+      "carta": "19",
+      "apd": "Alarcon_Aragon_190",
+      "year": 1324,
+      "lines": 35,
+      "chars": 1269
+    },
+    {
+      "carta": "28",
+      "apd": "Alarcon_Aragon_280",
+      "year": 1328,
+      "lines": 32,
+      "chars": 1517
+    },
+    {
+      "carta": "30",
+      "apd": "Alarcon_Aragon_300",
+      "year": 1333,
+      "lines": 14,
+      "chars": 3122
+    },
+    {
+      "carta": "35",
+      "apd": "Alarcon_Aragon_350",
+      "year": 1335,
+      "lines": 30,
+      "chars": 1807
+    },
+    {
+      "carta": "37",
+      "apd": "Alarcon_Aragon_370",
+      "year": 1335,
+      "lines": 31,
+      "chars": 1760
+    },
+    {
+      "carta": "38",
+      "apd": "Alarcon_Aragon_380",
+      "year": 1335,
+      "lines": 40,
+      "chars": 1608
+    },
+    {
+      "carta": "36",
+      "apd": "Alarcon_Aragon_360",
+      "year": 1336,
+      "lines": 34,
+      "chars": 1136
+    },
+    {
+      "carta": "44",
+      "apd": "Alarcon_Aragon_440",
+      "year": 1336,
+      "lines": 45,
+      "chars": 2307
+    },
+    {
+      "carta": "46",
+      "apd": "Alarcon_Aragon_460",
+      "year": 1336,
+      "lines": 28,
+      "chars": 1401
+    },
+    {
+      "carta": "55",
+      "apd": "Alarcon_Aragon_550",
+      "year": 1344,
+      "lines": 15,
+      "chars": 1068
+    },
+    {
+      "carta": "57",
+      "apd": "Alarcon_Aragon_570",
+      "year": 1344,
+      "lines": 42,
+      "chars": 1809
+    },
+    {
+      "carta": "58",
+      "apd": "Alarcon_Aragon_580",
+      "year": 1344,
+      "lines": 55,
+      "chars": 2811
+    },
+    {
+      "carta": "59",
+      "apd": "Alarcon_Aragon_590",
+      "year": 1344,
+      "lines": 20,
+      "chars": 989
+    },
+    {
+      "carta": "60",
+      "apd": "Alarcon_Aragon_600",
+      "year": 1344,
+      "lines": 54,
+      "chars": 2424
+    },
+    {
+      "carta": "61",
+      "apd": "Alarcon_Aragon_610",
+      "year": 1344,
+      "lines": 21,
+      "chars": 1069
+    },
+    {
+      "carta": "62",
+      "apd": "Alarcon_Aragon_620",
+      "year": 1344,
+      "lines": 12,
+      "chars": 632
+    },
+    {
+      "carta": "56",
+      "apd": "Alarcon_Aragon_560",
+      "year": 1344,
+      "lines": 18,
+      "chars": 1782
+    },
+    {
+      "carta": "67",
+      "apd": "Alarcon_Aragon_670bis",
+      "year": 1349,
+      "lines": 9,
+      "chars": 631
+    },
+    {
+      "carta": "160",
+      "apd": "Alarcon_Aragon_1600",
+      "year": 1361,
+      "lines": 55,
+      "chars": 1761
+    },
+    {
+      "carta": "75",
+      "apd": "Alarcon_Aragon_750",
+      "year": 1367,
+      "lines": 31,
+      "chars": 4710
+    }
+  ],
+  "other_clean_documents_outside_slot": [
+    {
+      "carta": "146",
+      "apd": "Alarcon_Aragon_1460",
+      "year": 1300,
+      "lines": 19,
+      "chars": 144,
+      "origin": "Cairo)"
+    },
+    {
+      "carta": "146",
+      "apd": "Holt_SpanishRuler",
+      "year": 1300,
+      "lines": 111,
+      "chars": 5347,
+      "origin": "Cairo)"
+    },
+    {
+      "carta": "78",
+      "apd": "Alarcon_Aragon_780",
+      "year": 1304,
+      "lines": 71,
+      "chars": 3536,
+      "origin": "Tlemcen"
+    },
+    {
+      "carta": "147",
+      "apd": "Alarcon_Aragon_1470",
+      "year": 1304,
+      "lines": 123,
+      "chars": 6232,
+      "origin": "Cairo)"
+    },
+    {
+      "carta": "117",
+      "apd": "Alarcon_Aragon_1170",
+      "year": 1304,
+      "lines": 34,
+      "chars": 1675,
+      "origin": "Carthage"
+    },
+    {
+      "carta": "121",
+      "apd": "Alarcon_Aragon_1210",
+      "year": 1308,
+      "lines": 27,
+      "chars": 1331,
+      "origin": "Carthage"
+    },
+    {
+      "carta": "125",
+      "apd": "Alarcon_Aragon_1250",
+      "year": 1309,
+      "lines": 7,
+      "chars": 496,
+      "origin": "Bougie"
+    },
+    {
+      "carta": "133",
+      "apd": "Alarcon_Aragon_1331",
+      "year": 1313,
+      "lines": 33,
+      "chars": 1256,
+      "origin": "Ferdjioua"
+    },
+    {
+      "carta": "134",
+      "apd": "Alarcon_Aragon_1340",
+      "year": 1315,
+      "lines": 28,
+      "chars": 1776,
+      "origin": "Constantine"
+    },
+    {
+      "carta": "131",
+      "apd": "Alarcon_Aragon_1313",
+      "year": 1316,
+      "lines": 57,
+      "chars": 3599,
+      "origin": "Constantine"
+    },
+    {
+      "carta": "83",
+      "apd": "Alarcon_Aragon_830",
+      "year": 1323,
+      "lines": 36,
+      "chars": 2504,
+      "origin": "Fez"
+    },
+    {
+      "carta": "136",
+      "apd": "Alarcon_Aragon_1360",
+      "year": 1323,
+      "lines": 54,
+      "chars": 1872,
+      "origin": "Bougie"
+    },
+    {
+      "carta": "89",
+      "apd": "Alarcon_Aragon_890",
+      "year": 1327,
+      "lines": 50,
+      "chars": 1800,
+      "origin": "Tlemcen"
+    },
+    {
+      "carta": "90",
+      "apd": "Alarcon_Aragon_900",
+      "year": 1327,
+      "lines": 59,
+      "chars": 2094,
+      "origin": "Tlemcen"
+    },
+    {
+      "carta": "151",
+      "apd": "Alarcon_Aragon_1510",
+      "year": 1328,
+      "lines": 35,
+      "chars": 1550,
+      "origin": "Cairo)"
+    },
+    {
+      "carta": "92",
+      "apd": "Alarcon_Aragon_920",
+      "year": 1330,
+      "lines": 34,
+      "chars": 1100,
+      "origin": "Tlemcen"
+    },
+    {
+      "carta": "96",
+      "apd": "Alarcon_Aragon_960",
+      "year": 1345,
+      "lines": 17,
+      "chars": 1577,
+      "origin": "Fez"
+    },
+    {
+      "carta": "106",
+      "apd": "Alarcon_Aragon_1060",
+      "year": 1350,
+      "lines": 11,
+      "chars": 1618,
+      "origin": "Fez"
+    },
+    {
+      "carta": "104",
+      "apd": "Alarcon_Aragon_1040",
+      "year": 1350,
+      "lines": 27,
+      "chars": 1881,
+      "origin": "Fez"
+    },
+    {
+      "carta": "107",
+      "apd": "Alarcon_Aragon_1070",
+      "year": 1358,
+      "lines": 34,
+      "chars": 2338,
+      "origin": "Fez"
+    },
+    {
+      "carta": "108",
+      "apd": "Alarcon_Aragon_1080",
+      "year": 1358,
+      "lines": 37,
+      "chars": 1804,
+      "origin": "Fez"
+    }
+  ],
+  "notes": "Text checked 2026-12-25: APD papyrustext.jsp?papname=<apd> holds full original-script Arabic for the P.Aragon records; 23 letters written in Granada pass the N234 extractor's strict gate (no lacunae, brackets, sigla or Latin; >=4 lines, >=100 characters). Images: the Ministerio de Cultura's Memory of the World page says the 180 documents are on PARES with digital images, in the public domain; the individual images were not seen. Look first at whether each letter's recto is whole on one image. The APD text follows the edition's lines, which can include marginal lines (some line counts are high), so compare its order with the image at freeze. Freeze with an extractor modelled on n234_mamluk_chancery_documents.py. The 21 other clean letters (Fez, Tlemcen, Tunis, Bougie, Constantine, Cairo) are outside this slot; two records can describe the same Cairo letter (146). Take them in the same visit only if another gap wants 14c Marinid or Hafsid chancery hands."
+}
