@@ -67,6 +67,45 @@ final class SegmentPDFExportTests: XCTestCase {
         }
     }
 
+    /// S-460: editing the date text alone must not clear the source's "Date Uncertain".
+    func testReviewedDateKeepsInheritedUncertaintyUnlessTheReviewSetsIt() throws {
+        try withScratch { root, _ in
+            let item = try source("01.pdf", bytes: TestPDFBuilder.textPDFData(pages: ["Hello"], pairs: false), in: root)
+            try (item.url as NSURL).setResourceValue(["1920", "Date Uncertain"], forKey: .tagNamesKey)
+            let intake = try ReaderManualReviewIntake.make(root: root, inventory: .init(used: [item.name], skipped: []),
+                                                           reader: nil)
+            let input = try XCTUnwrap(intake.sources.first)
+
+            func exported(date: String?, uncertain: Bool?) throws -> (date: String?, uncertain: Bool?) {
+                let page = ManualReviewDraft.Page(sourceID: input.id, physicalIndices: [0])
+                var review = ManualReviewDraft(kind: .pdfs, root: root, sources: [input], pages: [page])
+                try review.apply(.start(page.id))
+                try review.apply(.endDocument)
+                review.editCard {
+                    if let date { $0.dateText[.date] = date }
+                    $0.fields.uncertain = uncertain
+                }
+                if review.state.card != nil { try review.apply(.saveCard) }
+                let document = try XCTUnwrap(review.state.orderedDocuments.first)
+                let prepared = try SegmentPDFExport.prepare(draft: review, selectedDocuments: [document.id], root: root,
+                                                            protectedFolders: [root])
+                let companion = try XCTUnwrap(JSONSerialization.jsonObject(with: prepared.companion) as? [String: Any])
+                let documents = try XCTUnwrap(companion["documents"] as? [[String: Any]])
+                let fields = try XCTUnwrap(documents.first?["fields"] as? [String: Any])
+                let value = (fields["documentDate"] as? [String: Any])?["value"] as? [String: Any]
+                return (value?["date"] as? String, value?["uncertain"] as? Bool)
+            }
+
+            let inherited = try exported(date: nil, uncertain: nil)
+            XCTAssertEqual(inherited.date, "1920")
+            XCTAssertEqual(inherited.uncertain, true)
+            let redated = try exported(date: "1921", uncertain: nil)
+            XCTAssertEqual(redated.date, "1921")
+            XCTAssertEqual(redated.uncertain, true)
+            XCTAssertEqual(try exported(date: "1921", uncertain: false).uncertain, false)
+        }
+    }
+
     func testManualIntakeLeavesPagesWithoutAPairProofSeparate() throws {
         try withScratch { root, _ in
             let recognized = "Extracted text.\nAnthropic · Claude · 2026-07-10\nClassification: Document Start\n\nOCR."

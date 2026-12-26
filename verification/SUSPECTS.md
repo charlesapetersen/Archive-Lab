@@ -5491,9 +5491,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveReader/macOS/Sources/ArchiveReader/Core/SegmentPDFExport+ManualReview.swift:402-407` (`SegmentPDFExport.applyReviewedFields`).
 - **Would confirm it:** prepare a Manual Review export for a document with inherited `documentDate = {"date": "1920", "uncertain": true}`, set `entries[.date]` to `"1921"` leaving `uncertain = nil`, and assert exported `documentDate.value.uncertain == true` — currently `false`.
 - **Would clear it:** preserve inherited `uncertain` flag when `review.uncertain == nil`, matching `ReaderManualReviewMetadata.swift:397`.
-- **Status:** `open` — queued as `W50.beta5-h-s460-export-date-uncertain` `(agent: !gemini)` (S2).
+- **Status:** `confirmed` — fixed in `W50.beta5-h-s460-export-date-uncertain` (S2).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S2; verified directly at `d3a7a9128`).
+  - 2026-12-26 W50.beta5-h-s460-export-date-uncertain (Claude Sonnet) — reproduced by failing unit test on unpatched code and fixed in the same item.
 
 ### S-461 · `publishCloudContainer` leaks staged `edge.name` on pre-swap failure and misreports it as `recoveryRequired`
 

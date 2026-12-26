@@ -26823,3 +26823,12 @@ Gemini Neon (High) reviewed the 14 Processor source commits after `2e02cefb2` (a
   <!-- /W50.beta5-h-audit-companions -->
 - [x] **W50.beta5-h-s457-frontmatter-flow-injection — Verify & fix S-457: unescaped line terminators in `FrontMatterCodec` flow-list `tags` enable delimiter/key injection [S · Tier-2]** · §Archive Suite 1.0 release readiness — W50.rc (owner, 2026-11-28) · (lane: notes) (uses: light) · SHIPPED 2026-12-26: confirmed failing-first (`testTagsWithLineTerminatorsRoundTripWithoutInjectingFrontMatter` in `FrontMatterCodecTests`, Claude Sonnet 5.6; raised by Gemini Helium). `quoteScalar` and `quoteFlowElement` now share one escaper, `needsQuoting` uses `BlockParser.containsLineTerminator` (lone CR, CR LF), and `parseFlowList` decodes `\r`/`\n`. It also parses by Unicode scalar, so a combining mark can no longer fuse with a quote, bracket or escape. No migration (nothing to migrate). Verified: 305 Notes unit tests, `ArchiveNotesCore` and `ArchiveSuiteCLI` package tests, cross-family review (Gemini) PASS. No bench cache scratch.
   <!-- /W50.beta5-h-s457-frontmatter-flow-injection -->
+- [x] **W50.beta5-h-s460-export-date-uncertain — Verify & fix S-460: `SegmentPDFExport.applyReviewedFields` drops inherited `documentDate.uncertain = true` [S · Tier-2]** · §General Suite-Wide Pre-Closed-Beta Hardening · SHIPPED 2026-12-26
+  Confirmed: a failing-first `SegmentPDFExportTests` case on a scratch PDF tagged `1920` + `Date Uncertain`
+  exported `uncertain: false` after only the date text was edited. The Manual Review export now keeps the
+  inherited flag unless the review sets it, as the in-place save does. Raised by Gemini, reproduced and fixed
+  by Claude; Gemini cross-family review of the diff: PASS. Verified on the exported catalogue record by unit
+  test (16/16; write-surface lint clean), not by driving the app. Unit bundle: 1,258 tests, one load-sensitive
+  timing miss in `DocumentWindowTagTests` (load 35+), which passed on rerun at load 10. Scope: combined
+  documents whose dates differ still carry no inherited date field (existing warning), so no flag either.
+  <!-- /W50.beta5-h-s460-export-date-uncertain -->

@@ -402,7 +402,9 @@ extension SegmentPDFExport {
             case .date, .sentWith, .publicationDate:
                 let key = field == .date ? "documentDate" : field.rawValue
                 let date = try ManualReviewDraft.Fields.date(value)
-                let dateValue = date.map { ["date": $0.wireValue, "uncertain": field == .date && review.uncertain == true] as [String: Any] }
+                let inherited = (fields[key] as? [String: Any])?["value"] as? [String: Any]
+                let uncertain = field == .date && (review.uncertain ?? inherited?["uncertain"] as? Bool ?? false)
+                let dateValue = date.map { ["date": $0.wireValue, "uncertain": uncertain] as [String: Any] }
                 fields[key] = manualEnvelope(dateValue, page: page)
             }
         }
