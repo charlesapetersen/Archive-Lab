@@ -131,6 +131,53 @@ class TestPhase2AssembleUnit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 A._ensure_root_marker(out, str(uuid.uuid4()))
 
+    def test_swift_worker_stall_detection(self):
+        import subprocess
+        import sys
+        import time
+
+        with tempfile.TemporaryDirectory(dir="/private/tmp") as tmp_str:
+            tmp = Path(tmp_str)
+            watch = tmp / "work"
+            watch.mkdir()
+            worker = A.SwiftStreamWorker(Path("/bin/true"), tmp / "worker.stderr.log")
+            # 1) Stalled worker (no work-dir progress) trips stall_timeout_s well before timeout_s
+            worker.proc = subprocess.Popen(
+                [sys.executable, "-c", "import time; time.sleep(10)"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            t0 = time.monotonic()
+            with self.assertRaises(TimeoutError) as ctx:
+                worker._readline_timeout(5.0, watch_dir=watch, stall_timeout_s=0.25, poll_interval_s=0.05)
+            elapsed = time.monotonic() - t0
+            self.assertIn("stalled", str(ctx.exception))
+            self.assertLess(elapsed, 2.0)
+
+            # 2) Active worker writing part-*.pdf to watch_dir survives past stall_timeout_s
+            script = (
+                "import pathlib, time, sys\n"
+                f"w = pathlib.Path({str(watch)!r})\n"
+                "for i in range(4):\n"
+                "    time.sleep(0.12)\n"
+                "    (w / f'part-{i}.pdf').write_bytes(b'x' * (i + 1))\n"
+                "print('{\"ok\":true}', flush=True)\n"
+            )
+            worker.proc = subprocess.Popen(
+                [sys.executable, "-c", script],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            try:
+                line = worker._readline_timeout(5.0, watch_dir=watch, stall_timeout_s=0.35, poll_interval_s=0.05)
+                self.assertEqual(line.strip(), '{"ok":true}')
+            finally:
+                worker.close()
+
 
 class TestPhase2AssembleEndToEnd(unittest.TestCase):
     def test_scratch_end_to_end(self):

@@ -313,13 +313,62 @@ class SwiftStreamWorker:
         self.err_file = None
         self.lock = threading.Lock()
 
-    def _readline_timeout(self, timeout_s: float) -> str:
+    @staticmethod
+    def _dir_progress(watch_dir: Path) -> tuple[int, int, int]:
+        count = 0
+        max_mtime_ns = 0
+        total_bytes = 0
+        try:
+            with os.scandir(watch_dir) as it:
+                for entry in it:
+                    try:
+                        st = entry.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    count += 1
+                    if st.st_mtime_ns > max_mtime_ns:
+                        max_mtime_ns = st.st_mtime_ns
+                    total_bytes += st.st_size
+        except OSError:
+            pass
+        return (count, max_mtime_ns, total_bytes)
+
+    def _readline_timeout(
+        self,
+        timeout_s: float,
+        *,
+        watch_dir: Path | None = None,
+        stall_timeout_s: float | None = None,
+        poll_interval_s: float = 10.0,
+    ) -> str:
         assert self.proc is not None and self.proc.stdout is not None
-        ready, _, _ = select.select([self.proc.stdout], [], [], timeout_s)
-        if not ready:
-            self.close()
-            raise TimeoutError(f"Swift worker timed out after {timeout_s:.0f}s (see {self.stderr_log})")
-        return self.proc.stdout.readline()
+        now = time.monotonic()
+        hard_deadline = now + timeout_s
+        last_activity = now
+        last_sig = self._dir_progress(watch_dir) if (watch_dir is not None and stall_timeout_s is not None) else None
+        while True:
+            now = time.monotonic()
+            remaining = hard_deadline - now
+            if remaining <= 0:
+                self.close(force=True)
+                raise TimeoutError(f"Swift worker timed out after {timeout_s:.0f}s (see {self.stderr_log})")
+            wait_s = remaining
+            if watch_dir is not None and stall_timeout_s is not None:
+                stall_remaining = stall_timeout_s - (now - last_activity)
+                if stall_remaining <= 0:
+                    self.close(force=True)
+                    raise TimeoutError(
+                        f"Swift worker stalled (no work-dir progress for {stall_timeout_s:.0f}s; see {self.stderr_log})"
+                    )
+                wait_s = min(wait_s, stall_remaining, poll_interval_s)
+            ready, _, _ = select.select([self.proc.stdout], [], [], max(0.0, wait_s))
+            if ready:
+                return self.proc.stdout.readline()
+            if watch_dir is not None and stall_timeout_s is not None:
+                sig = self._dir_progress(watch_dir)
+                if sig != last_sig:
+                    last_sig = sig
+                    last_activity = time.monotonic()
 
     def _start(self) -> None:
         self.stderr_log.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -344,7 +393,15 @@ class SwiftStreamWorker:
             self.close()
             raise RuntimeError(f"Swift worker unexpected handshake: {parsed!r}")
 
-    def send(self, payload: dict, *, timeout_s: float | None = None) -> dict:
+    def send(
+        self,
+        payload: dict,
+        *,
+        timeout_s: float | None = None,
+        watch_dir: Path | None = None,
+        stall_timeout_s: float | None = None,
+        poll_interval_s: float = 10.0,
+    ) -> dict:
         expected_op = str(uuid.UUID(payload["operationID"])).lower()
         deadline = timeout_s if timeout_s is not None else self.timeout_s
         with self.lock:
@@ -354,7 +411,12 @@ class SwiftStreamWorker:
             line = json.dumps(payload, separators=(",", ":")) + "\n"
             self.proc.stdin.write(line)
             self.proc.stdin.flush()
-            reply = self._readline_timeout(deadline)
+            reply = self._readline_timeout(
+                deadline,
+                watch_dir=watch_dir,
+                stall_timeout_s=stall_timeout_s,
+                poll_interval_s=poll_interval_s,
+            )
             if not reply:
                 self.close()
                 raise RuntimeError(f"Swift worker exited unexpectedly (see {self.stderr_log})")
@@ -371,9 +433,11 @@ class SwiftStreamWorker:
                 raise RuntimeError(f"Swift assemble error: {parsed.get('error')}")
             return parsed["receipt"]
 
-    def close(self) -> None:
+    def close(self, *, force: bool = False) -> None:
         if self.proc is not None:
             try:
+                if force:
+                    self.proc.kill()
                 if self.proc.stdin:
                     self.proc.stdin.close()
                 if self.proc.stdout:
@@ -716,7 +780,7 @@ def _process_convert_item(
     receipt = None
     for attempt in range(6):
         try:
-            receipt = worker.send(filing, timeout_s=item_timeout)
+            receipt = worker.send(filing, timeout_s=item_timeout, watch_dir=work_dir, stall_timeout_s=240.0)
             break
         except TimeoutError:
             if attempt >= 1:
