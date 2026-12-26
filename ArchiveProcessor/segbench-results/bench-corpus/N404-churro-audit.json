@@ -1,0 +1,161 @@
+{
+  "stratum": "N404",
+  "draw_sha256": "2bae5ddee711d3da0f8fefaecbc28d4374c65af28edf8a6f470c6f3abe669efe",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 571,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 156,
+  "text_identifier_samples": [
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beier_buchhandel_1690_page_29"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/ledebur_eisenhuettenkunde_1884_page_1"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674213"
+    ],
+    [
+      "train-00026-of-00101",
+      "reichenau",
+      "reichenau/7692854"
+    ],
+    [
+      "train-00026-of-00101",
+      "reichenau",
+      "reichenau/7709294"
+    ],
+    [
+      "train-00034-of-00101",
+      "codea",
+      "codea/CODEA-3932"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_181"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_277"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_373"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_414"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_486"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_506"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_583"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_605"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_82"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_Independant_1935_99"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_RoseCroix_1893_16_cbd4a_default"
+    ],
+    [
+      "train-00037-of-00101",
+      "fondue-cat",
+      "fondue-cat/PictoCatalogs_PCP_1904_24_f8f3d_default"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_14"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_138"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      443,
+      "N403-08",
+      "borderline",
+      6,
+      103,
+      0.4126
+    ]
+  ],
+  "peak_rss_mb": 177.34,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "spanish_language_records": 12938
+}
