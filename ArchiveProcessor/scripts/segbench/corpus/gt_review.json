@@ -585,7 +585,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n409_it_ficino_pestilenza_1481.py": "1d09f840fcd54bb61e4d596d3141f92dea8d579fde2814fefabe9cf80829d3db"
+    "n409_it_ficino_pestilenza_1481.py": "1d09f840fcd54bb61e4d596d3141f92dea8d579fde2814fefabe9cf80829d3db",
+    "n411_ta_sivagangai_tables.py": "b545c803674a834c22c30e0c8e2fde3fc5d9b6927a935d1f5a0e7393559c3942"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5658,6 +5659,16 @@
       "review_evidence": "All 12 rendered PNGs visually inspected (excluded p012 and p107 for handwritten marginalia; excluded p035 for drawn manicule). Zero leaked wiki/XML/HTML markup; NFC-normalized; byte-for-byte reproducible staging. Pinned CHURRO-DS cbeaba69 audit (N409-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, fast index, 78.48 MB peak RSS): 0 metadata hits, 0/510 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (14 borderline), 0 manifest duplicates.",
       "script_sha256": "1d09f840fcd54bb61e4d596d3141f92dea8d579fde2814fefabe9cf80829d3db",
       "sha256": "8ecb95504960d2602688087ebe3010d89156f9cfaafd8bef2ccebe63944f6a6a",
+      "url_field": "reference_url"
+    },
+    "N411": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ta.wikisource.org",
+      "notes": "CC0 1.0 (Tamil Virtual Academy declaration on Wikimedia Commons) 1997 Sivagangai printed Tamil archival tables and registers (Dr. S. M. Kamal, சீர்மிகு சிவகங்கைச் சீமை / Seermigu Sivagangai Seemai, 359 pp., 41,988,994 B, SHA-1 f4d9b5956a975c1f97105ecdd3d272771b49ddef, SHA-256 75d2443ab69b4ca77050cfad16363d103e91cf06d5065ff83a018706e9bf50b9, publish_image=false). Tamil Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines). Includes structured tables.json sidecar (SHA-256: 33ac315f122b90880cdac235a7e8c2c033a03754ae912dcc123e83623d8dafbf) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Taml cluster).",
+      "publisher": "Pasumpon District Art, Literary & Historical Research Centre, Sivagangai, 1997 (CC0 1.0 Tamil Virtual Academy; q=3 on Tamil Wikisource)",
+      "review_evidence": "Twelve visually inspected 1997 Tamil Seermigu Sivagangai Seemai pure-table pages (PDF pp. 69, 147, 148, 149, 284, 288, 291, 294, 306, 313, 318, 329; 12 tables, 250 rows, 595 entries, 13,369 chars, 257 lines; ta.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted; two visually verified scan-vs-wikisource corrections applied and documented (p.291 row 62 ditto -> திருவாடானை வட்டம்; p.306 row 23 duplicate word removed -> நயினார்கோவில்). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Tamil records, 3 Tamil-script-regex records, fast index, 70.94 MB peak RSS): 0 metadata hits, 24 unrelated European/Finnish text hits (substring 'kamal'), 0/300 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (7 unrelated borderline), 0/66 intradraw matches (5 expected same-book layout borderline), 0 manifest duplicates.",
+      "script_sha256": "b545c803674a834c22c30e0c8e2fde3fc5d9b6927a935d1f5a0e7393559c3942",
+      "sha256": "65453424442754222c1addf04da096ddd74c2a05396ddd58f24498d5028e2a8e",
       "url_field": "reference_url"
     }
   }

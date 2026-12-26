@@ -1,0 +1,216 @@
+{
+  "stratum": "N411",
+  "draw_sha256": "647d298d303c61c744a677d1b5d74c9d37af269fdc71aae7179b92dbd2b34791",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 300,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 24,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674552"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/1458-0543_1915_01_22_pr-00005"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675460"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4949"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0535_1895_01_18_pr-00002"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0543_1916_06_23_pr-00014"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0950_1884-12-19_51B_3-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-0950_1886-02-06_10_3-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-090X_1892-10-07_153_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-2694_1886-05-29_63_3-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-6576_1892-11-26_140_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8609_1882-03-08_19_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8854_1894-01-01_8_10-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8633_1886-06-19_71_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8757_1892-10-15_42_3-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576475_0003_23676395"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576479_0002_23676404"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576483_0002_23676425"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576486_0003_23676444"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/576485_0004_23676448"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 5,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 7,
+  "heldout_borderline_top": [
+    [
+      "test-00001-of-00003.parquet",
+      524,
+      "N411-p284",
+      "borderline",
+      6,
+      89,
+      0.3278
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      540,
+      "N411-p069",
+      "borderline",
+      6,
+      89,
+      0.3124
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "N411-p284",
+      "borderline",
+      5,
+      92,
+      0.2784
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "N411-p148",
+      "borderline",
+      5,
+      94,
+      0.2752
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      487,
+      "N411-p284",
+      "borderline",
+      6,
+      87,
+      0.2744
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      524,
+      "N411-p148",
+      "borderline",
+      6,
+      115,
+      0.2603
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      74,
+      "N411-p291",
+      "borderline",
+      6,
+      96,
+      0.1258
+    ]
+  ],
+  "peak_rss_mb": 70.94,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tamil_language_records": 0,
+  "script_regex_records": 3
+}
