@@ -5,14 +5,14 @@
   "title": "Bohdan Kaminský - Den štěstí (1890, Wikisource L4)",
   "url": "https://cs.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "0.9 MB DjVu + 25 q4 validated wikitext pp downloaded.",
+  "notes": "0.9 MB DjVu + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease 673285ba1975): duplicates already-covered Tier 1.b Czech slot cs-type-19c-book (L132, M. A. Šimáček 1901 Antiqua book, 30p, cs.wikisource). Target key cs-type-19c-print does not exist in bench_coverage_plan.json. Visually inspected source.djvu pp. 10 and 108 (1465x2110 clean single-column 1890 Antiqua poetry scan, no degradation, tables, or marginalia; adds no Tier 4 category coverage).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Below 10-page floor (max capacity 0): 2 files (0.9 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 0 img files, 20,386 text chars [Latin 100% (17,207)].",
+    "summary": "Dropped as redundant: clean 1890 Czech Antiqua printed poetry duplicates already-covered cs-type-19c-book (L132); stratum key cs-type-19c-print does not exist in bench_coverage_plan.json.",
     "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 0.9 MB DjVu (120p) + 25 q4 validated Wikisource wikitext pages.",
     "manual_override": true
   }
