@@ -5,13 +5,13 @@
   "title": "A Grammar of Malayalam (1863, Wikisource L4)",
   "url": "https://ml.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "21.4 MB PDF (251p) + 21 q4 validated wikitext pp downloaded.",
+  "notes": "21.4 MB PDF (251p) + 21 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-2 (lease 6f44092ee461): targets ml-type-19c-print (19c Malayalam book print), already covered by N29 (Keralolpatti, 1868, 40p, Malayalam Wikisource). Of the 21 q4 validated pages in Rev. George Matthan's A Grammar of Malayalim in the Language Itself (1863), 9 are primarily English/Latin (pp. 4, 6-9, 11, 12, 14, 24; 62-100% Latin), only 3 are pure Malayalam prose (pp. 76-78, below 10p floor), 2 are bilingual glossary (pp. 238-239), and 7 are a Malayalam errata table (pp. 240-246, below 10p floor; Malayalam has also already reached the tier4:tables-ledgers <=2 cluster cap via N381 1868 Almanac and N407 1877 Kerala Bhasha Vyakaranam).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (21.5 MB), 251 PDF pp. (251 pp. w/ 251 imgs), 0 img files, 32,340 text chars [Latin 71% (14,675), Malayalam 29% (5,980)]."
+    "summary": "Dropped on inspection: ml-type-19c-print is already covered by N29 (1868 Keralolpatti, 40p); 21 q4 pages split into 9 English-dominant pages, 3 pure Malayalam prose pages, 2 bilingual glossary pages, and 7 errata-table pages (all sub-10p; Malayalam tables cap <=2 already met by N381 and N407)."
   }
 }
