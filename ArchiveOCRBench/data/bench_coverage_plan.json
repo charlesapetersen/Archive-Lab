@@ -2863,6 +2863,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEAD LOGGED): logged CC-BY-4.0 Dataset for HTR models for Latin & French Medieval Documents (Zenodo 7401833, 600 MB); checked LLCT1 3633607 (text treebank only)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Swept papyri/idp.data DCLP (7 explicit rustic/square capital records: 67899, 61867, 62692, 59462, 62687, 62959, 65872 — all metadata-only, ed_len=0), HTR-United catalog (138 datasets — 0 rustic/square capital), GitHub API (0 repos), Hugging Face (CATMuS/medieval is 8c-15c), and Franz Steffens Lateinische Paläographie F-12v1 on Fragmentarium (only a few early capital plates). Located strong unverified lead Zenodo 23570125 (Verona MS XL (38) Virgilian undertext in capitalis rustica, AntCom 2026-10-22), but zenodo.org timed out (HTTP read timeout 15-25s on API and HTML).",
+                "reopen": "Inspect Zenodo 23570125 when zenodo.org is responsive to verify whether MSI page images and >=10p clean non-scriptural transcription pairs are included; or locate another >=10p witness-specific diplomatic transcription + IIIF scan pair for a Latin rustic/square capital codex (e.g., Vat. lat. 3225/3867/3226/3256, BnF lat. 8084, Cod. Sang. 1394)."
+              }
             ]
           },
           {
