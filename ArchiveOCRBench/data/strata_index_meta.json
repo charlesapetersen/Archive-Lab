@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 566,
+    "strata_total": 567,
     "tier1_strata": 357,
-    "clusters_total": 1738,
-    "pages_total": 12872,
+    "clusters_total": 1739,
+    "pages_total": 12884,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -189,19 +189,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 519,
+      "excluded_atlas_only": 520,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
       "eligible": 953,
-      "excluded": 519,
+      "excluded": 520,
       "pending": 266
     },
     "by_convention_flags_status": {
-      "pending_audit": 1738
+      "pending_audit": 1739
     },
     "by_difficulty_rating": {
-      "pending": 1738
+      "pending": 1739
     }
   },
   "strata": {
@@ -5652,6 +5652,15 @@
       "source_cluster_ids": [
         "N390:french-wikisource-wikimedia-commo-20bbfe",
         "N390:french-wikisource-wikimedia-commo-9218a2"
+      ]
+    },
+    "N391": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N391:mr-mahabaleshwar-1902-tables"
       ]
     },
     "N40": {
@@ -52844,6 +52853,39 @@
       "lang_script_family": "fra_Latn",
       "fineweb2_pairs": [
         "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N391:mr-mahabaleshwar-1902-tables": {
+      "source_cluster_id": "N391:mr-mahabaleshwar-1902-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N391",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Deva",
+      "lang_script_family": "mar_Deva",
+      "fineweb2_pairs": [
+        "mar_Deva"
       ],
       "fineweb2_below_100m": false
     },
