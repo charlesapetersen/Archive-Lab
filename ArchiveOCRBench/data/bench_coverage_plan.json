@@ -2283,10 +2283,12 @@
             "format_note": "incunable",
             "script": "Latn",
             "period": "1470–1505",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N409"
+            ],
+            "status_hint": "covered",
             "lead": "BNCF / Marciana / BEIC",
-            "notes": "",
+            "notes": "Closed by N409 (2026-12-25): 12 visually inspected, spotless, zero-marginalia pages (13,206 chars) from Marsilio Ficino, Consiglio contro la pestilenza (Firenze: San Jacopo di Ripoli, 1481; BEIC IE4599373 / it.wikisource level=4).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -22013,6 +22015,16 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "12 visually inspected folios across 6 distinct 17c–18c Mexican Inquisition trial dossiers (1643–1778; Huntington Library via Reading the Inquisition)."
+    },
+    "N409": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "primary_slot": "it-type-incunabula-15c",
+      "secondary_slots": [],
+      "modality": "type",
+      "script": "Latn",
+      "notes": "12 visually inspected, spotless, zero-marginalia, single-column pure-prose pages (13,206 chars) from Marsilio Ficino, Consiglio contro la pestilenza (Firenze: San Jacopo di Ripoli, August 1481; BEIC IE4599373 / it.wikisource level=4)."
     }
   },
   "updated_date": "2026-12-25",

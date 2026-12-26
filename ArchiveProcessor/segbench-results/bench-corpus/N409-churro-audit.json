@@ -1,0 +1,151 @@
+{
+  "stratum": "N409",
+  "draw_sha256": "65d3fe8b64222983d3f63b0a29843511f67ca59092e8da959722bd3d4e912dfd",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 510,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 220,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "muharaf",
+      "muharaf/JoM_Kobayat_0325"
+    ],
+    [
+      "test-00000-of-00003",
+      "medieval-it",
+      "medieval-it/btv1b84363869_f15"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663782"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1782_page_508"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/cantemir_geschichte_1745_page_867"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_183101_1801_page_5"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_642104_1725_page_2"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_505"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_66"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_656"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_84"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_307"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_644"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost056_1913_page_1"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost117_1908_page_1"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00675684"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00675685"
+    ],
+    [
+      "train-00023-of-00101",
+      "europeana",
+      "europeana/00749783"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1887_konstanz_bukvic_1887_konstanz_glebjgo_pdf_page_9"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1887_winterthur_rizzi_1887_winterthur_rizzi_pdf_page_10"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 14,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 78.48,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "italian_language_records": 480
+}
