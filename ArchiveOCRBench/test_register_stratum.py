@@ -303,6 +303,47 @@ class RegisterStratumTests(unittest.TestCase):
         self.assertEqual(len(set(ids)), 12)
         self.assertEqual(sorted(ids), [f"N{n}" for n in range(101, 113)])
 
+    def test_reserve_id_scans_kept_roots_to_avoid_stale_worktree_collisions(self):
+        manifest = self.tmp / "manifest-ext-v1.jsonl"
+        base_manifest = self.tmp / "manifest.jsonl"
+        allocator = self.tmp / "allocator-kept.json"
+        kept_local = self.tmp / "kept-local"
+        kept_archive = self.tmp / "kept-archive"
+        (kept_local / "N370").mkdir(parents=True)
+        (kept_archive / "N373").mkdir(parents=True)
+        (kept_local / "L199").mkdir(parents=True)
+        # Non-matching directories must be ignored safely
+        (kept_local / "quarantined-N999-test").mkdir(parents=True)
+
+        manifest.write_text(json.dumps({"stratum": "N369"}) + "\n", encoding="utf-8")
+        base_manifest.write_text("", encoding="utf-8")
+
+        code, out, err = self._run_cli([
+            "--reserve", "N",
+            "--allocator-path", str(allocator),
+            "--registry", str(self.registry),
+            "--coverage-plan", str(self.plan),
+            "--manifest", str(manifest),
+            "--base-manifest", str(base_manifest),
+            "--kept-root", str(kept_local),
+            "--kept-root", str(kept_archive),
+            "--holder", "stale-worker",
+        ])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["reserved_id"], "N374")
+
+        code_l, out_l, err_l = self._run_cli([
+            "--reserve", "L",
+            "--allocator-path", str(allocator),
+            "--registry", str(self.registry),
+            "--coverage-plan", str(self.plan),
+            "--manifest", str(manifest),
+            "--base-manifest", str(base_manifest),
+            "--kept-root", str(kept_local),
+        ])
+        self.assertEqual(code_l, 0, err_l)
+        self.assertEqual(json.loads(out_l)["reserved_id"], "L200")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -51,6 +51,10 @@ DEFAULT_COVERAGE_PLAN = HERE / "data" / "bench_coverage_plan.json"
 DEFAULT_MANIFEST = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus" / "manifest-ext-v1.jsonl"
 DEFAULT_BASE_MANIFEST = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus" / "manifest.jsonl"
 DEFAULT_ALLOCATOR_PATH = Path.home() / ".local" / "state" / "archive-autonomous" / "stratum-id-allocator.json"
+DEFAULT_KEPT_ROOTS = (
+    Path.home() / "Models" / "archive-suite" / "bench-corpus" / "extension-v1" / "kept",
+    Path("/Volumes/Archive Test/Models/archive-suite/bench-corpus/extension-v1/kept"),
+)
 BUILD_PY = HERE / "build.py"
 
 VALID_PRECISIONS = ("provenance", "regional_anchor", "planned_anchor")
@@ -242,6 +246,13 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Base manifest JSONL scanned by --reserve (default: {DEFAULT_BASE_MANIFEST})",
     )
     parser.add_argument(
+        "--kept-root",
+        action="append",
+        type=Path,
+        default=None,
+        help="extension-v1/kept/ directory scanned by --reserve to avoid mirror collisions (repeatable; defaults to ~/Models and Archive Test when using the default allocator)",
+    )
+    parser.add_argument(
         "--holder",
         default="",
         help="Optional worker/slice label stored alongside a --reserve entry",
@@ -381,6 +392,7 @@ def _collect_used_prefixed_nums(
     coverage_plan_path: Path | None,
     manifest_paths: list[Path],
     reservations: dict[str, Any],
+    kept_roots: list[Path] | None = None,
 ) -> set[int]:
     pat = re.compile(rf"^{re.escape(prefix)}([1-9][0-9]*)$")
     used: set[int] = set()
@@ -418,6 +430,15 @@ def _collect_used_prefixed_nums(
     for sid in reservations:
         _add(sid)
 
+    for kroot in kept_roots or ():
+        if not kroot.is_dir():
+            continue
+        try:
+            for entry in kroot.iterdir():
+                _add(entry.name)
+        except OSError:
+            continue
+
     return used
 
 
@@ -428,12 +449,18 @@ def reserve_stratum_id(
     registry_path: Path = DEFAULT_REGISTRY,
     coverage_plan_path: Path | None = DEFAULT_COVERAGE_PLAN,
     manifest_paths: list[Path] | None = None,
+    kept_roots: list[Path] | None = None,
     holder: str = "",
 ) -> dict[str, Any]:
     """Atomically reserve the next free L<n> or N<n> ID using fcntl.flock."""
     if prefix not in ("L", "N"):
         raise ValueError(f"--reserve prefix must be 'L' or 'N', got {prefix!r}")
     manifests = manifest_paths if manifest_paths is not None else [DEFAULT_MANIFEST, DEFAULT_BASE_MANIFEST]
+    effective_kept_roots = (
+        list(DEFAULT_KEPT_ROOTS)
+        if kept_roots is None and allocator_path == DEFAULT_ALLOCATOR_PATH
+        else list(kept_roots or ())
+    )
     allocator_path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = allocator_path.with_suffix(allocator_path.suffix + ".lock")
     with lock_path.open("a+", encoding="utf-8") as lock_fh:
@@ -456,6 +483,7 @@ def reserve_stratum_id(
                 coverage_plan_path=coverage_plan_path,
                 manifest_paths=manifests,
                 reservations=reservations,
+                kept_roots=effective_kept_roots,
             )
             next_num = max(used, default=0) + 1
             reserved_id = f"{prefix}{next_num}"
@@ -490,6 +518,7 @@ def main(argv: list[str] | None = None) -> int:
                 registry_path=args.registry,
                 coverage_plan_path=args.coverage_plan,
                 manifest_paths=[args.manifest, args.base_manifest],
+                kept_roots=args.kept_root,
                 holder=args.holder,
             )
         except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
