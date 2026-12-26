@@ -5,9 +5,10 @@
   "title": "Agapet Christian Arabic HTR — Sinai Arabe 423 (17th c., Zenodo 15473122, CC-BY-4.0)",
   "url": "https://zenodo.org/records/15473122",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
+  "frozen_stratum": "N69",
   "pre_vet": {
     "confirmed_plates_ge_10": true,
     "confirmed_original_script": true,
@@ -15,5 +16,10 @@
     "ill_page_range": null,
     "provider": "Zenodo"
   },
-  "notes": "sin423.zip verified (testzip=None, 239 JPG + 239 PageXML). Screen Check 1 non-scriptural before freezing. Record also has BnF Arabe 76 (97 MB) & SA-418 (366 MB)."
+  "notes": "sin423.zip verified (testzip=None, 239 JPG + 239 PageXML). Screen Check 1 non-scriptural before freezing. Record also has BnF Arabe 76 (97 MB) & SA-418 (366 MB). Dropped 2026-12-25 by W52.bench-expand-acquire-1 (lease a50934389858): exact same Zenodo record (15473122, Sinai Arabic 423, A.D. 1626) is already frozen as stratum N69 (20 pages in manifest-ext-v1.jsonl, source=zenodo-agapet-sinai-423). Under corpus hygiene ('one work/edition per stratum and location'), cannot draw additional leaves into a separate stratum.",
+  "triage": {
+    "bucket": "already_frozen",
+    "checked_date": "2026-12-25",
+    "summary": "Duplicate of already-frozen stratum N69 (20 pages of Sinai Arabic 423 from Zenodo 15473122 in manifest-ext-v1.jsonl)."
+  }
 }
