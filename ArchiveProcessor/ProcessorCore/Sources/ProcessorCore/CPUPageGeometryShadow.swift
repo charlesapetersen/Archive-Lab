@@ -63,6 +63,31 @@ public struct CPUPageGeometry: Equatable, Sendable, Codable {
 
     public var isBlank: Bool { lines.isEmpty }
 
+    /// The same lines on the page turned a multiple of 90 degrees clockwise, top line first.
+    public func turned(clockwise degrees: Int) -> CPUPageGeometry {
+        let quarters = ((degrees / 90) % 4 + 4) % 4
+        guard quarters != 0 else { return self }
+        var turnedLines = lines.map { line in
+            Line(text: line.text, box: Self.turned(line.box, quarters: quarters), confidence: line.confidence)
+        }
+        turnedLines.sort { a, b in
+            a.box.minY != b.box.minY ? a.box.minY < b.box.minY : a.box.minX < b.box.minX
+        }
+        return CPUPageGeometry(
+            source: source,
+            pageSize: quarters == 2 ? pageSize : CGSize(width: pageSize.height, height: pageSize.width),
+            lines: turnedLines
+        )
+    }
+
+    private static func turned(_ box: CGRect, quarters: Int) -> CGRect {
+        switch quarters {
+        case 1: CGRect(x: 1 - box.maxY, y: box.minX, width: box.height, height: box.width)
+        case 2: CGRect(x: 1 - box.maxX, y: 1 - box.maxY, width: box.width, height: box.height)
+        default: CGRect(x: box.minY, y: 1 - box.maxX, width: box.height, height: box.width)
+        }
+    }
+
     /// Converts positive-area non-empty lines into `PrintedNoteLinks.Line`s in reading order so
     /// `PrintedNoteLinks` can reuse cached Indra Tiny or Vision CPU geometry without a duplicate OCR pass.
     public var printedNoteLines: [PrintedNoteLinks.Line] {

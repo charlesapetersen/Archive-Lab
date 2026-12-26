@@ -31,13 +31,11 @@ for f in "$cache"/kind-classifier/draw/*.jpg; do printf 'corpus-draw\t%s\n' "$f"
 fi
 echo "pages: $(wc -l < "$list")" >&2
 
-src="$PWD/macOS/Sources/ArchiveProcessor"
+. scripts/vision-client-sources.sh
 core="$(bash "$PWD/scripts/archivecore-cache.sh" "$(cd .. && pwd)" -O)"
 bash "$PWD/scripts/processorcore-lib.sh" "$work/pc" "$core"
 swiftc -parse-as-library -O -I "$core" -L "$core" -I "$work/pc" -L "$work/pc" -lProcessorCore -lArchiveCore \
-    "$src/Models/DefaultsKeys.swift" "$src/OCR/VisionQueue.swift" "$src/OCR/PageVisionCache.swift" \
-    "$src/OCR/ImageEncoding.swift" "$src/OCR/VisionClient.swift" "$src/OCR/ReadQualityFlag.swift" \
-    "$src/OCR/VerticalScript.swift" "$PWD/scripts/segbench/vertical_script_check.swift" -o "$work/check"
+    "${vision_client_sources[@]}" "$PWD/scripts/segbench/vertical_script_check.swift" -o "$work/check"
 
 chunks=2  # four at once hung one process inside Vision's recognizer (2026-12-09)
 parts=$(mktemp -d "$out.parts-XXXXXX")  # beside OUT, so a stopped run leaves its rows

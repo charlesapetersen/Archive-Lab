@@ -107,6 +107,10 @@ struct VisionClient: Sendable {
         guard case .snapshot(let snapshot) = await Self(settings: .default).recognition(imageURL: imageURL,
                                                                                        checkVertical: false)
         else { return nil }
+        // A cloud or managed-model run may have no other CPU pass over the page (S-451).
+        if !snapshot.lines.isEmpty {
+            CPUPageGeometryCache.shared.store(.from(snapshot), for: imageURL, replacing: false)
+        }
         return snapshot
     }
 

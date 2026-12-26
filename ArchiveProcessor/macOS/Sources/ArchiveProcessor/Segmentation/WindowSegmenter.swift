@@ -419,9 +419,11 @@ struct WindowSegmenter: Sendable {
 
         var promotedCount = 0
         if shadowGatingEnabled && !schedule.deferred.isEmpty {
-            var wave2Jobs: [(WindowVoter, Range<Int>)] = []
+            // A window one voter needs is asked of every voter: the rules compare the voters gap by gap, each over the
+            // same windows (S-452).
+            var promoted = Set<Range<Int>>()
             for v in approach.voters {
-                let promoted = SegmentationShadowEvidence.windowsToPromote(
+                promoted.formUnion(SegmentationShadowEvidence.windowsToPromote(
                     deferred: schedule.deferred,
                     evidence: gapEvidence,
                     primaryVotes: { gap in
@@ -434,12 +436,16 @@ struct WindowSegmenter: Sendable {
                         return out
                     },
                     confidenceLevel: approach.level
-                )
-                for w in promoted where answered[key(v, w, n)] == nil {
+                ))
+            }
+            // Counted whether asked now or already answered before a resume.
+            promotedCount = promoted.count * approach.voters.count
+            var wave2Jobs: [(WindowVoter, Range<Int>)] = []
+            for v in approach.voters {
+                for w in schedule.deferred where promoted.contains(w) && answered[key(v, w, n)] == nil {
                     wave2Jobs.append((v, w))
                 }
             }
-            promotedCount = wave2Jobs.count
             if !wave2Jobs.isEmpty {
                 try await runWindowWave(jobs: wave2Jobs, pages: pages, approach: approach,
                                         answered: &answered, failed: &failed, onAnswer: onAnswer)

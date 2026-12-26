@@ -142,4 +142,31 @@ final class CPUPageGeometryShadowTests: XCTestCase {
         let converted = geom.printedNoteLines
         XCTAssertEqual(converted.map(\.text), ["First line", "Second line"])
     }
+
+    /// S-451: a page read as photographed answers for its upright copy.
+    func testTurnedMovesEachBoxWithThePage() throws {
+        // On a page photographed on its side, the first line of the upright page runs up its left edge.
+        let photographed = CPUPageGeometry(source: .appleVision, pageSize: CGSize(width: 1500, height: 1000), lines: [
+            .init(text: "Second", box: CGRect(x: 0.20, y: 0.30, width: 0.02, height: 0.60), confidence: 0.5),
+            .init(text: "First", box: CGRect(x: 0.10, y: 0.40, width: 0.02, height: 0.50), confidence: 0.9),
+        ])
+        let upright = photographed.turned(clockwise: 90)
+        XCTAssertEqual(upright.pageSize, CGSize(width: 1000, height: 1500))
+        XCTAssertEqual(upright.lines.map(\.text), ["First", "Second"])
+        XCTAssertEqual(upright.lines.map(\.confidence), [0.9, 0.5])
+        let first = try XCTUnwrap(upright.lines.first).box
+        for (got, want) in zip([first.minX, first.minY, first.width, first.height], [0.10, 0.10, 0.50, 0.02]) {
+            XCTAssertEqual(got, want, accuracy: 1e-9)
+        }
+        XCTAssertEqual(photographed.turned(clockwise: 360), photographed)
+        let half = photographed.turned(clockwise: 180)
+        XCTAssertEqual(half.pageSize, photographed.pageSize)
+        XCTAssertEqual(half.lines.map(\.text), ["First", "Second"])
+        let threeQuarters = photographed.turned(clockwise: -90)
+        for (a, b) in zip(threeQuarters.lines, half.turned(clockwise: 90).lines) {
+            XCTAssertEqual(a.text, b.text)
+            XCTAssertEqual(a.box.minX, b.box.minX, accuracy: 1e-9)
+            XCTAssertEqual(a.box.minY, b.box.minY, accuracy: 1e-9)
+        }
+    }
 }

@@ -2844,7 +2844,9 @@ extension OCRProcessor {
     /// A copy of the page turned upright by `degrees` clockwise, for a reader on this Mac; the caller removes it.
     nonisolated static func writeUprightCopy(of url: URL, degrees: Int) -> URL? {
         let dest = FileManager.default.temporaryDirectory.appendingPathComponent("ap-upright-\(UUID().uuidString).jpg")
-        return ImageEncoding.writeSizedJPEG(from: url, to: dest, targetMB: 40, rotationDegrees: degrees) ? dest : nil
+        guard ImageEncoding.writeSizedJPEG(from: url, to: dest, targetMB: 40, rotationDegrees: degrees) else { return nil }
+        CPUPageGeometryCache.shared.noteCopy(dest, of: url, turned: degrees)
+        return dest
     }
 
     /// Record the verdict on a successful read, keeping the OCR rotation when detection abstains.

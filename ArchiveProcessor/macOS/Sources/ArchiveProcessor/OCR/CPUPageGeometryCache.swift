@@ -1,7 +1,6 @@
 import CoreGraphics
 import Foundation
 import ProcessorCore
-import VisionOCRKit
 
 /// W52.proc-local-cpu-shadow-evidence — Bounded in-memory cache of fast CPU line/layout/reading-order geometry
 /// populated by `IndraTinyClient` and `VisionClient`, keyed by `PageVisionCache.FileIdentity` + clockwise rotation.
@@ -16,34 +15,68 @@ final class CPUPageGeometryCache: @unchecked Sendable {
         let rotation: Int
     }
 
-    let capacity: Int
+    /// Segmentation asks for a whole run's pages after the last is read, so the bound is on what they hold rather than
+    /// on how many there are: about 60 MB of lines, some 9,000 typed pages. The oldest page goes first (S-451).
+    let lineBudget: Int
     private let lock = NSLock()
     private var entries: [Key: CPUPageGeometry] = [:]
     private var order: [Key] = []
+    private var heldLines = 0
+    /// The turned temporary copies handed to readers, each with the page it was made from and its turn. A copy lives for
+    /// one page's reading, so only the newest are kept.
+    private var copies: [PageVisionCache.FileIdentity: Key] = [:]
+    private var copyOrder: [PageVisionCache.FileIdentity] = []
+    private static let copyLimit = 256
 
-    init(capacity: Int = 512) {
-        self.capacity = max(1, capacity)
+    init(lineBudget: Int = 400_000) {
+        self.lineBudget = max(1, lineBudget)
     }
 
-    func store(_ geometry: CPUPageGeometry, for url: URL, rotation: Int = 0) {
-        guard let file = PageVisionCache.FileIdentity(url) else { return }
-        let key = Key(file: file, rotation: Self.normalizedRotation(rotation))
+    /// Reads of `copy` are reads of `page` turned `degrees` clockwise: what is stored for the copy outlives it (S-451).
+    func noteCopy(_ copy: URL, of page: URL, turned degrees: Int) {
+        guard let file = PageVisionCache.FileIdentity(copy), let original = PageVisionCache.FileIdentity(page) else { return }
         lock.withLock {
-            if entries[key] == nil {
-                order.append(key)
+            if copies.updateValue(Key(file: original, rotation: Self.normalizedRotation(degrees)), forKey: file) == nil {
+                copyOrder.append(file)
             }
-            entries[key] = geometry
-            while order.count > capacity {
-                let evicted = order.removeFirst()
-                entries.removeValue(forKey: evicted)
-            }
+            while copyOrder.count > Self.copyLimit { copies.removeValue(forKey: copyOrder.removeFirst()) }
         }
     }
 
+    /// `replacing` off keeps lines already stored for the page, for a pass that is not the page's reading.
+    func store(_ geometry: CPUPageGeometry, for url: URL, rotation: Int = 0, replacing: Bool = true) {
+        guard let file = PageVisionCache.FileIdentity(url) else { return }
+        lock.withLock {
+            let key = key(file, rotation)
+            if let old = entries[key] {
+                guard replacing else { return }
+                heldLines -= Self.cost(old)
+                order.removeAll { $0 == key }  // the newest again, so its own lines cannot push it out
+            }
+            order.append(key)
+            entries[key] = geometry
+            heldLines += Self.cost(geometry)
+            var evicted = 0
+            while heldLines > lineBudget, evicted < order.count - 1 {
+                if let old = entries.removeValue(forKey: order[evicted]) { heldLines -= Self.cost(old) }
+                evicted += 1
+            }
+            if evicted > 0 { order.removeFirst(evicted) }
+        }
+    }
+
+    /// The page's lines as they lie once it is turned `rotation` degrees clockwise. Vision reads a sideways page as
+    /// photographed, so its lines are turned here; Indra Tiny makes nothing of a page that is not upright, so its lines
+    /// answer only for the turn they were read at.
     func geometry(for url: URL, rotation: Int = 0) -> CPUPageGeometry? {
         guard let file = PageVisionCache.FileIdentity(url) else { return nil }
-        let key = Key(file: file, rotation: Self.normalizedRotation(rotation))
-        return lock.withLock { entries[key] }
+        let (found, turn) = lock.withLock { () -> (CPUPageGeometry?, Int) in
+            let wanted = key(file, rotation)
+            if let exact = entries[wanted] { return (exact, 0) }
+            let photographed = entries[Key(file: wanted.file, rotation: 0)]
+            return (photographed?.source == .appleVision ? photographed : nil, wanted.rotation)
+        }
+        return found?.turned(clockwise: turn)
     }
 
     func noteLines(for url: URL, rotation: Int = 0) -> [PrintedNoteLinks.Line]? {
@@ -56,8 +89,19 @@ final class CPUPageGeometryCache: @unchecked Sendable {
         lock.withLock {
             entries.removeAll()
             order.removeAll()
+            heldLines = 0
+            copies.removeAll()
+            copyOrder.removeAll()
         }
     }
+
+    /// Call with the lock held.
+    private func key(_ file: PageVisionCache.FileIdentity, _ rotation: Int) -> Key {
+        guard let source = copies[file] else { return Key(file: file, rotation: Self.normalizedRotation(rotation)) }
+        return Key(file: source.file, rotation: Self.normalizedRotation(source.rotation + rotation))
+    }
+
+    private static func cost(_ geometry: CPUPageGeometry) -> Int { max(1, geometry.lines.count) }
 
     private static func normalizedRotation(_ degrees: Int) -> Int {
         ((degrees % 360) + 360) % 360
@@ -65,25 +109,6 @@ final class CPUPageGeometryCache: @unchecked Sendable {
 }
 
 extension CPUPageGeometry {
-    /// Converts a bundled `IndraTinyPage` (pixel coordinates, top-left origin) into normalized `CPUPageGeometry`.
-    static func from(_ page: IndraTinyPage) -> CPUPageGeometry {
-        let w = max(1.0, page.pageSize.width)
-        let h = max(1.0, page.pageSize.height)
-        let lines = page.lines.compactMap { ln -> Line? in
-            let trimmed = ln.text.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty, ln.box.width > 0, ln.box.height > 0 else { return nil }
-            let norm = CGRect(
-                x: max(0, min(1, ln.box.minX / w)),
-                y: max(0, min(1, ln.box.minY / h)),
-                width: max(0, min(1, ln.box.width / w)),
-                height: max(0, min(1, ln.box.height / h))
-            )
-            guard norm.width > 0, norm.height > 0 else { return nil }
-            return Line(text: trimmed, box: norm, confidence: ln.confidence)
-        }
-        return CPUPageGeometry(source: .indraTiny, pageSize: page.pageSize, lines: lines)
-    }
-
     /// Converts a `PageVisionSnapshot` (normalized bottom-left Vision coordinates) into normalized top-left `CPUPageGeometry`.
     static func from(_ snapshot: PageVisionSnapshot) -> CPUPageGeometry {
         let lines = snapshot.lines.compactMap { ln -> Line? in
@@ -100,15 +125,5 @@ extension CPUPageGeometry {
             pageSize: CGSize(width: snapshot.width, height: snapshot.height),
             lines: lines
         )
-    }
-
-    /// Converts `TextLayer.Lines` (already normalized top-left coordinates) into `CPUPageGeometry`.
-    static func from(_ textLayer: TextLayer.Lines, pageSize: CGSize = CGSize(width: 1, height: 1)) -> CPUPageGeometry {
-        let lines = textLayer.lines.compactMap { ln -> Line? in
-            let trimmed = ln.text.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty, ln.box.width > 0, ln.box.height > 0 else { return nil }
-            return Line(text: trimmed, box: ln.box, confidence: 1.0)
-        }
-        return CPUPageGeometry(source: .textLayer, pageSize: pageSize, lines: lines)
     }
 }

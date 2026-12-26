@@ -9,17 +9,12 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+. scripts/vision-client-sources.sh
 core="$(bash "$PWD/scripts/archivecore-cache.sh" "$(cd .. && pwd)" -O)"
 bash "$PWD/scripts/processorcore-lib.sh" "$work/pc" "$core"
 swiftc -parse-as-library \
     -I "$core" -L "$core" -I "$work/pc" -L "$work/pc" -lProcessorCore -lArchiveCore \
-    "$PWD/macOS/Sources/ArchiveProcessor/Models/DefaultsKeys.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/VisionQueue.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/PageVisionCache.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/ImageEncoding.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/VisionClient.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/ReadQualityFlag.swift" \
-    "$PWD/macOS/Sources/ArchiveProcessor/OCR/VerticalScript.swift" \
+    "${vision_client_sources[@]}" \
     "$PWD/scripts/vertical-script-headless.swift" \
     -o "$work/vertical-script-headless"
 "$work/vertical-script-headless"

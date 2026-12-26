@@ -699,8 +699,9 @@ extension OCRProcessor {
                                   total: keys.count, detail: routeNote)
             // A model on this Mac reads one window at a time (one model, one GPU), as the local OCR route reads pages.
             let onThisMac = spec.voters.allSatisfy { $0.provider == .local }
-            let result = try await WindowSegmenter(transport: transport, localConnection: localConnection,
-                                                   maxConcurrent: onThisMac ? 1 : 3)
+            let segmenter = WindowSegmenter(transport: transport, localConnection: localConnection,
+                                            maxConcurrent: onThisMac ? 1 : 3)
+            let result = try await segmenter
                 .segment(pages: loaded.compactMap { $0 }, photoKinds: pages.photoKinds, approach: spec,
                          answered: prior) { [weak self] answered in
                     // Each window as it lands, so a crash mid-run re-asks only the windows in flight. Not after a
@@ -710,8 +711,9 @@ extension OCRProcessor {
                 }
             guard persistWindowSegmentationProgress(windows: result.answered) else { return nil }
             if let shadow = result.shadowTelemetry {
-                NSLog("ArchiveProcessor: segmentation CPU shadow telemetry (gating=%@): total=%d skippedFixed=%d deferred=%d promoted=%d skippedShadow=%d",
-                      shadow.windowsSaved > 0 ? "active" : "shadow",
+                NSLog("ArchiveProcessor: segmentation CPU shadow telemetry (gating=%@, page lines %d/%d): total=%d skippedFixed=%d deferred=%d promoted=%d skippedShadow=%d",
+                      segmenter.shadowGatingEnabled ? "active" : "shadow",
+                      loaded.count { $0?.shadowGeometry != nil }, loaded.count,
                       shadow.totalWindows, shadow.skippedFixedWindows, shadow.deferredWindows,
                       shadow.promotedWindows, shadow.skippedShadowWindows)
             }

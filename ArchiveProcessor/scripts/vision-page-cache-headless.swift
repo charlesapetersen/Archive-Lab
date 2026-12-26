@@ -2,6 +2,7 @@ import CoreGraphics
 import CoreText
 import Foundation
 import ImageIO
+import ProcessorCore
 import UniformTypeIdentifiers
 import Vision
 
@@ -153,6 +154,36 @@ struct VisionPageCacheHeadlessDriver {
         check("every turned fixture gets its correction, twice (\(right)/\(total))", right == total && total == 12)
         check("each page's rotation pass ran once",
               PageVisionCache.shared.statistics == PageVisionCache.Counts(computed: total, reused: total))
+
+        // MARK: The page lines kept for segmentation (S-451)
+        let kept = CPUPageGeometryCache(lineBudget: 10)
+        func lines(_ n: Int) -> CPUPageGeometry {
+            CPUPageGeometry(source: .indraTiny, pageSize: CGSize(width: 100, height: 100), lines: (0..<n).map {
+                .init(text: "line \($0)", box: CGRect(x: 0.1, y: Double($0) / 20, width: 0.5, height: 0.02))
+            })
+        }
+        let pages = (0..<3).map { root.appendingPathComponent("lines-\($0).txt") }
+        for page in pages { try? Data("page".utf8).write(to: page) }
+        kept.store(lines(5), for: pages[0])
+        kept.store(lines(5), for: pages[1])
+        check("page lines within the budget are all kept", pages.prefix(2).allSatisfy { kept.geometry(for: $0) != nil })
+        kept.store(lines(5), for: pages[1])
+        check("storing a page again does not count it twice", kept.geometry(for: pages[0]) != nil)
+        kept.store(lines(1), for: pages[1], replacing: false)
+        check("a pass that is not the page's reading leaves its lines", kept.geometry(for: pages[1])?.lines.count == 5)
+        kept.store(lines(4), for: pages[2])
+        check("over the budget the oldest page goes, and only that one",
+              kept.geometry(for: pages[0]) == nil && kept.geometry(for: pages[1]) != nil && kept.geometry(for: pages[2]) != nil)
+        kept.store(lines(30), for: pages[0])
+        check("a page larger than the budget is kept alone",
+              kept.geometry(for: pages[0]) != nil && kept.geometry(for: pages[1]) == nil && kept.geometry(for: pages[2]) == nil)
+
+        let reread = CPUPageGeometryCache(lineBudget: 10)
+        reread.store(lines(3), for: pages[0])
+        reread.store(lines(3), for: pages[1])
+        reread.store(lines(8), for: pages[0])
+        check("a page read again with more lines is kept, and the older one goes",
+              reread.geometry(for: pages[0])?.lines.count == 8 && reread.geometry(for: pages[1]) == nil)
 
         for r in results { print(r) }
         let failed = results.filter { $0.hasPrefix("FAIL") }.count

@@ -5365,9 +5365,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/VisionClient.swift:3,87-89`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/CPUPageGeometryCache.swift:4,69,106`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/PrintedNoteLinks.swift:20-22`, `ArchiveProcessor/scripts/test-vision-ocr.sh`, `ArchiveProcessor/scripts/test-vision-page-cache.sh`, `ArchiveProcessor/scripts/test-vertical-script.sh`, `ArchiveProcessor/scripts/segbench/vertical_script_check.sh`, `ArchiveProcessor/scripts/segbench/vision_cache_slope.sh`, `ArchiveProcessor/scripts/segbench/note_link_strip_compare.py:40-49`.
 - **Would confirm it:** running `ArchiveProcessor/scripts/test-vision-ocr.sh`, `test-vision-page-cache.sh`, `test-vertical-script.sh`, or `note_link_strip_compare.py`'s `build_strip_bin` at `24a8560d0`, observing immediate `swiftc` errors on `CPUPageGeometryCache` / `CPUPageGeometry`.
 - **Would clear it:** split `CPUPageGeometryCache`'s `IndraTinyPage`/`VisionOCRKit` adapters into separate extension files (or make the cache hook injectable/decoupled) and update the standalone script source lists (including `CPUPageGeometryShadow.swift` in `note_link_strip_compare.py`) so all six standalone harnesses compile and pass cleanly.
-- **Status:** Open — queued as `W49.proc-s450-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s450-verify`, Claude Opus 5.6). All six scripts failed to compile at `6dd418c2a`; all six build now, the five Vision ones from one shared source list.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s450-verify (Claude Opus 5.6) — confirmed by running all six unpatched, fixed.
 
 
 ### S-451 · CPUPageGeometryCache misses every rotated page and all Cloud/Local-Model/Agent runs due to temp-URL/rotation key drift and missing pageKindSnapshot storage
@@ -5377,9 +5378,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/CPUPageGeometryCache.swift:11-65`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/IndraTinyClient.swift:51`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/VisionClient.swift:87-89,106-111`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2427-2434,2573-2588`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+WindowSegmentation.swift:664,670`.
 - **Would confirm it:** a failing-first test running OCR on a 90°-rotated scratch page (via `IndraTinyClient` or `VisionClient` through `OCRProcessor`) and via `VisionClient.pageKindSnapshot`, observing `CPUPageGeometryCache.shared.geometry(for: originalURL, rotation: 90)` and `geometry(for: originalURL, rotation: 0)` return `nil`.
 - **Would clear it:** key cached geometry by the original page identity and applied turn (or pass canonical identity/rotation when reading temp upright copies), populate `CPUPageGeometryCache` in `VisionClient.pageKindSnapshot`, and ensure batch segmentation either sizes/retains geometry for the active run or notes eviction clearly.
-- **Status:** Open — queued in `W49.proc-s450-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s450-verify`, Claude Opus 5.6). 14 checks in `RotationRuleTestDriver` failed unpatched. Lines are filed under the original page and its turn, the page-kind pass stores them, and the bound is total lines, not 512 pages.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s450-verify (Claude Opus 5.6) — confirmed failing-first, fixed.
 
 
 ### S-452 · WindowSegmenter opt-in shadow gating evaluates windowsToPromote per-voter, breaking multi-voter ensemble parity and resume telemetry
@@ -5389,9 +5391,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Segmentation/WindowSegmenter.swift:421-458`, `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/CPUPageGeometryShadow.swift:377-393`, `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+WindowSegmentation.swift:712-717`.
 - **Would confirm it:** a failing-first unit test for `WindowSegmenter(shadowGatingEnabled: true)` with a 2-voter `.disagreement` or `.mean` approach where Voter A votes `.continue` (0.99) and Voter B votes `.new` (0.95) on a deferred gap, plus a resume case where a promoted window is already in `prior`: observing Voter A's deferred window is skipped and `promotedWindows` is undercounted.
 - **Would clear it:** promote any deferred window that needs promotion across the combined voters (including any voter disagreement for `.disagreement`) for all voters together, count `promotedWindows` over all promoted `(voter, window)` pairs rather than only uncached `wave2Jobs`, and log `shadowGatingEnabled` explicitly rather than inferring it from `windowsSaved > 0`.
-- **Status:** Open — queued in `W49.proc-s450-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s450-verify`, Claude Opus 5.6). 4 checks in `SegmentationEngineTestDriver` failed unpatched. A window one voter needs is asked of every voter, and resumed answers are counted. Gating is still off by default.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s450-verify (Claude Opus 5.6) — confirmed failing-first, fixed.
 
 
 ### S-453 · PrintedNoteLinks.inlineRangeEndnotes opensSection puts continuation inside allSatisfy, making atTop vacuously true at j == 0 on opener pages

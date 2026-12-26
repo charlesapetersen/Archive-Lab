@@ -6,10 +6,11 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-src="$PWD/macOS/Sources/ArchiveProcessor"
+. scripts/vision-client-sources.sh
 core="$(bash "$PWD/scripts/archivecore-cache.sh" "$(cd .. && pwd)" -O)"
-swiftc -parse-as-library -O -I "$core" -L "$core" -lArchiveCore "$src/Models/DefaultsKeys.swift" "$src/OCR/VisionQueue.swift" \
-    "$src/OCR/PageVisionCache.swift" "$src/OCR/ImageEncoding.swift" "$src/OCR/VisionClient.swift" \
-    "$src/OCR/ReadQualityFlag.swift" "$src/OCR/VerticalScript.swift" "$src/OCR/ReadingCopy.swift" "$PWD/scripts/segbench/vision_cache_slope.swift" \
+bash "$PWD/scripts/processorcore-lib.sh" "$work/pc" "$core"
+swiftc -parse-as-library -O -I "$core" -L "$core" -I "$work/pc" -L "$work/pc" -lProcessorCore -lArchiveCore \
+    "${vision_client_sources[@]}" "$PWD/macOS/Sources/ArchiveProcessor/OCR/ReadingCopy.swift" \
+    "$PWD/scripts/segbench/vision_cache_slope.swift" \
     -o "$work/vision_cache_slope"
 "$work/vision_cache_slope" "$1" "$2" "$work/pages"

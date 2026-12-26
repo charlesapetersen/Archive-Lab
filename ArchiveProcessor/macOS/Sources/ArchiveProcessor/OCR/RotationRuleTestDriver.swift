@@ -3,6 +3,7 @@ import AppKit
 import CoreText
 import Foundation
 import PDFKit
+import ProcessorCore
 import VisionOCRKit
 
 /// Key-free, no-network contract for W46.rotation-default: the agreement rule's verdicts, which backends escalate to
@@ -271,6 +272,7 @@ enum RotationRuleTestDriver {
         do {
             try await checkIndraTiny(in: root, check: check)
             try await checkExplicitTurn(in: root, check: check)
+            try await checkCachedGeometry(in: root, check: check)
         } catch {
             check("S-406/S-407 Indra Tiny integration: \(error.localizedDescription)", false)
         }
@@ -778,6 +780,76 @@ enum RotationRuleTestDriver {
         check("S-437 Extract text does not mention a text layer: \(outcome.message) | \(outcome.notes)",
               outcome.status == .succeeded && outcome.notes.contains { $0.contains("no printed Latin text") }
                 && !outcome.notes.contains { $0.contains("text layer") })
+    }
+
+    /// S-451: the lines a CPU pass found on a page are there, upright, when segmentation asks for them at the page's
+    /// recorded turn: whichever reader read it, whether it read a turned copy, and after the page-kind pass alone.
+    private static func checkCachedGeometry(in scratch: URL, check: (String, Bool) -> Void) async throws {
+        guard let png = NSBitmapImageRep(cgImage: try printedPage()).representation(using: .png, properties: [:]),
+              let indraTiny = LLMProvider.appleVision.models.first(where: { $0.id == IndraTinyClient.modelID }) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        let photo = scratch.appendingPathComponent("s451-upright.png")
+        try png.write(to: photo)
+        let output = scratch.appendingPathComponent("s451-sideways.jpg")
+        let cache = CPUPageGeometryCache.shared
+        func photograph(turned turn: Int) throws {
+            guard let copy = OCRProcessor.writeUprightCopy(of: photo, degrees: turn) else { throw CocoaError(.fileWriteUnknown) }
+            try? FileManager.default.removeItem(at: output)
+            try FileManager.default.moveItem(at: copy, to: output)
+        }
+        /// The heading at the top left, wide rather than tall, and every line inside the page.
+        func upright(_ geometry: CPUPageGeometry?) -> Bool {
+            guard let geometry, let first = geometry.lines.first else { return false }
+            let page = CGRect(x: 0, y: 0, width: 1, height: 1).insetBy(dx: -0.01, dy: -0.01)
+            guard geometry.lines.allSatisfy({ page.contains($0.box) }) else { return false }
+            guard first.text.contains("UNIVERSITY ARCHIVES"), first.box.minY < 0.3, first.box.minX < 0.2 else { return false }
+            return first.box.width > first.box.height * 3 && geometry.pageSize.width > geometry.pageSize.height
+        }
+        func shown(_ geometry: CPUPageGeometry?) -> String {
+            guard let geometry else { return "none" }
+            let first = geometry.lines.first.map { "\($0.text) \($0.box)" } ?? "no lines"
+            return "\(geometry.source.rawValue) \(geometry.pageSize) \(first)"
+        }
+        for (name, model) in [("Indra Tiny", indraTiny), ("Apple Vision", LLMProvider.appleVision.models[0])] {
+            for photographed in [90, 180, 270] {
+                try photograph(turned: photographed)
+                guard let file = PageVisionCache.FileIdentity(output) else { throw CocoaError(.fileReadUnknown) }
+                let turn = 360 - photographed
+                for chosen in [false, true] {
+                    cache.removeAll()
+                    let result = await OCRProcessor.performOCRCall(
+                        imageURL: output, provider: .appleVision, model: model, thinkingLevel: nil, apiKey: "",
+                        previousText: nil, previousImageURL: nil, rotationMode: .agreement,
+                        preparedRotation: .init(file: file, verdict: .init(correction: turn), isUserChoice: chosen),
+                        standardImageMB: 4, cascade: .off, refusalFallback: false, checksReading: false)
+                    let found = cache.geometry(for: output, rotation: result.rotationDegrees)
+                    check("S-451 \(name) lines for a page turned \(turn)°\(chosen ? " by the user" : ""): \(shown(found))",
+                          result.rotationDegrees == turn && upright(found))
+                }
+            }
+        }
+        cache.removeAll()
+        _ = await VisionClient.pageKindSnapshot(imageURL: photo)
+        let kind = cache.geometry(for: photo)
+        check("S-451 the page-kind pass leaves its lines for segmentation: \(shown(kind))", upright(kind))
+
+        // A box longer than 512 pages keeps the lines of the pages read first.
+        cache.removeAll()
+        let line = CPUPageGeometry.Line(text: "Minutes of the meeting", box: CGRect(x: 0.1, y: 0.1, width: 0.5, height: 0.02))
+        let box = scratch.appendingPathComponent("s451-box", isDirectory: true)
+        try FileManager.default.createDirectory(at: box, withIntermediateDirectories: true)
+        let files = try (0..<700).map { n in
+            let file = box.appendingPathComponent("\(n).jpg")
+            try Data([UInt8(n % 251)]).write(to: file)
+            return file
+        }
+        for file in files {
+            cache.store(CPUPageGeometry(source: .indraTiny, pageSize: CGSize(width: 9, height: 6), lines: [line]), for: file)
+        }
+        let kept = files.filter { cache.geometry(for: $0) != nil }.count
+        check("S-451 a 700-page box keeps every page's lines: \(kept)", kept == 700)
+        cache.removeAll()
     }
 
     /// A black scanner frame, or a negative photostat's white strokes on black.

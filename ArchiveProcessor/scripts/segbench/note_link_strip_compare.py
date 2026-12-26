@@ -39,7 +39,8 @@ def build_strip_bin(scratch):
         ("VisionOCRKit", vision, [stub]),
         ("ProcessorCore", core_obj, [core / name for name in (
             "PrintedNoteLinks.swift", "PrintedNoteLinks+ReadRules.swift", "PageKindName.swift",
-            "PrintedNavigation.swift", "PrintedNavigation+Detection.swift", "PrintedFolios.swift")]),
+            "PrintedNavigation.swift", "PrintedNavigation+Detection.swift", "PrintedFolios.swift",
+            "CPUPageGeometryShadow.swift")]),
     ):
         subprocess.run([*cc, "-whole-module-optimization", "-emit-module", "-emit-object",
                         "-module-name", module, "-emit-module-path", build / f"{module}.swiftmodule",

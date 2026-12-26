@@ -312,6 +312,9 @@ enum SegmentationEngineTestDriver {
                   resume.totalCalls == ws.count - 20 && resume.calls.keys.allSatisfy { kept[keyOf($0)] == nil }
                   && r3?.proposals == clean?.proposals)
         }
+        // 8b. CPU-evidence gating with more than one voter (S-452).
+        for (name, ok) in await gatingChecks() { check(name, ok) }
+
         // 9. Transports
         if let options {
             for (name, ok) in await transportChecks(options: options, fx: fx, replies: replies, photo: photo, pages: pages) {
@@ -963,6 +966,56 @@ enum SegmentationEngineTestDriver {
         check("claude: run in a temp dir holding page-0008…0010.jpg, prompt on stdin, the voter's model (got \(got ?? "nil"))",
               got == "3 PROMPT claude-sonnet-5-5")
         try? fm.removeItem(at: fake)
+        return out
+    }
+
+    /// S-452: seven pages with consecutive folios, so [0,4) and [3,7) wait behind [0,7). The first voter is sure of
+    /// every gap and the second calls gap 1 new, so [0,4) is asked of both and each gap in it is judged as without gating.
+    private static func gatingChecks() async -> [(String, Bool)] {
+        var out: [(String, Bool)] = []
+        let pages = (1...7).map { PageInput(jpeg: Data(), text: "\($0)\nMinutes of the meeting") }
+        let photo: [PhotoKind?] = Array(repeating: nil, count: 7)
+        func voter(_ name: String) -> WindowVoter {
+            WindowVoter(name: name, provider: .anthropic, modelID: name, thinkingLevel: nil, prompt: .w1)
+        }
+        func reply(_ window: Range<Int>, new: [Int: Double] = [:]) -> String {
+            let kinds = window.map { #"{"page":\#($0 + 1),"kind":"document"}"# }
+            let votes = window.dropLast().map { gap in
+                #"{"between":[\#(gap + 1),\#(gap + 2)],"decision":"\#(new[gap] == nil ? "continue" : "new")","confidence":\#(new[gap] ?? 0.99)}"#
+            }
+            return #"{"pages":[\#(kinds.joined(separator: ","))],"boundaries":[\#(votes.joined(separator: ","))]}"#
+        }
+        let replies = [
+            FakeTransport.key("A", 0, 7): reply(0..<7), FakeTransport.key("B", 0, 7): reply(0..<7, new: [1: 0.95]),
+            FakeTransport.key("A", 0, 4): reply(0..<4, new: [1: 1.0]), FakeTransport.key("B", 0, 4): reply(0..<4, new: [1: 0.95]),
+            FakeTransport.key("A", 3, 7): reply(3..<7), FakeTransport.key("B", 3, 7): reply(3..<7)
+        ]
+        for rule in [WindowCombineRule.disagreement, .mean] {
+            let spec = ApproachSpec(voters: [voter("A"), voter("B")], rule: rule, level: 0.85, windowPages: 7,
+                                    windowStride: 3, thumbnailLongEdgePx: 1600, ocrTextChars: 2500)
+            let plain = try? await WindowSegmenter.instant(FakeTransport(replies: replies))
+                .segment(pages: pages, photoKinds: photo, approach: spec)
+            let fake = FakeTransport(replies: replies)
+            var gated = WindowSegmenter.instant(fake)
+            gated.shadowGatingEnabled = true
+            let run = try? await gated.segment(pages: pages, photoKinds: photo, approach: spec)
+            func gap1(_ r: WindowSegmentation?) -> String {
+                r.map { let p = $0.proposals[1]; return "\(p.decision.rawValue) \(p.confidence) flagged=\(p.flagged)" } ?? "none"
+            }
+            out.append(("S-452 \(rule.rawValue): a window one voter needs is asked of every voter, as without gating "
+                            + "(\(gap1(run)); without \(gap1(plain)))",
+                        run != nil && run?.proposals.prefix(3) == plain?.proposals.prefix(3)
+                            && fake.calls[FakeTransport.key("A", 0, 4)] == 1 && fake.calls[FakeTransport.key("A", 3, 7)] == nil))
+            guard let run, let first = run.shadowTelemetry else { continue }
+            let again = FakeTransport(replies: replies)
+            var resumed = WindowSegmenter.instant(again)
+            resumed.shadowGatingEnabled = true
+            let second = try? await resumed.segment(pages: pages, photoKinds: photo, approach: spec, answered: run.answered)
+            let kept = second?.shadowTelemetry
+            out.append(("S-452 \(rule.rawValue): a resumed run counts the promoted windows it already has "
+                            + "(\(first.promotedWindows), then \(kept?.promotedWindows ?? -1))",
+                        again.totalCalls == 0 && first.promotedWindows == 2 && first.skippedShadowWindows == 2 && kept == first))
+        }
         return out
     }
 
