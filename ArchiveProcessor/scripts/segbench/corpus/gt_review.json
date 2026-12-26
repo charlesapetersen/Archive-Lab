@@ -481,6 +481,7 @@
     "n413_es_calamba_hacienda_1888.py": "d91635b82288bfed33af5844fbeaf11fc988131a6e137dc43eda5120c6f30fba",
     "n414_el_skokos_1888_tables.py": "4a64ecea091e8bd0f04938c4f8b441762d0a5f4336a18f8b01ef7ff3235a345c",
     "n415_it_baretti_newspapers_wikisource.py": "4fc75ad71e81bc93bb0740cfb17038c3c3520335ac3feb0a9ddb2c4ff7d14fd1",
+    "n416_en_colnett_1798_microfiche.py": "e481755a47800d2d70ecad7a0a46f0049bb3c85330fabfe0477c537df3b6b045",
     "n417_it_lecco_brigata_1945.py": "dc1008d2a19b273edc7f433e873a3faed0d56835fed5e6399efb174fcc72f25e",
     "n41_amharic_gondar.py": "868c0917c9a0fc368fff25fd172749c48961f9d2d131842b9f5e4f383a9c0484",
     "n42_kilpatrick_cherokee.py": "60dc262c05cef2fe15f4d9c4e5904d7e952cfe91de3b397a500104a81c2e13f0",
@@ -5240,14 +5241,23 @@
       "sha256": "3686964167987c76860353d753b811ede0a68487e4e809fb32489d22f8b4fd34",
       "url_field": "reference_url"
     },
+    "N416": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "notes": "12 visually inspected degraded 18th-century English CIHM 33242 microfiche pages (DjVu pp. 36, 40, 68, 76, 80, 84, 106, 114, 120, 136, 144, 160; book pp. 6-130; 14,812 chars, 412 literal diplomatic long-s chars) from James Colnett, A Voyage to the South Atlantic and round Cape Horn into the Pacific Ocean (London: W. Bennett, 1798; Public Domain; raw DjVu 9,379,869 B, SHA-256 6764181f286575de2a840c1cd9af55752f965b894ddfcd329210965ef799bee7). Authentic Cat 2 microfiche degradation: thick black outer borders, adjacent page edge bleed, spine shadow, dust specks, broken 18c serifs, and severe local dropout/washout (notably book p. 46). Clean CHURRO-DS cbeaba69 audit (0 metadata/passage/exact/held-out/intradraw hits).",
+      "publisher": "English Wikisource ProofreadPage (CC BY-SA 4.0; scans: CIHM 33242 microfiche via Wikimedia Commons / Internet Archive, Public Domain)",
+      "review_evidence": "All 12 pages visually inspected at 1800px lossless PNG (unclipped, single-column secular prose, genuine microfiche frame borders and speckle; severe local washout on p076/book p.46). Every page's Wikisource q3/q4 transcription checked word-for-word against the scan with 10 pixel-verified micro-fixes in n416_en_colnett_1798_microfiche.py (enquire, fulfil, ALL-CAPS Chapter V subheading, cream-coloured, punctuation, harbour, Rocka Partida, unfavourable, well up, o'clock). Byte-for-byte reproducible staging (stage_a == stage_b, source-pairs.jsonl SHA-256 6968880631634f847b7fcd914a98f81b1623d4e3dfaa8f13c54d826bb29f5267). Clean CHURRO-DS cbeaba69 audit (N416-churro-audit.json, 107 shards / 99,491 rows / 5,943 English records, 66.8 MB peak RSS): 0 metadata/text/passage/exact/held-out/intradraw/manifest matches.",
+      "sha256": "17adebd22f423f529a00f5e6c134f602c9982f375d2d292c3fc84b90910acb0c",
+      "url_field": "reference_url"
+    },
     "N417": {
       "gt_origin": "external-human-verified",
       "host": "commons.wikimedia.org",
       "note": "11 pure Italian archival typescript pages (418 lines, 21,881 chars; 1945–1946) from Garibaldi Mauri (dir.), Relazione sull'attività partigiana della 3a Brigata Lecco (PSIUP Lecco letterhead, draft plain-sheet typescript, CLN Oliveto Lario green-ink carbon copy, faded-ribbon carbon retyping; excludes handwritten pp. 7 & 9 and sparse 6-line p. 5). Public Domain (Fondazione Giangiacomo Feltrinelli via Wikimedia Commons). Diplomatic line-for-line transcription visually verified directly against each 150-dpi rendered JPEG and cross-checked with Italian Wikisource pages (correcting Wikisource OCR typos). Clean CHURRO-DS cbeaba69 audit (0 metadata, 0/855 passage, 0/99,491 image SHA-256, 0/25,740 held-out perceptual, 0/55 intradraw, 0 dup).",
       "publisher": "Fondazione Giangiacomo Feltrinelli (via Wikimedia Commons / Italian Wikisource)",
+      "script_sha256": "dc1008d2a19b273edc7f433e873a3faed0d56835fed5e6399efb174fcc72f25e",
       "sha256": "3f436de86cca346e2abf38f90abf32c183719993c61fb448d30172665580c466",
-      "url_field": "item_url",
-      "script_sha256": "dc1008d2a19b273edc7f433e873a3faed0d56835fed5e6399efb174fcc72f25e"
+      "url_field": "item_url"
     },
     "N42": {
       "gt_origin": "external-human-verified",
