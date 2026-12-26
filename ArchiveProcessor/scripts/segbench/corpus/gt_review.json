@@ -600,7 +600,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n425_ja_onishi_1905_tables.py": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5816,6 +5817,16 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "N425": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ja.wikisource.org",
+      "notes": "Public domain (PD-old on Wikimedia Commons) Onishi Hajime (大西祝), 大西博士全集 第4卷 / 西洋哲學史 下卷 (Tokyo, Keiseisha Shoten, 1905; File:Onishihakushizenshu04.djvu, 706 pp., 2144x3424, 28,759,436 B, SHA-1 24554a3b42783e9ddd7ab074642ca269a341445e, publish_image=false). Appendix 2-column bilingual Japanese-European/Polytonic Greek philosophical terminology equivalent tables (用語和原對譯表). Japanese Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pages (DjVu pp. 670, 671, 673, 675, 677, 678, 679, 681, 682, 683, 689, 693; 340 rows, 650 cells, 340 lines, 7,407 chars). Includes structured tables.json sidecar (SHA-256: fa51c35e3b69709d1f244a91458bb92af22dfbc767971c65420e8d377f75dabb) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Jpan cluster, distinct genre from N331).",
+      "publisher": "Keiseisha Shoten (警醒社書店), Tokyo, 1905 (PD-old on Commons; q=3 on Japanese Wikisource)",
+      "review_evidence": "Twelve visually inspected Meiji bilingual glossary table pages (DjVu pp. 670, 671, 673, 675, 677-679, 681-683, 689, 693; 340 rows, 650 cells, 7,407 chars; ja.wikisource.org q=3). Zero leaked wiki/XML/HTML markup; visually verified scan-vs-wikisource corrections documented in builder (p.670 Sufficientis, p.673 necessary/Idee, p.678 rationalis, p.689 κάταρσις/擅制政治/ὕλη, p.693 κάος/ὀριγαρχία/intelligibles). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 2,846 Japanese records, fast index, 256.64 MB peak RSS): 0 metadata hits, 14 unrelated European/Latin text hits, 0/245 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
+      "script_sha256": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
+      "sha256": "e20c5a0f009773947c2945d5cc7d0d877de71e06e64670217afc848436dec97c",
+      "url_field": "item_url"
     }
   }
 }
