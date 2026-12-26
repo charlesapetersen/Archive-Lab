@@ -478,6 +478,61 @@ def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     cands_path = pack_dir / "candidates.json"
     cands = json.loads(cands_path.read_text(encoding="utf-8"))
 
+    # Remote code that does not load under Colab's transformers 5, patched in a copy of the snapshot
+    # (mirrors sherlock/weekly-vllm/weekly_vllm.py PROCESSOR_PATCHES). bandit-ocr's DotsVLProcessor lists
+    # video_processor in its signature but never passes it on, which transformers 5 refuses.
+    processor_patches = {
+        "bandit-ocr": (
+            "configuration_dots.py",
+            "image_processor=None, tokenizer=None, video_processor=None, chat_template=None",
+            "image_processor=None, tokenizer=None, chat_template=None",
+        )
+    }
+
+    def _patch_and_ready_snapshot(key: str, ext_dir: Path) -> None:
+        name, old, new = processor_patches[key]
+        rec_path = ext_dir / key / "prepared.json"
+        if not rec_path.is_file():
+            raise RuntimeError(f"missing prepared.json for {key}: {rec_path}")
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        if rec.get("state") != "ready" or not rec.get("snapshot"):
+            raise RuntimeError(f"{key} not ready before processor patch: state={rec.get('state')} {rec.get('reason', '')[:240]}")
+        snap = Path(rec["snapshot"])
+        dest = ext_dir / key / "snapshot-patched"
+        src_file = snap / name
+        text = src_file.read_text(encoding="utf-8")
+        if text.count(old) == 1:
+            if dest.exists():
+                shutil.rmtree(dest)
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in snap.iterdir():
+                link = dest / f.name
+                if f.name != name and not link.exists():
+                    link.symlink_to(f.resolve())
+            (dest / name).write_text(text.replace(old, new), encoding="utf-8")
+            rec["snapshot"] = str(dest)
+            rec["processor_patch"] = name
+        elif new not in text:
+            raise RuntimeError(f"{key}: {name} no longer matches processor patch")
+        from transformers import AutoProcessor  # noqa: PLC0415
+
+        AutoProcessor.from_pretrained(
+            rec["snapshot"],
+            local_files_only=True,
+            trust_remote_code=bool((rec.get("vllm") or {}).get("trust_remote_code")),
+        )
+        rec_path.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+        print(f"Applied processor patch to {key}: {rec['snapshot']}", flush=True)
+
+    patched_keys = [c["key"] for c in cands if c.get("key") in processor_patches]
+    prep_cands_path = cands_path
+    if patched_keys:
+        prep_cands_path = ext_root / "candidates.unchecked.json"
+        prep_cands_path.write_text(
+            json.dumps([dict(c, check_processor=False) if c.get("key") in processor_patches else c for c in cands]),
+            encoding="utf-8",
+        )
+
     env = os.environ.copy()
     env["PYTHONPATH"] = str(runners) + (":" + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
 
@@ -526,11 +581,14 @@ def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     failed: list[str] = []
     try:
         rc_prep = _stream_cmd(
-            [sys.executable, "-u", str(runners / "colab_prepare.py"), str(cands_path), str(ext_root)],
+            [sys.executable, "-u", str(runners / "colab_prepare.py"), str(prep_cands_path), str(ext_root)],
             cmd_env=env,
         )
         if rc_prep != 0:
             raise RuntimeError(f"colab_prepare.py failed with rc={rc_prep}")
+
+        for key in patched_keys:
+            _patch_and_ready_snapshot(key, ext_root)
 
         for entry in cands:
             key = entry["key"]
@@ -547,9 +605,13 @@ def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
             if rc != 0:
                 failed.append(key)
     finally:
-        # Remove symlink before results tar so download never ships absolute symlinks.
+        # Remove symlink and patched snapshot symlinks before results tar so download never ships absolute symlinks.
         if dst_images.is_symlink():
             dst_images.unlink()
+        for key in patched_keys:
+            pdest = ext_root / key / "snapshot-patched"
+            if pdest.exists():
+                shutil.rmtree(pdest)
 
     final_state = "FAILED" if failed else "COMPLETED"
     status_path.write_text(
