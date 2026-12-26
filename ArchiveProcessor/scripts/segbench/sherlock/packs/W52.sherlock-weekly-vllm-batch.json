@@ -1,7 +1,7 @@
 {
   "tag": "W52.sherlock-weekly-vllm-batch",
-  "pack": "sherlock-weekly-vllm-20261224b",
-  "mac": "artifacts/sherlock-weekly-vllm-20261224b",
+  "pack": "sherlock-weekly-vllm-20261225",
+  "mac": "artifacts/sherlock-weekly-vllm-20261225",
   "dtn": true,
   "submit": "support/sherlock/weekly-vllm/submit.sh",
   "jobs": 3,
@@ -16,13 +16,13 @@
     }
   ],
   "creates": [
-    "$FS_ROOT/sherlock-weekly-vllm-20261224b",
-    "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224b"
+    "$FS_ROOT/sherlock-weekly-vllm-20261225",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261225"
   ],
-  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224b",
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261225",
   "collect": [
-    "$FS_ROOT/sherlock-weekly-vllm-20261224b/jobs.tsv",
-    "$FS_ROOT/sherlock-weekly-vllm-20261224b/logs"
+    "$FS_ROOT/sherlock-weekly-vllm-20261225/jobs.tsv",
+    "$FS_ROOT/sherlock-weekly-vllm-20261225/logs"
   ],
-  "release": "results fetched: run weekly_vllm.py import on the bundle, then score under W52.bench-lang-script-expand (Sherlock L40S runtime) and W52.ovis-max-pixels-retry-capped; the weekly item stays open"
+  "release": "results fetched: run weekly_vllm.py import on the bundle, then score under W52.bench-lang-script-expand (Sherlock L40S runtime); the weekly item stays open"
 }
