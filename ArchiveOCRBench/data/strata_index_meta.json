@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 597,
-    "tier1_strata": 371,
-    "clusters_total": 1794,
-    "pages_total": 13242,
+    "strata_total": 599,
+    "tier1_strata": 372,
+    "clusters_total": 1796,
+    "pages_total": 13266,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -183,26 +183,26 @@
       "he|Hebr"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 169,
+      "1_historical_print_complex_layout": 170,
       "2_degraded_microfilm": 53,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 190,
       "5_pre_modern_paleography": 474,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 546,
+      "excluded_atlas_only": 547,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
-      "eligible": 976,
-      "excluded": 546,
+      "eligible": 977,
+      "excluded": 547,
       "pending": 272
     },
     "by_convention_flags_status": {
-      "pending_audit": 1794
+      "pending_audit": 1796
     },
     "by_difficulty_rating": {
-      "pending": 1794
+      "pending": 1796
     }
   },
   "strata": {
@@ -5997,6 +5997,15 @@
         "N421:it-leopardi-virtu-1811"
       ]
     },
+    "N422": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N422:wikisource-la-piso-historia-natur-a4e619"
+      ]
+    },
     "N423": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -6013,6 +6022,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N424:wikisource-la-ribbeck-1897-teubner"
+      ]
+    },
+    "N425": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N425:ja-onishi-1905-tables"
       ]
     },
     "N44": {
@@ -55992,6 +56010,39 @@
       ],
       "fineweb2_below_100m": false
     },
+    "N422:wikisource-la-piso-historia-natur-a4e619": {
+      "source_cluster_id": "N422:wikisource-la-piso-historia-natur-a4e619",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1648)."
+      },
+      "stratum": "N422",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
     "N423:fr-manifeste-1847-microfiche": {
       "source_cluster_id": "N423:fr-manifeste-1847-microfiche",
       "category": "2_degraded_microfilm",
@@ -56055,6 +56106,39 @@
       "lang_script_family": "lat_Latn",
       "fineweb2_pairs": [
         "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N425:ja-onishi-1905-tables": {
+      "source_cluster_id": "N425:ja-onishi-1905-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N425",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
       ],
       "fineweb2_below_100m": false
     },
