@@ -2369,8 +2369,10 @@
             "format_note": "newspaper",
             "script": "Latn",
             "period": "1900–1965",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N415"
+            ],
+            "status_hint": "covered",
             "lead": "Biblioteca Digitale / Emeroteca / BNCR",
             "notes": "",
             "live_tries": [
@@ -22076,6 +22078,13 @@
       "language_name": "Greek",
       "script": "Grek",
       "note": "First Greek (Grek) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): 12 proofread/validated pages (3 q=4, 9 q=3; 15 tables, 369 rows, 2010 cells, 20899 chars, 404 lines) from Konstantinos F. Skokos, Imerologion Skokou (Year G', 1888, Athens; Public Domain scans on Wikimedia Commons; dual-calendar N./P. registers, 17-column Iliodromion solar ephemeris matrix, Selinodromion lunar phases, world-cities meridian time-difference table, Paschalion, royal holidays). CHURRO-DS cbeaba69 clean (0 metadata/text/passage/exact/held-out hits). Includes tables.json sidecar."
+    },
+    "N415": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "slot_id": "it-type-20c-newspaper",
+      "note": "12 inner broadsheet pages (4-column, 248,779 chars, 930 non-empty lines/paragraphs) from Piero Gobetti's Il Baretti (Torino, 1924–1926): 4 issues across 3 years (1924-12-23 pp. 2–4, 1925-01-15 pp. 2–4, 1925-01-31 p. 2, 1926-01-01 pp. 2–6). Public Domain DjVu scans from Erasmo.it via Wikimedia Commons paired with double-human-proofread it.wikisource.org ProofreadPage quality=4 (SAL) text."
     }
   },
   "updated_date": "2026-12-25",
