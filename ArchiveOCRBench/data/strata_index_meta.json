@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 585,
-    "tier1_strata": 366,
-    "clusters_total": 1764,
-    "pages_total": 13100,
+    "strata_total": 590,
+    "tier1_strata": 367,
+    "clusters_total": 1772,
+    "pages_total": 13159,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,25 +184,25 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 169,
-      "2_degraded_microfilm": 50,
+      "2_degraded_microfilm": 51,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 190,
       "5_pre_modern_paleography": 457,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 536,
+      "excluded_atlas_only": 543,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
       "eligible": 959,
-      "excluded": 536,
-      "pending": 269
+      "excluded": 543,
+      "pending": 270
     },
     "by_convention_flags_status": {
-      "pending_audit": 1764
+      "pending_audit": 1772
     },
     "by_difficulty_rating": {
-      "pending": 1764
+      "pending": 1772
     }
   },
   "strata": {
@@ -5851,6 +5851,54 @@
         "N411:ta-sivagangai-1997-tables"
       ]
     },
+    "N412": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N412:it-mazzini-doveri-1860"
+      ]
+    },
+    "N413": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N413:es-calamba-hacienda-1888"
+      ]
+    },
+    "N414": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N414:el-skokos-1888-tables"
+      ]
+    },
+    "N415": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 4,
+      "source_cluster_ids": [
+        "N415:n415-il-baretti-1924-i-1",
+        "N415:n415-il-baretti-1925-ii-1",
+        "N415:n415-il-baretti-1925-ii-2",
+        "N415:n415-il-baretti-1926-iii-1"
+      ]
+    },
+    "N417": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N417:it-lecco-brigata-1945"
+      ]
+    },
     "N42": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -6648,18 +6696,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "N415": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 12,
-      "cluster_count": 4,
-      "source_cluster_ids": [
-        "N415:il-baretti-1924-i-1",
-        "N415:il-baretti-1925-ii-1",
-        "N415:il-baretti-1925-ii-2",
-        "N415:il-baretti-1926-iii-1"
       ]
     }
   },
@@ -53963,6 +53999,270 @@
       "unmapped_language_scripts": [
         "Tamil|Taml"
       ]
+    },
+    "N412:it-mazzini-doveri-1860": {
+      "source_cluster_id": "N412:it-mazzini-doveri-1860",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N412",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N413:es-calamba-hacienda-1888": {
+      "source_cluster_id": "N413:es-calamba-hacienda-1888",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N413",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N414:el-skokos-1888-tables": {
+      "source_cluster_id": "N414:el-skokos-1888-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N414",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N415:n415-il-baretti-1924-i-1": {
+      "source_cluster_id": "N415:n415-il-baretti-1924-i-1",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N415",
+      "gt_tier": "Tier 2",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N415:n415-il-baretti-1925-ii-1": {
+      "source_cluster_id": "N415:n415-il-baretti-1925-ii-1",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N415",
+      "gt_tier": "Tier 2",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N415:n415-il-baretti-1925-ii-2": {
+      "source_cluster_id": "N415:n415-il-baretti-1925-ii-2",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N415",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N415:n415-il-baretti-1926-iii-1": {
+      "source_cluster_id": "N415:n415-il-baretti-1926-iii-1",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N415",
+      "gt_tier": "Tier 2",
+      "page_count": 5,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N417:it-lecco-brigata-1945": {
+      "source_cluster_id": "N417:it-lecco-brigata-1945",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N417",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N42:gd1": {
       "source_cluster_id": "N42:gd1",
