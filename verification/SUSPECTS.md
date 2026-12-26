@@ -5457,9 +5457,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift:432-474,687-727` (`parseFlowList`, `needsQuoting`, `needsQuotingInFlow`, `quoteFlowElement`, `emitFlowList`).
 - **Would confirm it:** round-trip an `Item` with `tags = ["a\n---\nbody", "important"]`, `roundup = true` through `FrontMatterCodec.decode(FrontMatterCodec.encode(item))` and observe `tags` becomes `["[\"a"]`, `roundup` becomes `false`, and `trailingBodyRaw` receives the truncated front-matter tail.
 - **Would clear it:** check `BlockParser.containsLineTerminator` in `needsQuoting`/`quoteFlowElement`, escape `\r`/`\n` in `quoteFlowElement`, and decode `\r`/`\n` in `parseFlowList` so round-trip preserves exact tags and front matter.
-- **Status:** `open` — queued as `W50.beta5-h-s457-frontmatter-flow-injection` `(agent: !gemini)` (S1).
+- **Status:** `fixed` — `W50.beta5-h-s457-frontmatter-flow-injection` (2026-12-26).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-skimmed-core (Gemini Helium, Medium) — raised (S1; verified directly at `d3a7a9128`).
+  - 2026-12-26 W50.beta5-h-s457-frontmatter-flow-injection (Claude Sonnet 5.6) — confirmed failing-first on unpatched code and fixed.
 
 ### S-458 · `FrontMatterCodec.parseZoteroBlock` silently drops first-line unknown keys, partial entries, and entries after a blank line
 

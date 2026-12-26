@@ -430,35 +430,46 @@ public enum FrontMatterCodec {
     }
 
     private static func parseFlowList(_ value: String) -> [String]? {
-        let t = value.trimmingCharacters(in: .whitespaces)
-        guard t.hasPrefix("[") && t.hasSuffix("]") else { return nil }
-        let inner = String(t.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)
+        // Scalars, not `Character`s: a combining mark would otherwise fuse with a quote, comma or escape.
+        let t = value.trimmingCharacters(in: .whitespaces).unicodeScalars
+        guard t.first == "[", t.last == "]" else { return nil }
+        let inner = String(String.UnicodeScalarView(t.dropFirst().dropLast()))
+            .trimmingCharacters(in: .whitespaces)
         if inner.isEmpty { return [] }
 
         var elements: [String] = []
-        var current = ""
-        // Length of `current` up to its last character read inside quotes: only whitespace OUTSIDE
+        var current: [Unicode.Scalar] = []
+        // Length of `current` up to its last scalar read inside quotes: only whitespace OUTSIDE
         // the quotes is trimmed, so a quoted element keeps an edge space (`" Draft"`; W40.e7 N11).
         var keptLength = 0
         var inDouble = false
         var inSingle = false
         var escape = false
 
-        func isSpace(_ c: Character) -> Bool { c.unicodeScalars.allSatisfy(CharacterSet.whitespaces.contains) }
+        func isSpace(_ c: Unicode.Scalar) -> Bool { CharacterSet.whitespaces.contains(c) }
         func finish() -> String {
             var s = current
             while s.count > keptLength, let c = s.last, isSpace(c) { s.removeLast() }
-            return s
+            return String(String.UnicodeScalarView(s))
         }
 
-        for ch in inner {
-            if escape { current.append(ch); keptLength = current.count; escape = false; continue }
+        for ch in inner.unicodeScalars {
+            if escape {
+                switch ch {
+                case "n": current.append("\n")
+                case "r": current.append("\r")
+                default: current.append(ch)
+                }
+                keptLength = current.count
+                escape = false
+                continue
+            }
             if ch == "\\" && inDouble { escape = true; continue }
             if ch == "\"" && !inSingle { inDouble.toggle(); continue }
             if ch == "'" && !inDouble { inSingle.toggle(); continue }
             if ch == "," && !inDouble && !inSingle {
                 elements.append(finish())
-                current = ""
+                current = []
                 keptLength = 0
                 continue
             }
@@ -666,16 +677,17 @@ public enum FrontMatterCodec {
     }
 
     public static func quoteScalar(_ s: String) -> String {
-        if needsQuoting(s) || BlockParser.containsLineTerminator(s) {
-            // The front-matter parser reads one physical line per field.
-            let escaped = s
-                .replacingOccurrences(of: "\\", with: "\\\\", options: .literal)
-                .replacingOccurrences(of: "\"", with: "\\\"", options: .literal)
-                .replacingOccurrences(of: "\r", with: "\\r", options: .literal)
-                .replacingOccurrences(of: "\n", with: "\\n", options: .literal)
-            return "\"\(escaped)\""
-        }
-        return s
+        needsQuoting(s) ? doubleQuoted(s) : s
+    }
+
+    /// The front-matter parser reads one physical line per field, so terminators are escaped.
+    private static func doubleQuoted(_ s: String) -> String {
+        let escaped = s
+            .replacingOccurrences(of: "\\", with: "\\\\", options: .literal)
+            .replacingOccurrences(of: "\"", with: "\\\"", options: .literal)
+            .replacingOccurrences(of: "\r", with: "\\r", options: .literal)
+            .replacingOccurrences(of: "\n", with: "\\n", options: .literal)
+        return "\"\(escaped)\""
     }
 
     private static let yamlLiterals: Set<String> = [
@@ -696,30 +708,22 @@ public enum FrontMatterCodec {
         // character such as NBSP), so any of those at an edge is quoted to survive the round-trip.
         if let head = s.unicodeScalars.first, let tail = s.unicodeScalars.last,
            CharacterSet.whitespaces.contains(head) || CharacterSet.whitespaces.contains(tail) { return true }
-        if s.contains(": ") || s.contains(" #") || s.contains("\n") { return true }
+        if s.contains(": ") || s.contains(" #") || BlockParser.containsLineTerminator(s) { return true }
         return false
     }
 
     private static func needsQuotingInFlow(_ s: String) -> Bool {
         if needsQuoting(s) { return true }
-        if s.contains(",") || s.contains("[") || s.contains("]") { return true }
         // A quote char anywhere in an UNquoted flow element is treated as a delimiter by
         // `parseFlowList` (it toggles in-single/in-double state mid-stream), which drops a
         // single-quote (e.g. a tag "O'Brien" → "OBrien") or merges elements across a stray
         // double-quote. Double-quoting the element (quoteFlowElement escapes `\` and `"`) makes
         // the parser treat both quote kinds as literal content. (Found by NotesFrontMatterTests fuzz.)
-        if s.contains("\"") || s.contains("'") { return true }
-        return false
+        return s.unicodeScalars.contains { ",[]\"'".unicodeScalars.contains($0) }
     }
 
     private static func quoteFlowElement(_ s: String) -> String {
-        if needsQuotingInFlow(s) {
-            let escaped = s
-                .replacingOccurrences(of: "\\", with: "\\\\")
-                .replacingOccurrences(of: "\"", with: "\\\"")
-            return "\"\(escaped)\""
-        }
-        return s
+        needsQuotingInFlow(s) ? doubleQuoted(s) : s
     }
 
     private static func emitFlowList(_ items: [String]) -> String {

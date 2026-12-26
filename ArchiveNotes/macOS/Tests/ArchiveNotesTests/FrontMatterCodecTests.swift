@@ -36,6 +36,26 @@ final class FrontMatterCodecTests: XCTestCase {
         }
     }
 
+    // MARK: - Line terminators in flow-list tags (S-457)
+
+    func testTagsWithLineTerminatorsRoundTripWithoutInjectingFrontMatter() throws {
+        let hostile = [
+            "a\n---\nbody", "x\nroundup: true", "lone\rreturn", "crlf\r\ninside",
+            "\nleading", "trailing\n", "\r", "literal\\n", "slash\\\nbreak", "quo\"te\nd, [x]",
+            "a\n\u{0301}b", "a\r\u{0301}b", "a,\"\u{0301}b", "\u{0301},b", "\u{0301}lead", "a]\u{0301}",
+        ]
+        for tag in hostile {
+            var item = try FrontMatterCodec.decode(canonicalFixture)
+            item.tags = [tag, "important"]
+            item.roundup = false
+            let encoded = FrontMatterCodec.encode(item)
+            let decoded = try FrontMatterCodec.decode(encoded)
+            XCTAssertEqual(decoded.tags, item.tags, "tag: \(tag.debugDescription)")
+            XCTAssertEqual(decoded, item, "tag: \(tag.debugDescription)")
+            XCTAssertEqual(FrontMatterCodec.encode(decoded), encoded, "tag: \(tag.debugDescription)")
+        }
+    }
+
     // MARK: - Fixtures
 
     /// The canonical §5 example (note with zotero + two blocks).
