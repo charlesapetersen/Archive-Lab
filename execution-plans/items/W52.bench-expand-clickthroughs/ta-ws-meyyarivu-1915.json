@@ -5,13 +5,13 @@
   "title": "1915 மெய்யறிவு, வ.உ.சி. (Wikisource L4)",
   "url": "https://ta.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "33.7 MB PDF (112p) + 25 q4 validated wikitext pp downloaded.",
+  "notes": "33.7 MB PDF (112p) + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-4 (lease 3ae7d3438d96): (1) stale/non-existent slot ta-type-20c-news — all three Tamil type slots in bench_coverage_plan.json are already covered (ta-type-bilingual [N20, 1840 bilingual vocab], ta-type-monolingual [N223, 1921 Madras Aquarium book], ta-type-20c-periodical [N224, 1944-1948 Dravida Nadu weekly]), and all three open Tamil slots are handwriting (ta-hw-palm-leaf, ta-hw-vatteluttu-grantha, ta-hw-paper-19c-20c); (2) OCR-artifact wikitext despite level=4 tags (9/25 pages contain raw '____' horizontal-rule artifacts; sampled errors include 'பெய்யதீவு' for 'மெய்யறிவு', 'உகத்துப்' for 'உலகத்துப்', 'கற்சத்' for 'கற்கத்', 'பிரிகிலை' for 'பிரிநிலை', 'மெய்க்கிலை' for 'மெய்ந்நிலை', 'இந்தின்ற' for 'நிற்கின்ற', stray ':----'/';----').",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (33.8 MB), 112 PDF pp. (112 pp. w/ 112 imgs), 0 img files, 30,270 text chars [Tamil 83% (13,975), Latin 17% (2,773), Devanagari 0% (4)]."
+    "summary": "Dropped: stale slot ta-type-20c-news (all Tamil type slots already covered by N20/N223/N224; only handwriting slots open) and uncorrected OCR-artifact wikitext despite level=4 tags (9/25 pp with '____' rules and obvious Tamil OCR misreads)."
   }
 }
