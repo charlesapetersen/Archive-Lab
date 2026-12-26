@@ -765,4 +765,64 @@ final class FrontMatterCodecTests: XCTestCase {
             XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(saved)), saved, block)
         }
     }
+
+    // MARK: - Other block values and comment-only tags header (S-468)
+
+    func testUnknownKeyKeepsUnindentedListAndWhitespaceSeparatedLines() throws {
+        for block in [
+            "aliases:\n- one\n\n- two\n# aside\n- three",
+            "aliases:\n  - one\n   \n  - two",
+            "notes_raw: |\n  para 1\n   \n  para 2\n",
+            "notes_raw: |+\n  a\n    \n",
+        ] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            let saved = FrontMatterCodec.encode(item)
+            XCTAssertTrue(saved.contains("\n\(block)\n"), "block:\n\(block)\n---\nsaved:\n\(saved)")
+            XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(saved)), saved, block)
+        }
+        // Trailing indented whitespace right before the closing fence (end of front matter).
+        let atEnd = "---\nschema: 1\nid: 00000000-0000-0000-0000-00000000000d\nkind: note\ntitle: t\n"
+            + "roundup: false\ncreated: 2026-01-01T00:00:00Z\nmodified: 2026-01-01T00:00:00Z\n"
+            + "notes_raw: |+\n  a\n    \n\n---\n"
+        let endItem = try FrontMatterCodec.decode(atEnd)
+        let endSaved = FrontMatterCodec.encode(endItem)
+        XCTAssertTrue(endSaved.contains("\nnotes_raw: |+\n  a\n    \n\n---\n"), endSaved)
+        XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(endSaved)), endSaved)
+    }
+
+    func testInlineZoteroKeepsUnindentedListAndCommentSeparatedLines() throws {
+        for block in [
+            "zotero: !!seq\n- selectLink: zotero://select/library/items/ABCD1234\n  itemKey: ABCD1234",
+            "zotero: [\n  {itemKey: A},\n# aside\n  {itemKey: B}\n  ]",
+        ] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            let saved = FrontMatterCodec.encode(item)
+            XCTAssertTrue(saved.contains("\n\(block)\n"), "block:\n\(block)\n---\nsaved:\n\(saved)")
+            XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(saved)), saved, block)
+        }
+    }
+
+    func testUnreadableRelatedAndDisplayCalendarKeepBlockLinesAcrossBlankLines() throws {
+        for block in [
+            "related:\n  - 00000000-0000-0000-0000-000000000010\n\n  - 00000000-0000-0000-0000-000000000011",
+            "related:\n- a\n\n- b",
+            "display_calendar:\n  future: one\n\n  other: two",
+            "display_calendar:\n- a\n# aside\n- b",
+        ] {
+            let item = try FrontMatterCodec.decode(blockListNote(block))
+            let saved = FrontMatterCodec.encode(item)
+            XCTAssertTrue(saved.contains("\n\(block)\n"), "block:\n\(block)\n---\nsaved:\n\(saved)")
+            XCTAssertEqual(FrontMatterCodec.encode(try FrontMatterCodec.decode(saved)), saved, block)
+        }
+    }
+
+    func testCommentOnlyTagsHeaderParsesBlockListBelow() throws {
+        let block = "tags:  # comment\n  - alpha\n\n  - beta"
+        let item = try FrontMatterCodec.decode(blockListNote(block))
+        XCTAssertEqual(item.tags, ["alpha", "beta"])
+        XCTAssertEqual(try FrontMatterCodec.decode(FrontMatterCodec.encode(item)).tags, ["alpha", "beta"])
+
+        let emptyComment = "tags: # none"
+        XCTAssertEqual(try FrontMatterCodec.decode(blockListNote(emptyComment)).tags, [])
+    }
 }

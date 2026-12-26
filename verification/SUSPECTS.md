@@ -5584,9 +5584,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/ArchiveNotesCore/Sources/ArchiveNotesCore/Store/FrontMatterCodec.swift` (`parseFrontMatter`, `parseList`).
 - **Would confirm it:** decode, encode and compare each of those four shapes; lines missing from the output confirm it.
 - **Would clear it:** keep each value whole (`blockContinues`), and treat a comment-only value as empty.
-- **Status:** `open` — queued as `W50.beta5-h-s468-frontmatter-other-block-values` `(agent: !claude)`.
+- **Status:** `cleared` — fixed by `W50.beta5-h-s468-frontmatter-other-block-values` (2026-12-26). Regressions: `FrontMatterCodecTests`.
 - **History:**
   - 2026-12-26 W50.beta5-h-s459-frontmatter-block-blank-lines (Claude Sonnet 5.6) — raised.
+  - 2026-12-26 · Gemini Helium reproduced failing-first and fixed; cross-family Tier-2 review by Claude Sonnet 5.6 found two more gaps (trailing whitespace-only lines in unknown keys, inline `zotero:` branch), both fixed with tests.
 
 ### S-469 · VisionOCRKit accepts `qpdf` exit 3 without checking pictures
 

@@ -300,8 +300,8 @@ public enum FrontMatterCodec {
             guard knownKeys.contains(key) else {
                 var j = i + 1
                 // Empty lines can separate paragraphs or be part of a trailing `|+` value.
-                // Keep them with the indented lines up to the next unindented content.
-                while j < lines.count && (lines[j].isEmpty || isIndented(lines[j])) {
+                // Keep them with the indented lines or unindented list entries up to the next unindented content.
+                while j < lines.count && (lines[j].isEmpty || isIndented(lines[j]) || blockContinues(lines, at: j)) {
                     j += 1
                 }
                 fields.unknownKeys.append(UnknownKey(key: key, rawLines: Array(lines[i..<j])))
@@ -347,7 +347,7 @@ public enum FrontMatterCodec {
                 // as stored.
                 var rawLines = [line]
                 var j = i + 1
-                while j < lines.count && isIndented(lines[j]) {
+                while blockContinues(lines, at: j) {
                     rawLines.append(lines[j])
                     j += 1
                 }
@@ -369,7 +369,7 @@ public enum FrontMatterCodec {
 
             case relatedKey:
                 var end = i + 1
-                while end < lines.count && isIndented(lines[end]) { end += 1 }
+                while blockContinues(lines, at: end) { end += 1 }
                 if end == i + 1, let ids = parseRelatedIDs(valuePart) {
                     fields.related.append(contentsOf: ids)
                 } else {
@@ -385,7 +385,7 @@ public enum FrontMatterCodec {
             case "zotero":
                 if !valuePart.isEmpty, !valuePart.hasPrefix("#") {
                     var end = i + 1
-                    while end < lines.count && (lines[end].isEmpty || isIndented(lines[end])) { end += 1 }
+                    while end < lines.count && (lines[end].isEmpty || isIndented(lines[end]) || blockContinues(lines, at: end)) { end += 1 }
                     if valuePart != "[]" || end > i + 1 {
                         fields.unknownKeys.append(UnknownKey(key: key, rawLines: Array(lines[i..<end])))
                     }
@@ -432,7 +432,7 @@ public enum FrontMatterCodec {
         if let flow = parseFlowList(value) {
             return (flow, 1)
         }
-        if value.isEmpty {
+        if value.isEmpty || value.hasPrefix("#") {
             var items: [String] = []
             var j = idx + 1
             while blockContinues(lines, at: j) {
