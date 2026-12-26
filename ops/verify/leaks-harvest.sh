@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # leaks-harvest.sh — run a unit suite under `leaks` and fail on a leak in OUR code (W40.e2).
 #
-# USAGE:  ops/verify/leaks-harvest.sh [core|reader|notes|processor-unit|processor-core|vision-ocr ...]     (default: core reader notes)
+# USAGE:  ops/verify/leaks-harvest.sh [core|notes-core|cli|reader|notes|processor-unit|processor-core|vision-ocr ...]     (default: core reader notes)
 # ENV:    LEAKS_OUT (default /tmp/leaks-harvest), ONLY_TESTING (narrow the suite, e.g. a single class)
 # EXIT:   0 = every suite ran green with no leak of ours · 1 = a leak of ours, or a failed test run
 #         2 = could not measure (no report, the hold never appeared) — never read as clean
@@ -43,9 +43,9 @@ run_swift_pkg() {  # $1 = label, $2 = relative package path
   local only=()
   [ -n "${ONLY_TESTING:-}" ] && only=(-XCTest "$ONLY_TESTING")
   (cd "$dir" && MallocStackLogging=lite leaks -atExit -- "$(xcrun --find xctest)" ${only[@]+"${only[@]}"} "$bundle") >"$rep" 2>&1
-  grep -E "^[[:space:]]*Executed [0-9]+ tests?" "$rep" | tail -1 | sed "s/^[[:space:]]*/[leaks] $label: /"
+  grep -E "^[[:space:]]*Executed [0-9]+ tests?|Test run with [0-9]+ tests?" "$rep" | tail -2 | sed "s/^[[:space:]]*/[leaks] $label: /"
   # leaks' own exit status says only "leaks or not", so the TESTS' verdict is read from their summary.
-  if ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures" "$rep"; then
+  if grep -q "✘ Test run" "$rep" || ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures|Test run with [1-9][0-9]* tests? in [1-9][0-9]* suites? passed" "$rep"; then
     log "$label: the test run FAILED or never finished (see $rep)"; verdict 1
   fi
   classify "$label" "$rep"
@@ -123,11 +123,13 @@ suites=("$@"); [ ${#suites[@]} -gt 0 ] || suites=(core reader notes)
 for s in "${suites[@]}"; do
   case "$s" in
     core) run_core ;;
+    notes-core) run_swift_pkg notes-core packages/ArchiveNotesCore ;;
+    cli) run_swift_pkg cli packages/ArchiveSuiteCLI ;;
     processor-core) run_swift_pkg processor-core ArchiveProcessor/ProcessorCore ;;
     vision-ocr) run_swift_pkg vision-ocr packages/VisionOCRKit ;;
     processor-unit) run_processor_unit ;;
     reader|notes) run_hosted "$s" ;;
-    *) echo "unknown suite '$s' (use: core | reader | notes | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
+    *) echo "unknown suite '$s' (use: core | notes-core | cli | reader | notes | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
   esac
 done
 case "$worst" in

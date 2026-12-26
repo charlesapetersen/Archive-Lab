@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sanitizer-runs.sh — run the unit suites and the Processor drivers under Thread or Address Sanitizer (W40.e1).
 #
-# USAGE:  ops/verify/sanitizer-runs.sh <tsan|asan> [core|reader|notes|processor|processor-unit|processor-core|vision-ocr ...]   (default: core reader notes processor)
+# USAGE:  ops/verify/sanitizer-runs.sh <tsan|asan> [core|notes-core|cli|reader|notes|processor|processor-unit|processor-core|vision-ocr ...]   (default: core reader notes processor)
 # ENV:    SAN_OUT (default /tmp/sanitizer-runs), ONLY_TESTING (narrow a suite: an -only-testing id, or core's --filter),
 #         DRIVERS (space-separated driver script names, overriding the Processor list below),
 #         PROCESSOR_ASAN=1 (also run the Processor drivers with ASan)
@@ -132,11 +132,13 @@ suites=("$@"); [ ${#suites[@]} -gt 0 ] || suites=(core reader notes processor)
 for s in "${suites[@]}"; do
   case "$s" in
     core) run_core ;;
+    notes-core) run_swift_pkg notes-core packages/ArchiveNotesCore ;;
+    cli) run_swift_pkg cli packages/ArchiveSuiteCLI ;;
     processor-core) run_swift_pkg processor-core ArchiveProcessor/ProcessorCore ;;
     vision-ocr) run_swift_pkg vision-ocr packages/VisionOCRKit ;;
     reader|notes|processor-unit) run_hosted "$s" ;;
     processor) run_processor ;;
-    *) echo "unknown suite '$s' (use: core | reader | notes | processor | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
+    *) echo "unknown suite '$s' (use: core | notes-core | cli | reader | notes | processor | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
   esac
 done
 case "$worst" in
