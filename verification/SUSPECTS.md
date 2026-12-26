@@ -5404,9 +5404,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2368-2369` (`inlineRangeEndnotes` → `opensSection`).
 - **Would confirm it:** a failing-first `ProcessorCoreTests` case with a 2-column Notes opener page (`i == 0`) where column 0 has `Notes`, `Chapter 1 (pp. 1-14)`, notes 1–3, and column 1 begins at `j == 0` with `"University Press (pp. 50-60)"` followed by note 4 (with body folios covering `1...60`), observing a bogus `50...60` section block opened on the opener page.
 - **Would clear it:** rewrite line 2368 to `let atTop = continuation && lines[..<j].allSatisfy { $0.box.minY < 0.09 }` and keep the new regression test plus existing `PrintedNoteLinks` suites green.
-- **Status:** Open — queued as `W49.proc-s453-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s453-verify`, Claude Opus 5.6). Unpatched, the new two-column test lost 5 of 12 links. The top-of-page rule now needs a continuation page.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s453-verify (Claude Opus 5.6) — confirmed failing-first, fixed.
 
 
 ### S-454 · Routed-pick fallbacks in OCRProcessor+OCR swallow thrown transport errors via try?, bypassing afterFallback and losing retryability
@@ -5416,9 +5417,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2628-2639,2651-2660` (`performOCRCallUntracked`), `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OpenAICompatibleClient.swift:119,138,464`.
 - **Would confirm it:** a failing-first test where a remote-gateway run's local routed pick fails with non-transient `local_loop` and the remote gateway fallback throws `URLError(.timedOut)` (or stubbed transport error), observing `result.errorMessage` omits the gateway timeout and `OCRRetryBackend.isTransient(result)` is `false`.
 - **Would clear it:** wrap `again.read(...)` and `vision.read(...)` in `do { ... } catch { OCRResult(text: nil, classification: nil, errorMessage: error.localizedDescription, errorCode: nil) }` (skipping cancellation) so thrown fallback errors flow through `Self.afterFallback(...)`, update `routedRecord`, and preserve transient retryability.
-- **Status:** Open — queued in `W49.proc-s453-verify` `(agent: !gemini)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s453-verify`, Claude Opus 5.6). 2 checks in `RotationRuleTestDriver` failed unpatched. A thrown second-reader error now goes through `afterFallback`; a timeout is retryable, a cancellation keeps the first failure. Other dropped connections stay non-transient, as for every reader.
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `24a8560d0`).
+  - 2026-12-25 W49.proc-s453-verify (Claude Opus 5.6) — confirmed failing-first, fixed.
 
 
 ### S-455 · Per-key Use Project/General Setting reset on any mixGroup key drops to App Default instead of inheriting

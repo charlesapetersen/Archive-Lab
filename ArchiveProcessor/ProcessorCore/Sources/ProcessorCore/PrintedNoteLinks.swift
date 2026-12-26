@@ -2365,7 +2365,7 @@ public enum PrintedNoteLinks {
                 if let next, next == 1 || (next <= 3 && numbers.contains(next) && numbers.last != next - 1) { return true }
             }
             guard range.contains(where: bodyFolios.contains) else { return false }
-            let atTop = lines[..<j].allSatisfy { continuation && $0.box.minY < 0.09 }
+            let atTop = continuation && lines[..<j].allSatisfy { $0.box.minY < 0.09 }
             if atTop, range.lowerBound > blocks.last?.range.upperBound ?? 0 { return true }
 
             let gaps = zip(lines, lines.dropFirst()).filter { $1.box.midY - $0.box.midY > $0.box.height * 0.5 }

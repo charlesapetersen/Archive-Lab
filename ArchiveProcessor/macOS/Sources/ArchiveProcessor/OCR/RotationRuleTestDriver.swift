@@ -756,6 +756,49 @@ enum RotationRuleTestDriver {
               busy.text == nil && OCRRetryBackend.isTransient(busy)
                 && busy.errorMessage?.contains("local MLX worker crashed") == true)
 
+        // S-454: a second reader that throws is a failed second reader, not one that never ran.
+        @Sendable nonisolated func localCrash(_ request: URLRequest) -> (Data, URLResponse) {
+            (Data(#"{"error":{"message":"local MLX worker crashed"}}"#.utf8),
+             HTTPURLResponse(url: request.url!, statusCode: 400, httpVersion: "HTTP/1.1", headerFields: nil)!)
+        }
+        func bothFail(_ page: URL, gateway: GatewayConfig?) async -> OCRResult {
+            await OCRProcessor.performOCRCall(
+                imageURL: page, provider: .appleVision, model: vision, thinkingLevel: nil, apiKey: "",
+                previousText: nil, previousImageURL: nil, gatewayConfig: gateway, rotationMode: .off,
+                standardImageMB: 4, cascade: .off, refusalFallback: false, readers: plan, checksReading: false)
+        }
+        NetworkSession.testTransport = { request in
+            guard request.url?.host == "s436-local.invalid" else { throw URLError(.timedOut) }
+            return localCrash(request)
+        }
+        let timedOut = await bothFail(photo, gateway: remote)
+        check("S-454 a second reader whose request times out is named and leaves the page to be tried again (\(timedOut.errorCode ?? "nil")): \(timedOut.errorMessage ?? "nil")",
+              timedOut.text == nil && OCRRetryBackend.isTransient(timedOut) && timedOut.pageReader?.reason == .pickFailed
+                && timedOut.errorMessage?.contains("local MLX worker crashed") == true
+                && timedOut.errorMessage?.contains("Remote reader fallback") == true)
+
+        // The page's file goes while the first reader has it, so Apple Vision throws.
+        let vanishing = scratch.appendingPathComponent("s454.jpg")
+        try FileManager.default.copyItem(at: photo, to: vanishing)
+        plan.pages[PageReaderPlan.key(vanishing)] = plan.pages[PageReaderPlan.key(photo)]
+        NetworkSession.testTransport = { request in
+            try? FileManager.default.removeItem(at: vanishing)
+            return localCrash(request)
+        }
+        let freeRun = await bothFail(vanishing, gateway: nil)
+        check("S-454 a free run's page names both readers when the built-in one throws (\(freeRun.errorCode ?? "nil")): \(freeRun.errorMessage ?? "nil")",
+              freeRun.text == nil && freeRun.errorCode == "400" && freeRun.pageReader?.reason == .localFailed
+                && freeRun.errorMessage?.contains("local MLX worker crashed") == true
+                && freeRun.errorMessage?.contains("\(vision.displayName) fallback") == true)
+
+        NetworkSession.testTransport = { request in
+            guard request.url?.host == "s436-local.invalid" else { throw URLError(.cancelled) }
+            return localCrash(request)
+        }
+        let stopped = await bothFail(photo, gateway: remote)
+        check("S-454 a second try the run stopped is not reported as a failed reader: \(stopped.errorMessage ?? "nil")",
+              stopped.text == nil && stopped.errorCode == "400" && stopped.errorMessage?.contains("fallback") == false)
+
         // S-437: a black frame has no ink, white writing on black has; Extract text writes no text layer to speak of.
         let blackFrame = try blackPage(writing: false)
         let whiteOnBlack = try blackPage(writing: true)

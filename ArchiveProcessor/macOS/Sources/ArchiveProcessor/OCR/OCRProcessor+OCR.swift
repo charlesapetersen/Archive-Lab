@@ -2625,9 +2625,9 @@ extension OCRProcessor {
                                                 thinkingLevel: thinkingLevel, gateway: gatewayConfig,
                                                 visionSettings: visionSettings)
             }
-            if let again, let reading = try? await again.read(PageReaderInput(
+            if let again, let reading = await Self.fallbackReading(again, PageReaderInput(
                 imageURL: readURL, previousText: previousText, previousImageURL: previousImageURL,
-                customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
+                customPrompt: customPrompt, imageScale: scale, costScale: imageScale)) {
                 let own = localAgent.map { ($0.provenanceDisplayName, $0.provenanceModelName) }
                     ?? (gatewayConfig?.displayName ?? "", gatewayConfig?.modelID ?? "")
                 // Two models of one subscription share its name, so an agent's readers are named by their models.
@@ -2650,9 +2650,9 @@ extension OCRProcessor {
             NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(primaryError)); \(runModel.displayName) reads it")
             if let vision = try? PageReaders.reader(provider: runProvider, model: runModel, apiKey: runKey,
                                                     thinkingLevel: runThinking, visionSettings: visionSettings),
-               let reading = try? await vision.read(PageReaderInput(
+               let reading = await Self.fallbackReading(vision, PageReaderInput(
                    imageURL: fallbackURL, previousText: previousText, previousImageURL: previousImageURL,
-                   customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
+                   customPrompt: customPrompt, imageScale: scale, costScale: imageScale)) {
                 networkResult = Self.afterFallback(networkResult, from: primaryName, fallback: reading, by: runModel.displayName)
                 routedRecord = PageReaderRecord(kind: first.kind, confidence: first.confidence, reason: .localFailed,
                                                 provider: runProvider.rawValue, model: runModel.displayName,
@@ -2728,6 +2728,21 @@ extension OCRProcessor {
             : nil
         return await ReadQualityDisagreement.addingFlag(to: merged, route: route, imageURL: imageURL)
     }
+    /// A second reader's try at a page. What it throws is its failure, for `afterFallback` to report (S-454); nil when the
+    /// run was stopped, which leaves the first reader's failure as it was.
+    nonisolated private static func fallbackReading(_ reader: any PageReader<OCRResult>,
+                                                    _ input: PageReaderInput) async -> OCRResult? {
+        do {
+            return try await reader.read(input).detail
+        } catch {
+            let code = (error as? URLError)?.code
+            if Task.isCancelled || error is CancellationError || code == .cancelled { return nil }
+            // Named by its code: the system words a timeout in the Mac's own language.
+            return OCRResult(text: nil, classification: nil, errorMessage: error.localizedDescription,
+                             errorCode: code == .timedOut ? "timeout" : nil)
+        }
+    }
+
     /// The page after a second reader tried what the first one failed. When neither returned text, the first failure and
     /// its code stand and the message names both readers (S-425, S-436). A second reader that was only busy or timed out
     /// leaves its code, so the page is still tried again.

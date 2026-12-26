@@ -128,6 +128,22 @@ final class PrintedNoteLinkInlineRangeGuardTests: XCTestCase {
         XCTAssertEqual(pairs(NoteLinks.find(in: pages), pages), threeChapterLinks)
     }
 
+    /// S-453: the Notes begin in two columns, and a note runs over onto the first line of the second one.
+    func testWrappedCitationAtTheTopOfTheSecondColumnIsNotASectionHeading() {
+        func column(x: CGFloat, _ texts: [String]) -> [NoteLinks.Line] {
+            texts.enumerated().map { line($1, y: 0.12 + CGFloat($0) * 0.018, x: x, width: 0.36) }
+        }
+        let opener = page(18, [line("Notes", y: 0.08, width: 0.10)]
+            + column(x: 0.08, ["Alpha (pp. 10-14)"] + (1...4).flatMap { ["\($0). Alpha \($0), with the edition", "and the place it was printed."] }
+                + ["5. Alpha 5, Oxford"])
+            + column(x: 0.54, ["University Press (pp. 21-27)"]
+                + (6...8).flatMap { ["\($0). Alpha \($0), with the edition", "and the place it was printed."] }))
+        let second = notes(19, ["#Beta (pp. 15-20)", "1. Beta one.", "2. Beta two.",
+                                "#Gamma (pp. 21-27)", "1. Gamma one.", "2. Gamma two."])
+        let pages = body([12: ["1", "2", "3", "4"], 13: ["5", "6", "7", "8"], 17: ["1", "2"], 23: ["1", "2"]]) + [opener, second]
+        XCTAssertEqual(NoteLinks.find(in: pages).map { $0.source + 10 }, [12, 12, 12, 12, 13, 13, 13, 13, 17, 17, 23, 23])
+    }
+
     /// Headings with no notes under them must not outvote a section that has some.
     func testEmptyHeadingsDoNotDisplaceASectionWithNotes() {
         let pages = body(threeChapters) + [notes(18, [
