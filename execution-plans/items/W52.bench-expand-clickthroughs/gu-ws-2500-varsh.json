@@ -5,13 +5,13 @@
   "title": "2500 Varsh Purvenu Hindustan (Wikisource L4)",
   "url": "https://gu.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "36.1 MB PDF (356p) + 25 q4 validated wikitext pp downloaded.",
+  "notes": "36.1 MB PDF (356p) + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-1 (lease 49fb27b104be): single-column 1945 Bombay Gujarati printed historical novel (Narayan Vishanji Thakkur, Gujarati Printing Press, 1945 CE / VS 2001), heavily binarized 1-bit ScanFix scan with Wikisource cross-page join artifact on p. 100 (image starts mid-word 'ગન' while wikitext prepends 'આલિંગન' from p. 99). Gujarati printed books are already covered by N22 (mr-gu-type-19c-gujarati-book and t2-top40-gu, 40p) and tabular Gujarati print by N370 (tier4:tables-ledgers, 13p); not a newspaper (mr-gu-type-20c-news) or handwriting (mr-gu-hw-gujarati-ms).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (36.3 MB), 356 PDF pp. (356 pp. w/ 356 imgs), 0 img files, 48,666 text chars [Gujarati 82% (22,638), Latin 18% (4,968)]."
+    "summary": "Dropped on inspection: 1945 single-column Gujarati printed novel duplicating covered Gujarati printed book slots (N22 covers mr-gu-type-19c-gujarati-book and t2-top40-gu; N370 covers Gujarati tables), not newspaper/handwriting, plus ScanFix 1-bit binarization and p.100 cross-page join mismatch."
   }
 }
