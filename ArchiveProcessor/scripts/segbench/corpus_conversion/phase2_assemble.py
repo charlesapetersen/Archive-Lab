@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -985,27 +985,110 @@ def cmd_run(args: argparse.Namespace) -> dict:
             workers_q.put(w)
 
     try:
-        chunk_size = max(50, args.verify_every)
+        max_batch_items = max(50, args.verify_every) if args.verify_every > 0 else 500
+        max_batch_pages = max(1, int(args.verify_max_pages))
+        max_in_flight = max(1, int(args.workers))
         idx = 0
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            while idx < len(pending_converts):
-                if _drain_requested():
-                    stopped_reason = "drain-request"
-                    break
-                if args.max_seconds and (time.monotonic() - t0) >= args.max_seconds:
-                    stopped_reason = "max-seconds"
-                    break
-                _check_external_space(output, args.min_free_gib, scratch=args.scratch)
-                batch = pending_converts[idx : idx + chunk_size]
-                idx += len(batch)
+        pending_commit = 0
+        committed_work_dirs: list[Path] = []
+        batch_pdfs: list[tuple[str, Path, Path]] = []
+        batch_pages = 0
+        completed_since_check = 0
+        last_progress = t0
 
-                futures = [pool.submit(_run_one, e) for e in batch]
+        def _commit_pending() -> None:
+            nonlocal pending_commit
+            if pending_commit > 0:
+                conn.commit()
+                for wd in committed_work_dirs:
+                    shutil.rmtree(wd, ignore_errors=True)
+                committed_work_dirs.clear()
                 pending_commit = 0
-                committed_work_dirs: list[Path] = []
-                batch_pdfs: list[tuple[str, Path, Path]] = []
-                for fut in as_completed(futures):
+
+        def _flush_verapdf() -> None:
+            nonlocal verapdf_checked, verapdf_failed, batch_pages, completed_since_check, last_hb
+            _commit_pending()
+            if args.verify_every > 0 and batch_pdfs:
+                results = validate_pdf_batch([p for _, p, _ in batch_pdfs])
+                by_path = {str(p): (u, wd) for u, p, wd in batch_pdfs}
+                now = time.time()
+                verified_wds: list[Path] = []
+                for p_str, (ok, verr) in results.items():
+                    u, wd = by_path[p_str]
+                    if ok:
+                        conn.execute("UPDATE items SET verapdf_ok=1, updated_at=? WHERE document_uuid=?", (now, u))
+                        verified_wds.append(wd)
+                        verapdf_checked += 1
+                    else:
+                        conn.execute("UPDATE items SET status='error', error=?, updated_at=? WHERE document_uuid=?", (f"verapdf: {verr}", now, u))
+                        verapdf_failed += 1
+                conn.commit()
+                for wd in verified_wds:
+                    shutil.rmtree(wd, ignore_errors=True)
+                batch_pdfs.clear()
+            elif batch_pdfs:
+                batch_pdfs.clear()
+            batch_pages = 0
+            completed_since_check = 0
+            _touch_heartbeat()
+            last_hb = time.monotonic()
+
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            in_flight: set = set()
+            in_flight_pages: dict = {}
+            while idx < len(pending_converts) or in_flight:
+                # Stop submitting new work on drain request or max-seconds; let active items finish cleanly.
+                if stopped_reason is None:
+                    if _drain_requested():
+                        stopped_reason = "drain-request"
+                    elif args.max_seconds and (time.monotonic() - t0) >= args.max_seconds:
+                        stopped_reason = "max-seconds"
+
+                need_flush = (
+                    completed_since_check >= max_batch_items
+                    or (args.verify_every > 0 and (len(batch_pdfs) >= max_batch_items or batch_pages >= max_batch_pages))
+                    or (args.verify_every <= 0 and len(batch_pdfs) >= max_batch_items)
+                )
+
+                if stopped_reason is None and not need_flush:
+                    while idx < len(pending_converts) and len(in_flight) < max_in_flight:
+                        if _drain_requested():
+                            stopped_reason = "drain-request"
+                            break
+                        if args.max_seconds and (time.monotonic() - t0) >= args.max_seconds:
+                            stopped_reason = "max-seconds"
+                            break
+                        next_entry = pending_converts[idx]
+                        fut = pool.submit(_run_one, next_entry)
+                        in_flight.add(fut)
+                        in_flight_pages[fut] = max(1, int(next_entry.get("pageCount", 1)))
+                        idx += 1
+
+                if not in_flight:
+                    if need_flush:
+                        _flush_verapdf()
+                        if stopped_reason is None and idx < len(pending_converts):
+                            _check_external_space(output, args.min_free_gib, scratch=args.scratch)
+                    if stopped_reason is not None or idx >= len(pending_converts):
+                        break
+                    continue
+
+                done_futs, in_flight = wait(in_flight, timeout=30.0, return_when=FIRST_COMPLETED)
+                if not done_futs:
+                    max_pages = max(in_flight_pages.values(), default=1)
+                    idle_limit = 2.0 * max(90.0, 45.0 * max_pages) + 300.0
+                    now_mono = time.monotonic()
+                    if (now_mono - last_progress) < idle_limit and (now_mono - last_hb) >= 30:
+                        _touch_heartbeat()
+                        last_hb = now_mono
+                    continue
+
+                last_progress = time.monotonic()
+                for fut in done_futs:
+                    in_flight_pages.pop(fut, None)
                     rec, err, entry = fut.result()
                     now = time.time()
+                    completed_since_check += 1
                     if rec is not None:
                         if rec["root_guid"] != expected_root_guid:
                             raise RuntimeError(f"Root GUID drift: {rec['root_guid']} != {expected_root_guid}")
@@ -1031,6 +1114,7 @@ def cmd_run(args: argparse.Namespace) -> dict:
                             ),
                         )
                         batch_pdfs.append((rec["document_uuid"], output / rec["derived_path"], Path(rec["work_dir"])))
+                        batch_pages += max(1, int(rec["physical_pages"]))
                         if args.verify_every <= 0:
                             committed_work_dirs.append(Path(rec["work_dir"]))
                         filed_count += 1
@@ -1042,39 +1126,13 @@ def cmd_run(args: argparse.Namespace) -> dict:
                         )
                         error_count += 1
                     pending_commit += 1
-                    if pending_commit >= 50:
-                        conn.commit()
-                        for wd in committed_work_dirs:
-                            shutil.rmtree(wd, ignore_errors=True)
-                        committed_work_dirs.clear()
-                        pending_commit = 0
-                    if time.monotonic() - last_hb >= 30:
-                        _touch_heartbeat()
-                        last_hb = time.monotonic()
-                conn.commit()
-                for wd in committed_work_dirs:
-                    shutil.rmtree(wd, ignore_errors=True)
-                committed_work_dirs.clear()
+                    if pending_commit >= 10:
+                        _commit_pending()
+                if time.monotonic() - last_hb >= 30:
+                    _touch_heartbeat()
+                    last_hb = time.monotonic()
 
-                if args.verify_every > 0 and batch_pdfs:
-                    results = validate_pdf_batch([p for _, p, _ in batch_pdfs])
-                    by_path = {str(p): (u, wd) for u, p, wd in batch_pdfs}
-                    now = time.time()
-                    verified_wds: list[Path] = []
-                    for p_str, (ok, verr) in results.items():
-                        u, wd = by_path[p_str]
-                        if ok:
-                            conn.execute("UPDATE items SET verapdf_ok=1, updated_at=? WHERE document_uuid=?", (now, u))
-                            verified_wds.append(wd)
-                            verapdf_checked += 1
-                        else:
-                            conn.execute("UPDATE items SET status='error', error=?, updated_at=? WHERE document_uuid=?", (f"verapdf: {verr}", now, u))
-                            verapdf_failed += 1
-                    conn.commit()
-                    for wd in verified_wds:
-                        shutil.rmtree(wd, ignore_errors=True)
-                _touch_heartbeat()
-                last_hb = time.monotonic()
+            _flush_verapdf()
     finally:
         for w in workers_list:
             w.close()
@@ -1217,6 +1275,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--max-seconds", type=int, default=0)
     p_run.add_argument("--pdf-image-mb", type=float, default=1.5)
     p_run.add_argument("--verify-every", type=int, default=500)
+    p_run.add_argument("--verify-max-pages", type=int, default=4000)
     p_run.add_argument("--min-free-gib", type=float, default=20.0)
     p_run.add_argument("--scratch", action="store_true")
 
