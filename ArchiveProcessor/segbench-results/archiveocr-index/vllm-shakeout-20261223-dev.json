@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "item": "W52.bench-index-vllm-shakeout",
+  "batch_id": "20261223-223637",
+  "pack_dir": "$AGENT_STATE/artifacts/index-vllm-shakeout-20261223-dev",
+  "source_manifest_sha256": "b69c48801f728ce1471f28b590229b6a4abb2bb946ff4f55ee8c03b7809b9d71",
+  "container_image": "$SH_IMG (vllm-0.31.0-cu129.sif)",
+  "sacct": [
+    {
+      "job_id": "56919072",
+      "state": "COMPLETED",
+      "elapsed": "00:00:10",
+      "alloc_tres": "billing=13,cpu=5,energy=2819,mem=32G,node=1"
+    },
+    {
+      "job_id": "56919073",
+      "state": "COMPLETED",
+      "elapsed": "00:08:56",
+      "alloc_tres": "billing=39,cpu=8,energy=603420,gres/gpu=1,mem=64G,node=1"
+    },
+    {
+      "job_id": "56919694",
+      "state": "COMPLETED",
+      "elapsed": "00:09:51",
+      "alloc_tres": "billing=39,cpu=8,energy=1769126,gres/gpu=1,mem=64G,node=1"
+    },
+    {
+      "job_id": "57065823",
+      "state": "COMPLETED",
+      "elapsed": "00:22:53",
+      "alloc_tres": "billing=131,cpu=16,energy=4633146,gres/gpu=4,mem=220G,node=1"
+    }
+  ],
+  "superseded_jobs": [
+    {
+      "job_id": "56851209",
+      "reason": "Cancelled while pending; superseded by pinned-Dev h100-4x job 56919076/57065823."
+    },
+    {
+      "job_id": "56919074",
+      "reason": "Failed after 12s (cmd_run missing pack arg, fixed in b3847177c); replaced by 56919694."
+    },
+    {
+      "job_id": "56919076",
+      "reason": "Collided on hardcoded localhost port 18000 (HTTP 404 NotFoundError); preserved under shakeout/collided-56919076/ and replaced by 57065823 with dynamic localhost ports."
+    }
+  ],
+  "pages": [
+    {
+      "category": "1_historical_print_complex_layout",
+      "page_id": "506281272_0023",
+      "source_id": "dev-c1-mannheim-bambergensis-1507",
+      "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5"
+    },
+    {
+      "category": "2_degraded_microfilm",
+      "page_id": "reichsanzeiger-1870_244_0431-left",
+      "source_id": "dev-c2-reichsanzeiger-microfilm",
+      "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb"
+    },
+    {
+      "category": "3_tables_ledgers",
+      "page_id": "AD075DP_D2M8_307_0018_right_page",
+      "source_id": "dev-c3-popp-belleville",
+      "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a"
+    },
+    {
+      "category": "4_historical_handwriting_cursive",
+      "page_id": "071_185_004",
+      "source_id": "dev-c4-bentham-read",
+      "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94"
+    },
+    {
+      "category": "5_pre_modern_paleography",
+      "page_id": "0001_94",
+      "source_id": "dev-c5-flos-vu73",
+      "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da"
+    },
+    {
+      "category": "6_underrepresented_languages_scripts",
+      "page_id": "s2js1_epic07_296",
+      "source_id": "dev-c6-nenets-sjudub",
+      "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "gemma-4-12b-it",
+      "repo_id": "google/gemma-4-12b-it",
+      "group": "l40s-1x",
+      "tp": 1,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 231.4,
+      "page_count": 6,
+      "pages_answered": 6,
+      "pages_capped": 4,
+      "command_args": [
+        "google/gemma-4-12b-it",
+        "--tensor-parallel-size",
+        "1",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--port",
+        "18000",
+        "--reasoning-parser",
+        "gemma4"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 5.0,
+          "chars": 278,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 588,
+            "completion_tokens": 105,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 70.2,
+          "chars": 4950,
+          "usage": {
+            "prompt_tokens": 489,
+            "total_tokens": 2537,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 69.9,
+          "chars": 6158,
+          "usage": {
+            "prompt_tokens": 622,
+            "total_tokens": 2670,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 2,
+            "td_count": 0,
+            "th_count": 224,
+            "output_chars": 6158
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 9.9,
+          "chars": 1016,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 770,
+            "completion_tokens": 287,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 69.9,
+          "chars": 4095,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 2531,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 69.8,
+          "chars": 4727,
+          "usage": {
+            "prompt_tokens": 475,
+            "total_tokens": 2523,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "gemma-4-31b-it",
+      "repo_id": "google/gemma-4-31b-it",
+      "group": "h100-4x",
+      "tp": 4,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 341.8,
+      "page_count": 6,
+      "pages_answered": 6,
+      "pages_capped": 2,
+      "command_args": [
+        "google/gemma-4-31b-it",
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.92",
+        "--port",
+        "44019",
+        "--reasoning-parser",
+        "gemma4"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.3,
+          "chars": 283,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 583,
+            "completion_tokens": 100,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 22.5,
+          "chars": 7956,
+          "usage": {
+            "prompt_tokens": 489,
+            "total_tokens": 2537,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 22.4,
+          "chars": 5779,
+          "usage": {
+            "prompt_tokens": 622,
+            "total_tokens": 2670,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 28,
+            "td_count": 386,
+            "th_count": 26,
+            "output_chars": 5779
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.5,
+          "chars": 947,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 710,
+            "completion_tokens": 227,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 4.4,
+          "chars": 1153,
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 899,
+            "completion_tokens": 416,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 3.7,
+          "chars": 851,
+          "usage": {
+            "prompt_tokens": 475,
+            "total_tokens": 830,
+            "completion_tokens": 355,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "glm-4.6v-fp8",
+      "repo_id": "zai-org/GLM-4.6V-FP8",
+      "group": "h100-4x",
+      "tp": 4,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 160.0,
+      "page_count": 6,
+      "pages_answered": 6,
+      "pages_capped": 2,
+      "command_args": [
+        "zai-org/GLM-4.6V-FP8",
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--port",
+        "46851",
+        "--enable-expert-parallel",
+        "--mm-encoder-tp-mode",
+        "data",
+        "--reasoning-parser",
+        "glm45"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 1.4,
+          "chars": 260,
+          "usage": {
+            "prompt_tokens": 6320,
+            "total_tokens": 6401,
+            "completion_tokens": 81,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 16.3,
+          "chars": 6671,
+          "usage": {
+            "prompt_tokens": 6307,
+            "total_tokens": 8355,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 15.6,
+          "chars": 4492,
+          "usage": {
+            "prompt_tokens": 3454,
+            "total_tokens": 5502,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 10,
+            "td_count": 156,
+            "th_count": 1,
+            "output_chars": 4492
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.4,
+          "chars": 972,
+          "usage": {
+            "prompt_tokens": 6290,
+            "total_tokens": 6515,
+            "completion_tokens": 225,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 4.3,
+          "chars": 1118,
+          "usage": {
+            "prompt_tokens": 6320,
+            "total_tokens": 6811,
+            "completion_tokens": 491,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 4.2,
+          "chars": 1075,
+          "usage": {
+            "prompt_tokens": 6270,
+            "total_tokens": 6749,
+            "completion_tokens": 479,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "mistral-small-3.2-24b",
+      "repo_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "group": "h100-1x",
+      "tp": 1,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 115.8,
+      "page_count": 6,
+      "pages_answered": 6,
+      "pages_capped": 2,
+      "command_args": [
+        "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+        "--tensor-parallel-size",
+        "1",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.92",
+        "--port",
+        "18000",
+        "--tokenizer_mode",
+        "mistral",
+        "--config_format",
+        "mistral",
+        "--load_format",
+        "mistral",
+        "--limit-mm-per-prompt",
+        "{\"image\":1}"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.4,
+          "chars": 280,
+          "usage": {
+            "prompt_tokens": 2403,
+            "total_tokens": 2496,
+            "completion_tokens": 93,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 37.4,
+          "chars": 8113,
+          "usage": {
+            "prompt_tokens": 2513,
+            "total_tokens": 4561,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 36.4,
+          "chars": 6251,
+          "usage": {
+            "prompt_tokens": 2382,
+            "total_tokens": 4430,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 23,
+            "td_count": 200,
+            "th_count": 11,
+            "output_chars": 6251
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 4.4,
+          "chars": 953,
+          "usage": {
+            "prompt_tokens": 2293,
+            "total_tokens": 2512,
+            "completion_tokens": 219,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 8.4,
+          "chars": 1158,
+          "usage": {
+            "prompt_tokens": 2348,
+            "total_tokens": 2796,
+            "completion_tokens": 448,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 9.5,
+          "chars": 978,
+          "usage": {
+            "prompt_tokens": 2128,
+            "total_tokens": 2647,
+            "completion_tokens": 519,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3.5-122b-a10b-fp8",
+      "repo_id": "Qwen/Qwen3.5-122B-A10B-FP8",
+      "group": "h100-4x",
+      "tp": 4,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 725.1,
+      "page_count": 6,
+      "pages_answered": 4,
+      "pages_capped": 1,
+      "command_args": [
+        "Qwen/Qwen3.5-122B-A10B-FP8",
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--port",
+        "58189",
+        "--reasoning-parser",
+        "qwen3"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": false,
+          "capped": null,
+          "finish_reason": null,
+          "seconds": 0.3,
+          "chars": null,
+          "usage": null,
+          "error": "HTTPError: HTTP Error 400: Bad Request {\"error\":{\"message\":\"Input length (16443) exceeds model's maximum context length (16384).\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": false,
+          "capped": null,
+          "finish_reason": null,
+          "seconds": 0.6,
+          "chars": null,
+          "usage": null,
+          "error": "HTTPError: HTTP Error 400: Bad Request {\"error\":{\"message\":\"Input length (16466) exceeds model's maximum context length (16384).\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 12.0,
+          "chars": 4039,
+          "usage": {
+            "prompt_tokens": 2707,
+            "total_tokens": 4755,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 20,
+            "td_count": 232,
+            "th_count": 16,
+            "output_chars": 4039
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.2,
+          "chars": 932,
+          "usage": {
+            "prompt_tokens": 11105,
+            "total_tokens": 11315,
+            "completion_tokens": 210,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 3.2,
+          "chars": 1088,
+          "usage": {
+            "prompt_tokens": 13103,
+            "total_tokens": 13481,
+            "completion_tokens": 378,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.9,
+          "chars": 986,
+          "usage": {
+            "prompt_tokens": 6007,
+            "total_tokens": 6451,
+            "completion_tokens": 444,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model_id": "qwen3.6-35b-a3b-fp8",
+      "repo_id": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "group": "h100-1x",
+      "tp": 1,
+      "vllm_version": "0.31.0",
+      "status": "server_ready",
+      "load_seconds": 345.0,
+      "page_count": 6,
+      "pages_answered": 4,
+      "pages_capped": 1,
+      "command_args": [
+        "Qwen/Qwen3.6-35B-A3B-FP8",
+        "--tensor-parallel-size",
+        "1",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.92",
+        "--port",
+        "18000",
+        "--reasoning-parser",
+        "qwen3"
+      ],
+      "pages": [
+        {
+          "page_id": "506281272_0023",
+          "category": "1_historical_print_complex_layout",
+          "image_sha256": "1286caeea6acdc54ca5656ca3d4838440e7587f6cdfcedc8910bddd3e40669a5",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": false,
+          "capped": null,
+          "finish_reason": null,
+          "seconds": 0.3,
+          "chars": null,
+          "usage": null,
+          "error": "HTTPError: HTTP Error 400: Bad Request {\"error\":{\"message\":\"Input length (16443) exceeds model's maximum context length (16384).\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+        },
+        {
+          "page_id": "reichsanzeiger-1870_244_0431-left",
+          "category": "2_degraded_microfilm",
+          "image_sha256": "7706097b59fcdd6543957b5080c43919b6f125e669bb5b22989cb4c3646004bb",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": false,
+          "capped": null,
+          "finish_reason": null,
+          "seconds": 0.6,
+          "chars": null,
+          "usage": null,
+          "error": "HTTPError: HTTP Error 400: Bad Request {\"error\":{\"message\":\"Input length (16466) exceeds model's maximum context length (16384).\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+        },
+        {
+          "page_id": "AD075DP_D2M8_307_0018_right_page",
+          "category": "3_tables_ledgers",
+          "image_sha256": "22e3ca3978575a6a3514e14b2fb46cde1687befa35e999201da2432adfd03a3a",
+          "prompt_mode": "html_table",
+          "prompt_sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": true,
+          "finish_reason": "length",
+          "seconds": 10.1,
+          "chars": 4041,
+          "usage": {
+            "prompt_tokens": 2707,
+            "total_tokens": 4755,
+            "completion_tokens": 2048,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "table_check": {
+            "has_html_table_closed": false,
+            "has_table_open": true,
+            "has_table_close": false,
+            "tr_count": 19,
+            "td_count": 254,
+            "th_count": 16,
+            "output_chars": 4041
+          }
+        },
+        {
+          "page_id": "071_185_004",
+          "category": "4_historical_handwriting_cursive",
+          "image_sha256": "5fa46892152f0b3b4beee24ecc68f4e2ac2872d3e7e9cfd3e216e91fc16dfb94",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.2,
+          "chars": 942,
+          "usage": {
+            "prompt_tokens": 11105,
+            "total_tokens": 11335,
+            "completion_tokens": 230,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "0001_94",
+          "category": "5_pre_modern_paleography",
+          "image_sha256": "17c2e85c947941e296a517016cca125601ee8689fe742c4a837f84dd980df3da",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 3.2,
+          "chars": 1125,
+          "usage": {
+            "prompt_tokens": 13103,
+            "total_tokens": 13488,
+            "completion_tokens": 385,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        },
+        {
+          "page_id": "s2js1_epic07_296",
+          "category": "6_underrepresented_languages_scripts",
+          "image_sha256": "d88293bae61a8e7bfb551266df8beef8bafa9fb44c97ab8075fdb76a0649541c",
+          "prompt_mode": "plain_text",
+          "prompt_sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95",
+          "max_tokens": 2048,
+          "answered": true,
+          "capped": false,
+          "finish_reason": "stop",
+          "seconds": 2.7,
+          "chars": 1150,
+          "usage": {
+            "prompt_tokens": 6007,
+            "total_tokens": 6507,
+            "completion_tokens": 500,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "wave1_config_findings": {
+    "all_six_server_ready": true,
+    "qwen_context_overflow": {
+      "affected_models": [
+        "qwen3.5-122b-a10b-fp8",
+        "qwen3.6-35b-a3b-fp8"
+      ],
+      "shakeout_max_model_len": 16384,
+      "failing_pages": {
+        "506281272_0023": 16443,
+        "reichsanzeiger-1870_244_0431-left": 16466
+      },
+      "mitigation": "Raise --max-model-len to 32768 (applied in Wave 1a/1b)."
+    },
+    "table_and_dense_page_truncation": {
+      "shakeout_max_tokens": 2048,
+      "all_six_capped_on_table": true,
+      "all_six_capped_on_microfilm_or_errored": true,
+      "mitigation": "Raise max_tokens to 8192 (applied in Wave 1a/1b)."
+    },
+    "gemma4_12b_repetition_loops": {
+      "model_id": "gemma-4-12b-it",
+      "affected_categories": [
+        "3_tables_ledgers (224 <th>[illegible]</th>, 0 <td>)",
+        "5_pre_modern_paleography (repeated [illegible] to 2048 tokens)",
+        "6_underrepresented_languages_scripts (repeated [illegible] to 2048 tokens)"
+      ],
+      "note": "Gemma 4 encodes pages into ~475-622 image tokens regardless of scan resolution."
+    },
+    "port_isolation": "Allocate dynamic free localhost ports per vLLM server (fixed for 57065823 and Wave 1b)."
+  }
+}
