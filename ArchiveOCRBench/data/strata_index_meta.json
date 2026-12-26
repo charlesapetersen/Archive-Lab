@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 609,
-    "tier1_strata": 376,
-    "clusters_total": 1806,
-    "pages_total": 13392,
+    "strata_total": 611,
+    "tier1_strata": 377,
+    "clusters_total": 1808,
+    "pages_total": 13417,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,25 +184,25 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 172,
-      "2_degraded_microfilm": 53,
+      "2_degraded_microfilm": 54,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 196,
       "5_pre_modern_paleography": 469,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 554,
+      "excluded_atlas_only": 555,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
       "eligible": 980,
-      "excluded": 554,
-      "pending": 272
+      "excluded": 555,
+      "pending": 273
     },
     "by_convention_flags_status": {
-      "pending_audit": 1806
+      "pending_audit": 1808
     },
     "by_difficulty_rating": {
-      "pending": 1806
+      "pending": 1808
     }
   },
   "strata": {
@@ -6121,6 +6121,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N436:th-wikisource-ratchakitcha-1908"
+      ]
+    },
+    "N437": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N437:th-budget-1935-tables"
+      ]
+    },
+    "N438": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N438:en-hirschfelder-1878-microfiche"
       ]
     },
     "N44": {
@@ -56559,6 +56577,72 @@
       "lang_script_family": "tha_Thai",
       "fineweb2_pairs": [
         "tha_Thai"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N437:th-budget-1935-tables": {
+      "source_cluster_id": "N437:th-budget-1935-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N437",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Thai",
+      "lang_script_family": "tha_Thai",
+      "fineweb2_pairs": [
+        "tha_Thai"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N438:en-hirschfelder-1878-microfiche": {
+      "source_cluster_id": "N438:en-hirschfelder-1878-microfiche",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N438",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "eng_Latn",
+      "fineweb2_pairs": [
+        "eng_Latn"
       ],
       "fineweb2_below_100m": false
     },

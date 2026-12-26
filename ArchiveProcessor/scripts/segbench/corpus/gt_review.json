@@ -502,6 +502,7 @@
     "n432_cs_wikisource_kaminsky.py": "e1c791e7042d5f937759a59e42e381eb86ac65919cb615704e2d52cbd98a43b6",
     "n435_sv_wikisource_handelsordinantie_1614.py": "599d4f4cfb3b9151f2a2277f878e25433aae7bd5587ee811ad8326d3cdfb483e",
     "n436_th_wikisource_ratchakitcha_1908.py": "f26ce508f6f19d0b176dabddf72f2a00ebbb7b9f35054b9dd9062331471cff0f",
+    "n437_th_budget_1935_tables.py": "b8c844f023fe98b0566a5334d939c8c438164a2d8c8171625118fb882766dd5f",
     "n438_en_hirschfelder_1878_microfiche.py": "bc0fb1cc3d194538d01d28be08ee837596600a577bf7f08077fce0ac9f6c5b29",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
@@ -5460,6 +5461,16 @@
       "publisher_work": "https://commons.wikimedia.org/wiki/File:Kot_Mai_2450-04-15.djvu",
       "review_evidence": "19 two-contributor validated (ProofreadPage level 4, หมวดหมู่:ตรวจสอบแล้ว) two-column body pages of Royal Thai Government Gazette (ราชกิจจานุเบกษา), Vol. 25 Special Issue, 1 June R.S. 127 / 1908 CE (Siamese Penal Code, กฎหมายลักษณะอาญา ร.ศ. ๑๒๗). Fixed non-text selection (all 19 q4 body pages, excluding cover page 1; 34,353 NFC chars, 96.29% Thai, 286 non-empty lines). Deterministic DjVu rendering + wikitext extraction in n436_th_wikisource_ratchakitcha_1908.py (zero leftover markup, NFC). Visually checked p001, p011, and p028 against scanned images; confirmed faithful 1908 pre-modern Thai orthography (เปน, ปรากฎ, เสพย์, อาฆาฎ, รวางโทษ, ชีวิตร์) and two-column wavy-divider gazette layout.",
       "sha256": "01c65d6cd33c1eb5e20f96bb029ce5767ac946286b8475ecbec81b415506f0ad",
+      "url_field": "reference_url"
+    },
+    "N437": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "th.wikisource.org",
+      "notes": "Public domain 1935 Thai Annual Budget Act B.E. 2478 (พระราชบัญญัติงบประมาณประจำปี พุทธศักราช ๒๔๗๘) from ประชุมกฎหมายที่ตราขึ้นในรัชกาลที่ ๘ พ.ศ. ๒๔๗๗ (Wikimedia Commons File:กม ร ๘ - ๒๔๗๗.pdf, 141 pp., 2,786,362 B, SHA-1 1644c9f9bdf4eeb2268011ccb56166841e3c110b, publish_image=false). Thai Wikisource ProofreadPage q=3 across all 13 consecutive tabular pages (PDF pp. 126-138, printed pp. 122-134; 14 tables, 229 rows, 687 non-empty cells, 5,699 NFC chars, 233 lines). Includes structured tables.json sidecar (SHA-256: 026b129f0fc92edc26556fa3aa378ad4db0a9fa2185b4c35c915fa40f4fa50b8) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Thai cluster). Verbatim published Wikisource text preserved (no manual agent edits; note p.126 item (๖) carries a source typo ๕,๙๔๔๔,๔๗๗ for printed ๕,๙๔๔,๔๗๗).",
+      "publisher": "Bamrungnukulkij Printing House, Bangkok, 1935 (B.E. 2478); Public domain scan on Wikimedia Commons; q=3 proofread on Thai Wikisource",
+      "review_evidence": "Visual check on rendered PDF pp. 126, 127, 138 (200 DPI grayscale) confirmed clean 1935 Thai letterpress financial budget ledger with Thai numerals (๑-๙, ๐), hierarchical expenditure indents, right-aligned monetary amounts, and faint Thammasat University Library watermark + small 09/10/2566 stamp at bottom-left. Zero leaked wiki/XML/HTML markup asserted. CHURRO-DS cbeaba69 audit clean (107 shards / 99,491 rows, 0 Thai records, 4 Thai-script-regex hits, fast index, 38.78 MB peak RSS): 0 metadata hits, 0 text hits, 0/183 passage hits, 0/99,491 exact image SHA-256 hits, 0/30,420 held-out perceptual matches, 0/78 intradraw matches (28 expected same-template budget-layout borderline), 0 manifest duplicates.",
+      "script_sha256": "b8c844f023fe98b0566a5334d939c8c438164a2d8c8171625118fb882766dd5f",
+      "sha256": "4e699f61bcbf88c7e6bdc21600310eaaf1d380f08f0861e180bc5d366c503c12",
       "url_field": "reference_url"
     },
     "N438": {
