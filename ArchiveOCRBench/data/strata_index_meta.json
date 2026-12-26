@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 555,
-    "tier1_strata": 351,
-    "clusters_total": 1726,
-    "pages_total": 12740,
+    "strata_total": 556,
+    "tier1_strata": 352,
+    "clusters_total": 1727,
+    "pages_total": 12752,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -104,6 +104,7 @@
       "Marquesan|Latn",
       "Menominee and English|Latn",
       "Middle Dutch|Latn",
+      "Middle Low German|Latn",
       "Minangkabau|Latn",
       "Mixtec and Spanish|Latn",
       "Mizo|Latn",
@@ -189,18 +190,18 @@
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
       "excluded_atlas_only": 514,
-      "unmapped_pending_audit": 214
+      "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
       "eligible": 950,
       "excluded": 514,
-      "pending": 262
+      "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1726
+      "pending_audit": 1727
     },
     "by_difficulty_rating": {
-      "pending": 1726
+      "pending": 1727
     }
   },
   "strata": {
@@ -5542,6 +5543,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N38:sinhala-ocr-lk-acts-1010"
+      ]
+    },
+    "N380": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N380:gml-hanse-xv-recesses"
       ]
     },
     "N39": {
@@ -52315,6 +52325,40 @@
         "sin_Sinh"
       ],
       "fineweb2_below_100m": false
+    },
+    "N380:gml-hanse-xv-recesses": {
+      "source_cluster_id": "N380:gml-hanse-xv-recesses",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Middle Low German|Latn."
+      },
+      "stratum": "N380",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "middle-low-german_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Middle Low German|Latn"
+      ]
     },
     "N39:aps-calderon-pagkatuklas-1908": {
       "source_cluster_id": "N39:aps-calderon-pagkatuklas-1908",
