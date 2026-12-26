@@ -1,6 +1,6 @@
 #!/bin/bash
 # test-drive-transport.sh — offline verification of the iOS DriveRelayTransport never-lose contract against
-# a MOCK Drive (no network/OAuth). Compiles the REAL RelayObjectFormat + DriveClient + DriveRelayTransport
+# a MOCK Drive (no network/OAuth). Compiles the REAL RelayObjectFormat + DriveClient + DriveRelayTransport (+ CaptureLog)
 # standalone (swiftc) against a stub SegmentTransport + an in-memory mock Drive, and asserts postPhoto returns
 # true ONLY after a matching-(token,epoch,group,seq,fp) receipt appears — never on a write alone, and rejects
 # stale-fp (A1) / wrong-epoch (A2) acks. Key-free, $0.
@@ -123,6 +123,6 @@ check("segmentComplete -> true + object", sc && mock.hasName("g.segment.json"))
 print(pass ? "DRIVE TRANSPORT (mock): PASS" : "DRIVE TRANSPORT (mock): FAIL")
 exit(pass ? 0 : 1)
 SWIFT
-if swiftc "$NET/RelayObjectFormat.swift" "$NET/DriveClient.swift" "$NET/DriveRelayTransport.swift" "$W/main.swift" -o "$W/dt" 2>"$W/err"; then
-  "$W/dt"
+if swiftc "$NET/../Capture/CaptureDiagnostics.swift" "$NET/RelayObjectFormat.swift" "$NET/DriveClient.swift" "$NET/DriveRelayTransport.swift" "$W/main.swift" -o "$W/dt" 2>"$W/err"; then
+  CFFIXED_USER_HOME="$W" "$W/dt"   # the real CaptureLog writes under Application Support; keep it in scratch
 else echo "  [FAIL] swiftc:"; head -25 "$W/err"; exit 1; fi

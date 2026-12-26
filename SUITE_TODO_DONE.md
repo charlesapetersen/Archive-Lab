@@ -26853,3 +26853,11 @@ Gemini Neon (High) reviewed the 14 Processor source commits after `2e02cefb2` (a
   Fix: `SearchableArchival.run` now fails on exit 3 (callers keep their existing Quartz fallback or refusal, so a harmlessly damaged source also takes it). The spread split still accepts exit 3 but then renders every unsplit page of source and output, annotations included, and refuses on a visible difference. Non-drawn content (e.g. attachments) is not compared.
   Red first: the split test and both driver checks failed on the unpatched build. Green: text-layer driver ALL PASS with veraPDF; unit bundle 511 run, 1 failure (a stray split work folder in `testSpreadSplitsInOrderKeepsOtherPagesAndPublishes`), and that class passed on rerun. Cross-family review (Gemini): PASS. The same exit-3 acceptance in VisionOCRKit is S-469 (`W52.vok-qpdf-exit3-verify`).
   <!-- /W50.beta5-h-s462-qpdf-exit3-warnings -->
+- [x] **W50.beta5-h-s465-drive-transport-test-compile — Verify & fix S-465: `test-drive-transport.sh` fails to compile (`CaptureDiagnostics.swift` omitted) [XS · Tier-2]** · §General Suite-Wide Pre-Closed-Beta Hardening · SHIPPED 2026-12-26
+  Confirmed: the script exited 1 with `cannot find 'CaptureLog' in scope`, so the iPhone Drive never-lose checks
+  had not run since `W52.capture-log-export` (`c65597b2d`). `CaptureDiagnostics.swift` is now compiled in; all 8 mock
+  Drive checks pass. The run's home is pointed at its temp folder, so the real logger no longer writes to this Mac's
+  `~/Library/Application Support/ArchiveCapture` (checked: no Drive lines there after the run). `MacClient.swift` is
+  the only other `Net/` file using `CaptureLog`, and its harness already lists the file. Test script only; no app code changed. Gemini
+  cross-family review: PASS. No bench cache scratch.
+  <!-- /W50.beta5-h-s465-drive-transport-test-compile -->

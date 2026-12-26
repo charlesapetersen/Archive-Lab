@@ -5550,9 +5550,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/scripts/test-drive-transport.sh:126`, `ArchiveProcessor/ArchiveCaptureiOS/Sources/ArchiveCaptureiOS/Net/DriveRelayTransport.swift:64,72,80,87,97`.
 - **Would confirm it:** run `./ArchiveProcessor/scripts/test-drive-transport.sh` at `d3a7a9128` (already reproduced live: `EXIT=1`, `cannot find 'CaptureLog' in scope`).
 - **Would clear it:** add `"$NET/../Capture/CaptureDiagnostics.swift"` to the `swiftc` invocation in `ArchiveProcessor/scripts/test-drive-transport.sh:126` and verify `test-drive-transport.sh` compiles cleanly and passes all Drive relay mock checks.
-- **Status:** `open` — queued as `W50.beta5-h-s465-drive-transport-test-compile` `(agent: !gemini)` (S2).
+- **Status:** `fixed` — `W50.beta5-h-s465-drive-transport-test-compile` (2026-12-26).
 - **History:**
   - 2026-12-26 W50.beta5-h-audit-companions (`claude-sonnet-5-6` cross-family review + Gemini Neon) — raised & reproduced live (`EXIT=1` at `d3a7a9128`).
+  - 2026-12-26 W50.beta5-h-s465-drive-transport-test-compile (Claude Opus 5.6) — reproduced again on unpatched code (`EXIT=1`), fixed; 8/8 mock Drive checks pass.
 
 ### S-466 · Android `exportLogsTo` uses non-truncating mode `"w"` and unconditionally deletes the chosen SAF document on failure
 
