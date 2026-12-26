@@ -5,7 +5,7 @@
   "title": "Atanasiu - Mișcarea Socialistă (1932, Wikisource L3)",
   "url": "https://ro.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Wikisource L3/L4"
   },
-  "notes": "10.5 MB PDF + 25 q3 proofread wikitext pages saved locally (210 q3 total).",
+  "notes": "10.5 MB PDF + 25 q3 proofread wikitext pages saved locally (210 q3 total). Dropped 2026-12-26 by W52.bench-expand-acquire-3 (lease e3e8afafdd27): I. C. Atanasiu, Mișcarea Socialistă (1932) is a single-column printed memoir book, NOT a multi-column newspaper (ro-type-19c-20c-newspaper). Romanian Latin-script printed books (ro-type-latn, 1891-1945) are already covered and saturated by N66 (NES 0.964) and L54 (NES 0.954).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (10.6 MB), 449 PDF pp. (444 pp. w/ 446 imgs), 0 img files, 842,942 text chars [Latin 100% (788,160)]."
+    "summary": "Dropped on inspection: single-column 1932 printed memoir book, not a multi-column newspaper (ro-type-19c-20c-newspaper); duplicates saturated ro-type-latn (N66 0.964, L54 0.954)."
   }
 }
