@@ -582,7 +582,9 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n407_ml_bhashavyakaranam_1877_tables.py": "1cd545a16ab99e52d8b804835fbbe35c9207b774d953222a486a3cfad86e0508",
+    "n405_fr_meigret_1550_microform.py": "b85f54fffe2e09d29898e203f9b6c77187506a9c46de1b6b8a3ebc41f01e9158"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5627,6 +5629,16 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N407": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ml.wikisource.org",
+      "notes": "Public Domain 1877 Trivandrum printed Malayalam grammatical declension & verb conjugation tables (Vaikkom Pachumoothathu, കേരള ഭാഷാ വ്യാകരണം / Kerala Bhasha Vyakaranam, ME 1052 / 1877 CE, U. Padmanabha Mudaliar Mudravilasa Press, Trivandrum; 207 pp., 178,476,520 B, SHA-1 754c4232cad0c4c20d2c824e68264fcfa47442ce, SHA-256 2a79753e844894d69b86c76c5b2f53a2f498ee0726202b900beb2754348261c2, publish_image=false). Malayalam Wikisource ProofreadPage q=3 (human-proofread by GundertLegacyProject) across 12 visually inspected, unclipped pages (PDF pp. 49, 62, 63, 65, 73, 103, 104, 105, 106, 107, 110, 111; 17 tables, 124 rows, 548 entries, 7712 chars, 142 lines). Includes structured tables.json sidecar (SHA-256: 9cde7a3732de428109a88ed1247e412dcb145744599fa8c33cf48689f83ec6f6) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Mlym cluster).",
+      "publisher": "U. Padmanabha Mudaliar Mudravilasa Press, Trivandrum, ME 1052 / 1877 CE (Public Domain on Wikimedia Commons; proofread q=3 on Malayalam Wikisource)",
+      "review_evidence": "Twelve visually inspected 1877 Malayalam Kerala Bhasha Vyakaranam table pages (PDF pp. 49, 62, 63, 65, 73, 103, 104, 105, 106, 107, 110, 111; 17 tables, 124 rows, 548 entries, 7712 chars, 142 lines; ml.wikisource.org q=3). p058 excluded for tight bottom-margin clip. Zero leaked wiki/XML/HTML markup asserted; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 48 Malayalam records, 49 script-regex records, fast index, 56.0 MB peak RSS): 0 metadata hits, 0 text hits, 0/143 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "1cd545a16ab99e52d8b804835fbbe35c9207b774d953222a486a3cfad86e0508",
+      "sha256": "647ee50684e2a83ca2ce5596657e50f284d3f93efb5e9c361717d43b001121bb",
       "url_field": "reference_url"
     }
   }
