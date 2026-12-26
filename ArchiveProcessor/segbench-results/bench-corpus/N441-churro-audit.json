@@ -1,0 +1,121 @@
+{
+  "stratum": "N441",
+  "draw_sha256": "0d043919057459994e5ce70df671ea5fe0b975e1e0e91657a4288fef5a9f81df",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 520,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 12,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662785"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662795"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662878"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662886"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662894"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662910"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662914"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/thlblb_1866_00022"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/thlblb_1866_00005"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_nfp_18730705_001"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1879_1_0011"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_5062"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 7,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      1132,
+      "p12",
+      "borderline",
+      6,
+      97,
+      0.3725
+    ]
+  ],
+  "peak_rss_mb": 101.39,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "ukrainian_language_records": 0
+}

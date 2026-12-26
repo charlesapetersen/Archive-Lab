@@ -614,7 +614,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n439_zh_jiangnan_sinwenz_tables.py": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88"
+    "n439_zh_jiangnan_sinwenz_tables.py": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
+    "n441_uk_yegorov_1924_tables.py": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5977,6 +5978,16 @@
       "review_evidence": "Twelve visually inspected bilingual Traditional Chinese (Hant) + Latinxua Sin Wenz (Latn) table pages including 4-to-9-column ruled syllabary matrix tables (拼音表一/二/四/六), 6-column consonant alphabet tables, and 3-column rowspan vowel tables. Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 2e4c12d4e5bc0229d0f1c84dc41b10df249b8e5b8cbc2abb6a82ddb0a4afc0f6); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N439-churro-audit.json, 107 shards / 99,491 rows / 5,179 Chinese records, fast index, 51.16 MB peak RSS): 0 metadata hits, 3 unrelated text hits, 0/135 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
       "script_sha256": "b9bda95b7409a63725fcebd1e5526f0c0d78280acd4be03f69f0dec7cbf0cd88",
       "sha256": "80be74b1d48f0051eca5bacd83485cd8a1e06dd2a905f224a97fda53d7912dfe",
+      "url_field": "item_url"
+    },
+    "N441": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "uk.wikisource.org",
+      "notes": "Public domain (Wikimedia Commons, Google Books scan) Проф. Єгоров, «Як збільшити врожай» (Черкаси: Державне видавництво України, 1924; File:Єгоров. Як збільшити врожай (Черкаси, 1924).djvu, 23 pp., 844,542 B, SHA-1 8a20994caf453f7c91d04d410f0da1fe90055848, publish_image=false conservatively). 12 visually inspected, unclipped, crisp q=3/q=4 proofread pages (DjVu pp. 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18; 23 tables, 103 rows, 426 cells, 14,273 chars; p. 8 is two-human-validated q=4). Skipped p. 6 (heavy right-edge scanner speckle) and p. 22 (darkened right address column). Includes structured tables.json sidecar (SHA-256: 5e4839204641ad759c05b54cfad82b53c337280b4b80acebe472b30ae1ccb9f7) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Cyrillic cluster alongside N351).",
+      "publisher": "Державне видавництво України, Черкаси, 1924 (PD Google Books scan; q=3/q=4 on uk.wikisource.org)",
+      "review_evidence": "Twelve visually inspected Ukrainian (uk, Cyrl) agricultural experiment station statistical yield table pages including multi-level colspan/rowspan ruled matrices, side-by-side variety comparison tables, a 9-column matrix with rotated vertical header (p. 15), and one q=4 validated page (p. 8). Deterministic double-staging verified (stage_a == stage_b; source-pairs.jsonl SHA-256 b755b3431caf44ea5c1dc738b63c301b85b5b597f5a2b5ebeaf047a71af3fd14); 0 leaked wiki/XML/HTML markup. Clean CHURRO-DS cbeaba69 audit (N441-churro-audit.json, 107 shards / 99,491 rows / 0 Ukrainian records, fast index, 101.39 MB peak RSS): 0 metadata hits, 12 unrelated text hits, 0/520 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline at 0.3725), 0/66 intradraw matches (7 borderline), 0 manifest duplicates.",
+      "script_sha256": "ea0979432d0dcf8256e4f7194eb32c6973bdbfffa70ef7fc1ff1556d21ceee17",
+      "sha256": "0d043919057459994e5ce70df671ea5fe0b975e1e0e91657a4288fef5a9f81df",
       "url_field": "item_url"
     }
   }
