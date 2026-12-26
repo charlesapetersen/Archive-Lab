@@ -1610,10 +1610,12 @@
             "format_note": "colonial cursive",
             "script": "Latn",
             "period": "1650–1880",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N395"
+            ],
+            "status_hint": "covered",
             "lead": "BAnQ / ANOM / HTR-United",
-            "notes": "",
+            "notes": "Filled by N395 (12 pages, 6,571 chars, 1797): Mémoire sur St Domingue par H. (?) M. Michel (Saint-Domingue / Haiti, dated Paris 20 vendémiaire an VI / 11 Oct 1797), BnF Gallica ark:/12148/bpt6k9103270b via Wikimedia Commons paired with CrossLang AI4Culture Zenodo 13784411 CC0 manually validated PageXML. CHURRO-DS cbeaba69 train-only overlap (domingue/42 test page excluded; 0 held-out dev/test perceptual matches); exclude CHURRO-3B from scoring. Public Domain / CC0, publish_image=false.",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21824,6 +21826,13 @@
       "language_name": "Marathi",
       "script": "Deva",
       "note": "First Marathi / Devanagari (Deva) historical printed tabular cluster for tier4:tables-ledgers (ArchiveOCR-Index Cat 3): 12 q=4 validated (double-proofread) pages (12 tables, 211 rows, 4595 chars, 214 lines) from Dattatray Kamalakar Dikshit, Mahabaleshwar (1902, Dnyanprakash Press, Pune; 3-column botanical/medicinal-plant index tables with Devanagari numerals, alphabet section headers, Prakrit/Konkani & Sanskrit names, sparse cells, and introductory prose on p. 129). CHURRO-DS cbeaba69 clean (0 metadata/passage/exact/held-out hits). Includes tables.json sidecar."
+    },
+    "N395": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-hw-quebec-colonial-17c-19c",
+      "note": "12p (6,571 chars) 1797 French Caribbean colonial cursive manuscript (Mémoire sur St Domingue par H. (?) M. Michel, BnF Gallica ark:/12148/bpt6k9103270b / Zenodo 13784411 CC0 PageXML). domingue/42 (CHURRO test) excluded; train-only overlap disclosed (exclude CHURRO-3B)."
     }
   },
   "updated_date": "2026-12-25",
