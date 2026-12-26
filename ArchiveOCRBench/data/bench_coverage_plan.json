@@ -988,6 +988,20 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face — LEAD LOGGED): found & logged CC-BY-4.0 read_dataset_german_konzilsprotokolle (Zenodo 215383, 5.86 GB, Swiss/German council minutes HTR GT for de-hw-swiss-chancery-15c-18c); checked MHG Reference Corpus 13982324 (text-only)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Swept OCR-D/gt_structure_text (commit 379f597a, all 8 folders 1815-1914 / 32 XMLs), OCR-D/OCR-D-GT-VD-SBB (VD16-18), deutschestextarchiv.de (JS cookie gate), histde/1k-books-corpus (machine hOCR), histde/dta-documents & textplus-bbaw/dta-reviEvalCorpus-v1 (text-only), Zenodo (19348674 OCR-D-LAYOUT-GT-DTA layout-only; 1344132 GT4HistOCR line-level; 15097216 Paris 1854 directory), and de.wikisource.org (folds long-s to s; insource regex timed out). In gt_structure_text: arnimb_goethe03_1835 & bebel_frau_1879 (Antiqua) are already in L8; ruempler/vischer/hilbert are structure-only; laube_europa0202_1837_0105 is clean 1p Fraktur (literal long-s, 21 hits); clauren_mimil_1815 (9p, literal long-s + MUFI PUA superscript-e umlauts) failed visual witness match on 0023/0040/0146 (e.g. 0146 phantom 'daß Ihr', goldnen/goldenen, vierzehn/14, einige Male/einigemal; 0040 Center/Centner, Schweitzer/Schweizer).",
+                "reopen": "Open-licensed >=10p 1815-1914 German Fraktur printed book scan + matching-edition human GT preserving literal long-s (e.g., direct DTA/BSB/SBB witness-verified PAGE-XML/TEI deposit without JS/PoW gate, or library facsimile edition with diplomatic transcription)."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "url": "https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/laube_europa0202_1837/GT-PAGE/laube_europa0202_1837_0105.xml",
+                "pages": 1,
+                "note": "Clean 1837 German Fraktur prose page (21 literal long-s, 0 PUA, 1280x2091) matching image except 1 case diff (und/Und); needs Baseline y-sorting inside TextRegion. CHURRO-DS overlap expected from OCR-D."
+              }
             ]
           },
           {
