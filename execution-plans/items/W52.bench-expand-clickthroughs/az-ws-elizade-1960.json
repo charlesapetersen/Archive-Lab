@@ -5,7 +5,7 @@
   "title": "Hümmət Əlizadə, Tülkü ilə tısbağanın ortaqlığı (Bakı 1960, Wikisource L3)",
   "url": "https://az.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Wikisource L3/L4"
   },
-  "notes": "11.4 MB PDF (31p) + 20 q3 proofread wikitext pages saved locally. Hits UN National tier2:az!",
+  "notes": "11.4 MB PDF (31p) + 20 q3 proofread wikitext pages saved locally. Hits UN National tier2:az! Dropped 2026-12-26 by W52.bench-expand-acquire-4 (lease b12827ef6aec): visual inspection of rendered PDF pages (pp. 1, 2, 13, 14, 18) proved source.pdf is the 1939 Yanalif edition (Bakı—1939, AzLQGI MQ Uşaq və Gənclər Ədəbijjatı Nəşrijjatı, 31 PDF pp., CorelDRAW PDF/X-4 created 2026-12-25), whereas pages_gt.json is the 1960 edition in modern 1991+ Azerbaijani Latin (Bakı Uşaqgəncnəşr, 1960, 21 pp.). Both orthography (Yanalif y/ь/q/j/c/ç vs modern ü/ı/ğ/y/ç/c) and wording differ (e.g., PDF p. 13/printed p. 12 'Myhymm bir iş var bildi' vs WS p. 11 'Nəsə bir iş var bildi'; PDF p. 14/printed p. 13 has a 24-line Basar-the-dog chase stanza absent from WS pp. 12–13). Not a valid page-aligned scan+GT pair.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (11.4 MB), 31 PDF pp. (31 pp. w/ 31 imgs), 0 img files, 13,666 text chars [Latin 100% (10,831), Cyrillic 0% (1)]."
+    "summary": "Dropped on visual inspection: source.pdf is 1939 Yanalif edition (31p) while pages_gt.json is 1960 modern Azerbaijani Latin edition (21p); orthography, pagination, and wording do not match."
   }
 }
