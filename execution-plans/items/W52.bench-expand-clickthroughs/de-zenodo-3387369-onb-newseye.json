@@ -5,13 +5,13 @@
   "title": "NewsEye / READ ONB Austrian Newspapers ValidationSet (Zenodo 3387369, CC-BY-4.0)",
   "url": "https://zenodo.org/records/3387369",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-phase-abc",
   "added_date": "2026-12-26",
-  "notes": "val.zip verified (testzip=None, 13 full-page imgs [4 JPG + 9 TIF] + 13 PageXML).",
+  "notes": "val.zip verified (testzip=None, 13 full-page imgs [4 JPG + 9 TIF] + 13 PageXML). Dropped 2026-12-26 by W52.bench-expand-acquire-1 (lease 926506b0b363): exact duplicate of already-frozen L206 (onb-newseye-austrian-degraded, Zenodo 3387369, frozen 2026-12-25; all 13 pages ONB_aze/ONB_ibn/ONB_krz/ONB_nfp match verbatim).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Bundled archive ready for extraction (1 zip, 0 nested zip, 16.5 MB)."
+    "summary": "Duplicate of already-frozen L206 (onb-newseye-austrian-degraded, Zenodo 3387369, 13 identical pages)."
   }
 }
