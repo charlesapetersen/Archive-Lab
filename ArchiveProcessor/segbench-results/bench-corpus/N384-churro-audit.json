@@ -1,0 +1,101 @@
+{
+  "stratum": "N384",
+  "draw_sha256": "487a640e2cd34e6403a3068abe0b6b59207292d54581bd8b28d2064b6b32c9e6",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1404,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 10,
+  "text_identifier_samples": [
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2189"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_3021"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4093"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6493"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6663"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6996"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7063"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7692"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/19190115_1-0001"
+    ],
+    [
+      "train-00054-of-00101",
+      "cremma-mss-19",
+      "cremma-mss-19/f45"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 107.62,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "french_language_records": 18275
+}

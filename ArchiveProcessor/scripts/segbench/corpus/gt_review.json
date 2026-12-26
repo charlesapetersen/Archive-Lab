@@ -449,6 +449,7 @@
     "n381_ml_almanac_1868_tables.py": "dc6cc22c56e3237d89b2e8cfc27e787a88e3f03efb9100559817bd589f56a4bd",
     "n382_leopold_i_habsburg.py": "1e565f4cb372b0e37d0736ca7834a1dbafef296b17adddf114523b5354a09352",
     "n383_de_semper_fair_copies.py": "a6d1f6be49ebe769e8c76a32f4a7ed1908eaba1309a4431d1d7f47a050094fe0",
+    "n384_fr_beufves_1502.py": "9312ea99c935fe4e18968d5a290b32ded7059a6892ed305f2be585c94be3f9a3",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
     "n40_rasam.py": "a3c8032e8727fd260c68fe4d245a97f39b4ef6fa22da25e23be9aecb2e97abcb",
@@ -4909,6 +4910,16 @@
       "review_evidence": "Inspected n383_de_semper_fair_copies.py (SHA-256 a6d1f6be49ebe769e8c76a32f4a7ed1908eaba1309a4431d1d7f47a050094fe0): deterministic PAGE-XML parser reading Zenodo 21260827 (Chestnova & Weidmann 2026-07-08, CC BY-SA 4.0) with no AI/LLM transcription calls; 12 unique status=\"GT\" pages across 5 archival folders (20-Ms-231–235; 530 lines, 56 marginalia lines, 17,736 chars; zero unclear/gap tags, zero PUA/U+FFFD/weird glyphs; publish_image=false). Visually inspected 3x4 contact sheet and 4 full-resolution openings (231_69, 233_103, 234_61, 235_232). N383-churro-audit.json (CHURRO-DS cbeaba69, 107 shards / 99,491 rows, 23,382 German records, fast_index_used=true, peak_rss_mb=84.75): 0/704 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (15 expected same-layout borderline), 0 manifest duplicates; 3 metadata_identifier_hits are benign unrelated Carl Semper (dta/semper_philippinen_1869_page_3/5/8).",
       "script_sha256": "a6d1f6be49ebe769e8c76a32f4a7ed1908eaba1309a4431d1d7f47a050094fe0",
       "sha256": "748f866cc5dcdae5b922b08b8538c40d893bbe81c92ec1458ac907841366a077",
+      "url_field": "reference_url"
+    },
+    "N384": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "raw.githubusercontent.com",
+      "note": "Tier 2 (external-human-unreviewed): diplomatic line-by-line SegmOnto ALTO-XML .chocomufin.xml ground truth from Gallicorpora/HTR-imprime-gothique-16e-siecle @ 35b02f7fed18 (CC0-1.0 / CC-BY 4.0). 12 clean two-column lettre bâtarde folio pages of Beufves d'Anthonne (Paris: Michel Le Noir, 1502-10-08; BnF RES-Y2-674, ark:/12148/btv1b8600118k; 1,025 lines, 36,396 chars; publish_image=false). Exclude Gallicorpora HTR-imprime-gothique-16e-siecle / CATMuS-trained models.",
+      "publisher": "Gallicorpora / CREMMA / BnF DataLab (Gallicorpora/HTR-imprime-gothique-16e-siecle @ 35b02f7fed1822ae0dff77366287eb32dc335786; GitHub LICENSE CC0-1.0, htr-united.yml CC-BY 4.0)",
+      "review_evidence": "Inspected n384_fr_beufves_1502.py (SHA-256 9312ea99c935fe4e18968d5a290b32ded7059a6892ed305f2be585c94be3f9a3): deterministic SegmOnto ALTO-XML parser extracting MainZone / MainZone#1 / MainZone#2 left-to-right by HPOS from .chocomufin.xml (excluding QuireMarksZone/StampZone/GraphicZone), NFC-normalized, preserving original 1502 orthography and abbreviations. Original archival BnF JPEG bytes preserved untouched. Excluded f9 (brackets ⟦⟧), f10 (blank), f20/f23 (inconsistent stray ſ), and redundant QuireMarks pages f13/f21/f35. All 22 standalone woodcut DropCapitalZone letters exported out of order by eScriptorium were visually verified via dropcaps_sheet.jpg + full-res inspections (f11, f12, f14, f16, f25) and restored onto their opening lines. N384-churro-audit.json (CHURRO-DS cbeaba69, 107 shards / 99,491 rows, 18,275 French records, fast_index_used=true, peak_rss_mb=107.62): 0 metadata hits, 0/1,404 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates; 10 generic text_identifier_hits only.",
+      "script_sha256": "9312ea99c935fe4e18968d5a290b32ded7059a6892ed305f2be585c94be3f9a3",
+      "sha256": "487a640e2cd34e6403a3068abe0b6b59207292d54581bd8b28d2064b6b32c9e6",
       "url_field": "reference_url"
     },
     "N39": {
