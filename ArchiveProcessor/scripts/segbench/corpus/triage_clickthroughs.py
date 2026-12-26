@@ -72,6 +72,13 @@ STOPWORDS = {
     # Names of holding institutions: two works in one archive are not one work.
     "archivo", "general", "indias", "biblioteca", "nacional", "bibliotheque",
     "nationale", "national", "museum", "institute",
+    # Generic repository/dataset words that cause cross-work collisions (e.g. Zenodo GT sets).
+    "zenodo", "ground", "truth", "dataset", "datasets", "data", "corpus",
+    "benchmark", "page", "pages", "pagexml", "alto", "transkribus",
+    "escriptorium", "brill", "gallica", "iiif", "github", "gitlab",
+    "huggingface", "record", "file", "files", "sample", "samples",
+    "training", "test", "validation", "annotated", "transcription",
+    "transcriptions", "handwritten", "printed",
 }
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -266,6 +273,18 @@ def _languages_compatible(lead_lang: str, manifest_lang: str) -> bool:
     return bool(lead_folded & man_folded)
 
 
+def _lead_language_label(lead: dict[str, Any]) -> str:
+    """Return a combined language/script label supporting both legacy and split schemas."""
+    combined = str(lead.get("language_script") or "").strip()
+    if combined:
+        return combined
+    lang = str(lead.get("language") or "").strip()
+    script = str(lead.get("script") or "").strip()
+    if lang and script:
+        return f"{lang} ({script})"
+    return lang or script
+
+
 def find_frozen_stratum(
     lead: dict[str, Any],
     manifest_strata: dict[str, dict[str, Any]],
@@ -277,7 +296,7 @@ def find_frozen_stratum(
         return None, ""
     lead_id = str(lead.get("id") or "")
     notes = str(lead.get("notes") or "")
-    lead_lang = str(lead.get("language_script") or "")
+    lead_lang = _lead_language_label(lead)
 
     # 1. Explicit freeze note inside the lead JSON itself, verified against manifest.
     m = FROZEN_NOTE_RE.search(notes)
@@ -646,7 +665,7 @@ def triage_lead(
     """Triage one downloaded click-through lead into already_frozen / ready / needs_pair / drop."""
     checked = checked_date or dt.date.today().isoformat()
     lead_id = str(lead.get("id") or "")
-    lang_script = str(lead.get("language_script") or "")
+    lang_script = _lead_language_label(lead)
     expected = expected_scripts_from_label(lang_script)
 
     # 1. Check already_frozen first.
@@ -843,7 +862,7 @@ def run_triage(
             pdf_timeout=pdf_timeout,
         )
         res["stratum"] = data.get("stratum")
-        res["language_script"] = data.get("language_script")
+        res["language_script"] = _lead_language_label(data) or None
         res["json_path"] = str(jp)
         results.append(res)
 

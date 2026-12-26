@@ -67,6 +67,34 @@ class TriageClickthroughsTests(unittest.TestCase):
         )
         self.assertIsNone(sid)
 
+    def test_zenodo_ground_truth_and_split_language_schema_no_false_positive(self) -> None:
+        """Greek Cod. Dresden A.151 must not match Tibetan N103 on [ground, truth, zenodo] (2026-12-26)."""
+        strata = {
+            "N103": {
+                "language": "Tibetan",
+                "source": "divergent-tibetan-newspapers-1951-1965",
+                "collection": "Zenodo Ground Truth Dataset",
+                "urls": set(),
+                "pages": 30,
+            }
+        }
+        lead = {
+            "id": "el-zenodo-17909605-cod-dresden-a151",
+            "title": "Cod. Dresden A.151 Ground Truth, Part I (Zenodo 17909605, CC-BY-4.0)",
+            "language": "Greek",
+            "script": "Grek",
+            "notes": "",
+        }
+        self.assertEqual(tc._lead_language_label(lead), "Greek (Grek)")
+        self.assertIsNone(tc.find_frozen_stratum(lead, strata)[0])
+        # Even without language metadata, generic repository/dataset tokens must not match.
+        self.assertIsNone(
+            tc.find_frozen_stratum(
+                {"id": "el-zenodo-17909605-cod-dresden-a151", "title": lead["title"], "notes": ""},
+                strata,
+            )[0]
+        )
+
     def test_multi_source_lead_stays_open_after_one_freeze(self) -> None:
         """L135 froze one book of SSPT1; the set's other sources must stay visible (2026-12-23)."""
         url = "https://zenodo.org/records/11218527"
