@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 602,
-    "tier1_strata": 372,
-    "clusters_total": 1799,
-    "pages_total": 13302,
+    "strata_total": 603,
+    "tier1_strata": 373,
+    "clusters_total": 1800,
+    "pages_total": 13312,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -186,7 +186,7 @@
       "1_historical_print_complex_layout": 170,
       "2_degraded_microfilm": 53,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 190,
+      "4_historical_handwriting_cursive": 191,
       "5_pre_modern_paleography": 474,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
@@ -194,15 +194,15 @@
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
-      "eligible": 977,
+      "eligible": 978,
       "excluded": 550,
       "pending": 272
     },
     "by_convention_flags_status": {
-      "pending_audit": 1799
+      "pending_audit": 1800
     },
     "by_difficulty_rating": {
-      "pending": 1799
+      "pending": 1800
     }
   },
   "strata": {
@@ -6058,6 +6058,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N428:ia-antiphonaryofban01cath-warren-1893"
+      ]
+    },
+    "N429": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N429:bsb-clm-4460"
       ]
     },
     "N44": {
@@ -56261,6 +56270,39 @@
       "stratum": "N428",
       "gt_tier": "Tier 2",
       "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N429:bsb-clm-4460": {
+      "source_cluster_id": "N429:bsb-clm-4460",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (11th c. Romanesque / late Caroline monastic bookhand)."
+      },
+      "stratum": "N429",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
       "script_family": "Latn",
       "lang_script_family": "lat_Latn",
       "fineweb2_pairs": [

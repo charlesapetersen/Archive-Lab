@@ -491,7 +491,11 @@
     "n422_la_piso_1648.py": "c60dbc5bd3f02da83fb2927bff5f12565f66a0c378f8b8c2046bb8e47e01507f",
     "n423_fr_manifeste_1847_microfiche.py": "25bdd3d9f303ace96a396ca6863b8606c9690af8eaaaf12a4ae49fc0c54b968b",
     "n424_la_ribbeck_1897_wikisource.py": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65",
+    "n425_ja_onishi_1905_tables.py": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
+    "n426_la_stgallen_echartae_8c.py": "2e33018c79edf9ce63b17c548be19aeb544bff5c3336299727e66435eb27c7c7",
+    "n427_la_kircher_1679_wikisource.py": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2",
     "n428_antiphonary_bangor.py": "938ae52bc46df98be41a95b7f8df8e0a4547b2dc623e9c670ee727e1c07a98bc",
+    "n429_la_clm4460_romanesque.py": "828150022eda0bf280171e94b0bb956561664cc10d17abc53516a2241a3b602a",
     "n42_kilpatrick_cherokee.py": "60dc262c05cef2fe15f4d9c4e5904d7e952cfe91de3b397a500104a81c2e13f0",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
@@ -601,10 +605,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n425_ja_onishi_1905_tables.py": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
-    "n427_la_kircher_1679_wikisource.py": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2",
-    "n426_la_stgallen_echartae_8c.py": "2e33018c79edf9ce63b17c548be19aeb544bff5c3336299727e66435eb27c7c7"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5345,12 +5346,51 @@
       "sha256": "7a3a26af0abdd80f64bd598f70b1e5ecd96d979fbc35da5ee0e3419ca9473c9f",
       "url_field": "reference_url"
     },
+    "N425": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ja.wikisource.org",
+      "notes": "Public domain (PD-old on Wikimedia Commons) Onishi Hajime (大西祝), 大西博士全集 第4卷 / 西洋哲學史 下卷 (Tokyo, Keiseisha Shoten, 1905; File:Onishihakushizenshu04.djvu, 706 pp., 2144x3424, 28,759,436 B, SHA-1 24554a3b42783e9ddd7ab074642ca269a341445e, publish_image=false). Appendix 2-column bilingual Japanese-European/Polytonic Greek philosophical terminology equivalent tables (用語和原對譯表). Japanese Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pages (DjVu pp. 670, 671, 673, 675, 677, 678, 679, 681, 682, 683, 689, 693; 340 rows, 650 cells, 340 lines, 7,407 chars). Includes structured tables.json sidecar (SHA-256: fa51c35e3b69709d1f244a91458bb92af22dfbc767971c65420e8d377f75dabb) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Jpan cluster, distinct genre from N331).",
+      "publisher": "Keiseisha Shoten (警醒社書店), Tokyo, 1905 (PD-old on Commons; q=3 on Japanese Wikisource)",
+      "review_evidence": "Twelve visually inspected Meiji bilingual glossary table pages (DjVu pp. 670, 671, 673, 675, 677-679, 681-683, 689, 693; 340 rows, 650 cells, 7,407 chars; ja.wikisource.org q=3). Zero leaked wiki/XML/HTML markup; visually verified scan-vs-wikisource corrections documented in builder (p.670 Sufficientis, p.673 necessary/Idee, p.678 rationalis, p.689 κάταρσις/擅制政治/ὕλη, p.693 κάος/ὀριγαρχία/intelligibles). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 2,846 Japanese records, fast index, 256.64 MB peak RSS): 0 metadata hits, 14 unrelated European/Latin text hits, 0/245 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
+      "script_sha256": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
+      "sha256": "e20c5a0f009773947c2945d5cc7d0d877de71e06e64670217afc848436dec97c",
+      "url_field": "item_url"
+    },
+    "N426": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "raw.githubusercontent.com",
+      "notes": "12 original 8th-century St. Gallen Abbey parchment charters (736-764 CE, ChLA I-II, CS 7-41, Wartmann I nr. 6, 7, 15, 18, 19, 21, 23, 26, 27, 31, 38, 41) by 11 distinct named scribes (Seluester diagonus, Hirinchus monacus, Bero, Liutfretus/Liutfritus presbiter, Arnulfus, Theotbaldus monachus, Ilteri presbiter, Audoinus lector, Pertcauzus, Maginratus presbiter, Elis presbiter). Scans from Stiftsarchiv St. Gallen via e-chartae.ch IIIF Level 2 (CC BY-NC, publish_image=false, 2400px width cropped to parchment + 24px pad). Transcriptions from Formulae - Litterae - Chartae Projekt TEI-XML of Wartmann 1863 (Public Domain edition, CC BY 4.0 hand-proofread XML). HF Latin specialist search (<=9B): PaddlePaddle/latin_PP-OCRv5_mobile_rec (dl=43,747), isomje/gemma3-4b-it-latin-ocr.",
+      "publisher": "Stiftsarchiv St. Gallen (e-chartae.ch, CC BY-NC) + Formulae - Litterae - Chartae / Wartmann 1863 (CC BY 4.0 / PD)",
+      "review_evidence": "Twelve visually inspected, upright, unclipped RGB PNG parchment charter rectos (1745-2367 x 782-1558 px; 21,207 chars; 0 lacuna dots, 0 editorial brackets in all 12 TEI bodies). Pure TEI tags ['body', 'div', 'p', 'seg', 'w'] — zero leaked notes/apparatus/markup. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 794.61 MB peak RSS): 30 unrelated German-book metadata substring hits (chladni/schlauraffenland/wartmann_germania01_1650/fondue-art 1887), 7,376 unrelated text identifier hits, 0/840 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "2e33018c79edf9ce63b17c548be19aeb544bff5c3336299727e66435eb27c7c7",
+      "sha256": "deef749188a8ec309d6e6f368bd40e69409a390b4abbc2dd5275b8c151e23d3e",
+      "url_field": "reference_url"
+    },
+    "N427": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "la.wikisource.org",
+      "notes": "Public domain scan (Wikimedia Commons File:Athanasius Kircher - Turris Babel - 1679.djvu, 290 pp., 23,950,172 B, SHA-1 a818fec7bfb673e5a991d9d60ef31d4d1f4ec68a, publish_image=false). Latin Wikisource ProofreadPage human-proofread (12/12 quality=3) across 12 visually inspected, unclipped ultra-high-res RGB folio PNGs (2965-3069x5292-5324 px; DjVu pp. 60, 70, 100, 102, 120, 130, 132, 160, 162, 175, 177, 192; printed pp. 36, 44, 62, 64, 78, 86, 88, 108, 110, 121, 123, 138; 39,520 chars, 102 lines). Reference normalizes long-s to modern s; bottom catchwords and signature marks omitted.",
+      "publisher": "Ex Officina Janssonio-Waesbergiana, Amsterdam, 1679 (PD on Commons; q=3 on Latin Wikisource)",
+      "review_evidence": "Twelve visually inspected 17c Neo-Latin two-column folio pages (2965-3069x5292-5324 RGB PNGs; 12/12 q=3; 39,520 chars, 102 lines) from Athanasius Kircher, Turris Babel (1679). Zero leaked wiki/template/HTML markup; genuine Greek quote (ἀδυναμία on p. 36), ligatures (æ, œ), diacritics, marginal left/right sidenotes, running heads, and verse block quotes preserved. Two builds byte-identical. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 165.28 MB peak RSS): 0 metadata hits, 100 unrelated text hits, 0/1,610 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
+      "script_sha256": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2",
+      "sha256": "274ac84ce438ca602b15bf4717364400ad394e8f9f63093be0cf9f72ccd5b284",
+      "url_field": "reference_url"
+    },
     "N428": {
       "evidence": "12 visually inspected non-scriptural collotype facsimile folio sides (ff. 14r–18r, 30r–30v, 36v; 610 lines, 12,799 chars) transcribed from Warren (1893) facing diplomatic-interpretative transcriptions and cross-checked against each W. Griggs collotype plate.",
       "gt_origin": "external-human-unreviewed",
       "host": "archive.org",
       "publisher": "Henry Bradshaw Society (F. E. Warren ed., Vol. IV, London, 1893; Milan, Biblioteca Ambrosiana, MS C.5.inf., CLA III.311, 680–691 CE)",
       "sha256": "0e43cfe0d99af05272205d719a7a054abc2109d3c0ac4f2e3392b1f89610dceb",
+      "url_field": "reference_url"
+    },
+    "N429": {
+      "gt_origin": "external-human-verified",
+      "host": "capitularia.uni-koeln.de",
+      "publisher": "Karl Ubl, Britta Mischke, Tobias Jansen, Sören Kaschke (eds.), Capitularia (University of Cologne / CCeH, CC BY-SA 4.0)",
+      "publisher_work": "https://capitularia.uni-koeln.de/en/mss/muenchen-bsb-lat-4460/",
+      "review_evidence": "10 clean, undamaged, non-scriptural 11th-century South German Romanesque / late-Caroline Latin monastic bookhand pages (BSB Clm 4460 ff. 24r, 24v, 92r [lower 9-line block cropped to lines 16-24 matching XML], 92v, 93r, 93v, 94r, 94v, 95r, 95v; 242 lines, 12,201 chars) paired with Capitularia TEI P5 XML (muenchen-bsb-lat-4460.xml, CC BY-SA 4.0) and BSB IIIF bsb00090297 (Public Domain Mark 1.0). Extracted deterministically by n429_la_clm4460_romanesque.py keeping <expan>, <orig>, <sic>, and scribal <add>, skipping <del>, <note>, <metamark>, <gap>, and f.24r clipped right-margin <add> containing <gap>; NFC, 0 PUA, pure-whitespace inside <choice>/<subst> stripped (verified conpellandvs, manniatur). Visually inspected 24r, 24v, 92r crop, 92v, 93r, 93v, 94r, 95v. HF specialist search (<=9B): LaMOP/TrOCR_Manicule_2026_Latin_Medieval, LaMOP/TrOCR_Large_Manicule_2026_Latin_Medieval, medieval-data/trocr-medieval-latin-caroline.",
+      "sha256": "9f84403d68b37d7e4e809a51db3ee2ed02636a76e23568945d9139a11099eb28",
       "url_field": "reference_url"
     },
     "N44": {
@@ -5827,36 +5867,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N425": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ja.wikisource.org",
-      "notes": "Public domain (PD-old on Wikimedia Commons) Onishi Hajime (大西祝), 大西博士全集 第4卷 / 西洋哲學史 下卷 (Tokyo, Keiseisha Shoten, 1905; File:Onishihakushizenshu04.djvu, 706 pp., 2144x3424, 28,759,436 B, SHA-1 24554a3b42783e9ddd7ab074642ca269a341445e, publish_image=false). Appendix 2-column bilingual Japanese-European/Polytonic Greek philosophical terminology equivalent tables (用語和原對譯表). Japanese Wikisource ProofreadPage q=3 across 12 visually inspected, unclipped pages (DjVu pp. 670, 671, 673, 675, 677, 678, 679, 681, 682, 683, 689, 693; 340 rows, 650 cells, 340 lines, 7,407 chars). Includes structured tables.json sidecar (SHA-256: fa51c35e3b69709d1f244a91458bb92af22dfbc767971c65420e8d377f75dabb) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Jpan cluster, distinct genre from N331).",
-      "publisher": "Keiseisha Shoten (警醒社書店), Tokyo, 1905 (PD-old on Commons; q=3 on Japanese Wikisource)",
-      "review_evidence": "Twelve visually inspected Meiji bilingual glossary table pages (DjVu pp. 670, 671, 673, 675, 677-679, 681-683, 689, 693; 340 rows, 650 cells, 7,407 chars; ja.wikisource.org q=3). Zero leaked wiki/XML/HTML markup; visually verified scan-vs-wikisource corrections documented in builder (p.670 Sufficientis, p.673 necessary/Idee, p.678 rationalis, p.689 κάταρσις/擅制政治/ὕλη, p.693 κάος/ὀριγαρχία/intelligibles). CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 2,846 Japanese records, fast index, 256.64 MB peak RSS): 0 metadata hits, 14 unrelated European/Latin text hits, 0/245 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (1 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
-      "script_sha256": "e594e508d7825a9811e2fbc4fe629054f4168520f8b59b6e3dc8b3539e5b09e0",
-      "sha256": "e20c5a0f009773947c2945d5cc7d0d877de71e06e64670217afc848436dec97c",
-      "url_field": "item_url"
-    },
-    "N427": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "la.wikisource.org",
-      "notes": "Public domain scan (Wikimedia Commons File:Athanasius Kircher - Turris Babel - 1679.djvu, 290 pp., 23,950,172 B, SHA-1 a818fec7bfb673e5a991d9d60ef31d4d1f4ec68a, publish_image=false). Latin Wikisource ProofreadPage human-proofread (12/12 quality=3) across 12 visually inspected, unclipped ultra-high-res RGB folio PNGs (2965-3069x5292-5324 px; DjVu pp. 60, 70, 100, 102, 120, 130, 132, 160, 162, 175, 177, 192; printed pp. 36, 44, 62, 64, 78, 86, 88, 108, 110, 121, 123, 138; 39,520 chars, 102 lines). Reference normalizes long-s to modern s; bottom catchwords and signature marks omitted.",
-      "publisher": "Ex Officina Janssonio-Waesbergiana, Amsterdam, 1679 (PD on Commons; q=3 on Latin Wikisource)",
-      "review_evidence": "Twelve visually inspected 17c Neo-Latin two-column folio pages (2965-3069x5292-5324 RGB PNGs; 12/12 q=3; 39,520 chars, 102 lines) from Athanasius Kircher, Turris Babel (1679). Zero leaked wiki/template/HTML markup; genuine Greek quote (ἀδυναμία on p. 36), ligatures (æ, œ), diacritics, marginal left/right sidenotes, running heads, and verse block quotes preserved. Two builds byte-identical. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 165.28 MB peak RSS): 0 metadata hits, 100 unrelated text hits, 0/1,610 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (1 borderline), 0 manifest duplicates.",
-      "script_sha256": "0f8418f600ab695ffada852415c69f8744eb3fc78e768f6a2da85c5a7651e5b2",
-      "sha256": "274ac84ce438ca602b15bf4717364400ad394e8f9f63093be0cf9f72ccd5b284",
-      "url_field": "reference_url"
-    },
-    "N426": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "raw.githubusercontent.com",
-      "notes": "12 original 8th-century St. Gallen Abbey parchment charters (736-764 CE, ChLA I-II, CS 7-41, Wartmann I nr. 6, 7, 15, 18, 19, 21, 23, 26, 27, 31, 38, 41) by 11 distinct named scribes (Seluester diagonus, Hirinchus monacus, Bero, Liutfretus/Liutfritus presbiter, Arnulfus, Theotbaldus monachus, Ilteri presbiter, Audoinus lector, Pertcauzus, Maginratus presbiter, Elis presbiter). Scans from Stiftsarchiv St. Gallen via e-chartae.ch IIIF Level 2 (CC BY-NC, publish_image=false, 2400px width cropped to parchment + 24px pad). Transcriptions from Formulae - Litterae - Chartae Projekt TEI-XML of Wartmann 1863 (Public Domain edition, CC BY 4.0 hand-proofread XML). HF Latin specialist search (<=9B): PaddlePaddle/latin_PP-OCRv5_mobile_rec (dl=43,747), isomje/gemma3-4b-it-latin-ocr.",
-      "publisher": "Stiftsarchiv St. Gallen (e-chartae.ch, CC BY-NC) + Formulae - Litterae - Chartae / Wartmann 1863 (CC BY 4.0 / PD)",
-      "review_evidence": "Twelve visually inspected, upright, unclipped RGB PNG parchment charter rectos (1745-2367 x 782-1558 px; 21,207 chars; 0 lacuna dots, 0 editorial brackets in all 12 TEI bodies). Pure TEI tags ['body', 'div', 'p', 'seg', 'w'] — zero leaked notes/apparatus/markup. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 794.61 MB peak RSS): 30 unrelated German-book metadata substring hits (chladni/schlauraffenland/wartmann_germania01_1650/fondue-art 1887), 7,376 unrelated text identifier hits, 0/840 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
-      "script_sha256": "2e33018c79edf9ce63b17c548be19aeb544bff5c3336299727e66435eb27c7c7",
-      "sha256": "deef749188a8ec309d6e6f368bd40e69409a390b4abbc2dd5275b8c151e23d3e",
       "url_field": "reference_url"
     }
   }
