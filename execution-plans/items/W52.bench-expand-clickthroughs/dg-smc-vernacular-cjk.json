@@ -5,13 +5,13 @@
   "title": "Vernacular Chinese-Character Manuscripts from East and Southeast Asia (De Gruyter OA SMC, 10.1515/9783111382746)",
   "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783111382746/html",
   "access": "stanford-oa-smc",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261226-phase-abc",
   "added_date": "2026-12-26",
-  "notes": "20.2 MB born-digital PDF screened: 354 pp, 65 img pp (2,376 imgs), 7,794 CJK chars + 55 Katakana + 50 Hiragana + 26 Thai. Check paired pages.",
+  "notes": "20.2 MB born-digital PDF screened: 354 pp, 65 img pp (2,376 imgs), 7,794 CJK chars + 55 Katakana + 50 Hiragana + 26 Thai. Check paired pages. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease c771917a9e57): no >=10 full-page paired Chinese kaishu MS plates+GT. Inspected all 354 pp. via pdftotext/pdfimages: 20 pages contain >=300px images and 15 overlap with CJK Unicode chars, but every overlapping page has only 2-52 CJK chars (e.g. p. 57 is a printed Hokkien-Spanish linguistics table; pp. 120-121 are canonical Vietnamese Chu Nom Buddhist sutra appendix excerpts with 5 small crops; top CJK-text page p. 149 is bibliography).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 1 files (20.2 MB), 354 PDF pp. (65 pp. w/ 2376 imgs), 0 img files, 647,633 text chars [Latin 99% (582,240), Han 1% (7,790), Kana 0% (106)]."
+    "summary": "Dropped on inspection: 15 pages overlap CJK text and >=300px images (2-52 CJK chars each); no >=10 full-page paired kaishu MS plates+GT (p. 57 table, pp. 120-121 Chu Nom sutra snippets, p. 149 bibliography)."
   }
 }
