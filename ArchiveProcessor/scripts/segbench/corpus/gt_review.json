@@ -558,7 +558,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n381_ml_almanac_1868_tables.py": "dc6cc22c56e3237d89b2e8cfc27e787a88e3f03efb9100559817bd589f56a4bd"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5384,6 +5385,16 @@
       "publisher_work": "https://huggingface.co/datasets/fgho/hanse-kurrent-xv",
       "review_evidence": "Twelve visually inspected 1476–1492 Middle Low German Hanseatic assembly minutes (406 lines, 25,025 chars; 2387–2616 × 3508 px JPEG scans) from fgho/hanse-kurrent-xv (MIT license, Transkribus PageXML ordered by ReadingOrder RegionRefIndexed, NFC-normalized, soft hyphen '¬' preserved diplomatically). Zero '□', zero '?', zero leaked XML markup. Four pages visually checked via pixel read (p01 1476 SAHST, p04 1485 AHL, p07 1490 AHL, p10 1492 SAHST): crisp single-leaf Gothic Bastarda cursive with authentic rubrication and marginal edits.",
       "sha256": "dea53c45460f54d5514b26a10e4014e77aadd580525c5fcf91c57a22a325eb2f",
+      "url_field": "reference_url"
+    },
+    "N381": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ml.wikisource.org",
+      "notes": "Public Domain (PD-India) 1868 Basel Mission printed Malayalam almanac (മലയാള പഞ്ചാംഗം 1868 / The Malayalam Almanac 1868; Wikidata Q108219429, Gundert Legacy Project, UB Tübingen CiXIV130_1868; Wikimedia Commons PDF, 95 pp., 119,898,443 B, SHA-1 261642da2a022ba7aff85d6f01fc9312b6f4939a, SHA-256 6fa78c2d39fed4f11c9ab1876757858eea7aea8fb463fb9a596eeb56a9491666, publish_image=false). Malayalam Wikisource ProofreadPage q=3 (human proofread) transcriptions across 12 visually inspected, unclipped tabular pages (PDF pp. 7, 9, 11, 17, 25, 31, 32, 66, 75, 76, 86, 87; 14 tables, 277 rows, 18,510 chars, 304 lines) spanning abbreviations, calendars with vertical headers, a 25-column landscape planetary positions table, postal/telegraph tariffs, official rosters, and steam railway timetables with rowspan/colspan and Malayalam numerals. Includes structured tables.json sidecar (SHA-256: a685c4c1231e64ba548b1b0237293f75622399f3f1c066a50789df1722aa5480) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Mlym cluster).",
+      "publisher": "Basel Mission Press, 1868 (UB Tübingen CiXIV130_1868 / Public Domain on Wikimedia Commons; proofread q=3 on Malayalam Wikisource)",
+      "review_evidence": "Twelve visually inspected 1868 Malayalam almanac tabular pages (PDF pp. 7, 9, 11, 17, 25, 31, 32, 66, 75, 76, 86, 87; 14 tables, 277 rows, 18,510 chars, 304 lines; ml.wikisource.org q=3). Zero leaked wiki/XML/HTML markup asserted. ProofreadPage <noinclude> table delimiters unwrapped cleanly; running headers and formatting templates stripped; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 48 Malayalam records, 49 script-regex records, fast index, 69.48 MB peak RSS): 0 CiXIV130_1868 hits (11 metadata hits are 10 pages of the separate 1874 edition CiXIV130_1874 in train-00098 + 1 German dta/nn_almanach10_1493), 0/340 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (1 unrelated borderline dhash=6/108 on landscape N381-p032), 0/66 intradraw matches (1 expected calendar borderline), 0 manifest duplicates.",
+      "script_sha256": "dc6cc22c56e3237d89b2e8cfc27e787a88e3f03efb9100559817bd589f56a4bd",
+      "sha256": "841d177afbc7bf41ba96aeaffa5484c6e470500d4d884a4167df77fbaeae1bcc",
       "url_field": "reference_url"
     }
   }
