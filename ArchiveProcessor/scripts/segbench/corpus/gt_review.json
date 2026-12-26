@@ -429,6 +429,7 @@
     "n361_ch_valais_census_1870.py": "ca9b8926cea430e77fe77a1797968e448ec44db555692bf97bd8d341b8720604",
     "n362_en_royal_society_vol1_1832.py": "00f9c14990b215a9451966d39e73725f38246eb557104c890a7872136b682916",
     "n363_en_boston_massacre_1770.py": "d78e1ec1b5e646bfb93f496b07b9e6c8bfa8ce9224f78922157caf5efe16a497",
+    "n365_en_us_statutes_vol2_1845.py": "ccaf7d16e39ab7e46004e18482523f8ae30f97f9c73e3374283ff26bb71aef37",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
@@ -4709,6 +4710,16 @@
       "review_evidence": "Inspected n363_en_boston_massacre_1770.py (SHA-256 d78e1ec1b5e646bfb93f496b07b9e6c8bfa8ce9224f78922157caf5efe16a497): deterministic Evans-TCP TEI-XML parser for N09070.xml (CC0 1.0) paired with Boston Public Library 500 ppi color scans (shortnarrativeof00bost), zero AI/LLM transcription calls. Visually inspected all 12 selected pages in-session against BPL scans (plus title page f0005); confirmed exact 1:1 edition/page match, moved p. 11 bottom footnote to page end, restored single Readex <gap> digit on app. p. 31 (30 & 40), and applied 4 pixel-verified micro-fixes (p. 15 withdrew->with-, p. 26 trailing period, app. p. 11 cross mark order, app. p. 71 space after ſſ.). Clean CHURRO-DS cbeaba69 audit (0 hits across all checks, 89.98 MB peak RSS). Dual-mirrored 25/25 files (89,457,795 B, tree_digest 9ad592393999ab225362331066b5ba7476e15d332e9054b32500f853367eb4b8, draw_sha256 ec78cada478e52e7602d2cddf11511d8352bcc9e270faa20d668891c6d8abaf0). Tier 2 reference (external-human-unreviewed).",
       "script_sha256": "d78e1ec1b5e646bfb93f496b07b9e6c8bfa8ce9224f78922157caf5efe16a497",
       "sha256": "ec78cada478e52e7602d2cddf11511d8352bcc9e270faa20d668891c6d8abaf0",
+      "url_field": "edition_url"
+    },
+    "N365": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "en.wikisource.org",
+      "note": "Tier 1.a en-type-19c-legal-statutes: 12 clean single-column quarto pages (51,337 chars) with outer-margin statutory side-notes/glosses and footnotes from United States Statutes at Large Vol. 2 (Boston: Little & Brown, 1845; 6th-12th Congresses, 1800-1812). Native DjVu extraction from Wikimedia Commons (public domain, publish_image=false) paired 1:1 with English Wikisource proofread level=3 transcriptions (Index Progress=V). Running headers, page numbers, and printer signature lines omitted; reading order is main body, then outer-margin side-notes top-to-bottom, then footnotes.",
+      "publisher": "Wikimedia Commons (File:United_States_Statutes_at_Large_Volume_2.djvu, public domain, publish_image=false); English Wikisource ProofreadPage level=3 (public domain legal text; page markup CC BY-SA 4.0).",
+      "review_evidence": "Inspected n365_en_us_statutes_vol2_1845.py (SHA-256 ccaf7d16e39ab7e46004e18482523f8ae30f97f9c73e3374283ff26bb71aef37): deterministic MediaWiki template parser handling USStatSidenote2, USStatLink, USStatSec, USStatChapHead (incl. datenote & footnote), sc, SIC (printed verbatim), gap (whitespace blanks), and <ref>, zero AI/LLM transcription calls, zero residual markup. Visually inspected all 12 selected pages against extracted DjVu PNGs; replaced djvu=660 (p. 624, slight left-margin clip) with djvu=661 (p. 625, unclipped). Clean CHURRO-DS cbeaba69 audit (136.16 MB peak RSS, 0 passage/SHA-256/held-out/intradraw/manifest-dup hits). Dual-mirrored 25/25 files (2,580,581 B, draw_sha256 ed5c4e8859c55f2ec48d5e49cce6c100a21939f334ea9ceca1c66b48a0a41643). Tier 2 reference (external-human-unreviewed).",
+      "script_sha256": "ccaf7d16e39ab7e46004e18482523f8ae30f97f9c73e3374283ff26bb71aef37",
+      "sha256": "f080ed24123501df8358bea8b778dd0e05416c81425bfe3d1e74fca3c12795b2",
       "url_field": "edition_url"
     },
     "N37": {

@@ -1,0 +1,157 @@
+{
+  "stratum": "N365",
+  "draw_sha256": "ed5c4e8859c55f2ec48d5e49cce6c100a21939f334ea9ceca1c66b48a0a41643",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2017,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/schurz_studentencongress_1848_page_5"
+    ]
+  ],
+  "text_identifier_hits": 482,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "expositions",
+      "expositions/Donnees_Article_Des_differences_qui_existent_entre_la_race_le_peuple_la_nation_la_nationalité_et_l_Etat_PAUL_Des-differences_p280"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00325451"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761970"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00619270"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666834"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/bluntschli_voelkerrecht_1868_page_110"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/bluntschli_voelkerrecht_1868_page_125"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/bluntschli_voelkerrecht_1868_page_18"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/bluntschli_voelkerrecht_1868_page_52"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/bluntschli_voelkerrecht_1868_page_67"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/boerne_paris01_1832_page_216"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/grabbe_napoleon_1831_page_1"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1310406_1832_page_4"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_132301_1801_page_5"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_321508_1721_page_5"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_390909_1721_page_2"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_700105_1790_page_3"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heeren_staatensystem_1809_page_211"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heeren_staatensystem_1809_page_261"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heeren_staatensystem_1809_page_636"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 136.16,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}
