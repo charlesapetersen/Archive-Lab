@@ -499,8 +499,10 @@
             "format_note": "Scots archival MS",
             "script": "Latn",
             "period": "1450–1690",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N367"
+            ],
+            "status_hint": "covered",
             "lead": "Scottish Handwriting / NRS / NLS",
             "notes": "",
             "live_tries": [
@@ -516,7 +518,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N367"
           },
           {
             "slot_id": "en-hw-irish-english-17c-19c",
@@ -21512,6 +21515,13 @@
       "language_name": "English",
       "slot_id": "en-type-19c-legal-statutes",
       "note": "12 clean single-column quarto pages (51,337 chars) with outer-margin statutory side-notes/glosses and footnotes from United States Statutes at Large Vol. 2 (Boston: Little & Brown, 1845; 6th-12th Congresses, 1800-1812). Wikimedia Commons DjVu + English Wikisource proofread level=3."
+    },
+    "N367": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-scots-15c-17c",
+      "note": "10 real archival manuscript ledger pages (327 lines, 10,007 chars) across 10 Scottish ports & scribes (NRS Exchequer Series E72, 1669–1691; Zenodo 15324159 CC BY 4.0 metadata/GT; Crown copyright NRS images, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
