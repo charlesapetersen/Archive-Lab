@@ -5,7 +5,7 @@
   "title": "3 Sal Dar Darbar-e Iran (Wikisource L4 validated)",
   "url": "https://fa.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Wikisource L3/L4"
   },
-  "notes": "12.1 MB PDF (423p) + 25 q4 validated wikitext pages saved locally (250+ q4 total).",
+  "notes": "12.1 MB PDF (423p) + 25 q4 validated wikitext pages saved locally (250+ q4 total). Dropped 2026-12-26 by W52.bench-expand-acquire-2 (lease 8bccaf0ab655): mislabeled as fa-type-20c-news (which is already covered by N206 Ettelaat 1926 daily newspaper). Visual inspection of PDF pp. 1, 2, 5, 12 shows it is a 2006 (1385 SH) computer-typeset book reprint (Nashr-e Elm, Tehran, ISBN 964-405-565-0, explicitly re-set in modernized orthography) of Dr. Jean-Baptiste Feuvrier's Trois ans à la cour de Perse (tr. Abbas Eqbal Ashtiani). Modern computer-typeset Persian books are already covered by L142 (Kasravi reprint, 20p, 91.80% NES on PaddleOCR-VL-1.6).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (12.2 MB), 423 PDF pp. (423 pp. w/ 424 imgs), 0 img files, 36,458 text chars [Arabic 87% (28,235), Latin 13% (4,125)]."
+    "summary": "Dropped on inspection: mislabeled as newspaper (fa-type-20c-news, covered by N206); actually a 2006 computer-typeset book reprint (Nashr-e Elm 1385 SH), duplicating L142 (modern typeset Persian book, 91.80% NES on PaddleOCR-VL-1.6)."
   }
 }
