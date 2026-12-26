@@ -548,7 +548,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n369_en_uss_essex_logbook_1876.py": "4ef1c5f4b20bd4d25a05a69fbd75b9f8aec1d09d065c937594a1a3ae8100f2e6"
+    "n369_en_uss_essex_logbook_1876.py": "4ef1c5f4b20bd4d25a05a69fbd75b9f8aec1d09d065c937594a1a3ae8100f2e6",
+    "n370_gu_sathina_1911_tables.py": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5279,6 +5280,16 @@
       "host": "archive.org",
       "publisher": "Maritime Heritage Minnesota (Ann Merriman & Christopher Olson, 2011; Internet Archive LogBookOfTheUssEssexOctober31876-March3118771Transcription)",
       "sha256": "7523abd78f08029c585757792b9747225e3b3f2cbb5ac0fd0a868cbd420e3239",
+      "url_field": "reference_url"
+    },
+    "N370": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "gu.wikisource.org",
+      "notes": "Public Domain 1911 Gujarati literary/historical survey (Dahyabhai Pitambardas Derasari, Sathina Sahityanu Digdarshan / સાઠીના સાહિત્યનું દિગ્દર્શન, Gujarat Vernacular Society Diamond Jubilee Series No. 1, Ahmedabad, 1911; Wikimedia Commons PDF, ~1083x1443 RGB @ 200 DPI, SHA-1 fc83cc7732b3e84d9185c0c5a136d50afbe133f7, SHA-256 cda10c238b72cf6da4b288c5c88705ec5cd4d528f45cc057c13ae08803a02105, publish_image=false). Gujarati Wikisource ProofreadPage q=4 (double-human validated) diplomatic transcriptions across all 13 visually inspected, unclipped tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines) covering 2 unruled prosodic/metrical classification tables with rowspan, a 5-page directory of Gujarati printing presses in the Bombay Presidency to 1867, and a 6-page directory of Gujarati newspapers & periodicals to 1867 (90-deg rotated headers, ditto marks, dot leaders). Includes structured tables.json sidecar (SHA-256: 0d31109136edf41a1783c081aee064e4ca7def307c2dea2410e4134e18cae487) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Gujr cluster).",
+      "publisher": "Gujarat Vernacular Society, Ahmedabad, 1911 (Public Domain on Wikimedia Commons; proofread q=4 on Gujarati Wikisource)",
+      "review_evidence": "Thirteen visually inspected 1911 Gujarati printed tabular pages (PDF pp. 237-238, 316-326; 13 tables, 202 rows, 10,920 chars, 206 lines; gu.wikisource.org q=4). Zero leaked wiki/XML/HTML markup asserted. Running headers and formatting templates ({{Rotate text|270|...}}, {{center}}, {{જગ્યા}}, <center>/<big>/<nowiki>) stripped/unwrapped; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Gujarati records, 9 script-regex records, fast index, 56.11 MB peak RSS): 0 metadata hits, 0 text hits, 0/194 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/30,420 held-out perceptual matches (0 borderline), 0/78 intradraw matches, 0 manifest duplicates.",
+      "script_sha256": "9cd7093e5561d3502a2160adb0344398aeeece27d182e3f0f64b895600014ed1",
+      "sha256": "fad99c88f6cdf1767255dda95dae9cdb8e2968ac6db66caed659bfc4a02c222c",
       "url_field": "reference_url"
     }
   }
