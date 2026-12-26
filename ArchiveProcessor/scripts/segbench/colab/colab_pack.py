@@ -289,8 +289,25 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         if cluster_reach.is_file():
             subprocess.run([sys.executable, str(cluster_reach), "mark", args.tag, "finished"], check=False)
         if plan_edit.is_file() and plan.is_file():
-            subprocess.run(["bash", str(plan_edit), str(plan), "release", args.tag, f"Colab results in {artifact}"], check=True)
-            print(f"Released {args.tag} for engine scoring")
+            res = subprocess.run(
+                ["bash", str(plan_edit), str(plan), "release", args.tag, f"Colab results in {artifact}"],
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode == 0:
+                if res.stdout:
+                    print(res.stdout, end="")
+                print(f"Released {args.tag} for engine scoring")
+            elif "item is not held with (needs: owner)" in (res.stderr or ""):
+                # Standing or unheld items (e.g. W52.bench-lang-script-expand) run without a hold gate;
+                # skip release cleanly once results are copied instead of turning a clean run into rc=1.
+                print(f"Skipped release for {args.tag} (item is not held with (needs: owner))")
+            else:
+                if res.stdout:
+                    print(res.stdout, end="")
+                if res.stderr:
+                    print(res.stderr, end="", file=sys.stderr)
+                raise subprocess.CalledProcessError(res.returncode, res.args, output=res.stdout, stderr=res.stderr)
     return 0
 
 

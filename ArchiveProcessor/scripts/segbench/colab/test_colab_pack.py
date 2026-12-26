@@ -5,10 +5,13 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -124,6 +127,42 @@ class ColabPackTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing or drifted"):
                 P.stage_public_pilot(selection, dataset, output)
             self.assertEqual([json.loads(line) for line in output.read_text().splitlines()], rows[3::-1])
+
+    def test_fetch_skips_release_when_item_not_held_but_raises_other_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            repo = t / "repo"
+            (repo / ".maintenance").mkdir(parents=True)
+            (repo / ".maintenance" / "AUTONOMOUS_PLAN.md").write_text("# plan\n")
+            (repo / "ops" / "autonomous").mkdir(parents=True)
+            (repo / "ops" / "autonomous" / "plan-edit.sh").write_text("#!/bin/sh\n")
+            res_dir = t / "drive-res"
+            res_dir.mkdir()
+            (res_dir / "status.json").write_text('{"state":"done"}\n')
+            art = t / "art"
+
+            env = {k: v for k, v in os.environ.items() if k != "ARCHIVE_UNATTENDED"}
+            with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(C, "REPO", repo):
+                not_held = subprocess.CompletedProcess(
+                    args=["bash"],
+                    returncode=2,
+                    stdout="",
+                    stderr="plan-edit: item is not held with (needs: owner)\n",
+                )
+                with mock.patch.object(C.subprocess, "run", return_value=not_held):
+                    rc = C.main(["fetch", str(res_dir), "W52.bench-lang-script-expand", "--artifact", str(art)])
+                self.assertEqual(rc, 0)
+                self.assertTrue((art / "status.json").is_file())
+
+                other_err = subprocess.CompletedProcess(
+                    args=["bash"],
+                    returncode=2,
+                    stdout="",
+                    stderr="plan-edit: expected exactly one unchecked queue item\n",
+                )
+                with mock.patch.object(C.subprocess, "run", return_value=other_err):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        C.main(["fetch", str(res_dir), "W52.bench-lang-script-expand", "--artifact", str(art)])
 
     def test_run_pack_notebook_cells_parse_as_valid_python(self):
         nb = json.loads((HERE / "run_pack.ipynb").read_text(encoding="utf-8"))
