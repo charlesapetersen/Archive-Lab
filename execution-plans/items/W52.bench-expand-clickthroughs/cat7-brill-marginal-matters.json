@@ -7,13 +7,13 @@
   "access": "library-database",
   "blocker": "Resolved 2026-12-25 via 20-sweep Cat 3/Cat 7 acquisition pass.",
   "what_to_download": "Downloaded into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/cat7-brill-marginal-matters/.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-session-cat3-cat7-20-sweeps",
   "added_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25: 106.5 MB, 433 pp., 72 img pp., 2,756 Arabic chars.",
+  "notes": "Downloaded 2026-12-25: 106.5 MB, 433 pp., 72 img pp., 2,756 Arabic chars. Dropped 2026-12-25 by W52.bench-expand-acquire-3: 9789004720695-71616.pdf (Stefanie Brinkmann ed. 2026, Marginal Matters, Brill, CC BY-NC 4.0 with third-party image rights retained) is an edited scholarly monograph whose 72 image pages (165 images) are heterogeneous excerpts/diagrams across dozens of unrelated libraries and manuscripts (Leiden, Leipzig, Berlin, Paris BnF, Vienna, Istanbul, British Library, El-Escorial, Vatican, Dublin Chester Beatty, Uppsala). Only 8 image pages have >=15 Arabic chars (pdftotext): 5 (pp. 195-199) are Table 4.5 (tiny isolated astronomical sigla symbols), and the remaining 3 are short quoted excerpts inside English prose (p.304: 97 chars, p.302: 56 chars, p.333: 26 chars). Max Arabic chars on any page in the book is 387 (p.277, prose-only), and the PDF Arabic text layer contains replacement chars. Zero paired full-page diplomatic Unicode transcriptions.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 1 files (106.5 MB), 433 PDF pp. (72 pp. w/ 165 imgs), 0 img files, 855,119 text chars [Latin 99% (755,226), Arabic 1% (4,427), Modifier 0% (2,463)]."
+    "summary": "Dropped on inspection: edited monograph with 72 heterogeneous figure pages (165 images) across unrelated libraries/MSS and zero paired full-page diplomatic Unicode transcriptions (only 8 img pp. >=15 Arabic chars: 5 are Table 4.5 sigla, max 97 Arabic chars on any MS figure page)."
   }
 }
