@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 611,
-    "tier1_strata": 377,
-    "clusters_total": 1808,
-    "pages_total": 13417,
+    "strata_total": 617,
+    "tier1_strata": 380,
+    "clusters_total": 1814,
+    "pages_total": 13489,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,25 +184,25 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 172,
-      "2_degraded_microfilm": 54,
+      "2_degraded_microfilm": 57,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 196,
       "5_pre_modern_paleography": 469,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 10,
-      "excluded_atlas_only": 555,
+      "excluded_atlas_only": 558,
       "unmapped_pending_audit": 216
     },
     "by_eligibility_clusters": {
       "eligible": 980,
-      "excluded": 555,
-      "pending": 273
+      "excluded": 558,
+      "pending": 276
     },
     "by_convention_flags_status": {
-      "pending_audit": 1808
+      "pending_audit": 1814
     },
     "by_difficulty_rating": {
-      "pending": 1808
+      "pending": 1814
     }
   },
   "strata": {
@@ -6141,6 +6141,15 @@
         "N438:en-hirschfelder-1878-microfiche"
       ]
     },
+    "N439": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N439:zh-jiangnan-sinwenz-tables"
+      ]
+    },
     "N44": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -6148,6 +6157,51 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N44:commons-mahdawi-diwan-3"
+      ]
+    },
+    "N440": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N440:fr-dessaulles-1863-microfiche"
+      ]
+    },
+    "N441": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N441:uk-yegorov-1924-tables"
+      ]
+    },
+    "N442": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N442:sv-berzelius-bref-8-microfilm"
+      ]
+    },
+    "N443": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N443:ta-kalvettil-1983-tables"
+      ]
+    },
+    "N444": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N444:it-lombroso-1887-microfilm"
       ]
     },
     "N45": {
@@ -56646,6 +56700,40 @@
       ],
       "fineweb2_below_100m": false
     },
+    "N439:zh-jiangnan-sinwenz-tables": {
+      "source_cluster_id": "N439:zh-jiangnan-sinwenz-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N439",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Hant",
+      "lang_script_family": "traditional-chinese_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Traditional Chinese|Hant"
+      ]
+    },
     "N44:commons-mahdawi-diwan-3": {
       "source_cluster_id": "N44:commons-mahdawi-diwan-3",
       "category": "1_historical_print_complex_layout",
@@ -56676,6 +56764,172 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N440:fr-dessaulles-1863-microfiche": {
+      "source_cluster_id": "N440:fr-dessaulles-1863-microfiche",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N440",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N441:uk-yegorov-1924-tables": {
+      "source_cluster_id": "N441:uk-yegorov-1924-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N441",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Cyrl",
+      "lang_script_family": "ukr_Cyrl",
+      "fineweb2_pairs": [
+        "ukr_Cyrl"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N442:sv-berzelius-bref-8-microfilm": {
+      "source_cluster_id": "N442:sv-berzelius-bref-8-microfilm",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "microfilm",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N442",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "swe_Latn",
+      "fineweb2_pairs": [
+        "swe_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N443:ta-kalvettil-1983-tables": {
+      "source_cluster_id": "N443:ta-kalvettil-1983-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N443",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Taml",
+      "lang_script_family": "tamil_Taml",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tamil|Taml"
+      ]
+    },
+    "N444:it-lombroso-1887-microfilm": {
+      "source_cluster_id": "N444:it-lombroso-1887-microfilm",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "microfilm",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N444",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
       ],
       "fineweb2_below_100m": false
     },
