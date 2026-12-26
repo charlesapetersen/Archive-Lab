@@ -183,7 +183,7 @@ enum SettingsTabsTestDriver {
         let guidance = LocalAgentSpec.geminiModelGuidance
         check("S-383 Gemini guidance names the reading choices in plain language",
               guidance.contains("Hydrogen") && guidance.contains("Helium")
-                && guidance.contains("historical handwriting") && guidance.contains("Medium")
+                && guidance.contains("historical Hebrew handwriting") && guidance.contains("Medium")
                 && !guidance.contains("gemini-") && !guidance.contains("×") && !guidance.contains("strict accuracy"))
         var layer = SettingsLayer(kind: .collection, name: "Letters")
         layer.set(.lowConfidenceNames, .bool(true), source: .setByUser(Date()))

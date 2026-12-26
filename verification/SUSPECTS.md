@@ -5443,6 +5443,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsTabsTestDriver.swift` (the S-383 check), `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Models/LocalAgentSpec.swift` (`geminiModelGuidance`).
 - **Would confirm it:** run `test-settings-tabs.sh` on unpatched `main`, and find the commit that changed the guidance.
 - **Would clear it:** the check expects the current Hebrew-only wording and still rejects model IDs, multipliers and "strict accuracy".
-- **Status:** Open — queued as `W49.proc-s456-verify` `(agent: !claude)`.
+- **Status:** `confirmed & fixed` (2026-12-25, `W49.proc-s456-verify`, Gemini Neon). Confirmed on unpatched `02bfe572b`: `test-settings-tabs.sh` exited 1 with `FAIL S-383 Gemini guidance names the reading choices in plain language`. Confirmed in git history that `7584b9fd6` (`W46.p26-gemini-routing-latency-and-effort`, P26-4) intentionally narrowed `LocalAgentSpec.geminiModelGuidance` to `"hard historical Hebrew handwriting"` (and `77f2d80a4` reinforced Hebrew-only Medium selection in QuickStart/SettingsInterviews). Updated both `SettingsTabsTestDriver.swift` (S-383) and its UI-test counterpart `ProcessorUITests.swift` (`testSetupWizardDetectsAndVerifiesAllThreeSubscriptionCLIs`, both added in `eeb01caf2`) to expect `"historical Hebrew handwriting"` without loosening any other conditions.
 - **History:**
   - 2026-12-25 W49.proc-s455-verify — raised (S3; seen in a suite run, code read).
+  - 2026-12-25 W49.proc-s456-verify (Gemini Neon) — confirmed failing-first on unpatched build, verified Hebrew-only wording intent (`7584b9fd6` / `77f2d80a4`), updated both checks.

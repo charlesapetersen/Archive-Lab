@@ -2572,7 +2572,7 @@ final class ProcessorUITests: XCTestCase {
                 let guidance = element("ap.localAgentWizard.geminiModelGuidance")
                 XCTAssertTrue(guidance.waitForExistence(timeout: 5))
                 let words = renderedText(of: guidance)
-                XCTAssertTrue(words.contains("historical handwriting"))
+                XCTAssertTrue(words.contains("historical Hebrew handwriting"))
                 XCTAssertFalse(words.contains("gemini-"))
                 attachScreenshot("processor-installed-gemini-setup")
             }
