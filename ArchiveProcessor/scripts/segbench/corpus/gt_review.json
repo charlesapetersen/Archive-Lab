@@ -597,7 +597,8 @@
     "n418_it_newberry_chancery.py": "4db3cc988af4fc217e250126c5bc5f4629927a7828c5d0fd79f2e7db92e91268",
     "n419_hy_panarmenian_1912_1920_tables.py": "09652757c834e89a8d156a645d4d9ca51c6032ee9ba82598c1c76a83d885500a",
     "n420_it_newberry_ledgers.py": "7d877d82fe8ee6fcb291ff7601bca81c53d200765dc915f640d98f3212607e99",
-    "n421_it_leopardi_virtu_1811.py": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c"
+    "n421_it_leopardi_virtu_1811.py": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c",
+    "n424_la_ribbeck_1897_wikisource.py": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5784,6 +5785,16 @@
       "review_evidence": "All 12 rendered PNGs visually inspected via contact sheet (upright, unclipped, high-contrast, cleanly legible). Zero leaked wiki/template/HTML markup; NFC-normalized; byte-for-byte reproducible staging. Pinned CHURRO-DS cbeaba69 audit (N421-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, fast index): 0 metadata hits, 0/320 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
       "script_sha256": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c",
       "sha256": "0e3c5002020b47335b509dbc9a551d8525b46f08c8c6b2d9fdca2147c9355a72",
+      "url_field": "reference_url"
+    },
+    "N424": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "la.wikisource.org",
+      "notes": "Public domain scan (Internet Archive fragscaenicaeromr01ribbuoft via Wikimedia Commons File:Ribbeck - Scaenicae Romanorum Poesis Fragmenta, Vol 1, 1897.djvu, 352 pp., 10,708,954 B, SHA-1 54dbbeded44f4f0b27ae44a303540191dee86b09, publish_image=false). Latin Wikisource ProofreadPage (2x q=4 + 10x q=3) across 12 visually inspected, unclipped pages (DjVu pp. 15, 30, 42, 60, 80, 100, 120, 140, 169, 185, 220, 250; printed pp. 3, 18, 30, 48, 68, 88, 108, 128, 157, 173, 208, 238; 17,099 chars, 237 lines). HF Latin specialist search (<=9B): PaddlePaddle/latin_PP-OCRv5_mobile_rec (dl=43,747), isomje/gemma3-4b-it-latin-ocr.",
+      "publisher": "B. G. Teubner, Lipsiae, 1897 (3rd ed.; PD on Commons; q=3/q=4 on Latin Wikisource)",
+      "review_evidence": "Twelve visually inspected Latin critical-edition pages (1980-2010x3146 RGB PNGs; 2x q=4 pp. 3/157 + 10x q=3; 17,099 chars, 237 lines). Zero leaked wiki/template/HTML markup; editorial angle brackets (<non>, <iám>, <si>), Greek sigla (ω, φ, ψ, χ), superscript hand indices, interlinear correction glyphs (aͦre, oͮloreste), and marginal line numbers preserved. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows / 6,754 Latin records, fast index, 81.06 MB peak RSS): 0 metadata hits, 55 unrelated German-book text hits, 0/638 passage hits, 0/99,491 exact image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "6314a9e912b2528f82b13191b8c75952ea566725fd97f6c912bf0cae5ba96c65",
+      "sha256": "7a3a26af0abdd80f64bd598f70b1e5ecd96d979fbc35da5ee0e3419ca9473c9f",
       "url_field": "reference_url"
     }
   }

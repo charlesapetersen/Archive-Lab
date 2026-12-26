@@ -1,0 +1,151 @@
+{
+  "stratum": "N424",
+  "draw_sha256": "fb3e19d5922de473d5299c0837029965f9ce1ff5d8e1ad190cc433c5eed356c7",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 638,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 55,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "fraktur",
+      "fraktur/litrdsch_1875_0084"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673327"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/birken_friedensvergleich_1652_page_64"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1782_page_577"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_777"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/clodius_poetik01_1804_page_332"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/clodius_poetik01_1804_page_403"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/clodius_poetik01_1804_page_441"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/clodius_poetik02_1804_page_315"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/dickens_weihnachtsabend_1844_page_134"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gessner_buchdruckerkunst03_1741_page_30"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/liscow_samlung_1739_page_818"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mohr_fachwerk02_1875_page_11"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/schulze_zimmer_1911_page_9"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/wander_sprichwoerterlexikon02_1870_page_3"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674359"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0083"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0224"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0317"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0374"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 81.06,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "latin_language_records": 6754
+}
