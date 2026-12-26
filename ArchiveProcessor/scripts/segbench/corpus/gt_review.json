@@ -596,7 +596,8 @@
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n418_it_newberry_chancery.py": "4db3cc988af4fc217e250126c5bc5f4629927a7828c5d0fd79f2e7db92e91268",
     "n419_hy_panarmenian_1912_1920_tables.py": "09652757c834e89a8d156a645d4d9ca51c6032ee9ba82598c1c76a83d885500a",
-    "n420_it_newberry_ledgers.py": "7d877d82fe8ee6fcb291ff7601bca81c53d200765dc915f640d98f3212607e99"
+    "n420_it_newberry_ledgers.py": "7d877d82fe8ee6fcb291ff7601bca81c53d200765dc915f640d98f3212607e99",
+    "n421_it_leopardi_virtu_1811.py": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5774,6 +5775,16 @@
       "sha256": "6269bf045824c4ed6c4ae208a4abcbaf484ce84b471b6bc9b418ce5304b9f018",
       "url_field": "item_url",
       "script_sha256": "7d877d82fe8ee6fcb291ff7601bca81c53d200765dc915f640d98f3212607e99"
+    },
+    "N421": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "it.wikisource.org",
+      "notes": "Closes Tier 1.a Italian slot it-hw-19c-literary-drafts. 12 visually inspected, upright, unclipped RGB autograph manuscript pages (8,632 chars; djvu pp. 9, 10, 11, 13, 17, 19, 25, 31, 38, 45, 51, 57) from Giacomo Leopardi, La virtù indiana (Recanati, 1811; MS Ital 73, Houghton Library, Harvard University; Public Domain Wikimedia Commons DjVu, 103,307,340 B, SHA-1 ce7e18ee2eb6773174a679719e9e547f90af3bca, SHA-256 cc6142c80983bfe140c0282586bb2c41f27d8e6c1dfa8e49c43f75bb07a31c61; publish_image=false). Normalized-diplomatic 19c Italian transcription from it.wikisource double-proofread pagequality level=4 (CC BY-SA 4.0); {{Ec|diplomatic|modern}} unwrapped to manuscript spelling; <noinclude>, editorial <ref>, {{R}}, {{spazi}}, and {{poem t}} alignment prefixes stripped; wiki italics and layout templates unwrapped; NFC-normalized. Byte-for-byte reproducible (stage1 == stage2).",
+      "publisher": "Recanati, 1811 (MS Ital 73, Houghton Library, Harvard University; proofread level=4 on Italian Wikisource)",
+      "review_evidence": "All 12 rendered PNGs visually inspected via contact sheet (upright, unclipped, high-contrast, cleanly legible). Zero leaked wiki/template/HTML markup; NFC-normalized; byte-for-byte reproducible staging. Pinned CHURRO-DS cbeaba69 audit (N421-churro-audit.json, 107 shards / 99,491 rows / 480 Italian records, fast index): 0 metadata hits, 0/320 passage hits, 0/99,491 exact image SHA-256 hits (incl. raw DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "script_sha256": "d77dd3cbc8ca8d83627b346331f905f5c3b46627d397eace35252bc7ef84367c",
+      "sha256": "0e3c5002020b47335b509dbc9a551d8525b46f08c8c6b2d9fdca2147c9355a72",
+      "url_field": "reference_url"
     }
   }
 }

@@ -2514,10 +2514,12 @@
             "format_note": "literary draft",
             "script": "Latn",
             "period": "1810–1920",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N421"
+            ],
+            "status_hint": "covered",
             "lead": "Leopardi / Manzoni / Gramsci Quaderni",
-            "notes": "",
+            "notes": "Closed by N421 (2026-12-25): 12 visually inspected, upright, unclipped RGB autograph manuscript pages (8,632 chars) from Giacomo Leopardi, La virtù indiana (Recanati, 1811; MS Ital 73, Houghton Library, Harvard; it.wikisource double-proofread level=4). Earlier AImageLab Leopardi letters lead was rejected after CHURRO-DS audit found 11/11 exact byte matches.",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -22140,6 +22142,16 @@
       "language_name": "Italian",
       "slot_id": "it-hw-catasto-merchant-ledgers-14c-17c",
       "note": "11 complete 1340–1651 Italian merchant ricordanze, property registers & account books (228 lines, 12,447 chars) across 8 manuscripts from Newberry Library Italian Paleography (001/017/025/028/031/062/313/321; distinct from L120 & N418; CC BY-NC-ND 4.0, publish_image=false; exclude MEDUSA 0.2)."
+    },
+    "N421": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "primary_slot": "it-hw-19c-literary-drafts",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "12 visually inspected, upright, unclipped RGB autograph manuscript pages (8,632 chars) from Giacomo Leopardi, La virtù indiana (Recanati, 1811; MS Ital 73, Houghton Library, Harvard University; it.wikisource double-proofread level=4)."
     }
   },
   "updated_date": "2026-12-25",
