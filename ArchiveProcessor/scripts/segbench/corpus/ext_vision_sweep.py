@@ -179,7 +179,13 @@ def bootstrap_ci(values: list[float], seed: int = 52, iters: int = 10000) -> lis
 def _score_stratum(S, s: str, entries: list[tuple[dict, Path, Path]], tsv_dir: Path) -> tuple[dict, list[dict]]:
     reader_fn = reading_vertical if s in VERTICAL_STRATA else reading_horizontal
     scored = []
-    truth_chars = sum(r.get('truth_chars') if 'truth_chars' in r else r['char_count'] for r, _, _ in entries)
+    truth_chars = sum(
+        r['truth_chars'] if 'truth_chars' in r
+        else r['char_count'] if 'char_count' in r
+        else r['chars'] if 'chars' in r
+        else len(txt.read_text(encoding='utf-8').strip())
+        for r, _, txt in entries
+    )
     for r, img, txt in entries:
         tsv = tsv_dir / f'{img.stem}.tsv'
         if not tsv.exists():
