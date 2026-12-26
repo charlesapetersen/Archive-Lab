@@ -528,8 +528,10 @@
             "format_note": "correspondence",
             "script": "Latn",
             "period": "1650–1900",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N368"
+            ],
+            "status_hint": "covered",
             "lead": "TCD / NLI / PRONI",
             "notes": "",
             "live_tries": [
@@ -545,7 +547,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N368"
           },
           {
             "slot_id": "en-hw-colonial-india-18c-19c",
@@ -21532,6 +21535,13 @@
       "language_name": "English",
       "slot_id": "en-hw-scots-15c-17c",
       "note": "10 real archival manuscript ledger pages (327 lines, 10,007 chars) across 10 Scottish ports & scribes (NRS Exchequer Series E72, 1669–1691; Zenodo 15324159 CC BY 4.0 metadata/GT; Crown copyright NRS images, publish_image=false)."
+    },
+    "N368": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-irish-english-17c-19c",
+      "note": "12 visually verified editor-approved Anglo-Irish correspondence manuscript pages (319 lines, 8,292 chars, 1782–1846) from Maria Edgeworth Letters Project (CC BY 4.0 TEI XML; TAMU IIIF images, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
