@@ -500,6 +500,7 @@
     "n430_en_bl_ior_botany.py": "e32a29e8574559ec089d6ea7c7e983e4998be8a349c550948ba6414e2c18b716",
     "n431_fr_lectaurep_repertoires.py": "e35522f6181a441532b2ba75abab519e639fff82c68593667b0b1ff4f0415c3c",
     "n432_cs_wikisource_kaminsky.py": "e1c791e7042d5f937759a59e42e381eb86ac65919cb615704e2d52cbd98a43b6",
+    "n435_sv_wikisource_handelsordinantie_1614.py": "599d4f4cfb3b9151f2a2277f878e25433aae7bd5587ee811ad8326d3cdfb483e",
     "n44_mahdawi_diwan.py": "1dfdc4c74e118249ff41cb45b15bc48b7dd23b9704556f30816227238cf59c13",
     "n45_wolof_ajami.py": "e7caa37e0b2dd9c53b7e6157dea404bc89d3bdccd5f7b7287f7d5881062cbab6",
     "n48_wolof_touba.py": "2be71015f55b0e83b9d3b826650c0013eb9dd6f2287bb85813e2d9b3caa70163",
@@ -5440,6 +5441,14 @@
       "review_evidence": "Twelve full-page RGB PNG scans from Zenodo 5578136 (stavronikita79.zip, CC BY 4.0; Stavronikita Monastery Codex No. 79 / ΧΦ79, Mount Athos, 16th c., fols. 6v, 7v, 11r, 11v, 12v, 13r, 14r, 14v, 15r, 16v, 17v, 19v; 240 lines, 8,140 chars). Visually inspected PNG scans 1r, 2r, 11v, 14r, 14v, and 19v to confirm image quality, non-scriptural vernacular Greek monastic instruction genre, and exact abbreviation expansions (<+>→καί, [1]→ας, [7]→ων, [10]→ῶν, [17]→αν, [28]→ουν); zero remaining bracket/angle markup codes; nomina sacra kept diplomatic. CHURRO-DS cbeaba69 upstream deposit overlap acknowledged: 40/40 stavronikita79.zip pages appear in stavronikita (39 train, 1 test; N433_p04/fol. 11v is a 1.0 perceptual match in test-00001-of-00003.parquet); exclude CHURRO-3B and Stavronikita-trained HTR models when scoring.",
       "script_sha256": "76da563270356a407ffa91001845f00e68a14ff528d8c3a00368c406fe1d7587",
       "sha256": "1877b6c5ef570d1292ec58f88e3e1bf4a15e758f054d8ccfdc18f41be3afaf79",
+      "url_field": "reference_url"
+    },
+    "N435": {
+      "gt_origin": "external-human-verified",
+      "host": "sv.wikisource.org",
+      "publisher": "Swedish Wikisource (sv.wikisource.org ProofreadPage, quality level 4 / Kategori:Validerat) + Wikimedia Commons scan",
+      "review_evidence": "13 two-contributor validated (ProofreadPage level 4, Kategori:Validerat) body pages, PDF pages 3-15 of 1614 års Handelsordinantie (Örebro Riksdag, Stockholm 1614). Fixed non-text selection (all 13 body pages, excluding title page p. 1 and blank verso p. 2; 21,611 NFC chars, 422 non-empty lines). Deterministic lossless JPEG + wikitext extraction in n435_sv_wikisource_handelsordinantie_1614.py (zero leftover markup, NFC). source-pairs.jsonl SHA-256 1acae5365d3868989604bbf9993b2e622f8333fbd9ffac32b3d6278f32ab1f4f. Visually checked p003, p010, and p015 against 300 dpi color scans (1842x2317 px); confirmed faithful Early Modern Swedish orthography with standard sv.wikisource commas for printed virgules '/' and modern 's' for long-s.",
+      "sha256": "16230d34876a83bddac1f0f1a348f561d94f99761ab48324519a72fbd8081330",
       "url_field": "reference_url"
     },
     "N44": {
