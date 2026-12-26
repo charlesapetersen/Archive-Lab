@@ -5,7 +5,7 @@
   "title": "Cung oan ngam khuc (1905, Wikisource L4 validated)",
   "url": "https://vi.wikisource.org/",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225-wave2",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Wikisource L3/L4"
   },
-  "notes": "0.6 MB PDF (32p) + 25 q4 validated wikitext pages saved locally.",
+  "notes": "0.6 MB PDF (32p) + 25 q4 validated wikitext pages saved locally (File:Cung oan ngam khuc 1905.pdf). Dropped 2026-12-26 by W52.bench-expand-acquire-1 (lease 6761211bbce9): 1905 printed Quốc ngữ poetry book (with French subtitle/annotations), which duplicates the already-covered and saturated vi-type-quocngu slot (N12, Xứ Bắc-kỳ ngày nay, 1924, G=0.9853, L=4). Multi-column Quốc ngữ periodical print is also already covered by N288 (vi-type-quocngu-news). Open Vietnamese slots are handwriting only (vi-hw-quocngu, vi-hw-nom-cursive).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-26",
-    "summary": "Scans/plates and target-script text present: 2 files (0.6 MB), 32 PDF pp. (32 pp. w/ 33 imgs), 0 img files, 28,729 text chars [Latin 99% (21,598), Han 1% (180)]."
+    "summary": "Dropped: 1905 printed Quốc ngữ book duplicates saturated vi-type-quocngu (N12, G=0.9853, L=4); vi-type-quocngu-news is also covered (N288). Open vi slots are handwriting only (vi-hw-quocngu, vi-hw-nom-cursive)."
   }
 }
