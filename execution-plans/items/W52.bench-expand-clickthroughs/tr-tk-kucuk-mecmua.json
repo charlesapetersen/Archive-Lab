@@ -5,8 +5,10 @@
   "title": "Transkribus Sites: Küçük Mecmua & Kızların Talim u Terbiyesi (1880)",
   "url": "https://www.transkribus.org/sites",
   "access": "waf-clickthrough",
-  "status": "pending",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
-  "notes": "Found via Wave 3 Transkribus Sites sweep (86 sites). Verify human-corrected GT pages (NEVER raw HTR) before freezing."
+  "notes": "Found via Wave 3 Transkribus Sites sweep (86 sites). Verify human-corrected GT pages (NEVER raw HTR) before freezing.\n[2026-12-26] Checked live Transkribus site https://app.transkribus.org/en/sites/kucukmecmua.org/ (12 issues, ~208 pp.) doc 1598094 p.1: transcriptions are strictly Latinized modern Turkish (0 U+0600-U+06FF chars, no original-script view). Also checked sibling site kizlarin-talimi-1880 (31 pp., 1880): searching و returned 31 hits with 0 Arabic chars (also Latinized only).",
+  "blocker": "Rejected 2026-12-26: Transkribus site publishes only Latinized modern Turkish transcriptions (0 Arabic-script chars, no toggle), failing original-script Unicode requirement.",
+  "last_checked_date": "2026-12-26"
 }

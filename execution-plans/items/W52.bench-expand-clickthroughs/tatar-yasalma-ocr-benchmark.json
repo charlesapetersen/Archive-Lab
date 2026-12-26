@@ -5,7 +5,7 @@
   "title": "yasalma/tatar-ocr-benchmark (Hugging Face, gated manual)",
   "url": "https://huggingface.co/datasets/yasalma/tatar-ocr-benchmark",
   "access": "manual-gate",
-  "blocker": "Hugging Face dataset is gated=manual (HTTP 401 on raw README/files without owner account approval).",
+  "blocker": "HF dataset gated=manual; README.md public (5,790 B) but dataset.jsonl still returns Access denied for charlesapetersen.",
   "what_to_download": "Open in browser signed into Hugging Face, accept the CC BY 4.0 gate, and download images/ and control/ + JSONL annotations (books, legal, periodics, misc) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tatar-yasalma-ocr-benchmark/",
   "pre_vet": {
     "confirmed_plates_ge_10": true,
@@ -17,11 +17,14 @@
   "status": "requested",
   "added_by": "W52.bench-expand-acquire-1",
   "added_date": "2026-12-24",
-  "notes": "HF API lists license=cc-by-4.0, language=tt, size_categories=n<1K, 505 files across images/{books,legal,periodics,misc} and control/{books,legal,periodics,misc} with tags ocr, document-understanding, tatar, historical-documents. Note: Tatar is Volga-Ural / Eurasian Turkic (unrepresented Tier 3), distinct from Central Asian core (N118/N122 Eastern Turki). Click-through session 2026-12-24: owner submitted manual access request on Hugging Face (charlesapetersen); hf download confirmed 'Dataset yasalma/tatar-ocr-benchmark requires approval' (pending author approval).",
+  "notes": "HF API lists license=cc-by-4.0, language=tt, size_categories=n<1K, 505 files across images/{books,legal,periodics,misc} and control/{books,legal,periodics,misc} with tags ocr, document-understanding, tatar, historical-documents. Note: Tatar is Volga-Ural / Eurasian Turkic (unrepresented Tier 3), distinct from Central Asian core (N118/N122 Eastern Turki). Click-through session 2026-12-24: owner submitted manual access request on Hugging Face (charlesapetersen); hf download confirmed 'Dataset yasalma/tatar-ocr-benchmark requires approval' (pending author approval).\n[2026-12-26] Rechecked via hf CLI (user=charlesapetersen): README.md notes Yandex support and 50-251 items with visual control images, but dataset.jsonl returns 'Access denied. Dataset requires approval.'",
   "request": {
-    "numbers": ["yasalma/tatar-ocr-benchmark"],
+    "numbers": [
+      "yasalma/tatar-ocr-benchmark"
+    ],
     "route": "hf-manual-gate",
     "placed": "2026-12-24",
     "expected": null
-  }
+  },
+  "last_checked_date": "2026-12-26"
 }

@@ -5,7 +5,7 @@
   "title": "Magic and Divination in Malay Illustrated Manuscripts (Brill, 2016, 349 pp., illustrations — Stanford ONLINE)",
   "url": "https://searchworks.stanford.edu/view/13532273",
   "access": "library-database",
-  "blocker": "Stanford-subscribed Brill online e-book (SearchWorks 13532273); verify Jawi manuscript plates + original Jawi-script transcriptions.",
+  "blocker": "Rejected 2026-12-26: EBSCO AN=1587250 licensed at Stanford, but uses Romanized Malay transliteration (0 Jawi/Arabic chars in inspected front matter, Part 2, and Appendix).",
   "what_to_download": "Download PDF via Stanford EZproxy (SearchWorks 13532273) and check for >=10 Jawi manuscript plates + Arabic-script transcriptions.",
   "pre_vet": {
     "confirmed_plates_ge_10": true,
@@ -14,8 +14,9 @@
     "ill_page_range": null,
     "provider": "Brill Online (Stanford EZproxy / SearchWorks 13532273)"
   },
-  "notes": "Live Try 2 (2026-12-24): Native-digital Brill online e-book at Stanford.",
-  "status": "pending",
+  "notes": "Live Try 2 (2026-12-24): Native-digital Brill online e-book at Stanford.\n[2026-12-26] Opened via Stanford EBSCOhost (nlebk AN=1587250, Brill 2016, 349 pp.). Notes to the Reader confirms Romanized Malay transliteration; List of Figures, Part 2, and Appendix: Catalogue contain 0 Arabic/Jawi Unicode characters.",
+  "status": "dropped",
   "added_by": "live-session-try2-stanford-online",
-  "added_date": "2026-12-24"
+  "added_date": "2026-12-24",
+  "last_checked_date": "2026-12-26"
 }
