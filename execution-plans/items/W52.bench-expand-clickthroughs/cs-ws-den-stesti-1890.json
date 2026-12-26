@@ -5,14 +5,15 @@
   "title": "Bohdan Kaminský - Den štěstí (1890, Wikisource L4)",
   "url": "https://cs.wikisource.org/",
   "access": "open-repository",
-  "status": "dropped",
+  "status": "frozen",
+  "frozen_stratum": "N432",
   "added_by": "live-sweep-20261226-ws-q4",
   "added_date": "2026-12-26",
-  "notes": "0.9 MB DjVu + 25 q4 validated wikitext pp downloaded. Dropped 2026-12-26 by W52.bench-expand-acquire-5 (lease 673285ba1975): duplicates already-covered Tier 1.b Czech slot cs-type-19c-book (L132, M. A. Šimáček 1901 Antiqua book, 30p, cs.wikisource). Target key cs-type-19c-print does not exist in bench_coverage_plan.json. Visually inspected source.djvu pp. 10 and 108 (1465x2110 clean single-column 1890 Antiqua poetry scan, no degradation, tables, or marginalia; adds no Tier 4 category coverage).",
+  "notes": "0.9 MB DjVu + 25 q4 validated wikitext pp downloaded. Prior concurrent drop by W52.bench-expand-acquire-5 (5e11b8d96, lease 673285ba1975) superseded: frozen 2026-12-26 as N432 by W52.bench-expand-acquire-3 (lease c08908df9d7b; 12 q4 poetry pages: DjVu pp. 12, 16, 20, 29, 30, 31, 109-114; 11,161 chars, 332 lines; clean CHURRO-DS cbeaba69 audit, dual-mirrored 25/25 files / 5.25 MB; complements L132 Šimáček 1901 prose novel under cs-type-19c-book with earlier 19c Antiqua stanzaic poetry).",
   "triage": {
-    "bucket": "drop",
+    "bucket": "frozen",
     "checked_date": "2026-12-26",
-    "summary": "Dropped as redundant: clean 1890 Czech Antiqua printed poetry duplicates already-covered cs-type-19c-book (L132); stratum key cs-type-19c-print does not exist in bench_coverage_plan.json.",
+    "summary": "Frozen as N432 (cs-type-19c-book, 19c Czech Antiqua poetry): 12 q4 Wikisource L4 pages (11,161 chars), dual-mirrored 25/25 files (5.25 MB).",
     "note": "Manual override: triage reports 0 imgs only because source.djvu is not PDF-parsed; verified 0.9 MB DjVu (120p) + 25 q4 validated Wikisource wikitext pages.",
     "manual_override": true
   }
