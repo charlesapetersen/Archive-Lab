@@ -1907,6 +1907,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (Atlante dell'Inquisizione 24215820 metadata/map only) & HF for Spanish colonial/Inquisition/protocolos full-page HTR sets."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Checked 8 sources without obtaining a clean, unmodernized >=10p 1720-1820 Spanish gazette/Enlightenment print scan+GT pair. Best lead CLARA-HD/diario-madrid-dataset (190 dated human-transcribed Diario de Madrid issues, 1788-1825) lacks open matching scans: BNE Hemeroteca Digital, Biblioteca Digital de la Comunidad de Madrid (publication/33.do), Memoria de Madrid, and Prensa Historica all returned HTTP 403; IA bub_gb_GUy0D1_PKE4C starts Jul 1818 (CLARA has Jan/Feb 1818) and A11102527 starts Feb 25 1822 (25p only). PastReader 2025 dev.zip (Zenodo 15084265) is mostly 1880s-1910s with numeric IDs and no metadata. FoNDUE-Spanish-chapbooks-Dataset GT dates are 1853-1874 ballads. FONDUE-ES-PRINT-19 is 19c novels. Humanitalis/historical-spanish-prints-222K is a commercial sample parquet of line crops. Zenodo 18597235 (7.4 GB) is line crops from McGill. Feijoo Teatro Critico Universal (filosofia.org vs IA 1778 Ibarra b30537332_0001) matches exact edition, but filosofia.org modernizes orthography (tyranizar->tiranizar, dexan->dejan, agena->ajena, de el->del, exercito->ejercito). BOE Gazeta de Madrid (1791 PDF) returns HTTP 200 but has no paired human GT.",
+                "reopen": "Fetch matching 1791/1788 Diario de Madrid PDFs from BNE Hemeroteca Digital or Biblioteca Digital de Madrid (via browser click-through) to pair with CLARA-HD/diario-madrid-dataset; or locate a diplomatic unmodernized 1720-1820 Spanish gazette/Enlightenment print transcription paired with IA/BOE scans."
+              }
             ]
           },
           {
