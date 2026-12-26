@@ -5,7 +5,7 @@
   "title": "RASAM 1: Open Dataset for Recognition and Analysis of Scripts in Arabic Manuscripts (calfa-co/rasam-dataset, Apache-2.0)",
   "url": "https://github.com/calfa-co/rasam-dataset",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -16,9 +16,9 @@
     "provider": "HTR-United / Calfa (GitHub)"
   },
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 955 files (30.1 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 375 img files, 1,434,210 text chars [Arabic 86% (1,170,657), Latin 14% (187,394)]."
+    "summary": "Dropped on inspection: duplicate of already-covered ar-hw-maghrebi (N40 = BULAC MS.ARA.609 from rasam1, 40p; N53 = BULAC MS.ARA.410, 20p). Local repo images (docs/imgs/) are 48x65px glyph thumbnails, not manuscript scans (full scans require IIIF fetch from bina.bulac.fr). Checked RASAM 2 legal MS (MS.ARA.1943, al-Wansharisi) for open ar-hw-maghrebi-andalusi-legal-16c-19c: only 7 transcribed pages (13/20 XMLs empty, below 10p floor)."
   },
-  "notes": "Found via Wave 3 HTR-United full catalog sweep (2026-12-25). Cloned to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ar-htru-rasam/. Run CHURRO-DS & Check 1 hygiene before freezing."
+  "notes": "Found via Wave 3 HTR-United full catalog sweep (2026-12-25). Cloned to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ar-htru-rasam/. Dropped 2026-12-25 by W52.bench-expand-acquire-3 (lease 98fb43045b68): target stratum ar-hw-maghrebi is already covered by N40 (rasam-bulac-ms-ara-609, 40p from rasam1 of this repo) and N53 (tarima-bulac-maghrebi-mss, 20p). The 375 cached image files in docs/imgs/ are paleography glyph thumbnails (e.g. image10.jpg is 48x65 px, 1,418 bytes), not manuscript scans; actual full-res scans live on BULAC IIIF (list-images.tsv). Checked page/rasam2/ (15 MSS, 247 XMLs) for open ar-hw-maghrebi-andalusi-legal-16c-19c: the legal/fatwa MS BULAC_MS_ARA_1943 (al-Wansharisi) has only 7 XMLs with >=5 lines/>=200 chars (12 empty, 1 single-line 3,863-char block). For reference, 10 other RASAM 2 scholarly/grammar/poetry/piety MSS have >=10 transcribed XMLs (MS.ARA.1926: 26, 1936: 12, 1944: 11, 1946: 13, 1947: 13, 1960: 10, 23: 12, 24: 11, 45b: 10, 6: 10) if future Maghrebi breadth expansion is wanted via IIIF."
 }
