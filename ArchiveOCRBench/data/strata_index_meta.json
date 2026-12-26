@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 556,
+    "strata_total": 557,
     "tier1_strata": 352,
-    "clusters_total": 1727,
-    "pages_total": 12752,
+    "clusters_total": 1728,
+    "pages_total": 12764,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -189,19 +189,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 514,
+      "excluded_atlas_only": 515,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 514,
+      "excluded": 515,
       "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1727
+      "pending_audit": 1728
     },
     "by_difficulty_rating": {
-      "pending": 1727
+      "pending": 1728
     }
   },
   "strata": {
@@ -5552,6 +5552,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N380:gml-hanse-xv-recesses"
+      ]
+    },
+    "N381": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N381:ml-almanac-1868-tables"
       ]
     },
     "N39": {
@@ -52359,6 +52368,39 @@
       "unmapped_language_scripts": [
         "Middle Low German|Latn"
       ]
+    },
+    "N381:ml-almanac-1868-tables": {
+      "source_cluster_id": "N381:ml-almanac-1868-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N381",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Mlym",
+      "lang_script_family": "mal_Mlym",
+      "fineweb2_pairs": [
+        "mal_Mlym"
+      ],
+      "fineweb2_below_100m": false
     },
     "N39:aps-calderon-pagkatuklas-1908": {
       "source_cluster_id": "N39:aps-calderon-pagkatuklas-1908",
