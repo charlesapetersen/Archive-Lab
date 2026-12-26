@@ -5,7 +5,7 @@
   "title": "EPARCHOS — Historical Greek Handwritten Document Dataset (Zenodo 4095301, CC-BY-4.0, 109.4 MB)",
   "url": "https://zenodo.org/records/4095301",
   "access": "open-repository",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "live-sweep-20261225",
   "added_date": "2026-12-25",
   "pre_vet": {
@@ -15,10 +15,10 @@
     "ill_page_range": null,
     "provider": "HTR-United / Zenodo 4095301"
   },
-  "notes": "Revives RETIRED Tier 1.a gap el-hw-postbyz-16c-18c! Downloaded & verified eparchos.zip (109.37 MB, testzip=None, 120 PNG + 120 PageXML, CC-BY-4.0).",
+  "notes": "Revives RETIRED Tier 1.a gap el-hw-postbyz-16c-18c! Downloaded & verified eparchos.zip (109.37 MB, testzip=None, 120 PNG + 120 PageXML, CC-BY-4.0). Dropped 2026-12-25 by W52.bench-expand-acquire-3 (lease ec6e60273bca): duplicate of already-frozen stratum N3 (40 pages of BL Add. MS 6791 from https://zenodo.org/records/4095301 already in manifest.jsonl, source='eparchos'). Target gap el-hw-postbyz-16c-18c is retired in bench_coverage_plan.json with Try 3/3 already noting EPARCHOS is frozen as N3.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Bundled archive ready for extraction (1 zip, 0 nested zip, 114.7 MB)."
+    "summary": "Duplicate of already-frozen stratum N3 (40 pages of BL Add. MS 6791, source=eparchos, item_url=https://zenodo.org/records/4095301, already in manifest.jsonl). Target slot el-hw-postbyz-16c-18c is retired."
   }
 }
