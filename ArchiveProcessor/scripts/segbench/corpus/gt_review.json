@@ -441,6 +441,7 @@
     "n374_de_journal_franken_1790.py": "d5664098fdbb38ac6416ea6ec49b83305e0d401c8cb5439594f3dc47ab348a18",
     "n375_ar_tuhfa_1869_tables.py": "60c66a23aaef4118f1a4880b377f3241f57979a08f00780b6de246fad4228ec5",
     "n376_fi_nlf_newseye_degraded.py": "2de5d672772962b650e434dda4658dcad37dc1b9fdc2db50f045b7acdc620ea2",
+    "n377_de_erfurter_samisdat_1989.py": "b1247688b53331a3f586567c88c8f2b9abcb9e7d9c2cf3ea4fb9f02948542052",
     "n378_de_cgm19_parzival.py": "7c4831fd20ab736a0cd5fe84db419bc2887f72afb59eb0ceea64f8f3b3813359",
     "n379_zurich_ratsmanuale.py": "f90a2aa389ca7000c2fde9d9cfe861afa9214e8be13281fa1c34d46c5f883700",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4829,6 +4830,13 @@
       "review_evidence": "Tier 2 reference (external human M2+ PAGE XML from NewsEye/READ, unreviewed beyond spot-checks): 11 full single-page scans across 11 distinct secular Finnish historical newspapers and periodicals (1836–1913; 7 from ATR_ValidationSet_NLF_Newseye_GT_FI_M2+.zip and 4 early 1836–1864 pages selectively fetched via HTTP Range from ATR_TrainingSet_NLF_Newseye_GT_FI_M2+.zip, Zenodo DOI 10.5281/zenodo.4599472, CC BY 4.0). Devotional pages fk00483, 1457-4616, and fk04068 were excluded. Visually inspected all 11 pages on 2026-12-25: confirmed aged grayscale newsprint/periodical scans with bleed-through/show-through, foxing, dark borders, fold creases, and faded/low-contrast passages (acquired for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2). Built deterministically via n376_fi_nlf_newseye_degraded.py in exact ReadingOrder/OrderedGroup sequence (0 missing regions, 0 orphaned lines across all 11 pages; 2,852 lines, 104,080 chars incl. newlines; NFC). Spot-checked 1 minor published GT typo on 1458-2570_1892-08-02_62_2-gt2 ('Eokuun' for 'Elokuun'); retained verbatim from published PAGE XML. Acknowledged CHURRO-DS cbeaba69 upstream collection overlap (3/11 stems in train-00069-of-00101 under newseye-fin; 0/2,870 passage hits, 0/99,491 image SHA-256 hits, 0/25,740 held-out perceptual matches, 0/55 intra-draw matches, 0 manifest duplicates). Exclude CHURRO-DS-trained models (CHURRO-3B) and NewsEye/READ NLF Finnish models.",
       "sha256": "cfafee1c727c484f077f22feaec9e6aaed8768e89e34db85f56b05d8a57cbae3",
       "track": "depth",
+      "url_field": "reference_url"
+    },
+    "N377": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "digital.slub-dresden.de",
+      "publisher": "SLUB Dresden / TU Dresden (Kitodo DasErFi_1893926095; Politischer Samisdat der DDR 1.0)",
+      "sha256": "1c1b348fa5ed257db0c59a63d20c9dde640a37824ad5bbcc12b67963611893da",
       "url_field": "reference_url"
     },
     "N378": {

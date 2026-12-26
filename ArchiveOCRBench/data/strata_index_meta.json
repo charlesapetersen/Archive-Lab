@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 552,
+    "strata_total": 555,
     "tier1_strata": 351,
-    "clusters_total": 1723,
-    "pages_total": 12704,
+    "clusters_total": 1726,
+    "pages_total": 12740,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -188,19 +188,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 511,
+      "excluded_atlas_only": 514,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 511,
+      "excluded": 514,
       "pending": 262
     },
     "by_convention_flags_status": {
-      "pending_audit": 1723
+      "pending_audit": 1726
     },
     "by_difficulty_rating": {
-      "pending": 1723
+      "pending": 1726
     }
   },
   "strata": {
@@ -5506,6 +5506,33 @@
         "N376:nlf-newseye-puutarha-issn-0355-0621",
         "N376:nlf-newseye-suometar-issn-1457-47-9d416d",
         "N376:nlf-newseye-uusi-suometar-issn-14-486163"
+      ]
+    },
+    "N377": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N377:de-erfurter-filterpapier-1989"
+      ]
+    },
+    "N378": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N378:bsb-cgm19-parzival"
+      ]
+    },
+    "N379": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N379:stazh-ratsmanuale-bii-test"
       ]
     },
     "N38": {
@@ -52154,6 +52181,105 @@
       "lang_script_family": "fin_Latn",
       "fineweb2_pairs": [
         "fin_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N377:de-erfurter-filterpapier-1989": {
+      "source_cluster_id": "N377:de-erfurter-filterpapier-1989",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N377",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N378:bsb-cgm19-parzival": {
+      "source_cluster_id": "N378:bsb-cgm19-parzival",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N378",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N379:stazh-ratsmanuale-bii-test": {
+      "source_cluster_id": "N379:stazh-ratsmanuale-bii-test",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N379",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
       ],
       "fineweb2_below_100m": false
     },
