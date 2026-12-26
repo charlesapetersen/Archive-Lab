@@ -1093,10 +1093,12 @@
             "format_note": "chancery/minutes",
             "script": "Latn",
             "period": "1450–1798",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N379"
+            ],
+            "status_hint": "covered",
             "lead": "Staatsarchiv Zürich / Basel / Bullinger Digital",
-            "notes": "",
+            "notes": "Filled by N379 (12 clean, 0-unclear, 0-gap double-page Protokoll openings across 12 volumes, 1571–1776; 1,040 lines, 31,786 chars) from CC0 1.0 official test split of staatsarchiv-zh/image-text_zh-ratsmanuale_xvi-xviii (StAZH B II, rev 9dd2d12a6909699b75b74faa566e169072e4c7f6).",
             "live_tries": [
               {
                 "date": "2026-12-25",
@@ -21661,6 +21663,13 @@
       "language_name": "German",
       "slot_id": "de-hw-middle-high-german-13c-14c",
       "note": "12 undamaged 3-column Gothic Textualis parchment folios (2,583 lines, 73,524 chars, ~1250) from Wolfram von Eschenbach, Parzival, BSB Munich Cgm 19 (Hs. G; DHBern/parzival-digitalfaksimile-cgm19, DOI 10.24894/978-3-7965-4223-7, publish_image=false). Distinct witness from CHURRO-DS parzival/d-* (Cod. Sang. 857): 0/575 passage hits, 0/99,491 SHA hits, 0/28,080 held-out perceptual hits."
+    },
+    "N379": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-swiss-chancery-15c-18c",
+      "note": "12 clean, 0-unclear, 0-gap double-page Protokoll openings across 12 volumes (1,040 lines, 31,786 chars; 1571–1776) from CC0 1.0 official test split of staatsarchiv-zh/image-text_zh-ratsmanuale_xvi-xviii (rev 9dd2d12a6909699b75b74faa566e169072e4c7f6; publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
