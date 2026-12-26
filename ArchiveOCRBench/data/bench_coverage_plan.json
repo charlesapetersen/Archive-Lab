@@ -2092,6 +2092,13 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (Atlante dell'Inquisizione 24215820 metadata/map only) & HF for Spanish colonial/Inquisition/protocolos full-page HTR sets."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Discovered 7 Hispanic Society HC411 Spanish Philippines MSS on IA; downloaded & audited duranylira_ifilipfuerznav_madrid_1880 (39p, 1880-05-22, clean CHURRO-DS cbeaba69: 0 metadata/passage/exact/held-out hits, 109.64 MB RSS), but held unshipped because gt_integrity.py requires external human GT and the matching 1880 printed edition (Revista General de Marina Vol. VII Aug 1880, pp. 157-174) on bibliotecavirtual.defensa.gob.es closed bare Python HTTP connections. Also checked calamba_reldnic_calamba_1888 (printed in La Soberania Monacal 1888, but only 7 leaves / 11 imgs) and sn_algindic_manila_1889 (43p ruled paper with bleed-through, no external GT found).",
+                "reopen": "Download Revista General de Marina Vol. VII (Aug 1880, pp. 157-174) from bibliotecavirtual.defensa.gob.es via browser to pair as external human GT with IA duranylira_ifilipfuerznav_madrid_1880, OR check 1762archive.org / FromThePage completed transcriptions."
+              }
             ]
           },
           {
