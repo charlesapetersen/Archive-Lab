@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 558,
-    "tier1_strata": 352,
-    "clusters_total": 1729,
-    "pages_total": 12776,
+    "strata_total": 559,
+    "tier1_strata": 353,
+    "clusters_total": 1730,
+    "pages_total": 12788,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -188,20 +188,20 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "7_marginalia_mixed_layout": 9,
+      "7_marginalia_mixed_layout": 10,
       "excluded_atlas_only": 516,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
-      "eligible": 950,
+      "eligible": 951,
       "excluded": 516,
       "pending": 263
     },
     "by_convention_flags_status": {
-      "pending_audit": 1729
+      "pending_audit": 1730
     },
     "by_difficulty_rating": {
-      "pending": 1729
+      "pending": 1730
     }
   },
   "strata": {
@@ -5570,6 +5570,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N382:zenodo-17911243-leopold-i"
+      ]
+    },
+    "N383": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N383:semper-fair-copies-1856-1863"
       ]
     },
     "N39": {
@@ -52436,6 +52445,39 @@
       },
       "stratum": "N382",
       "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N383:semper-fair-copies-1856-1863": {
+      "source_cluster_id": "N383:semper-fair-copies-1856-1863",
+      "category": "7_marginalia_mixed_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": true,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Marginalia/mixed-modality layout (marginalia/commentary; Mid-19th century (ca. 1856–1863 German Kurrent scholarly fair-copy drafts with author's marginalia))."
+      },
+      "stratum": "N383",
+      "gt_tier": "Tier 1",
       "page_count": 12,
       "script_family": "Latn",
       "lang_script_family": "deu_Latn",

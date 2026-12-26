@@ -1,0 +1,167 @@
+{
+  "stratum": "N383",
+  "draw_sha256": "748f866cc5dcdae5b922b08b8538c40d893bbe81c92ec1458ac907841366a077",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 704,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/semper_philippinen_1869_page_3"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/semper_philippinen_1869_page_8"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/semper_philippinen_1869_page_5"
+    ]
+  ],
+  "text_identifier_hits": 965,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/822_180"
+    ],
+    [
+      "dev-00000-of-00003",
+      "impact",
+      "impact/00441388"
+    ],
+    [
+      "dev-00000-of-00003",
+      "endp",
+      "endp/FRAN_0393_05249_L"
+    ],
+    [
+      "dev-00000-of-00003",
+      "faithful",
+      "faithful/SBB_PK_Mgo511_027v"
+    ],
+    [
+      "dev-00000-of-00003",
+      "saintgall",
+      "saintgall/csg562-042"
+    ],
+    [
+      "dev-00000-of-00003",
+      "onb",
+      "onb/DTL_2645812-0066"
+    ],
+    [
+      "test-00000-of-00003",
+      "ahisto",
+      "ahisto/119_145"
+    ],
+    [
+      "test-00000-of-00003",
+      "ahisto",
+      "ahisto/119_118"
+    ],
+    [
+      "test-00000-of-00003",
+      "boccace",
+      "boccace/Inc59_027"
+    ],
+    [
+      "test-00000-of-00003",
+      "ahisto",
+      "ahisto/944_433"
+    ],
+    [
+      "test-00000-of-00003",
+      "salamanca",
+      "salamanca/W0041_page029"
+    ],
+    [
+      "test-00000-of-00003",
+      "dta",
+      "dta/523683_page_71"
+    ],
+    [
+      "test-00000-of-00003",
+      "nubis",
+      "nubis/1f71_1643_1"
+    ],
+    [
+      "test-00000-of-00003",
+      "gwalther",
+      "gwalther/1111764"
+    ],
+    [
+      "train-00000-of-00101",
+      "ahisto",
+      "ahisto/119_43"
+    ],
+    [
+      "train-00000-of-00101",
+      "ahisto",
+      "ahisto/119_79"
+    ],
+    [
+      "train-00000-of-00101",
+      "ahisto",
+      "ahisto/944_448"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664409"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360686_page_15"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360686_page_2"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 15,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 89.22,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "german_language_records": 23382
+}
